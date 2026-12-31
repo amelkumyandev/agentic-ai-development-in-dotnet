@@ -1,29 +1,53 @@
 # Chapter 1. When a workflow is enough
 
-[Open RouteChoice source](Program.cs)    [Project file](RouteChoice.csproj)
+Six people have half an hour to meet. Can the program suggest a room from the request alone? Compare “a digital board,” “a board” and “the board we used.” Count how many times the program actually opens a meeting note.
 
-Use a confirmed form field to select a room. The quoted words keep the original request visible. The program performs no language analysis and has no booking operation.
+## Run the example
 
-## Run
+From this directory with the [.NET 11 SDK](https://dotnet.microsoft.com/download/dotnet/11.0), run each stage separately or omit the last two arguments to run them all.
 
-From this directory, run
-
-```shell
+```sh
+dotnet run -c Release -- starter
+dotnet run -c Release -- rooms
+dotnet run -c Release -- routes
+dotnet run -c Release -- study
 dotnet run -c Release
 ```
 
-Six people requesting a digital board get `Birch at 13:00`. Ash starts earlier but has only four seats. A whiteboard request selects Cedar.
+[RouteChoice.csproj](RouteChoice.csproj) builds a C# 15 console program. [Program.cs](Program.cs) selects the stage. Inputs are synthetic. The application needs no credentials, network service or calendar. It never reserves a room. Each run starts with fresh data. An unexpected result fails the run. An unknown mode exits with code 2.
 
-## Failure check and reset
+## Follow the decisions
 
-Both unresolved requests ask which kind of board the organizer needs. Supplying the confirmed type resolves the question. A group of nine still has no match. A failed assertion exits with a nonzero status.
+1. [Starter.cs](Starter.cs) reads [four rooms](Sample.cs). With six people and a digital board, Ash has too few seats, Cedar has the wrong board and Elm starts later than Birch. Change six to nine and no room qualifies.
+2. [Schedule.cs](Schedule.cs) checks the common interval and the requested duration. A blank field produces a question. An explicit “no board required” admits Cedar at 12:30. Asking specifically for a room with no board would be a different rule.
+3. [Host.cs](Host.cs) accepts a proposal, checks permission and allows at most one note read in two turns. [Examples.cs](Examples.cs) verifies the returned decision, turn count and calls to the reader. The extractor recognizes two literal phrases. The per-turn chooser is a script. Neither calls a model.
+4. [Information.cs](Information.cs) charges one minute per lookup and five per question. Reading first saves time when at least two of six notes resolve the request. These are assigned costs. A separate exercise conditions on a saved image. One of the four images is a whiteboard photo, so the board is still unconfirmed.
 
-Run the same command again. Every run rebuilds the in-memory examples.
+## Reproduce a failure and repair it
+
+In a working copy of [Schedule.cs](Schedule.cs), change `end - start < duration` to `end - start <= duration`. Run the rooms stage. The first failed check is “No requirement.” Cedar’s exact half hour has been discarded, so Birch wins. Restore the strict less-than comparison. Run the rooms stage twice. Both runs should include the following lines.
+
+```text
+No requirement -> Cedar at 12:30
+Whiteboard -> Cedar at 12:30
+Only 15 min in Cedar -> No matching room
+Later start -> Birch at 13:15
+Boundary checks passed.
+```
+
+## Compare the routes
+
+Run the routes stage. Compare the three rows starting with the same confirmed reference to last week. The form row already knows the board type. A turn counts an invocation of the next-step function. Initial extraction and organizer confirmation happen outside the counter.
+
+```text
+Fixed | turns=2 reads=1 -> Birch at 13:00
+Extract once | turns=2 reads=1 -> Birch at 13:00
+Choose per turn | turns=2 reads=1 -> Birch at 13:00
+Ambiguous | turns=2 reads=1 -> Which kind of board?
+No access | turns=1 reads=0 -> Refused
+Repeat read | turns=2 reads=1 -> Refused
+```
 
 ## Exercise
 
-Add two digital rooms with eight seats at 13:00. Rank ties by shortest walk in metres, then by room ID. Reverse their input order to check the result.
-
-[Check your solution](Solution.md)
-
-[All chapter projects](../../README.md)    [Next chapter. What a language model sees](../02-PromptWindow/)
+Two more eight-seat digital rooms, Pine and Oak, open at 13:00. Each is a 20-metre walk. Keep the earliest start as the primary rule. Break ties by distance and then by room ID using ordinal comparison. Check that Oak wins in both input orders and that the closer but later Elm still loses. Try the [worked solution](Solution.md) after writing your checks.

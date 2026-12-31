@@ -2,7 +2,7 @@
 
 Companion examples for *Agentic AI Development in .NET*. Each of the 20 chapters has an independent C# project. The [introduction](samples/MoveReceipt/) has a separate example about a booking whose reply was lost.
 
-Start with [BoardFinder](chapters/04-BoardFinder/) to follow an agent loop, or [MoveLedger](chapters/14-MoveLedger/) to investigate the same calendar change before and after a lost reply. Every program checks its own results and exits with an error if a check fails.
+Start with [RouteChoice](chapters/01-RouteChoice/) to decide when a workflow is enough. Try [BoardFinder](chapters/04-BoardFinder/) for an agent loop or [MoveLedger](chapters/14-MoveLedger/) for a lost reply. Every program checks its own results and exits with an error if a check fails.
 
 ## Run one chapter
 
@@ -11,10 +11,10 @@ Install the [.NET 11 SDK](https://dotnet.microsoft.com/download/dotnet/11.0). Th
 ```sh
 git clone https://github.com/amelkumyandev/agentic-ai-development-in-dotnet.git
 cd agentic-ai-development-in-dotnet
-dotnet run --project chapters/04-BoardFinder -c Release
+dotnet run --project chapters/01-RouteChoice -c Release
 ```
 
-To try another chapter, replace `chapters/04-BoardFinder` with its folder below. You can also open [AgenticAI.slnx](AgenticAI.slnx) in your editor and select one project. Each folder contains a short guide, an executable example and a change to try. You do not need to finish any other chapter first.
+To try another chapter, replace `chapters/01-RouteChoice` with its folder below. You can also open [AgenticAI.slnx](AgenticAI.slnx) in your editor and select one project. Each folder contains a short guide, an executable example and a change to try. You do not need to finish any other chapter first.
 
 ## What runs locally
 
@@ -22,7 +22,7 @@ The programs use synthetic data. Scripted replies make tool choices reproducible
 
 Chapter 6 runs Microsoft Agent Framework with a scripted chat client. Chapter 7 starts its own local Model Context Protocol server. Chapter 11 starts a second process to read saved preferences. Chapter 13 opens a temporary loopback port for its local ASP.NET Core service and client. Chapter 19 uses invented prices and times for an accounting exercise.
 
-## Part I. Decide what the model should do
+## Part I. From token prediction to agent planning
 
 | Chapter | Project | Try it |
 | --- | --- | --- |
@@ -31,7 +31,7 @@ Chapter 6 runs Microsoft Agent Framework with a scripted chat client. Chapter 7 
 | 3. From a chat response to a C# value | [RequestReader](chapters/03-RequestReader/) | Read a structured reply and reject an impossible time window. |
 | 4. Build a bounded agent loop | [BoardFinder](chapters/04-BoardFinder/) | Follow a note to its source, then answer, ask or stop within budget. |
 
-## Part II. Give an agent tools and limits
+## Part II. Tool contracts, authority and verification
 
 | Chapter | Project | Try it |
 | --- | --- | --- |
@@ -40,7 +40,7 @@ Chapter 6 runs Microsoft Agent Framework with a scripted chat client. Chapter 7 
 | 7. Connect a tool through the Model Context Protocol | [DirectoryBridge](chapters/07-DirectoryBridge/) | Discover and invoke a local directory tool through an MCP client. |
 | 8. Approval for one specific action | [ApprovalDesk](chapters/08-ApprovalDesk/) | Compare a matching approval with a modified or expired proposal. |
 
-## Part III. Keep the right evidence in view
+## Part III. Retrieval, memory and trust
 
 | Chapter | Project | Try it |
 | --- | --- | --- |
@@ -49,7 +49,7 @@ Chapter 6 runs Microsoft Agent Framework with a scripted chat client. Chapter 7 
 | 11. Memory across sessions | [PreferenceStore](chapters/11-PreferenceStore/) | Reload a preference for its owner and test isolation after expiry. |
 | 12. When a document gives the agent an order | [EvidenceBoundary](chapters/12-EvidenceBoundary/) | Let the host read a room note while preventing an unauthorized action. |
 
-## Part IV. Make actions survive failure
+## Part IV. Durable execution and multi-agent coordination
 
 | Chapter | Project | Try it |
 | --- | --- | --- |
@@ -58,7 +58,7 @@ Chapter 6 runs Microsoft Agent Framework with a scripted chat client. Chapter 7 
 | 15. Resume a long-running workflow | [ResumeReview](chapters/15-ResumeReview/) | Resume from saved state and reconcile the move before doing more work. |
 | 16. When a second agent helps | [HandoffDesk](chapters/16-HandoffDesk/) | Resolve a supported handoff and stop when two sources disagree. |
 
-## Part V. Evaluate and operate the system
+## Part V. Evaluation, cost and release decisions
 
 | Chapter | Project | Try it |
 | --- | --- | --- |

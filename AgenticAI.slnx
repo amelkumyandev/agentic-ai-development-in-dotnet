@@ -1,0 +1,35 @@
+<Solution>
+  <Folder Name="/Introduction/">
+    <Project Path="samples/MoveReceipt/MoveReceipt.csproj" />
+  </Folder>
+  <Folder Name="/Part 1 - Decide what the model should do/">
+    <Project Path="chapters/01-RouteChoice/RouteChoice.csproj" />
+    <Project Path="chapters/02-PromptWindow/PromptWindow.csproj" />
+    <Project Path="chapters/03-RequestReader/RequestReader.csproj" />
+    <Project Path="chapters/04-BoardFinder/BoardFinder.csproj" />
+  </Folder>
+  <Folder Name="/Part 2 - Give an agent tools and limits/">
+    <Project Path="chapters/05-RoomTools/RoomTools.csproj" />
+    <Project Path="chapters/06-FrameworkRoute/FrameworkRoute.csproj" />
+    <Project Path="chapters/07-DirectoryBridge/DirectoryBridge.csproj" />
+    <Project Path="chapters/08-ApprovalDesk/ApprovalDesk.csproj" />
+  </Folder>
+  <Folder Name="/Part 3 - Keep the right evidence in view/">
+    <Project Path="chapters/09-PolicySearch/PolicySearch.csproj" />
+    <Project Path="chapters/10-ConstraintLedger/ConstraintLedger.csproj" />
+    <Project Path="chapters/11-PreferenceStore/PreferenceStore.csproj" />
+    <Project Path="chapters/12-EvidenceBoundary/EvidenceBoundary.csproj" />
+  </Folder>
+  <Folder Name="/Part 4 - Make actions survive failure/">
+    <Project Path="chapters/13-RunHost/RunHost.csproj" />
+    <Project Path="chapters/14-MoveLedger/MoveLedger.csproj" />
+    <Project Path="chapters/15-ResumeReview/ResumeReview.csproj" />
+    <Project Path="chapters/16-HandoffDesk/HandoffDesk.csproj" />
+  </Folder>
+  <Folder Name="/Part 5 - Evaluate and operate the system/">
+    <Project Path="chapters/17-OutcomeLab/OutcomeLab.csproj" />
+    <Project Path="chapters/18-RunTrace/RunTrace.csproj" />
+    <Project Path="chapters/19-AgentLoad/AgentLoad.csproj" />
+    <Project Path="chapters/20-ReviewDesk/ReviewDesk.csproj" />
+  </Folder>
+</Solution>

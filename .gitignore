@@ -1,0 +1,28 @@
+# .NET build and test output
+**/bin/
+**/obj/
+**/out/
+**/TestResults/
+**/artifacts/
+*.binlog
+*.nupkg
+*.snupkg
+
+# Local editor configuration
+.vs/
+.idea/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.csproj.user
+
+# Local development configuration
+.env
+.env.*
+appsettings.Local.json
+appsettings.Development.json
+*.pfx
+*.p12
+*.key
+*.log

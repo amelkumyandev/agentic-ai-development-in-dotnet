@@ -148,3 +148,16 @@ pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 10 -Full
 The host ran the first command to prepare the checkout. Both clients received identical instructions for the second command. Both clients completed the requested command exactly once. The Codex client also reported an unsupported PowerShell snapshot and a separate attempt to inspect the runner script that its sandbox rejected. That extra read did not run. The single completed comparison command exited 0 and its complete output matched the direct run.
 
 The Windows viewer shows recorded command events, with a full transcript for each case. The local tokenizer counts only the final question and evidence text. The C# readers and summaries are scripted. These checks cannot rank either client’s ability to summarize a conversation. Round 10 uses the earlier predictions and awards no points for executing code.
+
+## Chapter 11 and the preference that survived deletion
+
+On 1 January 2027 Claude Code Pro 2.1.335 (claude-opus-5-5) and ChatGPT Codex CLI 0.180.0-alpha.5.1 each ran [PreferenceStore](chapters/11-PreferenceStore/Comparison.md) from the same isolated checkout at `8b6cf00b4a31fbc2c40649b0a7d4d7e6afcc6bf5`. The Codex event did not identify the model. Each client reproduced the twenty direct results, including a child process reading the saved preference, the SQL Server temporal query and an obsolete save arriving after deletion.
+
+```powershell
+pwsh -NoProfile -File Verify.ps1 -Chapter 11
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 11 -Full
+```
+
+The host ran the first command to prepare the checkout. Both clients received identical instructions for the second command. Claude Code completed the command on its first attempt. Two Codex turns stopped before execution over the requested timeout. A third turn with the same prompt completed the command. Codex also reported that a PowerShell snapshot was unavailable and its sandbox blocked two attempts to inspect the runner script. Neither read ran. Each client executed the requested comparison command once, with exit 0.
+
+The Windows viewer shows recorded command events, with a full transcript for each case. The C# readers use local, synthetic records. These checks cannot tell us what either client remembers about its users. Round 11 uses the earlier predictions and awards no points for executing code.

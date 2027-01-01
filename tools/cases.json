@@ -49,7 +49,7 @@
   { "chapter":  6, "project": "chapters/06-FrameworkRoute",     "case": "direct", "summary": "Extra | direct {6:3} {6:5} chats {6:7} | agent {7:3} {7:5} chats {7:7}" },
   { "chapter":  6, "project": "chapters/06-FrameworkRoute",     "case": "messages", "summary": "Room? | same {2:6} | fresh {3:4} | chats {2:7} each" },
   { "chapter":  6, "project": "chapters/06-FrameworkRoute",     "case": "middleware", "summary": "Denied | outer audit observed {4:3} | outer gate observed {5:3} | reads {5:4}" },
-  { "chapter":  6, "project": "chapters/06-FrameworkRoute",     "case": "exercise", "summary": "One read | {3:3} {3:5} {3:6} read | chats {3:7} | two reads {5:3} chats {5:7}" },
+  { "chapter":  6, "project": "chapters/06-FrameworkRoute",     "case": "exercise", "summary": "One read {3:4} chats {3:8} | two reads {5:4} chats {5:8}" },
   { "chapter":  6, "project": "chapters/06-FrameworkRoute",     "case": "round", "summary": "{5}" },
   { "chapter":  6, "project": "chapters/06-FrameworkRoute",     "case": "order", "summary": "{4}" },
   { "chapter":  6, "project": "chapters/06-FrameworkRoute",     "case": "repeat", "summary": "{4}" },

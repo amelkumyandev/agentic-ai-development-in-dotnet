@@ -1,0 +1,9 @@
+[chapters/19-AgentLoad] dotnet run -c Release --no-build -- curve
+Error among kept | zero kept undefined
+50% |                    *  cut 0
+33% |               *  cut 1
+25% |          *  cut 2
+ 0% |     *  cut 3
+     +----+----+----+----+
+     0   25   50   75  100% coverage
+Exit 0

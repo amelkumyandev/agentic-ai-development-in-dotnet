@@ -1,0 +1,5 @@
+[chapters/19-AgentLoad] dotnet run -c Release --no-build -- variance
+Variance | quarter 96 | half 32
+Zero estimates in 16 | 9 vs 4
+All means 8 | certain review variance 0
+Exit 0

@@ -1,0 +1,4 @@
+[chapters/19-AgentLoad] dotnet run -c Release --no-build -- charges
+Keep | both accounts 3
+Last 8 | 1 read 10 | full 11
+Exit 0

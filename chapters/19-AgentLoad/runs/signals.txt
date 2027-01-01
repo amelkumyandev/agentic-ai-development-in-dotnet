@@ -1,0 +1,5 @@
+[chapters/19-AgentLoad] dotnet run -c Release --no-build -- signals
+Same draft twice | Oak with support 2
+Keep second | hindsight False | observable True
+First | both keep
+Exit 0

@@ -1,0 +1,25 @@
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 19 -Full
+19/signals PASS Keep second | hindsight False | observable True
+19/coverage PASS Early errors | offered 1/8 | kept 1/4
+19/threshold PASS Cut 2 | keep 4 | errors 1
+19/curve PASS Error among kept | zero kept undefined
+19/charges PASS Last 8 | 1 read 10 | full 11
+19/holdout PASS Cheapest eligible | Cascade
+19/guard PASS Full rule | clean True | late False | write False
+19/weights PASS Log 10.5 | target 7.5
+19/variance PASS Variance | quarter 96 | half 32
+19/support PASS Observed only 1 | guard unknown
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 19 -Full
+19/signals PASS Keep second | hindsight False | observable True
+19/coverage PASS Early errors | offered 1/8 | kept 1/4
+19/threshold PASS Cut 2 | keep 4 | errors 1
+19/curve PASS Error among kept | zero kept undefined
+19/charges PASS Last 8 | 1 read 10 | full 11
+19/holdout PASS Cheapest eligible | Cascade
+19/guard PASS Full rule | clean True | late False | write False
+19/weights PASS Log 10.5 | target 7.5
+19/variance PASS Variance | quarter 96 | half 32
+19/support PASS Observed only 1 | guard unknown
+20/20 matched the published transcripts. All exits 0.

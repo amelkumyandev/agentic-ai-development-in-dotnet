@@ -1,0 +1,5 @@
+[chapters/19-AgentLoad] dotnet run -c Release --no-build -- guard
+All three | quality alone accepts 7/8
+Full rule | clean True | late False | write False
+Late p95 95 | unexpected writes in other test 1
+Exit 0

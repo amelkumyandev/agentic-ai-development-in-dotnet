@@ -1,7 +1,25 @@
 ChatGPT Codex · GPT-6.3 Astra    |    command_execution
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 19 -Full
-19/default PASS Fixed cost per success | successes only=0.12 | all charges=0.24
+19/default PASS Per correct | omit 0.12 0.12 | all 0.24 0.18
+19/workload PASS Accept ABB | count True | keys False
+19/usage PASS Flat 0.130 | split 0.085 | two reads 0.095
+19/rates PASS Second 0.10 | gap 0.02
+19/latency PASS End p95 ms | successes 8 | all 60
+19/queue PASS Done 3 vs 2 | refused 0 vs 1
+19/retries PASS Outage | separate 6 | shared 3
+19/zero PASS Clamp 0.48 | per correct undefined
+19/round PASS Per success | X 12 | Y 11 | B 11
+19/exercise PASS Total 0.60 | per correct 0.30 | none undefined
 Claude Code · Opus 5.6    |    Bash / tool_result
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 19 -Full
-19/default PASS Fixed cost per success | successes only=0.12 | all charges=0.24
-1/1 matched the published transcripts. All exits 0.
+19/default PASS Per correct | omit 0.12 0.12 | all 0.24 0.18
+19/workload PASS Accept ABB | count True | keys False
+19/usage PASS Flat 0.130 | split 0.085 | two reads 0.095
+19/rates PASS Second 0.10 | gap 0.02
+19/latency PASS End p95 ms | successes 8 | all 60
+19/queue PASS Done 3 vs 2 | refused 0 vs 1
+19/retries PASS Outage | separate 6 | shared 3
+19/zero PASS Clamp 0.48 | per correct undefined
+19/round PASS Per success | X 12 | Y 11 | B 11
+19/exercise PASS Total 0.60 | per correct 0.30 | none undefined
+20/20 matched the published transcripts. All exits 0.

@@ -1,0 +1,5 @@
+[chapters/19-AgentLoad] dotnet run -c Release --no-build -- usage
+100 input | 60 cached | 10 output | one read
+Flat 0.130 | split 0.085 | two reads 0.095
+11 cached out of 10 rejected
+Exit 0

@@ -1,0 +1,8 @@
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 19 -Full
+[chapters/19-AgentLoad] dotnet run -c Release --no-build -- weights
+Log 10.5 | target 7.5
+Same policy | both 10.5
+Expected reviews in 8 | old 4 | target 4
+Exit 0
+19/weights PASS Log 10.5 | target 7.5

@@ -1,0 +1,8 @@
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 19 -Full
+[chapters/19-AgentLoad] dotnet run -c Release --no-build -- queue
+Three at zero | one worker | one waiting slot
+Done 3 vs 2 | refused 0 vs 1
+Longest admitted wait 20 vs 10 ms
+Exit 0
+19/queue PASS Done 3 vs 2 | refused 0 vs 1

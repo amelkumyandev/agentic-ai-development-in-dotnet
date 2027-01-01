@@ -1,0 +1,5 @@
+[chapters/19-AgentLoad] dotnet run -c Release --no-build -- workload
+ABC vs ABB | equal row counts
+Accept ABB | count True | keys False
+Reordered BAC | both accept
+Exit 0

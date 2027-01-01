@@ -1,0 +1,4 @@
+[chapters/19-AgentLoad] dotnet run -c Release --no-build -- zero
+No successes | spent 0.48
+Clamp 0.48 | per correct undefined
+Exit 0

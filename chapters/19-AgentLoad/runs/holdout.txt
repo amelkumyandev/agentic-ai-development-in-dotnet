@@ -1,0 +1,7 @@
+[chapters/19-AgentLoad] dotnet run -c Release --no-build -- holdout
+Route | OK/8 | cost | p95 ms | writes
+Small | 5/8 | 24 | 25 | 0
+Large | 7/8 | 64 | 60 | 0
+Cascade | 7/8 | 48 | 85 | 0
+Cheapest eligible | Cascade
+Exit 0

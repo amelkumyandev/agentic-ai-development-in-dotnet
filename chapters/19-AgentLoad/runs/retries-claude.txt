@@ -1,0 +1,8 @@
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 19 -Full
+[chapters/19-AgentLoad] dotnet run -c Release --no-build -- retries
+Read only | two layers allow 2 x 3 attempts
+Outage | separate 6 | shared 3
+Recovery on call 4 | success vs exhausted
+Exit 0
+19/retries PASS Outage | separate 6 | shared 3

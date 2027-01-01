@@ -1,0 +1,8 @@
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 19 -Full
+[chapters/19-AgentLoad] dotnet run -c Release --no-build -- support
+Observed only 1 | guard unknown
+Possible means 5 and 11
+No change 2 | missing charge unknown
+Exit 0
+19/support PASS Observed only 1 | guard unknown

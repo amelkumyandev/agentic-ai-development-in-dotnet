@@ -1,0 +1,8 @@
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 19 -Full
+[chapters/19-AgentLoad] dotnet run -c Release --no-build -- exercise
+Calls 4 to 5 | max 110 ms
+Total 0.60 | per correct 0.30 | none undefined
+Omit failures | still 0.12 per correct
+Exit 0
+19/exercise PASS Total 0.60 | per correct 0.30 | none undefined

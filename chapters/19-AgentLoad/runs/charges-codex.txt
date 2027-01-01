@@ -1,0 +1,7 @@
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 19 -Full
+[chapters/19-AgentLoad] dotnet run -c Release --no-build -- charges
+Keep | both accounts 3
+Last 8 | 1 read 10 | full 11
+Exit 0
+19/charges PASS Last 8 | 1 read 10 | full 11

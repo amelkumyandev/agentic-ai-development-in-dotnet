@@ -1,0 +1,5 @@
+[chapters/19-AgentLoad] dotnet run -c Release --no-build -- threshold
+All 8 | errors 4
+Cut 2 | keep 4 | errors 1
+Two clear requests | both keep 2
+Exit 0

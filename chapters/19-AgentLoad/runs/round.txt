@@ -1,0 +1,4 @@
+[chapters/19-AgentLoad] dotnet run -c Release --no-build -- round
+Total cents | X 48 | Y 55
+Per success | X 12 | Y 11 | B 11
+Exit 0

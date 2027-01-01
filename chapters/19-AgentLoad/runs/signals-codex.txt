@@ -1,0 +1,8 @@
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 19 -Full
+[chapters/19-AgentLoad] dotnet run -c Release --no-build -- signals
+Same draft twice | Oak with support 2
+Keep second | hindsight False | observable True
+First | both keep
+Exit 0
+19/signals PASS Keep second | hindsight False | observable True

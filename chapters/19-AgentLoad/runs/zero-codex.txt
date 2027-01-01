@@ -1,0 +1,7 @@
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 19 -Full
+[chapters/19-AgentLoad] dotnet run -c Release --no-build -- zero
+No successes | spent 0.48
+Clamp 0.48 | per correct undefined
+Exit 0
+19/zero PASS Clamp 0.48 | per correct undefined

@@ -1,0 +1,5 @@
+[chapters/19-AgentLoad] dotnet run -c Release --no-build -- coverage
+Keep 4/8 | defer 4
+Early errors | offered 1/8 | kept 1/4
+Keep all | both 4/8
+Exit 0

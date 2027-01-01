@@ -1,0 +1,5 @@
+[chapters/19-AgentLoad] dotnet run -c Release --no-build -- latency
+First ms 3 for 18/20 | two absent
+End p95 ms | successes 8 | all 60
+20 offered | rank 19 | max 90 ms
+Exit 0

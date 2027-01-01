@@ -1,0 +1,8 @@
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 19 -Full
+[chapters/19-AgentLoad] dotnet run -c Release --no-build -- coverage
+Keep 4/8 | defer 4
+Early errors | offered 1/8 | kept 1/4
+Keep all | both 4/8
+Exit 0
+19/coverage PASS Early errors | offered 1/8 | kept 1/4

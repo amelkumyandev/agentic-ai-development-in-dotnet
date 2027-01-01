@@ -1,0 +1,8 @@
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 19 -Full
+[chapters/19-AgentLoad] dotnet run -c Release --no-build -- rates
+Estimate 0.12 | first statement matches
+Second 0.10 | gap 0.02
+Repriced 0.10 | invented rates
+Exit 0
+19/rates PASS Second 0.10 | gap 0.02

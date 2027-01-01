@@ -1,0 +1,5 @@
+[chapters/18-RunTrace] dotnet run -c Release --no-build -- round
+Original 29 | B shorter by 8 gives 29 ms
+A shorter by 8 gives 27 ms
+A shorter by 2 gives 27 ms
+Exit 0

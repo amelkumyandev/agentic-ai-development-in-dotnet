@@ -1,10 +1,8 @@
 Claude Code · Opus 5.6    |    Bash / tool_result
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 18 -Full
 [chapters/18-RunTrace] dotnet run -c Release --no-build
-M7  move=reply-lost  lookup=confirmed
-M8  move=reply-lost  lookup=confirmed
-M7 without the lookup span = unknown
-Synthetic private marker rejected.
-M7 | any lookup=confirmed | matching=unknown | after M7 lookup=confirmed
+M7 move lost | M8 lookup arrives first
+Any confirmed | scoped unknown | late confirmed
+Two runs | 6 spans | one lookup per run
 Exit 0
-18/default PASS M7 | any lookup=confirmed | matching=unknown | after M7 lookup=confirmed
+18/default PASS Any confirmed | scoped unknown | late confirmed

@@ -1,0 +1,8 @@
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 18 -Full
+[chapters/18-RunTrace] dotnet run -c Release --no-build -- overlap
+Parallel | sum 16 | elapsed 10 ms
+Offset 2 | sum 16 | elapsed 12 ms
+Serial   | sum 16 | elapsed 16 ms
+Exit 0
+18/overlap PASS Parallel | sum 16 | elapsed 10 ms

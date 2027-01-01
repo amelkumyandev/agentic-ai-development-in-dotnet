@@ -1,0 +1,5 @@
+[chapters/18-RunTrace] dotnet run -c Release --no-build -- retries
+Same M7 | receipt lost, then returned
+Calls 2 | service writes 1
+First call alone | one call, one write
+Exit 0

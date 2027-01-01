@@ -1,0 +1,4 @@
+[chapters/18-RunTrace] dotnet run -c Release --no-build -- capture
+M7 | current M7/Oak | saved M7/Birch
+Oak note | both M7/Oak | one write each
+Exit 0

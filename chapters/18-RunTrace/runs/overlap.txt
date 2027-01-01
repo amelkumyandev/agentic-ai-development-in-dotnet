@@ -1,0 +1,5 @@
+[chapters/18-RunTrace] dotnet run -c Release --no-build -- overlap
+Parallel | sum 16 | elapsed 10 ms
+Offset 2 | sum 16 | elapsed 12 ms
+Serial   | sum 16 | elapsed 16 ms
+Exit 0

@@ -1,0 +1,5 @@
+[chapters/18-RunTrace] dotnet run -c Release --no-build -- identity
+One valid lookup | three single-field changes
+False matches | operation 2 | full 0
+Valid lookup | both accept
+Exit 0

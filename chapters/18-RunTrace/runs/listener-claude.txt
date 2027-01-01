@@ -1,0 +1,7 @@
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 18 -Full
+[chapters/18-RunTrace] dotnet run -c Release --no-build -- listener
+M7 result confirmed with or without collection
+Stopped spans | off 0 | on 3
+Exit 0
+18/listener PASS Stopped spans | off 0 | on 3

@@ -1,0 +1,8 @@
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 18 -Full
+[chapters/18-RunTrace] dotnet run -c Release --no-build -- telemetry
+M7 | compare operation, name and result
+Direct 3 | SDK 3 | wrong source 0
+No exporter | service still confirmed
+Exit 0
+18/telemetry PASS Direct 3 | SDK 3 | wrong source 0

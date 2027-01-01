@@ -1,0 +1,8 @@
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 18 -Full
+[chapters/18-RunTrace] dotnet run -c Release --no-build -- identity
+One valid lookup | three single-field changes
+False matches | operation 2 | full 0
+Valid lookup | both accept
+Exit 0
+18/identity PASS False matches | operation 2 | full 0

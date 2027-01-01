@@ -1,0 +1,6 @@
+[chapters/18-RunTrace] dotnet run -c Release --no-build -- waits
+Immediate 11 | admission at 10 gives 13 ms
+Admission at 6 or 8 | join at 11 ms
+Admission at 9 | ready at 12 ms
+Wait 4 | delay at join 2
+Exit 0

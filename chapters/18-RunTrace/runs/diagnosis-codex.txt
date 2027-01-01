@@ -1,0 +1,7 @@
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 18 -Full
+[chapters/18-RunTrace] dotnet run -c Release --no-build -- diagnosis
+Same three events | final checks both pass
+First unsupported claim | early 2 | valid none
+Exit 0
+18/diagnosis PASS First unsupported claim | early 2 | valid none

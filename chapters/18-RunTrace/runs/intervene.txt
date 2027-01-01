@@ -1,0 +1,5 @@
+[chapters/18-RunTrace] dotnet run -c Release --no-build -- intervene
+Saved | note | rule | both
+M7/Birch | M7/Oak | M7/Oak | M7/Oak
+All write once | aligned control all Oak
+Exit 0

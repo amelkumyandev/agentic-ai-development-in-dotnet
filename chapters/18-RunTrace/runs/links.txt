@@ -1,0 +1,5 @@
+[chapters/18-RunTrace] dotnet run -c Release --no-build -- links
+All links 9 | required room 6 ms
+Both required | both rules 9 ms
+Missing or repeated room end | unknown
+Exit 0

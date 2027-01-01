@@ -1,0 +1,4 @@
+[chapters/18-RunTrace] dotnet run -c Release --no-build -- rerun
+Replay M7 | both say confirmed
+Extra writes | submit 1 | record 0
+Exit 0

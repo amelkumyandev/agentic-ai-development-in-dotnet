@@ -1,0 +1,4 @@
+[chapters/18-RunTrace] dotnet run -c Release --no-build -- privacy
+Two private titles | no raw values printed
+Leaks | copy 2 | selected 0 | marker hits 1
+Exit 0

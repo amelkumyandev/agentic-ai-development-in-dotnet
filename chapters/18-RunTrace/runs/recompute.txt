@@ -1,0 +1,4 @@
+[chapters/18-RunTrace] dotnet run -c Release --no-build -- recompute
+Oak | reuse M7/Birch | rerun M7/Oak
+Saved | both M7/Birch | denied rerun writes 0
+Exit 0

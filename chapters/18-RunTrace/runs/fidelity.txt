@@ -1,0 +1,4 @@
+[chapters/18-RunTrace] dotnet run -c Release --no-build -- fidelity
+M7/Birch | room vs full | saved True/True
+Two writes | True/False
+Exit 0

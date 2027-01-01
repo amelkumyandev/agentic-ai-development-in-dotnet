@@ -1,0 +1,5 @@
+[chapters/18-RunTrace] dotnet run -c Release --no-build -- gaps
+Missing | fill M7/Birch | keep hold
+Writes 1 vs 0 | keep Cedar
+Complete | both M7/Birch
+Exit 0

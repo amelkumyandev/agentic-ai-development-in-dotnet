@@ -1,0 +1,7 @@
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 18 -Full
+[chapters/18-RunTrace] dotnet run -c Release --no-build -- privacy
+Two private titles | no raw values printed
+Leaks | copy 2 | selected 0 | marker hits 1
+Exit 0
+18/privacy PASS Leaks | copy 2 | selected 0 | marker hits 1

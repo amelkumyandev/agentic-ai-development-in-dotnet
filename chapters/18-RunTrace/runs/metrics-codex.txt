@@ -1,0 +1,7 @@
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 18 -Full
+[chapters/18-RunTrace] dotnet run -c Release --no-build -- metrics
+Lost replies | counter and full log agree
+All 2 | M7 by trace 1 | no ID on counter
+Exit 0
+18/metrics PASS All 2 | M7 by trace 1 | no ID on counter

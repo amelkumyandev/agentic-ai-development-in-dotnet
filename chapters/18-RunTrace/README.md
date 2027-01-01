@@ -56,4 +56,15 @@ The booking calls, inputs, history and calendar are local fixtures. The listener
 
 **Exercise.** Deliver M7's missing lookup one observation at a time. Include an observation from M8, an identical copy of M7's receipt and then a contradiction. Predict all five answers before reading [the solution](Solution.md).
 
+## Verify from the repository root
+
+In PowerShell 7.3 or later the first two commands build and check the local project. The last two preview the requests to the subscription clients. See the [client instructions](../../AgentRuns.md) before any live run.
+
+```powershell
+pwsh -NoProfile -File Verify.ps1 -Chapter 18
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 18 -Full
+pwsh -NoProfile -File tools/Invoke-BookAgent.ps1 -Agent Claude -Chapter 18 -Full
+pwsh -NoProfile -File tools/Invoke-BookAgent.ps1 -Agent Codex -Chapter 18 -Full
+```
+
 [All chapters](../../README.md) · [Next chapter](../19-AgentLoad/)

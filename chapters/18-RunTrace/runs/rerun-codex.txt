@@ -1,0 +1,7 @@
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 18 -Full
+[chapters/18-RunTrace] dotnet run -c Release --no-build -- rerun
+Replay M7 | both say confirmed
+Extra writes | submit 1 | record 0
+Exit 0
+18/rerun PASS Extra writes | submit 1 | record 0

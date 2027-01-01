@@ -1,0 +1,8 @@
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 18 -Full
+[chapters/18-RunTrace] dotnet run -c Release --no-build -- exercise
+M7 | move, M8, own, copy, conflict
+unknown unknown confirmed confirmed review
+First lookup unscoped | confirmed
+Exit 0
+18/exercise PASS unknown unknown confirmed confirmed review

@@ -1,0 +1,7 @@
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 18 -Full
+[chapters/18-RunTrace] dotnet run -c Release --no-build -- recompute
+Oak | reuse M7/Birch | rerun M7/Oak
+Saved | both M7/Birch | denied rerun writes 0
+Exit 0
+18/recompute PASS Oak | reuse M7/Birch | rerun M7/Oak

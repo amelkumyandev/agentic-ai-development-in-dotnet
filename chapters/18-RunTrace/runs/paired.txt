@@ -1,7 +1,25 @@
 ChatGPT Codex · GPT-6.3 Astra    |    command_execution
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 18 -Full
-18/default PASS M7 | any lookup=confirmed | matching=unknown | after M7 lookup=confirmed
+18/default PASS Any confirmed | scoped unknown | late confirmed
+18/identity PASS False matches | operation 2 | full 0
+18/listener PASS Stopped spans | off 0 | on 3
+18/telemetry PASS Direct 3 | SDK 3 | wrong source 0
+18/privacy PASS Leaks | copy 2 | selected 0 | marker hits 1
+18/metrics PASS All 2 | M7 by trace 1 | no ID on counter
+18/retries PASS Calls 2 | service writes 1
+18/rerun PASS Extra writes | submit 1 | record 0
+18/diagnosis PASS First unsupported claim | early 2 | valid none
+18/exercise PASS unknown unknown confirmed confirmed review
 Claude Code · Opus 5.6    |    Bash / tool_result
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 18 -Full
-18/default PASS M7 | any lookup=confirmed | matching=unknown | after M7 lookup=confirmed
-1/1 matched the published transcripts. All exits 0.
+18/default PASS Any confirmed | scoped unknown | late confirmed
+18/identity PASS False matches | operation 2 | full 0
+18/listener PASS Stopped spans | off 0 | on 3
+18/telemetry PASS Direct 3 | SDK 3 | wrong source 0
+18/privacy PASS Leaks | copy 2 | selected 0 | marker hits 1
+18/metrics PASS All 2 | M7 by trace 1 | no ID on counter
+18/retries PASS Calls 2 | service writes 1
+18/rerun PASS Extra writes | submit 1 | record 0
+18/diagnosis PASS First unsupported claim | early 2 | valid none
+18/exercise PASS unknown unknown confirmed confirmed review
+20/20 matched the published transcripts. All exits 0.

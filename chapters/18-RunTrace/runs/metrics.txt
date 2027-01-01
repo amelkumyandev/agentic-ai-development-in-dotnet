@@ -1,0 +1,4 @@
+[chapters/18-RunTrace] dotnet run -c Release --no-build -- metrics
+Lost replies | counter and full log agree
+All 2 | M7 by trace 1 | no ID on counter
+Exit 0

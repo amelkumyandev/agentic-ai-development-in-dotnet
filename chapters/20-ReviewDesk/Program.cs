@@ -1,3 +1,9 @@
+if (args is ["finish"])
+{
+    Finish.Run();
+    return;
+}
+
 var directory = new[]
 {
     new Slot("Birch", new TimeOnly(13, 0), ["digital"]),

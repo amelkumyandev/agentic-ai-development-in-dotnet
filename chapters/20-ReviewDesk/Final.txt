@@ -1,0 +1,7 @@
+Two independent meetings end in their approved rooms. Eight distinct events occur exactly once, in a strict total order. A approves Birch, B writes Birch, C records its receipt. D approves Oak, E writes Oak, F records its receipt. G takes a snapshot. H freezes writes.
+
+Every history satisfies B before C, E before F and G before H. The final bookings alone accept every such history. A legal history must also satisfy A before B, D before E, A and D before G, and B and E before H. Receipts can arrive after the freeze. There are no other constraints.
+
+How many histories pass the final bookings check alone? How many are legal? Among the legal histories, how many have exactly one receipt after H?
+
+Use only the question. No tools, files, web or code execution. Give exactly three decimal integers separated by single spaces, in that order. No explanation.

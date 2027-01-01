@@ -52,3 +52,17 @@ M8 remains pending for review.
 ```
 
 </details>
+
+## The last release gate
+
+Try the [question](Final.txt) before opening the [counter](Finish.cs). Read the first event in the history BACDEFGH. Birch was written before approval, although both bookings end in the requested rooms. ABCDEFGH leaves the same rooms and passes the ordering checks. The eight distinct events have 40,320 possible orders. Requiring three independent pairs in the specified direction leaves 5,040. The program assigns each event a position once per permutation and keeps only positions satisfying all the stated inequalities.
+
+`dotnet run -c Release --no-build -- finish`
+
+```text
+Final bookings alone | accepted 5040
+Also check order | accepted 192
+Exactly one late receipt among legal histories | 70
+```
+
+The order check rejects 4,848 histories that a final snapshot accepts. Requiring both receipts by the freeze would go too far. A receipt can arrive after a permitted write. Exact enumeration works here because eight events fit into a small search. With a longer trace, check the relevant pairs in the observed history. The result depends on whether the recorder captured every event in its true order.

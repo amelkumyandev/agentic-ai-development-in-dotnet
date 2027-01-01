@@ -27,5 +27,6 @@
   { "chapter": 17, "project": "chapters/17-OutcomeLab",      "case": "default", "summary": "{7}" },
   { "chapter": 18, "project": "chapters/18-RunTrace",        "case": "default", "summary": "M7 | any {5:4} | {5:6} | after M7 {5:10}" },
   { "chapter": 19, "project": "chapters/19-AgentLoad",       "case": "default", "summary": "Fixed cost per success | successes {3:5} | all {3:8}" },
-  { "chapter": 20, "project": "chapters/20-ReviewDesk",      "case": "default", "summary": "{4}" }
+  { "chapter": 20, "project": "chapters/20-ReviewDesk",      "case": "default", "summary": "{4}" },
+  { "chapter": 20, "project": "chapters/20-ReviewDesk", "case": "finish", "summary": "Bookings {1:6} | order {2:6} | one late {3:9}" }
 ]

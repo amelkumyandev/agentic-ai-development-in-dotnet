@@ -6,7 +6,7 @@ Each project runs both paths with local data. Open its guide for the commands, d
 
 [Play the 21 prediction rounds](Contest.md) against Claude Code (Opus 5.6) and ChatGPT Codex (GPT-6.3 Astra). Each client received the questions in one batch with `high` effort requested. Keep your own score. The last design lab asks whether two correct bookings justify a release.
 
-A separate set of 204 C# comparisons earns no points. [Run the same commands through both clients](AgentRuns.md) or reproduce the results locally without a subscription. Each guide pairs the screenshots with text so you can compare the decision and its consequences line by line.
+A separate set of 223 C# comparisons earns no points. [Run the same commands through both clients](AgentRuns.md) or reproduce the results locally without a subscription. Each guide pairs the screenshots with text so you can compare the decision and its consequences line by line.
 
 | Chapter | Inspect the decision |
 | --- | --- |
@@ -24,7 +24,7 @@ A separate set of 204 C# comparisons earns no points. [Run the same commands thr
 | 11 | [When a saved preference expires](chapters/11-PreferenceStore/Comparison.md) |
 | 12 | [Twenty checks from room arguments to conflicting evidence](chapters/12-EvidenceBoundary/Comparison.md) |
 | 13 | [Twenty checks on streaming, cancellation, fair admission and replay](chapters/13-RunHost/Comparison.md) |
-| 14 | [Why the replay looks stale](chapters/14-MoveLedger/Comparison.md) |
+| 14 | [Twenty checks on missing replies, outboxes and duplicate reminders](chapters/14-MoveLedger/Comparison.md) |
 | 15 | [Should the worker submit M7 again?](chapters/15-ResumeReview/Comparison.md) |
 | 16 | [Who supplied the evidence for Birch?](chapters/16-HandoffDesk/Comparison.md) |
 | 17 | [How many writes did Birch take?](chapters/17-OutcomeLab/Comparison.md) |

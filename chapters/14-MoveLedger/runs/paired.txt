@@ -1,7 +1,25 @@
 ChatGPT Codex · GPT-6.3 Astra    |    command_execution
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 14 -Full
-14/default PASS Lost reply | no receipt Unknown | receipt Committed | writes=1
+14/default PASS Replay | no receipt Stale | saved Committed | writes 1
+14/version PASS M7 | no guard Committed Birch | guard Stale Oak
+14/room PASS Same slot | read D1,D2 | reserve D1
+14/key PASS Retry | fresh ID 2 writes | same ID 1
+14/exercise PASS Oak | ID only Committed | bound Conflict | actual Birch
+14/loss PASS Lookup | before Unknown | after Committed
+14/pending PASS M8 Committed Oak | M8 Paused Birch
+14/consent PASS Expired | cached Committed | recheck Denied
+14/report PASS M7 lookup | M9 wrote Unknown | M7 wrote Committed
+14/round PASS Write minutes | fixed 0,10 | sliding 0
 Claude Code · Opus 5.6    |    Bash / tool_result
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 14 -Full
-14/default PASS Lost reply | no receipt Unknown | receipt Committed | writes=1
-1/1 matched the published transcripts. All exits 0.
+14/default PASS Replay | no receipt Stale | saved Committed | writes 1
+14/version PASS M7 | no guard Committed Birch | guard Stale Oak
+14/room PASS Same slot | read D1,D2 | reserve D1
+14/key PASS Retry | fresh ID 2 writes | same ID 1
+14/exercise PASS Oak | ID only Committed | bound Conflict | actual Birch
+14/loss PASS Lookup | before Unknown | after Committed
+14/pending PASS M8 Committed Oak | M8 Paused Birch
+14/consent PASS Expired | cached Committed | recheck Denied
+14/report PASS M7 lookup | M9 wrote Unknown | M7 wrote Committed
+14/round PASS Write minutes | fixed 0,10 | sliding 0
+20/20 matched the published transcripts. All exits 0.

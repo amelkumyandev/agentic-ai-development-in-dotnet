@@ -1,0 +1,4 @@
+[chapters/14-MoveLedger] dotnet run -c Release --no-build -- version
+Guard False | M7 Committed | Birch | writes 2
+Guard True | M7 Stale | Oak | writes 1
+Exit 0

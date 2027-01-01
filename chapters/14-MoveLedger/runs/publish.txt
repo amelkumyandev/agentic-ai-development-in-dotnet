@@ -1,0 +1,5 @@
+[chapters/14-MoveLedger] dotnet run -c Release --no-build -- publish
+Restart | version/reminders | no stop all 8/1
+Book first 8/0 | send first 7/1 | outbox 8/1
+Attempts 0 1 1 | outbox ack 1
+Exit 0

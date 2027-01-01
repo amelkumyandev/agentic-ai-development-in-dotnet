@@ -1,0 +1,4 @@
+[chapters/14-MoveLedger] dotnet run -c Release --no-build -- exercise
+Bound False | M7 Oak Committed | actual Birch | writes 1
+Bound True | M7 Oak Conflict | actual Birch | writes 1
+Exit 0

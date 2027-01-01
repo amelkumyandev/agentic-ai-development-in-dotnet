@@ -37,3 +37,38 @@ The other cases run in memory. The Cosmos DB examples model selected rules local
 **Exercise.** Send the same M7 for Oak. Can the caller get a success for a move that never happened? Check the original receipt, final room, replay and write count.
 
 [Worked exercise](Solution.md) · [All chapters](../../README.md) · [Resume a long-running workflow](../15-ResumeReview/)
+
+## Commands used in the chapter
+
+Run these individually in the project directory. They build before running. The [recorded comparisons](Comparison.md) reuse the same Release binaries with `--no-build`.
+
+```shell
+dotnet run -c Release -- version
+dotnet run -c Release -- room
+dotnet run -c Release -- key
+dotnet run -c Release -- exercise
+dotnet run -c Release -- loss
+dotnet run -c Release -- pending
+dotnet run -c Release -- consent
+dotnet run -c Release -- report
+dotnet run -c Release -- round
+dotnet run -c Release -- publish
+dotnet run -c Release -- rollback
+dotnet run -c Release -- relay
+dotnet run -c Release -- inbox
+dotnet run -c Release -- duplicate
+dotnet run -c Release -- batch
+dotnet run -c Release -- identity
+dotnet run -c Release -- reverse
+dotnet run -c Release -- gap
+dotnet run -c Release -- history
+```
+
+From the repository root, the first command verifies this chapter. The second checks all twenty results. The last two preview the subscription prompts. See [client setup](../../AgentRuns.md) before enabling live requests.
+
+```powershell
+pwsh -NoProfile -File Verify.ps1 -Chapter 14
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 14 -Full
+pwsh -NoProfile -File tools/Invoke-BookAgent.ps1 -Agent Claude -Chapter 14 -Full
+pwsh -NoProfile -File tools/Invoke-BookAgent.ps1 -Agent Codex -Chapter 14 -Full
+```

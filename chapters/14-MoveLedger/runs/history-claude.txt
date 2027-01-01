@@ -1,0 +1,8 @@
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 14 -Full
+[chapters/14-MoveLedger] dotnet run -c Release --no-build -- history
+history | v8 twice and v9 twice
+Oak by arrival 3/6 | by version 6/6
+Both suppress repeated operation IDs
+Exit 0
+14/history PASS Oak by arrival 3/6 | by version 6/6

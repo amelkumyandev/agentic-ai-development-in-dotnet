@@ -1,0 +1,5 @@
+[chapters/14-MoveLedger] dotnet run -c Release --no-build -- duplicate
+Same M7:8 twice | attempts/reminders
+No inbox 2/2 | inbox 2/1
+One booking receipt each | no stop both 1/1
+Exit 0

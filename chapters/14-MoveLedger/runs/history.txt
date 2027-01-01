@@ -1,0 +1,5 @@
+[chapters/14-MoveLedger] dotnet run -c Release --no-build -- history
+history | v8 twice and v9 twice
+Oak by arrival 3/6 | by version 6/6
+Both suppress repeated operation IDs
+Exit 0

@@ -1,0 +1,7 @@
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 14 -Full
+[chapters/14-MoveLedger] dotnet run -c Release --no-build -- room
+Same slot | read D1,D2 | reserve D1
+Separate slots | both admit D1,D2
+Exit 0
+14/room PASS Same slot | read D1,D2 | reserve D1

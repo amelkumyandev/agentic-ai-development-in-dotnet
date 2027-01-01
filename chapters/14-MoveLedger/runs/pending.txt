@@ -1,0 +1,4 @@
+[chapters/14-MoveLedger] dotnet run -c Release --no-build -- pending
+M8 Committed | late M7 Stale | Oak | writes 1
+M8 Paused | late M7 Committed | Birch | writes 1
+Exit 0

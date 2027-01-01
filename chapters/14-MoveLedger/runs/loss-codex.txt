@@ -1,0 +1,9 @@
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 14 -Full
+[chapters/14-MoveLedger] dotnet run -c Release --no-build -- loss
+None | Committed -> Committed | writes 1
+BeforeDelivery | Unknown -> Unknown | writes 0
+AfterCommit | Unknown -> Committed | writes 1
+After recovery | all Birch at 13:00 | one write
+Exit 0
+14/loss PASS Lookup | before Unknown | after Committed

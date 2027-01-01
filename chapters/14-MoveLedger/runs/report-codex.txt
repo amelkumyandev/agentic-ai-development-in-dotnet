@@ -1,0 +1,7 @@
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 14 -Full
+[chapters/14-MoveLedger] dotnet run -c Release --no-build -- report
+M9 wrote | room says Committed | M7 receipt Unknown
+M7 wrote | room says Committed | M7 receipt Committed
+Exit 0
+14/report PASS M7 lookup | M9 wrote Unknown | M7 wrote Committed

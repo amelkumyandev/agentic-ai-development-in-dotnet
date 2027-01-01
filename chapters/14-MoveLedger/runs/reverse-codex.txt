@@ -1,0 +1,8 @@
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 14 -Full
+[chapters/14-MoveLedger] dotnet run -c Release --no-build -- reverse
+reverse | v9 then v8
+Arrival Birch v8 | version Oak v9
+v8 then v9 | Oak v9 in both
+Exit 0
+14/reverse PASS Arrival Birch v8 | version Oak v9

@@ -1,0 +1,4 @@
+[chapters/14-MoveLedger] dotnet run -c Release --no-build -- report
+M9 wrote | room says Committed | M7 receipt Unknown
+M7 wrote | room says Committed | M7 receipt Committed
+Exit 0

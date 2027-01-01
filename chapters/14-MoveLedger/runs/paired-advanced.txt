@@ -1,0 +1,25 @@
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 14 -Full
+14/publish PASS Book first 8/0 | send first 7/1 | outbox 8/1
+14/rollback PASS Split 8/1 | joined 7/0
+14/relay PASS Attempt 2/2 | event 2/1
+14/inbox PASS Split 2/0 | joined 2/1
+14/duplicate PASS No inbox 2/2 | inbox 2/1
+14/batch PASS split (Birch, 0) | one batch (Cedar, 0)
+14/identity PASS Attempt keys 3 | stable keys 2 | calls 3
+14/reverse PASS Arrival Birch v8 | version Oak v9
+14/gap PASS Infer Confirmed | verify Unknown
+14/history PASS Oak by arrival 3/6 | by version 6/6
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 14 -Full
+14/publish PASS Book first 8/0 | send first 7/1 | outbox 8/1
+14/rollback PASS Split 8/1 | joined 7/0
+14/relay PASS Attempt 2/2 | event 2/1
+14/inbox PASS Split 2/0 | joined 2/1
+14/duplicate PASS No inbox 2/2 | inbox 2/1
+14/batch PASS split (Birch, 0) | one batch (Cedar, 0)
+14/identity PASS Attempt keys 3 | stable keys 2 | calls 3
+14/reverse PASS Arrival Birch v8 | version Oak v9
+14/gap PASS Infer Confirmed | verify Unknown
+14/history PASS Oak by arrival 3/6 | by version 6/6
+20/20 matched the published transcripts. All exits 0.

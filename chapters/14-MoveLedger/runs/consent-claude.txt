@@ -1,0 +1,8 @@
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 14 -Full
+[chapters/14-MoveLedger] dotnet run -c Release --no-build -- consent
+Check expiry False | Committed | writes 1
+Check expiry True | Denied | writes 0
+Read permission retained | existing M7 Committed
+Exit 0
+14/consent PASS Expired | cached Committed | recheck Denied

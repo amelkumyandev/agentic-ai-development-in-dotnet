@@ -1,0 +1,8 @@
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 14 -Full
+[chapters/14-MoveLedger] dotnet run -c Release --no-build -- relay
+Inbox key | attempts/reminders | no stop 1/1
+Attempt 2/2 | event 2/1
+Each stop 1 reminder, ack 0 | restart ack 1
+Exit 0
+14/relay PASS Attempt 2/2 | event 2/1

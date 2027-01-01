@@ -1,0 +1,6 @@
+[chapters/14-MoveLedger] dotnet run -c Release --no-build -- identity
+identity | first acknowledgment lost
+Attempt keys 3 | stable keys 2 | calls 3
+Next position 2 in both
+Healthy | 2 calls and 2 keys in both
+Exit 0

@@ -1,0 +1,6 @@
+[chapters/14-MoveLedger] dotnet run -c Release --no-build -- gap
+gap | v9 only | did M7 commit?
+Infer Confirmed | verify Unknown
+M7 receipt | Confirmed after 1 read
+v8 then v9 | Confirmed without lookup in both
+Exit 0

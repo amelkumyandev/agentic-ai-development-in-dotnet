@@ -1,0 +1,7 @@
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 14 -Full
+[chapters/14-MoveLedger] dotnet run -c Release --no-build -- exercise
+Bound False | M7 Oak Committed | actual Birch | writes 1
+Bound True | M7 Oak Conflict | actual Birch | writes 1
+Exit 0
+14/exercise PASS Oak | ID only Committed | bound Conflict | actual Birch

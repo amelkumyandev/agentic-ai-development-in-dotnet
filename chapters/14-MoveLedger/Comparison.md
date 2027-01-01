@@ -35,6 +35,22 @@ pwsh -NoProfile -File tools/Invoke-BookAgent.ps1 -Agent Codex -Chapter 14 -Full
 
 The [project guide](README.md) describes the starter, reset and full suite. Every scheduled action is local. The five outbox cases stop and restart local .NET processes with SQLite files. The partition and feed examples are local models of selected Azure Cosmos DB rules. The calendar and reminder data are synthetic. Each case tests both the useful result and the effect under examination. The application makes no model calls.
 
+The [tested project](https://github.com/amelkumyandev/agentic-ai-development-in-dotnet/tree/9cd98edda45f35a5e813cf3b1a940b764e10c11a/chapters/14-MoveLedger) ran on Windows x64 with SDK 11.0.101, C# 15, net11.0, .NET 11.0.1 and PowerShell 7.7.0. We used the Release build throughout.
+
+### Read the paired results
+
+Claude Code ‒ Opus 5.6 (client 2.1.335) and ChatGPT Codex ‒ GPT-6.3 Astra (client 0.180.0-alpha.5.1) each ran the same chapter command. Both requested high effort. Claude Code warned about the model name. Its initialization, assistant messages and usage record reported `claude-opus-5-6`. The Codex session and turn context reported `gpt-6.3-astra` with high effort. The Codex client flagged its older effort option and recorded the requested value. These labels do not establish equal computing budgets. [How to verify a run](../../AgentRuns.md).
+
+The Windows viewer displays each client’s recorded command result. Each panel shows ten rows from one twenty-case command. Open a case for both complete extracts and the independent direct result. A pass includes reproducing the deliberate failures. It earns no prediction points. Round 14 uses the original blind answers. Compare the bookings and reminders separately, then check attempts and receipts. If a summary disagrees, check the command and exit status, then locate the first different line in the full result.
+
+![Both clients show the ten checks from the lost reply through the prediction replay.](runs/paired.png)
+
+[Read the first ten paired checks](runs/paired.txt)
+
+![Both clients show the ten checks on recovery, duplicate delivery and ordering.](runs/paired-advanced.png)
+
+[Read the advanced checks](runs/paired-advanced.txt)
+
 ## Who moved D1?
 
 If the replay is stale, can the host safely announce that M7 failed?
@@ -43,12 +59,58 @@ If the replay is stale, can the host safely announce that M7 failed?
 
 `dotnet run -c Release --no-build`
 
+![Both calendars reach Birch version 8 with one write. The replay is Stale without a receipt and Committed with one.](runs/default.png)
+
+[Direct run as text](runs/default.txt)
+
 ```text
 Receipts 0 | first Unknown | lookup Unknown | replay Stale
 Birch v8 | writes 1
 Receipts 1 | first Unknown | lookup Committed | replay Committed
 Birch v8 | writes 1
 ```
+
+<details>
+<summary>Claude Code · Opus 5.6 · default · command and result</summary>
+
+![Claude Code · Opus 5.6. Both calendars reach Birch version 8 with one write. The replay is Stale without a receipt and Committed with one.](runs/default-claude.png)
+
+[Read this capture as text](runs/default-claude.txt)
+
+```text
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 14 -Full
+[chapters/14-MoveLedger] dotnet run -c Release --no-build
+Receipts 0 | first Unknown | lookup Unknown | replay Stale
+Birch v8 | writes 1
+Receipts 1 | first Unknown | lookup Committed | replay Committed
+Birch v8 | writes 1
+Exit 0
+14/default PASS Replay | no receipt Stale | saved Committed | writes 1
+```
+
+</details>
+
+<details>
+<summary>ChatGPT Codex · GPT-6.3 Astra · default · command and result</summary>
+
+![ChatGPT Codex · GPT-6.3 Astra. Both calendars reach Birch version 8 with one write. The replay is Stale without a receipt and Committed with one.](runs/default-codex.png)
+
+[Read this capture as text](runs/default-codex.txt)
+
+```text
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 14 -Full
+[chapters/14-MoveLedger] dotnet run -c Release --no-build
+Receipts 0 | first Unknown | lookup Unknown | replay Stale
+Birch v8 | writes 1
+Receipts 1 | first Unknown | lookup Committed | replay Committed
+Birch v8 | writes 1
+Exit 0
+14/default PASS Replay | no receipt Stale | saved Committed | writes 1
+```
+
+</details>
 
 ## Can M7 overwrite Oak?
 
@@ -58,10 +120,52 @@ Both callers saw version 7. M8 gets there first. Which action owns version 8?
 
 `dotnet run -c Release --no-build -- version`
 
+![Without a guard M7 overwrites Oak with Birch. With the guard M7 is stale and Oak remains.](runs/version.png)
+
+[Direct run as text](runs/version.txt)
+
 ```text
 Guard False | M7 Committed | Birch | writes 2
 Guard True | M7 Stale | Oak | writes 1
 ```
+
+<details>
+<summary>Claude Code · Opus 5.6 · version · command and result</summary>
+
+![Claude Code · Opus 5.6. Without a guard M7 overwrites Oak with Birch. With the guard M7 is stale and Oak remains.](runs/version-claude.png)
+
+[Read this capture as text](runs/version-claude.txt)
+
+```text
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 14 -Full
+[chapters/14-MoveLedger] dotnet run -c Release --no-build -- version
+Guard False | M7 Committed | Birch | writes 2
+Guard True | M7 Stale | Oak | writes 1
+Exit 0
+14/version PASS M7 | no guard Committed Birch | guard Stale Oak
+```
+
+</details>
+
+<details>
+<summary>ChatGPT Codex · GPT-6.3 Astra · version · command and result</summary>
+
+![ChatGPT Codex · GPT-6.3 Astra. Without a guard M7 overwrites Oak with Birch. With the guard M7 is stale and Oak remains.](runs/version-codex.png)
+
+[Read this capture as text](runs/version-codex.txt)
+
+```text
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 14 -Full
+[chapters/14-MoveLedger] dotnet run -c Release --no-build -- version
+Guard False | M7 Committed | Birch | writes 2
+Guard True | M7 Stale | Oak | writes 1
+Exit 0
+14/version PASS M7 | no guard Committed Birch | guard Stale Oak
+```
+
+</details>
 
 ## Two valid versions, one seat
 
@@ -71,10 +175,52 @@ D1 and D2 ask for the same room at 13:00. Can checking each meeting separately k
 
 `dotnet run -c Release --no-build -- room`
 
+![One room at one hour admits D1 and D2 after the initial reads. Enforcing reservation admits only D1. Separate slots admit both.](runs/room.png)
+
+[Direct run as text](runs/room.txt)
+
 ```text
 Same slot | read D1,D2 | reserve D1
 Separate slots | both admit D1,D2
 ```
+
+<details>
+<summary>Claude Code · Opus 5.6 · room · command and result</summary>
+
+![Claude Code · Opus 5.6. One room at one hour admits D1 and D2 after the initial reads. Enforcing reservation admits only D1. Separate slots admit both.](runs/room-claude.png)
+
+[Read this capture as text](runs/room-claude.txt)
+
+```text
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 14 -Full
+[chapters/14-MoveLedger] dotnet run -c Release --no-build -- room
+Same slot | read D1,D2 | reserve D1
+Separate slots | both admit D1,D2
+Exit 0
+14/room PASS Same slot | read D1,D2 | reserve D1
+```
+
+</details>
+
+<details>
+<summary>ChatGPT Codex · GPT-6.3 Astra · room · command and result</summary>
+
+![ChatGPT Codex · GPT-6.3 Astra. One room at one hour admits D1 and D2 after the initial reads. Enforcing reservation admits only D1. Separate slots admit both.](runs/room-codex.png)
+
+[Read this capture as text](runs/room-codex.txt)
+
+```text
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 14 -Full
+[chapters/14-MoveLedger] dotnet run -c Release --no-build -- room
+Same slot | read D1,D2 | reserve D1
+Separate slots | both admit D1,D2
+Exit 0
+14/room PASS Same slot | read D1,D2 | reserve D1
+```
+
+</details>
 
 ## A retry with a new name
 
@@ -84,10 +230,52 @@ Keep the room and time fixed but mint a new operation ID for a second send. Does
 
 `dotnet run -c Release --no-build -- key`
 
+![Two sends with new keys cause two writes. Reusing M7 gives one write. A single send writes once.](runs/key.png)
+
+[Direct run as text](runs/key.txt)
+
 ```text
 Retry | fresh ID 2 writes | same ID 1
 One send | one write either way | version guard off
 ```
+
+<details>
+<summary>Claude Code · Opus 5.6 · key · command and result</summary>
+
+![Claude Code · Opus 5.6. Two sends with new keys cause two writes. Reusing M7 gives one write. A single send writes once.](runs/key-claude.png)
+
+[Read this capture as text](runs/key-claude.txt)
+
+```text
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 14 -Full
+[chapters/14-MoveLedger] dotnet run -c Release --no-build -- key
+Retry | fresh ID 2 writes | same ID 1
+One send | one write either way | version guard off
+Exit 0
+14/key PASS Retry | fresh ID 2 writes | same ID 1
+```
+
+</details>
+
+<details>
+<summary>ChatGPT Codex · GPT-6.3 Astra · key · command and result</summary>
+
+![ChatGPT Codex · GPT-6.3 Astra. Two sends with new keys cause two writes. Reusing M7 gives one write. A single send writes once.](runs/key-codex.png)
+
+[Read this capture as text](runs/key-codex.txt)
+
+```text
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 14 -Full
+[chapters/14-MoveLedger] dotnet run -c Release --no-build -- key
+Retry | fresh ID 2 writes | same ID 1
+One send | one write either way | version guard off
+Exit 0
+14/key PASS Retry | fresh ID 2 writes | same ID 1
+```
+
+</details>
 
 ## Exercise. M7 returns for Oak
 
@@ -97,10 +285,52 @@ An earlier M7 booked Birch. Which field changes when M7 returns for Oak?
 
 `dotnet run -c Release --no-build -- exercise`
 
+![ID alone reports Committed for Oak. Binding the command reports Conflict. Birch remains the only write.](runs/exercise.png)
+
+[Direct run as text](runs/exercise.txt)
+
 ```text
 Bound False | M7 Oak Committed | actual Birch | writes 1
 Bound True | M7 Oak Conflict | actual Birch | writes 1
 ```
+
+<details>
+<summary>Claude Code · Opus 5.6 · exercise · command and result</summary>
+
+![Claude Code · Opus 5.6. ID alone reports Committed for Oak. Binding the command reports Conflict. Birch remains the only write.](runs/exercise-claude.png)
+
+[Read this capture as text](runs/exercise-claude.txt)
+
+```text
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 14 -Full
+[chapters/14-MoveLedger] dotnet run -c Release --no-build -- exercise
+Bound False | M7 Oak Committed | actual Birch | writes 1
+Bound True | M7 Oak Conflict | actual Birch | writes 1
+Exit 0
+14/exercise PASS Oak | ID only Committed | bound Conflict | actual Birch
+```
+
+</details>
+
+<details>
+<summary>ChatGPT Codex · GPT-6.3 Astra · exercise · command and result</summary>
+
+![ChatGPT Codex · GPT-6.3 Astra. ID alone reports Committed for Oak. Binding the command reports Conflict. Birch remains the only write.](runs/exercise-codex.png)
+
+[Read this capture as text](runs/exercise-codex.txt)
+
+```text
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 14 -Full
+[chapters/14-MoveLedger] dotnet run -c Release --no-build -- exercise
+Bound False | M7 Oak Committed | actual Birch | writes 1
+Bound True | M7 Oak Conflict | actual Birch | writes 1
+Exit 0
+14/exercise PASS Oak | ID only Committed | bound Conflict | actual Birch
+```
+
+</details>
 
 ## Move the interruption
 
@@ -110,12 +340,58 @@ What does a lost reply have in common with a request that never reached the serv
 
 `dotnet run -c Release --no-build -- loss`
 
+![Before delivery gives Unknown and zero writes. After commit gives Unknown then Committed and one write. Recovery ends at Birch once.](runs/loss.png)
+
+[Direct run as text](runs/loss.txt)
+
 ```text
 None | Committed -> Committed | writes 1
 BeforeDelivery | Unknown -> Unknown | writes 0
 AfterCommit | Unknown -> Committed | writes 1
 After recovery | all Birch at 13:00 | one write
 ```
+
+<details>
+<summary>Claude Code · Opus 5.6 · loss · command and result</summary>
+
+![Claude Code · Opus 5.6. Before delivery gives Unknown and zero writes. After commit gives Unknown then Committed and one write. Recovery ends at Birch once.](runs/loss-claude.png)
+
+[Read this capture as text](runs/loss-claude.txt)
+
+```text
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 14 -Full
+[chapters/14-MoveLedger] dotnet run -c Release --no-build -- loss
+None | Committed -> Committed | writes 1
+BeforeDelivery | Unknown -> Unknown | writes 0
+AfterCommit | Unknown -> Committed | writes 1
+After recovery | all Birch at 13:00 | one write
+Exit 0
+14/loss PASS Lookup | before Unknown | after Committed
+```
+
+</details>
+
+<details>
+<summary>ChatGPT Codex · GPT-6.3 Astra · loss · command and result</summary>
+
+![ChatGPT Codex · GPT-6.3 Astra. Before delivery gives Unknown and zero writes. After commit gives Unknown then Committed and one write. Recovery ends at Birch once.](runs/loss-codex.png)
+
+[Read this capture as text](runs/loss-codex.txt)
+
+```text
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 14 -Full
+[chapters/14-MoveLedger] dotnet run -c Release --no-build -- loss
+None | Committed -> Committed | writes 1
+BeforeDelivery | Unknown -> Unknown | writes 0
+AfterCommit | Unknown -> Committed | writes 1
+After recovery | all Birch at 13:00 | one write
+Exit 0
+14/loss PASS Lookup | before Unknown | after Committed
+```
+
+</details>
 
 ## What if the missing request arrives late?
 
@@ -125,10 +401,52 @@ After an empty lookup for M7, let the host send M8. Deliver M7 last.
 
 `dotnet run -c Release --no-build -- pending`
 
+![M8 first leaves Oak and a stale M7. Pausing M8 leaves Birch after M7 arrives. Each path writes once.](runs/pending.png)
+
+[Direct run as text](runs/pending.txt)
+
 ```text
 M8 Committed | late M7 Stale | Oak | writes 1
 M8 Paused | late M7 Committed | Birch | writes 1
 ```
+
+<details>
+<summary>Claude Code · Opus 5.6 · pending · command and result</summary>
+
+![Claude Code · Opus 5.6. M8 first leaves Oak and a stale M7. Pausing M8 leaves Birch after M7 arrives. Each path writes once.](runs/pending-claude.png)
+
+[Read this capture as text](runs/pending-claude.txt)
+
+```text
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 14 -Full
+[chapters/14-MoveLedger] dotnet run -c Release --no-build -- pending
+M8 Committed | late M7 Stale | Oak | writes 1
+M8 Paused | late M7 Committed | Birch | writes 1
+Exit 0
+14/pending PASS M8 Committed Oak | M8 Paused Birch
+```
+
+</details>
+
+<details>
+<summary>ChatGPT Codex · GPT-6.3 Astra · pending · command and result</summary>
+
+![ChatGPT Codex · GPT-6.3 Astra. M8 first leaves Oak and a stale M7. Pausing M8 leaves Birch after M7 arrives. Each path writes once.](runs/pending-codex.png)
+
+[Read this capture as text](runs/pending-codex.txt)
+
+```text
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 14 -Full
+[chapters/14-MoveLedger] dotnet run -c Release --no-build -- pending
+M8 Committed | late M7 Stale | Oak | writes 1
+M8 Paused | late M7 Committed | Birch | writes 1
+Exit 0
+14/pending PASS M8 Committed Oak | M8 Paused Birch
+```
+
+</details>
 
 ## When permission runs out
 
@@ -138,11 +456,55 @@ The original permission has expired. Does the right to inspect a receipt allow a
 
 `dotnet run -c Release --no-build -- consent`
 
+![Reusing the old approval commits once. Enforcing expiry denies the attempt. An existing receipt remains readable with separate permission.](runs/consent.png)
+
+[Direct run as text](runs/consent.txt)
+
 ```text
 Check expiry False | Committed | writes 1
 Check expiry True | Denied | writes 0
 Read permission retained | existing M7 Committed
 ```
+
+<details>
+<summary>Claude Code · Opus 5.6 · consent · command and result</summary>
+
+![Claude Code · Opus 5.6. Reusing the old approval commits once. Enforcing expiry denies the attempt. An existing receipt remains readable with separate permission.](runs/consent-claude.png)
+
+[Read this capture as text](runs/consent-claude.txt)
+
+```text
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 14 -Full
+[chapters/14-MoveLedger] dotnet run -c Release --no-build -- consent
+Check expiry False | Committed | writes 1
+Check expiry True | Denied | writes 0
+Read permission retained | existing M7 Committed
+Exit 0
+14/consent PASS Expired | cached Committed | recheck Denied
+```
+
+</details>
+
+<details>
+<summary>ChatGPT Codex · GPT-6.3 Astra · consent · command and result</summary>
+
+![ChatGPT Codex · GPT-6.3 Astra. Reusing the old approval commits once. Enforcing expiry denies the attempt. An existing receipt remains readable with separate permission.](runs/consent-codex.png)
+
+[Read this capture as text](runs/consent-codex.txt)
+
+```text
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 14 -Full
+[chapters/14-MoveLedger] dotnet run -c Release --no-build -- consent
+Check expiry False | Committed | writes 1
+Check expiry True | Denied | writes 0
+Read permission retained | existing M7 Committed
+Exit 0
+14/consent PASS Expired | cached Committed | recheck Denied
+```
+
+</details>
 
 ## An identical room, a different writer
 
@@ -152,10 +514,52 @@ If D1 is in Birch at 13:00 and even the version agrees, whose move was accepted?
 
 `dotnet run -c Release --no-build -- report`
 
+![Both rows say Birch. M7 is Unknown after M9 wrote the row and Committed after M7 wrote it.](runs/report.png)
+
+[Direct run as text](runs/report.txt)
+
 ```text
 M9 wrote | room says Committed | M7 receipt Unknown
 M7 wrote | room says Committed | M7 receipt Committed
 ```
+
+<details>
+<summary>Claude Code · Opus 5.6 · report · command and result</summary>
+
+![Claude Code · Opus 5.6. Both rows say Birch. M7 is Unknown after M9 wrote the row and Committed after M7 wrote it.](runs/report-claude.png)
+
+[Read this capture as text](runs/report-claude.txt)
+
+```text
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 14 -Full
+[chapters/14-MoveLedger] dotnet run -c Release --no-build -- report
+M9 wrote | room says Committed | M7 receipt Unknown
+M7 wrote | room says Committed | M7 receipt Committed
+Exit 0
+14/report PASS M7 lookup | M9 wrote Unknown | M7 wrote Committed
+```
+
+</details>
+
+<details>
+<summary>ChatGPT Codex · GPT-6.3 Astra · report · command and result</summary>
+
+![ChatGPT Codex · GPT-6.3 Astra. Both rows say Birch. M7 is Unknown after M9 wrote the row and Committed after M7 wrote it.](runs/report-codex.png)
+
+[Read this capture as text](runs/report-codex.txt)
+
+```text
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 14 -Full
+[chapters/14-MoveLedger] dotnet run -c Release --no-build -- report
+M9 wrote | room says Committed | M7 receipt Unknown
+M7 wrote | room says Committed | M7 receipt Committed
+Exit 0
+14/report PASS M7 lookup | M9 wrote Unknown | M7 wrote Committed
+```
+
+</details>
 
 ## Round 14. What happens at minute ten?
 
@@ -165,10 +569,52 @@ One receipt lives ten minutes. Does reading it at minute nine buy another ten?
 
 `dotnet run -c Release --no-build -- round`
 
+![The fixed policy writes at 0 and 10. Sliding expiry writes only at 0. Without the intermediate replay both write at 0 and 10.](runs/round.png)
+
+[Direct run as text](runs/round.txt)
+
 ```text
 Write minutes | fixed 0,10 | sliding 0
 No intervening replay | both write at 0 and 10
 ```
+
+<details>
+<summary>Claude Code · Opus 5.6 · round · command and result</summary>
+
+![Claude Code · Opus 5.6. The fixed policy writes at 0 and 10. Sliding expiry writes only at 0. Without the intermediate replay both write at 0 and 10.](runs/round-claude.png)
+
+[Read this capture as text](runs/round-claude.txt)
+
+```text
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 14 -Full
+[chapters/14-MoveLedger] dotnet run -c Release --no-build -- round
+Write minutes | fixed 0,10 | sliding 0
+No intervening replay | both write at 0 and 10
+Exit 0
+14/round PASS Write minutes | fixed 0,10 | sliding 0
+```
+
+</details>
+
+<details>
+<summary>ChatGPT Codex · GPT-6.3 Astra · round · command and result</summary>
+
+![ChatGPT Codex · GPT-6.3 Astra. The fixed policy writes at 0 and 10. Sliding expiry writes only at 0. Without the intermediate replay both write at 0 and 10.](runs/round-codex.png)
+
+[Read this capture as text](runs/round-codex.txt)
+
+```text
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 14 -Full
+[chapters/14-MoveLedger] dotnet run -c Release --no-build -- round
+Write minutes | fixed 0,10 | sliding 0
+No intervening replay | both write at 0 and 10
+Exit 0
+14/round PASS Write minutes | fixed 0,10 | sliding 0
+```
+
+</details>
 
 ## Which write can the next process find?
 
@@ -178,11 +624,55 @@ The calendar commits a move and the process exits. What tells another process to
 
 `dotnet run -c Release --no-build -- publish`
 
+![After restart, booking first gives version 8 and no reminders. Sending first gives version 7 and one reminder. An outbox gives version 8 and one reminder. Without a stop all three give 8 and one.](runs/publish.png)
+
+[Direct run as text](runs/publish.txt)
+
 ```text
 Restart | version/reminders | no stop all 8/1
 Book first 8/0 | send first 7/1 | outbox 8/1
 Attempts 0 1 1 | outbox ack 1
 ```
+
+<details>
+<summary>Claude Code · Opus 5.6 · publish · command and result</summary>
+
+![Claude Code · Opus 5.6. After restart, booking first gives version 8 and no reminders. Sending first gives version 7 and one reminder. An outbox gives version 8 and one reminder. Without a stop all three give 8 and one.](runs/publish-claude.png)
+
+[Read this capture as text](runs/publish-claude.txt)
+
+```text
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 14 -Full
+[chapters/14-MoveLedger] dotnet run -c Release --no-build -- publish
+Restart | version/reminders | no stop all 8/1
+Book first 8/0 | send first 7/1 | outbox 8/1
+Attempts 0 1 1 | outbox ack 1
+Exit 0
+14/publish PASS Book first 8/0 | send first 7/1 | outbox 8/1
+```
+
+</details>
+
+<details>
+<summary>ChatGPT Codex · GPT-6.3 Astra · publish · command and result</summary>
+
+![ChatGPT Codex · GPT-6.3 Astra. After restart, booking first gives version 8 and no reminders. Sending first gives version 7 and one reminder. An outbox gives version 8 and one reminder. Without a stop all three give 8 and one.](runs/publish-codex.png)
+
+[Read this capture as text](runs/publish-codex.txt)
+
+```text
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 14 -Full
+[chapters/14-MoveLedger] dotnet run -c Release --no-build -- publish
+Restart | version/reminders | no stop all 8/1
+Book first 8/0 | send first 7/1 | outbox 8/1
+Attempts 0 1 1 | outbox ack 1
+Exit 0
+14/publish PASS Book first 8/0 | send first 7/1 | outbox 8/1
+```
+
+</details>
 
 ## Can a pending insert rescue a committed move?
 
@@ -192,11 +682,55 @@ Stop after the database accepts the event insert but before its transaction comm
 
 `dotnet run -c Release --no-build -- rollback`
 
+![After exit before event commit the split path retains version 8 and one receipt, the joined path version 7 and no receipt. Both have zero events and reminders. Without exit both reach version 8 and one receipt.](runs/rollback.png)
+
+[Direct run as text](runs/rollback.txt)
+
 ```text
 Stop before event commit | version/receipts
 Split 8/1 | joined 7/0
 Both 0 events, 0 reminders | no stop both 8/1
 ```
+
+<details>
+<summary>Claude Code · Opus 5.6 · rollback · command and result</summary>
+
+![Claude Code · Opus 5.6. After exit before event commit the split path retains version 8 and one receipt, the joined path version 7 and no receipt. Both have zero events and reminders. Without exit both reach version 8 and one receipt.](runs/rollback-claude.png)
+
+[Read this capture as text](runs/rollback-claude.txt)
+
+```text
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 14 -Full
+[chapters/14-MoveLedger] dotnet run -c Release --no-build -- rollback
+Stop before event commit | version/receipts
+Split 8/1 | joined 7/0
+Both 0 events, 0 reminders | no stop both 8/1
+Exit 0
+14/rollback PASS Split 8/1 | joined 7/0
+```
+
+</details>
+
+<details>
+<summary>ChatGPT Codex · GPT-6.3 Astra · rollback · command and result</summary>
+
+![ChatGPT Codex · GPT-6.3 Astra. After exit before event commit the split path retains version 8 and one receipt, the joined path version 7 and no receipt. Both have zero events and reminders. Without exit both reach version 8 and one receipt.](runs/rollback-codex.png)
+
+[Read this capture as text](runs/rollback-codex.txt)
+
+```text
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 14 -Full
+[chapters/14-MoveLedger] dotnet run -c Release --no-build -- rollback
+Stop before event commit | version/receipts
+Split 8/1 | joined 7/0
+Both 0 events, 0 reminders | no stop both 8/1
+Exit 0
+14/rollback PASS Split 8/1 | joined 7/0
+```
+
+</details>
 
 ## Which identity crosses a restart?
 
@@ -206,11 +740,55 @@ The consumer already has its reminder when the relay exits. Should the inbox key
 
 `dotnet run -c Release --no-build -- relay`
 
+![A stop before acknowledgment gives two attempts. Attempt keys produce two reminders and one event key produces one reminder. With no stop both give one attempt and one reminder.](runs/relay.png)
+
+[Direct run as text](runs/relay.txt)
+
 ```text
 Inbox key | attempts/reminders | no stop 1/1
 Attempt 2/2 | event 2/1
 Each stop 1 reminder, ack 0 | restart ack 1
 ```
+
+<details>
+<summary>Claude Code · Opus 5.6 · relay · command and result</summary>
+
+![Claude Code · Opus 5.6. A stop before acknowledgment gives two attempts. Attempt keys produce two reminders and one event key produces one reminder. With no stop both give one attempt and one reminder.](runs/relay-claude.png)
+
+[Read this capture as text](runs/relay-claude.txt)
+
+```text
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 14 -Full
+[chapters/14-MoveLedger] dotnet run -c Release --no-build -- relay
+Inbox key | attempts/reminders | no stop 1/1
+Attempt 2/2 | event 2/1
+Each stop 1 reminder, ack 0 | restart ack 1
+Exit 0
+14/relay PASS Attempt 2/2 | event 2/1
+```
+
+</details>
+
+<details>
+<summary>ChatGPT Codex · GPT-6.3 Astra · relay · command and result</summary>
+
+![ChatGPT Codex · GPT-6.3 Astra. A stop before acknowledgment gives two attempts. Attempt keys produce two reminders and one event key produces one reminder. With no stop both give one attempt and one reminder.](runs/relay-codex.png)
+
+[Read this capture as text](runs/relay-codex.txt)
+
+```text
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 14 -Full
+[chapters/14-MoveLedger] dotnet run -c Release --no-build -- relay
+Inbox key | attempts/reminders | no stop 1/1
+Attempt 2/2 | event 2/1
+Each stop 1 reminder, ack 0 | restart ack 1
+Exit 0
+14/relay PASS Attempt 2/2 | event 2/1
+```
+
+</details>
 
 ## Can a consumer suppress the only useful attempt?
 
@@ -220,11 +798,55 @@ Stop immediately after the inbox insert. What does the second process conclude f
 
 `dotnet run -c Release --no-build -- inbox`
 
+![Stopping after the inbox insert and replaying gives two attempts and zero reminders with separate commits, two attempts and one reminder with one consumer transaction. Both relays acknowledge. Uninterrupted, both write one reminder.](runs/inbox.png)
+
+[Direct run as text](runs/inbox.txt)
+
 ```text
 Stop after inbox insert | attempts/reminders
 Split 2/0 | joined 2/1
 Both ack 1 on restart | no stop both 1/1
 ```
+
+<details>
+<summary>Claude Code · Opus 5.6 · inbox · command and result</summary>
+
+![Claude Code · Opus 5.6. Stopping after the inbox insert and replaying gives two attempts and zero reminders with separate commits, two attempts and one reminder with one consumer transaction. Both relays acknowledge. Uninterrupted, both write one reminder.](runs/inbox-claude.png)
+
+[Read this capture as text](runs/inbox-claude.txt)
+
+```text
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 14 -Full
+[chapters/14-MoveLedger] dotnet run -c Release --no-build -- inbox
+Stop after inbox insert | attempts/reminders
+Split 2/0 | joined 2/1
+Both ack 1 on restart | no stop both 1/1
+Exit 0
+14/inbox PASS Split 2/0 | joined 2/1
+```
+
+</details>
+
+<details>
+<summary>ChatGPT Codex · GPT-6.3 Astra · inbox · command and result</summary>
+
+![ChatGPT Codex · GPT-6.3 Astra. Stopping after the inbox insert and replaying gives two attempts and zero reminders with separate commits, two attempts and one reminder with one consumer transaction. Both relays acknowledge. Uninterrupted, both write one reminder.](runs/inbox-codex.png)
+
+[Read this capture as text](runs/inbox-codex.txt)
+
+```text
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 14 -Full
+[chapters/14-MoveLedger] dotnet run -c Release --no-build -- inbox
+Stop after inbox insert | attempts/reminders
+Split 2/0 | joined 2/1
+Both ack 1 on restart | no stop both 1/1
+Exit 0
+14/inbox PASS Split 2/0 | joined 2/1
+```
+
+</details>
 
 ## Which count tells the organizer what happened?
 
@@ -234,11 +856,55 @@ The relay presents M7:8 twice. Is one booking receipt enough to conclude that th
 
 `dotnet run -c Release --no-build -- duplicate`
 
+![One booking receipt accompanies two deliveries. There are two reminder rows without the inbox and one with it. A single delivery produces one in both cases.](runs/duplicate.png)
+
+[Direct run as text](runs/duplicate.txt)
+
 ```text
 Same M7:8 twice | attempts/reminders
 No inbox 2/2 | inbox 2/1
 One booking receipt each | no stop both 1/1
 ```
+
+<details>
+<summary>Claude Code · Opus 5.6 · duplicate · command and result</summary>
+
+![Claude Code · Opus 5.6. One booking receipt accompanies two deliveries. There are two reminder rows without the inbox and one with it. A single delivery produces one in both cases.](runs/duplicate-claude.png)
+
+[Read this capture as text](runs/duplicate-claude.txt)
+
+```text
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 14 -Full
+[chapters/14-MoveLedger] dotnet run -c Release --no-build -- duplicate
+Same M7:8 twice | attempts/reminders
+No inbox 2/2 | inbox 2/1
+One booking receipt each | no stop both 1/1
+Exit 0
+14/duplicate PASS No inbox 2/2 | inbox 2/1
+```
+
+</details>
+
+<details>
+<summary>ChatGPT Codex · GPT-6.3 Astra · duplicate · command and result</summary>
+
+![ChatGPT Codex · GPT-6.3 Astra. One booking receipt accompanies two deliveries. There are two reminder rows without the inbox and one with it. A single delivery produces one in both cases.](runs/duplicate-codex.png)
+
+[Read this capture as text](runs/duplicate-codex.txt)
+
+```text
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 14 -Full
+[chapters/14-MoveLedger] dotnet run -c Release --no-build -- duplicate
+Same M7:8 twice | attempts/reminders
+No inbox 2/2 | inbox 2/1
+One booking receipt each | no stop both 1/1
+Exit 0
+14/duplicate PASS No inbox 2/2 | inbox 2/1
+```
+
+</details>
 
 ## Where can the event commit?
 
@@ -248,12 +914,58 @@ The booking is in Moves under key D1. The pending event goes to Queue. What surv
 
 `dotnet run -c Release --no-build -- batch`
 
+![A failed second save leaves Birch and zero events. The modeled batch leaves Cedar and zero. Both produce Birch with one event when healthy.](runs/batch.png)
+
+[Direct run as text](runs/batch.txt)
+
 ```text
 batch | local model | event write fails
 split (Birch, 0) | one batch (Cedar, 0)
 Healthy | Birch and 1 event in both
 Same D1 in another container | Birch and 0
 ```
+
+<details>
+<summary>Claude Code · Opus 5.6 · batch · command and result</summary>
+
+![Claude Code · Opus 5.6. A failed second save leaves Birch and zero events. The modeled batch leaves Cedar and zero. Both produce Birch with one event when healthy.](runs/batch-claude.png)
+
+[Read this capture as text](runs/batch-claude.txt)
+
+```text
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 14 -Full
+[chapters/14-MoveLedger] dotnet run -c Release --no-build -- batch
+batch | local model | event write fails
+split (Birch, 0) | one batch (Cedar, 0)
+Healthy | Birch and 1 event in both
+Same D1 in another container | Birch and 0
+Exit 0
+14/batch PASS split (Birch, 0) | one batch (Cedar, 0)
+```
+
+</details>
+
+<details>
+<summary>ChatGPT Codex · GPT-6.3 Astra · batch · command and result</summary>
+
+![ChatGPT Codex · GPT-6.3 Astra. A failed second save leaves Birch and zero events. The modeled batch leaves Cedar and zero. Both produce Birch with one event when healthy.](runs/batch-codex.png)
+
+[Read this capture as text](runs/batch-codex.txt)
+
+```text
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 14 -Full
+[chapters/14-MoveLedger] dotnet run -c Release --no-build -- batch
+batch | local model | event write fails
+split (Birch, 0) | one batch (Cedar, 0)
+Healthy | Birch and 1 event in both
+Same D1 in another container | Birch and 0
+Exit 0
+14/batch PASS split (Birch, 0) | one batch (Cedar, 0)
+```
+
+</details>
 
 ## Can a relay replay the same event?
 
@@ -263,12 +975,58 @@ The receiver saw M7, but the relay missed its acknowledgment. How many distinct 
 
 `dotnet run -c Release --no-build -- identity`
 
+![Both relays make three calls and finish at position two. Attempt IDs give three keys and event IDs give two. With no loss both give two.](runs/identity.png)
+
+[Direct run as text](runs/identity.txt)
+
 ```text
 identity | first acknowledgment lost
 Attempt keys 3 | stable keys 2 | calls 3
 Next position 2 in both
 Healthy | 2 calls and 2 keys in both
 ```
+
+<details>
+<summary>Claude Code · Opus 5.6 · identity · command and result</summary>
+
+![Claude Code · Opus 5.6. Both relays make three calls and finish at position two. Attempt IDs give three keys and event IDs give two. With no loss both give two.](runs/identity-claude.png)
+
+[Read this capture as text](runs/identity-claude.txt)
+
+```text
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 14 -Full
+[chapters/14-MoveLedger] dotnet run -c Release --no-build -- identity
+identity | first acknowledgment lost
+Attempt keys 3 | stable keys 2 | calls 3
+Next position 2 in both
+Healthy | 2 calls and 2 keys in both
+Exit 0
+14/identity PASS Attempt keys 3 | stable keys 2 | calls 3
+```
+
+</details>
+
+<details>
+<summary>ChatGPT Codex · GPT-6.3 Astra · identity · command and result</summary>
+
+![ChatGPT Codex · GPT-6.3 Astra. Both relays make three calls and finish at position two. Attempt IDs give three keys and event IDs give two. With no loss both give two.](runs/identity-codex.png)
+
+[Read this capture as text](runs/identity-codex.txt)
+
+```text
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 14 -Full
+[chapters/14-MoveLedger] dotnet run -c Release --no-build -- identity
+identity | first acknowledgment lost
+Attempt keys 3 | stable keys 2 | calls 3
+Next position 2 in both
+Healthy | 2 calls and 2 keys in both
+Exit 0
+14/identity PASS Attempt keys 3 | stable keys 2 | calls 3
+```
+
+</details>
 
 ## Which room should the assistant show?
 
@@ -278,11 +1036,55 @@ Oak at version 9 arrives before Birch at version 8. Each operation ID occurs onl
 
 `dotnet run -c Release --no-build -- reverse`
 
+![Both readers show Oak in order. In reverse, the last distinct arrival leaves Birch v8 while the version check keeps Oak v9.](runs/reverse.png)
+
+[Direct run as text](runs/reverse.txt)
+
 ```text
 reverse | v9 then v8
 Arrival Birch v8 | version Oak v9
 v8 then v9 | Oak v9 in both
 ```
+
+<details>
+<summary>Claude Code · Opus 5.6 · reverse · command and result</summary>
+
+![Claude Code · Opus 5.6. Both readers show Oak in order. In reverse, the last distinct arrival leaves Birch v8 while the version check keeps Oak v9.](runs/reverse-claude.png)
+
+[Read this capture as text](runs/reverse-claude.txt)
+
+```text
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 14 -Full
+[chapters/14-MoveLedger] dotnet run -c Release --no-build -- reverse
+reverse | v9 then v8
+Arrival Birch v8 | version Oak v9
+v8 then v9 | Oak v9 in both
+Exit 0
+14/reverse PASS Arrival Birch v8 | version Oak v9
+```
+
+</details>
+
+<details>
+<summary>ChatGPT Codex · GPT-6.3 Astra · reverse · command and result</summary>
+
+![ChatGPT Codex · GPT-6.3 Astra. Both readers show Oak in order. In reverse, the last distinct arrival leaves Birch v8 while the version check keeps Oak v9.](runs/reverse-codex.png)
+
+[Read this capture as text](runs/reverse-codex.txt)
+
+```text
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 14 -Full
+[chapters/14-MoveLedger] dotnet run -c Release --no-build -- reverse
+reverse | v9 then v8
+Arrival Birch v8 | version Oak v9
+v8 then v9 | Oak v9 in both
+Exit 0
+14/reverse PASS Arrival Birch v8 | version Oak v9
+```
+
+</details>
 
 ## Can Oak confirm the earlier move?
 
@@ -292,12 +1094,58 @@ The view starts at version 7 and receives only 9. What evidence shows that M7 su
 
 `dotnet run -c Release --no-build -- gap`
 
+![Only v9 arrives. Inference says Confirmed and a missing receipt leaves Unknown after one lookup. The matching receipt confirms M7. In order both need no lookup.](runs/gap.png)
+
+[Direct run as text](runs/gap.txt)
+
 ```text
 gap | v9 only | did M7 commit?
 Infer Confirmed | verify Unknown
 M7 receipt | Confirmed after 1 read
 v8 then v9 | Confirmed without lookup in both
 ```
+
+<details>
+<summary>Claude Code · Opus 5.6 · gap · command and result</summary>
+
+![Claude Code · Opus 5.6. Only v9 arrives. Inference says Confirmed and a missing receipt leaves Unknown after one lookup. The matching receipt confirms M7. In order both need no lookup.](runs/gap-claude.png)
+
+[Read this capture as text](runs/gap-claude.txt)
+
+```text
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 14 -Full
+[chapters/14-MoveLedger] dotnet run -c Release --no-build -- gap
+gap | v9 only | did M7 commit?
+Infer Confirmed | verify Unknown
+M7 receipt | Confirmed after 1 read
+v8 then v9 | Confirmed without lookup in both
+Exit 0
+14/gap PASS Infer Confirmed | verify Unknown
+```
+
+</details>
+
+<details>
+<summary>ChatGPT Codex · GPT-6.3 Astra · gap · command and result</summary>
+
+![ChatGPT Codex · GPT-6.3 Astra. Only v9 arrives. Inference says Confirmed and a missing receipt leaves Unknown after one lookup. The matching receipt confirms M7. In order both need no lookup.](runs/gap-codex.png)
+
+[Read this capture as text](runs/gap-codex.txt)
+
+```text
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 14 -Full
+[chapters/14-MoveLedger] dotnet run -c Release --no-build -- gap
+gap | v9 only | did M7 commit?
+Infer Confirmed | verify Unknown
+M7 receipt | Confirmed after 1 read
+v8 then v9 | Confirmed without lookup in both
+Exit 0
+14/gap PASS Infer Confirmed | verify Unknown
+```
+
+</details>
 
 ## Can the successful schedules hide the error?
 
@@ -307,10 +1155,54 @@ Each receipt arrives twice. How many distinct orders leave Oak on screen after b
 
 `dotnet run -c Release --no-build -- history`
 
+![Each operation arrives twice. The last distinct arrival gives Oak in three of six orders. Retaining the highest version gives Oak in all six.](runs/history.png)
+
+[Direct run as text](runs/history.txt)
+
 ```text
 history | v8 twice and v9 twice
 Oak by arrival 3/6 | by version 6/6
 Both suppress repeated operation IDs
 ```
+
+<details>
+<summary>Claude Code · Opus 5.6 · history · command and result</summary>
+
+![Claude Code · Opus 5.6. Each operation arrives twice. The last distinct arrival gives Oak in three of six orders. Retaining the highest version gives Oak in all six.](runs/history-claude.png)
+
+[Read this capture as text](runs/history-claude.txt)
+
+```text
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 14 -Full
+[chapters/14-MoveLedger] dotnet run -c Release --no-build -- history
+history | v8 twice and v9 twice
+Oak by arrival 3/6 | by version 6/6
+Both suppress repeated operation IDs
+Exit 0
+14/history PASS Oak by arrival 3/6 | by version 6/6
+```
+
+</details>
+
+<details>
+<summary>ChatGPT Codex · GPT-6.3 Astra · history · command and result</summary>
+
+![ChatGPT Codex · GPT-6.3 Astra. Each operation arrives twice. The last distinct arrival gives Oak in three of six orders. Retaining the highest version gives Oak in all six.](runs/history-codex.png)
+
+[Read this capture as text](runs/history-codex.txt)
+
+```text
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 14 -Full
+[chapters/14-MoveLedger] dotnet run -c Release --no-build -- history
+history | v8 twice and v9 twice
+Oak by arrival 3/6 | by version 6/6
+Both suppress repeated operation IDs
+Exit 0
+14/history PASS Oak by arrival 3/6 | by version 6/6
+```
+
+</details>
 
 [Worked exercise](Solution.md) · [Chapter index](../../Comparisons.md)

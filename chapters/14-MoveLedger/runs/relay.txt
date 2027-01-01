@@ -1,0 +1,5 @@
+[chapters/14-MoveLedger] dotnet run -c Release --no-build -- relay
+Inbox key | attempts/reminders | no stop 1/1
+Attempt 2/2 | event 2/1
+Each stop 1 reminder, ack 0 | restart ack 1
+Exit 0

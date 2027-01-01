@@ -1,0 +1,7 @@
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 14 -Full
+[chapters/14-MoveLedger] dotnet run -c Release --no-build -- round
+Write minutes | fixed 0,10 | sliding 0
+No intervening replay | both write at 0 and 10
+Exit 0
+14/round PASS Write minutes | fixed 0,10 | sliding 0

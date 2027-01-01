@@ -1,0 +1,8 @@
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 14 -Full
+[chapters/14-MoveLedger] dotnet run -c Release --no-build -- inbox
+Stop after inbox insert | attempts/reminders
+Split 2/0 | joined 2/1
+Both ack 1 on restart | no stop both 1/1
+Exit 0
+14/inbox PASS Split 2/0 | joined 2/1

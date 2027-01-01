@@ -1,0 +1,6 @@
+[chapters/14-MoveLedger] dotnet run -c Release --no-build -- batch
+batch | local model | event write fails
+split (Birch, 0) | one batch (Cedar, 0)
+Healthy | Birch and 1 event in both
+Same D1 in another container | Birch and 0
+Exit 0

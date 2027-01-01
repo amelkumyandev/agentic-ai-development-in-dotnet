@@ -76,6 +76,6 @@ dotnet run --project chapters/20-ReviewDesk -c Release -- finish
 
 There are 40,320 ways to order eight distinct events. Each of the three disjoint pairs with a required order halves that number. The final bookings check therefore admits 5,040 histories. Checking approvals, the snapshot and the freeze leaves 192. Exactly one receipt arrives late in 70 of those. The [worked comparison](chapters/20-ReviewDesk/Comparison.md) shows how two correct calendar entries can hide an unauthorized write.
 
-This draw describes a single pair of sheets and one tie-break. It cannot rank the models on new problems. The [204 C# comparisons](AgentRuns.md) check whether a client reproduced known program output. They carry no prediction points.
+This draw describes a single pair of sheets and one tie-break. It cannot rank the models on new problems. The [223 C# comparisons](AgentRuns.md) check whether a client reproduced known program output. They carry no prediction points.
 
 </details>

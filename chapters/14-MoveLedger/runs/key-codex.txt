@@ -1,0 +1,7 @@
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 14 -Full
+[chapters/14-MoveLedger] dotnet run -c Release --no-build -- key
+Retry | fresh ID 2 writes | same ID 1
+One send | one write either way | version guard off
+Exit 0
+14/key PASS Retry | fresh ID 2 writes | same ID 1

@@ -1,38 +1,36 @@
-# Replace a scripted specialist with a lookup
+# Replace the second specialist with a room lookup
 
-In `Decide` in `Program.cs`, replace the second budget check and the `Proposal result` assignment. Keep the first budget check. Each test supplies the inventory for Birch on the fixture date.
-
-```csharp
-    var day = new DateOnly(2026, 9, 10);
-    var directory = new Dictionary<(string Room, DateOnly Day), Claim>
-    {
-        [("Birch", day)] = claims[1]
-    };
-    Proposal result = split
-        ? Lookup(first, directory, "Birch", day)
-        : new Proposal(goal, claims[0], claims[1], "Birch", new TimeOnly(13, 0));
-```
-
-Replace the `RoomSpecialist` function.
+Run `dotnet run -c Release -- exercise` in this chapter directory. Start with one turn available. In [Review.Run](Review.cs), preserve the initial charge and the handoff. Charge the second turn only when the room specialist actually runs.
 
 ```csharp
-static Proposal Lookup(Handoff input,
-    IReadOnlyDictionary<(string Room, DateOnly Day), Claim> directory,
-    string room, DateOnly day) =>
-    new(input.Window, input.Required, directory[(room, day)], room, new TimeOnly(13, 0));
+        if (route != Route.Rule && !purse.Take()) return End(Decision.Stop);
+        var packet = new Handoff(f.Goal, f.Need, purse.Left);
+        if (route == Route.Team && !purse.Take()) return End(Decision.Stop);
+
+        reads++;
+        directory ??= new() { [("Birch", f.Room.Day)] = f.Room };
+        if (!directory.TryGetValue(("Birch", packet.Goal.Day), out var row))
+            return End(Decision.Unknown);
+
+        Proposal reply = route switch
+        {
+            Route.Team => Specialist(packet, row),
+            Route.Lookup => new(packet.Goal, packet.Need, row, One),
+            Route.Solo => Suggest(f with { Room = row }),
+            _ => new(f.Goal, f.Need, row, One)
+        };
+        return End(Judge(f, reply));
 ```
 
-Change the `expectedCalls` line in `Check`. The budget here counts scripted model turns only.
+`Route.Lookup` builds the proposal from the packet and the returned row. Using the packet for this step does not give it the last word. The call to `Judge` still uses the file kept by the coordinator. A missing key returns Unknown before any room can be recommended. The structured key includes both room and day. Matching only one component could offer the wrong evidence.
 
-```csharp
-    int expectedCalls = Math.Min(limit, 1);
-```
+| Case | Team | Local lookup |
+|---|---|---|
+| One available turn, matching inventory | Stop, 1 turn, 0 reads | Birch, 1 turn, 1 read |
+| Zero turns | Stop before reading | Stop before reading |
+| Two turns, correct room only tomorrow or different room today | Unknown | Unknown |
+| Two turns, wrong board | Conflict | Conflict |
 
-Replace the final one-turn test with two tests.
+[Desk.Exercise](Desk.cs) supplies both misleading keys in the same dictionary. Try replacing the room in the lookup with Oak. The test must fail. Restore Birch and rerun. The first ten [comparisons](Comparison.md) also include the direct rule. If the requirement is already structured, even the first scripted turn may be unnecessary.
 
-```csharp
-Check(true, same, 1, "Birch at 13:00");
-Check(true, same, 0, "Stop at the call limit");
-```
-
-Run `dotnet run -c Release` from this chapter’s directory. The `Pair` route now spends one scripted model turn plus a local lookup. Its original conflict and missing-source checks still run. The zero-turn case stops before the first step.
+[Return to the project](README.md)

@@ -30,9 +30,36 @@ For four positions the fresh route projects ten pairs. The incremental route pro
 
 One canonical spelling per action can make spelling and action ranks coincide. Here, two complete paths name the same search. Their sum leaves the incomplete path visible. Discarding it silently would change the denominator. This is an exhaustive two-step tree with specified probabilities. A short list of actual model candidates may omit paths.
 
+## Three boundary checks
+
+In [Boundaries.cs](Boundaries.cs), counting words loses the direction of the move. Both requests contain the same words, yet their destinations differ. Keeping the order preserves that difference. A word count is sufficient only for a question that ignores order.
+
+Moving the changing identifier behind the same three rule words leaves a three-word prefix instead of zero. This tests local equality only. It does not establish provider cache eligibility. Preserve the correct message roles and meaning even if that shortens the shared prefix.
+
+In the exercise, the two admission tests first differ at thirteen positions. A strict comparison throws away a whole example even when both tokens fit. If you require spare capacity, make it an explicit reserve so the reader can see what it buys.
+
 ## Captured runs
 
 The screenshots show both paths in the Windows run viewer. Build this project with `dotnet build -c Release` first. The examples ran on Windows x64 with SDK 11.0.101, .NET 11.0.1 and C# 15. Rerun to reset. An exit code of zero means the checks passed, including the expected limitations of the simpler path.
+
+`dotnet run -c Release --no-build -- bounds`
+
+![Changing message order changes the reusable prefix. At thirteen slots only the inclusive test admits the exact fit.](runs/bounds.png)
+
+<details>
+<summary>Read the output as text</summary>
+
+```text
+Same request? counts=True ordered=False
+Shared words | ID first=0 rule first=3
+Slots   Strict fit   Inclusive fit
+   10   Stop         Stop
+   11   Drop         Drop
+   12   Drop         Drop
+   13   Drop         Keep
+```
+
+</details>
 
 `dotnet run -c Release --no-build -- cache`
 

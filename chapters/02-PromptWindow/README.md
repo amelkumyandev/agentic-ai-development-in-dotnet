@@ -27,6 +27,7 @@ Omit the mode to run all checks. The [entry point](Program.cs) selects a stage a
 - [Comparison.cs](Comparison.cs) tests the newest tokens against a protected prefix. Two scripted candidates then separate parseability, task correctness and simulated writes.
 - [Decoder.cs](Decoder.cs) compares fresh projections against cached ones at each position. An edited room reverses the top choice if a stale entry survives.
 - [Paths.cs](Paths.cs) adds probabilities for two spellings of a search and accounts for the incomplete path.
+- [Boundaries.cs](Boundaries.cs) compares ordered words with counts, the length of two matching prefixes and both optional fit tests. Try `dotnet run -c Release -- bounds` after the exercise.
 
 ## Reproduce a failure and repair it
 

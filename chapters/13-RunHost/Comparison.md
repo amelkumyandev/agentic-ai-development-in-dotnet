@@ -46,15 +46,15 @@ The screenshots show both paths in the Windows run viewer. Build this project wi
 Two slots | second request 200 | 3 events
 Closing the slow reader.
 Read cancelled. Capacity released.
-8a1b3c75961d461ba99d559db21ee748 1 Reading
-8a1b3c75961d461ba99d559db21ee748 2 Found Birch
-8a1b3c75961d461ba99d559db21ee748 3 Read complete
+758d447cb2df4cf2aa3d90ad78c597e0 1 Reading
+758d447cb2df4cf2aa3d90ad78c597e0 2 Found Birch
+758d447cb2df4cf2aa3d90ad78c597e0 3 Read complete
 One slot | second request 429 | 0 events
 Closing the slow reader.
 Read cancelled. Capacity released.
-a9d44f6195ec46f3bf7a486577368240 1 Reading
-a9d44f6195ec46f3bf7a486577368240 2 Found Birch
-a9d44f6195ec46f3bf7a486577368240 3 Read complete
+4af7ec6a08b14567894b06a61c015d6e 1 Reading
+4af7ec6a08b14567894b06a61c015d6e 2 Found Birch
+4af7ec6a08b14567894b06a61c015d6e 3 Read complete
 ```
 
 </details>

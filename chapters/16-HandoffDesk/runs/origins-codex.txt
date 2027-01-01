@@ -1,0 +1,8 @@
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 16 -Full
+[chapters/16-HandoffDesk] dotnet run -c Release --no-build -- origins
+D, copy, summary | three endorsements of Birch
+Documents 3 | independent originals 1
+D and E | both count two, contents disagree
+Exit 0
+16/origins PASS Documents 3 | independent originals 1

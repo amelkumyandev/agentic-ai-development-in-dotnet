@@ -1,0 +1,8 @@
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 16 -Full
+[chapters/16-HandoffDesk] dotnet run -c Release --no-build -- plan
+No source for need | decision and directory reads
+Eager (Missing, 1) | planned (Missing, 0)
+Sourced request | both read once and check boards
+Exit 0
+16/plan PASS Eager (Missing, 1) | planned (Missing, 0)

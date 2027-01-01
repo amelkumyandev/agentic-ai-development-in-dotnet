@@ -1,0 +1,10 @@
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 16 -Full
+[chapters/16-HandoffDesk] dotnet run -c Release --no-build -- resolve
+Digital required | two summaries of D disagree
+Name asks Copy Stop | root asks E Reject
+E alone | reject Whiteboard, accept Digital
+Copy only | both stop, root spends 0
+No calls left | both stop
+Exit 0
+16/resolve PASS Name asks Copy Stop | root asks E Reject

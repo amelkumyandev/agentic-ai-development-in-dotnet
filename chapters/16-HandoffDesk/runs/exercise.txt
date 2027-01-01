@@ -1,0 +1,6 @@
+[chapters/16-HandoffDesk] dotnet run -c Release --no-build -- exercise
+One turn offered | result, turns, reads
+Team Stop 1 0 | local lookup Birch 1 1
+Wrong day or room | both Unknown with two turns
+Conflict preserved | zero turns stop both
+Exit 0

@@ -1,0 +1,9 @@
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 16 -Full
+[chapters/16-HandoffDesk] dotnet run -c Release --no-build -- processes
+Two processes | one job
+Calls | private 2 | shared 1
+Grants | private 2 | shared 1
+One worker | both send 1
+Exit 0
+16/processes PASS Calls | private 2 | shared 1

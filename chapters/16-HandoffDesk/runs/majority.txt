@@ -1,0 +1,5 @@
+[chapters/16-HandoffDesk] dotnet run -c Release --no-build -- majority
+3 votes from D | one E read each, whiteboard
+Majority Birch | current evidence Review
+E digital | both Birch | tied vote both Review
+Exit 0

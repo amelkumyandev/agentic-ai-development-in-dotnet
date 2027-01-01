@@ -1,11 +1,6 @@
 [chapters/16-HandoffDesk] dotnet run -c Release --no-build
-Solo  calls=1/2  Birch at 13:00
-Solo  calls=1/2  Review conflicting evidence
-Solo  calls=1/2  Review missing source
-Pair  calls=2/2  Birch at 13:00
-Pair  calls=2/2  Review conflicting evidence
-Pair  calls=2/2  Review missing source
-Pair  calls=1/1  Stop at the call limit
-Reply alone=Birch at 13:00 | originals=Review altered evidence
-Separate budgets=2 | shared=1
+directory-31 | stored whiteboard, returned digital
+Reply Birch | originals Altered
+Faithful report | both Conflict
+Matching records | both Birch at 13:00, no write
 Exit 0

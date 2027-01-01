@@ -1,0 +1,8 @@
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 16 -Full
+[chapters/16-HandoffDesk] dotnet run -c Release --no-build -- cite
+D1 | citation IDs / original records
+Whiteboard: fits/review | Digital: fits/fits
+Absent: fits/review | wrong time: fits/review
+Exit 0
+16/cite PASS Whiteboard: fits/review | Digital: fits/fits

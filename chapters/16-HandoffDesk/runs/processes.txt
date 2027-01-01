@@ -1,0 +1,6 @@
+[chapters/16-HandoffDesk] dotnet run -c Release --no-build -- processes
+Two processes | one job
+Calls | private 2 | shared 1
+Grants | private 2 | shared 1
+One worker | both send 1
+Exit 0

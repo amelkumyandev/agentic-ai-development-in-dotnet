@@ -1,0 +1,6 @@
+[chapters/16-HandoffDesk] dotnet run -c Release --no-build -- race
+Two workers | one remaining call
+Calls | check then debit 2 | reserve 1
+Left | -1 vs 0
+In turn | both send 1 and finish at 0
+Exit 0

@@ -1,0 +1,5 @@
+[chapters/16-HandoffDesk] dotnet run -c Release --no-build -- routes
+Birch / Conflict / Missing | one read each at cap 2
+Turns | rule 0, solo 1, pair 2, lookup 1
+Cap 1 | solo Birch, pair Stop
+Exit 0

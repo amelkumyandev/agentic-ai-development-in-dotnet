@@ -1,0 +1,8 @@
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 16 -Full
+[chapters/16-HandoffDesk] dotnet run -c Release --no-build -- parallel
+Result, reads before note, total reads
+Serial (Missing, 0, 0) | overlap (Missing, 1, 1)
+Valid | both Birch, one read, early reads 0 vs 1
+Exit 0
+16/parallel PASS Serial (Missing, 0, 0) | overlap (Missing, 1, 1)

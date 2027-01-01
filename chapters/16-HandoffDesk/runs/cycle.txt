@@ -1,0 +1,5 @@
+[chapters/16-HandoffDesk] dotnet run -c Release --no-build -- cycle
+A1 B1 A1 B1 | turns before stopping unresolved
+Cap 4 | agent and evidence version 2
+A1 B1 A2 | both allow 3 turns
+Exit 0

@@ -1,0 +1,5 @@
+[chapters/16-HandoffDesk] dotnet run -c Release --no-build -- submit
+SendMessage | one submission per trial
+Working: first reply pending | track T7 A1
+Complete: first reply A1 | track T7 A1
+Exit 0

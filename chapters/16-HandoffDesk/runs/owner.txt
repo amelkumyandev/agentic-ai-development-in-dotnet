@@ -1,0 +1,5 @@
+[chapters/16-HandoffDesk] dotnet run -c Release --no-build -- owner
+Approved M7 | proposal, accepted writes
+Both writers (Birch, 2) | host only (Birch, 1)
+No approval or a conflict | both zero writes
+Exit 0

@@ -1,0 +1,8 @@
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 16 -Full
+[chapters/16-HandoffDesk] dotnet run -c Release --no-build -- cancel
+Withdraw T7 | final state at specialist
+Before finish: leave A1 | CancelTask canceled
+Race: leave A1 | CancelTask + GetTask A1
+Exit 0
+16/cancel PASS Before finish: leave A1 | CancelTask canceled

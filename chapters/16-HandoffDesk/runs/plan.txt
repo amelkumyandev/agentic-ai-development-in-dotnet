@@ -1,0 +1,5 @@
+[chapters/16-HandoffDesk] dotnet run -c Release --no-build -- plan
+No source for need | decision and directory reads
+Eager (Missing, 1) | planned (Missing, 0)
+Sourced request | both read once and check boards
+Exit 0

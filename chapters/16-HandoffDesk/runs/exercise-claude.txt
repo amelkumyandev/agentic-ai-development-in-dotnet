@@ -1,0 +1,9 @@
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 16 -Full
+[chapters/16-HandoffDesk] dotnet run -c Release --no-build -- exercise
+One turn offered | result, turns, reads
+Team Stop 1 0 | local lookup Birch 1 1
+Wrong day or room | both Unknown with two turns
+Conflict preserved | zero turns stop both
+Exit 0
+16/exercise PASS Team Stop 1 0 | local lookup Birch 1 1

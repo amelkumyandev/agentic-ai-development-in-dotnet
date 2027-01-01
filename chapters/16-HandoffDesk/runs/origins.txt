@@ -1,0 +1,5 @@
+[chapters/16-HandoffDesk] dotnet run -c Release --no-build -- origins
+D, copy, summary | three endorsements of Birch
+Documents 3 | independent originals 1
+D and E | both count two, contents disagree
+Exit 0

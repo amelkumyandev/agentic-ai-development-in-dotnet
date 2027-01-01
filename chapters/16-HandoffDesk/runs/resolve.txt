@@ -1,0 +1,7 @@
+[chapters/16-HandoffDesk] dotnet run -c Release --no-build -- resolve
+Digital required | two summaries of D disagree
+Name asks Copy Stop | root asks E Reject
+E alone | reject Whiteboard, accept Digital
+Copy only | both stop, root spends 0
+No calls left | both stop
+Exit 0

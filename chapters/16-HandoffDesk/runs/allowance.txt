@@ -1,0 +1,5 @@
+[chapters/16-HandoffDesk] dotnet run -c Release --no-build -- allowance
+One remaining turn in two copied packets
+Local 2 | shared 1
+Cap 2 | both send twice | cap 0 neither sends
+Exit 0

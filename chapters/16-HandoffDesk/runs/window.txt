@@ -1,0 +1,5 @@
+[chapters/16-HandoffDesk] dotnet run -c Release --no-build -- window
+15:00 start | reply extends deadline to 16:00
+Returned goal Birch | original Altered
+Unchanged window | both reject 15:00, accept 13:00
+Exit 0

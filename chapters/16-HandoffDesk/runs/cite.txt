@@ -1,0 +1,5 @@
+[chapters/16-HandoffDesk] dotnet run -c Release --no-build -- cite
+D1 | citation IDs / original records
+Whiteboard: fits/review | Digital: fits/fits
+Absent: fits/review | wrong time: fits/review
+Exit 0

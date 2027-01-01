@@ -1,0 +1,5 @@
+[chapters/16-HandoffDesk] dotnet run -c Release --no-build -- parallel
+Result, reads before note, total reads
+Serial (Missing, 0, 0) | overlap (Missing, 1, 1)
+Valid | both Birch, one read, early reads 0 vs 1
+Exit 0

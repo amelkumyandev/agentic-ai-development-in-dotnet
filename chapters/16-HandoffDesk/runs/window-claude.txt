@@ -1,0 +1,8 @@
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 16 -Full
+[chapters/16-HandoffDesk] dotnet run -c Release --no-build -- window
+15:00 start | reply extends deadline to 16:00
+Returned goal Birch | original Altered
+Unchanged window | both reject 15:00, accept 13:00
+Exit 0
+16/window PASS Returned goal Birch | original Altered

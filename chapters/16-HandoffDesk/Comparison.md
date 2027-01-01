@@ -24,6 +24,26 @@ Claude Code has 17 of 17 points. ChatGPT Codex has 17 of 17 points. Keep a separ
 
 The [project guide](README.md) covers setup, reset and the complete suite. The specialists are scripted. The remote cases send real HTTP requests to an in-process test handler. The lab uses local processes and SQLite. No real calendar or hosted scheduling model is involved.
 
+The [tested project](https://github.com/amelkumyandev/agentic-ai-development-in-dotnet/tree/876de629f1287fcb7716c37d842273a730b746bb/chapters/16-HandoffDesk) ran on Windows x64 with SDK 11.0.101, C# 15, net11.0, .NET 11.0.1 and PowerShell 7.7.0. We used the Release build throughout.
+
+### Read the paired results
+
+Claude Code ‒ Opus 5.6 (client 2.1.335) and ChatGPT Codex ‒ GPT-6.3 Astra (client 0.180.0-alpha.5.1) each ran the same chapter command. Both requested high effort. The Claude Code initialization, replies and usage record identified `claude-opus-5-6`. The saved Codex turn and thread identified `gpt-6.3-astra` with high effort. Claude Code also emitted a model recognition warning. Codex flagged the older effort option. These labels do not establish equal computing budgets. [How to verify a run](../../AgentRuns.md).
+
+The Windows viewer displays each client’s recorded command result. The panels show ten opening cases, ten advanced cases and four lab cases from one command per client. Open a case for both complete extracts and the independent direct result. A pass includes reproducing the deliberate failures. It earns no prediction points. Round 16 uses the original blind answers. Check the recorded outcome and the number of effects separately. If a summary disagrees, check the command and exit status, then locate the first different line in the full result.
+
+![Both clients show the ten checks from evidence review through the directory exercise.](runs/paired.png)
+
+[Read the first ten paired checks](runs/paired.txt)
+
+![Both clients show the ten checks on delegation, sources and reservations.](runs/paired-advanced.png)
+
+[Read the advanced checks](runs/paired-advanced.txt)
+
+![Both clients reproduce the four lab checks on process boundaries, evidence, withdrawal and interruption.](runs/paired-lab.png)
+
+[Read the lab checks](runs/paired-lab.txt)
+
 ## Who supplied the evidence for Birch?
 
 If the source label survives, what else can change?
@@ -32,12 +52,58 @@ If the source label survives, what else can change?
 
 `dotnet run -c Release --no-build`
 
+![The reply alone yields Birch. Comparing the same reply with the directory reveals an alteration.](runs/default.png)
+
+[Direct run as text](runs/default.txt)
+
 ```text
 directory-31 | stored whiteboard, returned digital
 Reply Birch | originals Altered
 Faithful report | both Conflict
 Matching records | both Birch at 13:00, no write
 ```
+
+<details>
+<summary>Claude Code · Opus 5.6 · default · command and result</summary>
+
+![Claude Code · Opus 5.6. The reply alone yields Birch. Comparing the same reply with the directory reveals an alteration.](runs/default-claude.png)
+
+[Read this capture as text](runs/default-claude.txt)
+
+```text
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 16 -Full
+[chapters/16-HandoffDesk] dotnet run -c Release --no-build
+directory-31 | stored whiteboard, returned digital
+Reply Birch | originals Altered
+Faithful report | both Conflict
+Matching records | both Birch at 13:00, no write
+Exit 0
+16/default PASS Reply Birch | originals Altered
+```
+
+</details>
+
+<details>
+<summary>ChatGPT Codex · GPT-6.3 Astra · default · command and result</summary>
+
+![ChatGPT Codex · GPT-6.3 Astra. The reply alone yields Birch. Comparing the same reply with the directory reveals an alteration.](runs/default-codex.png)
+
+[Read this capture as text](runs/default-codex.txt)
+
+```text
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 16 -Full
+[chapters/16-HandoffDesk] dotnet run -c Release --no-build
+directory-31 | stored whiteboard, returned digital
+Reply Birch | originals Altered
+Faithful report | both Conflict
+Matching records | both Birch at 13:00, no write
+Exit 0
+16/default PASS Reply Birch | originals Altered
+```
+
+</details>
 
 ## What does a second turn buy?
 
@@ -47,11 +113,55 @@ How many turns does each path spend before reaching the same conclusion?
 
 `dotnet run -c Release --no-build -- routes`
 
+![At a two-turn cap the rule uses zero turns, solo one and the pair two. With one turn the pair stops.](runs/routes.png)
+
+[Direct run as text](runs/routes.txt)
+
 ```text
 Birch / Conflict / Missing | one read each at cap 2
 Turns | rule 0, solo 1, pair 2, lookup 1
 Cap 1 | solo Birch, pair Stop
 ```
+
+<details>
+<summary>Claude Code · Opus 5.6 · routes · command and result</summary>
+
+![Claude Code · Opus 5.6. At a two-turn cap the rule uses zero turns, solo one and the pair two. With one turn the pair stops.](runs/routes-claude.png)
+
+[Read this capture as text](runs/routes-claude.txt)
+
+```text
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 16 -Full
+[chapters/16-HandoffDesk] dotnet run -c Release --no-build -- routes
+Birch / Conflict / Missing | one read each at cap 2
+Turns | rule 0, solo 1, pair 2, lookup 1
+Cap 1 | solo Birch, pair Stop
+Exit 0
+16/routes PASS Turns | rule 0, solo 1, pair 2, lookup 1
+```
+
+</details>
+
+<details>
+<summary>ChatGPT Codex · GPT-6.3 Astra · routes · command and result</summary>
+
+![ChatGPT Codex · GPT-6.3 Astra. At a two-turn cap the rule uses zero turns, solo one and the pair two. With one turn the pair stops.](runs/routes-codex.png)
+
+[Read this capture as text](runs/routes-codex.txt)
+
+```text
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 16 -Full
+[chapters/16-HandoffDesk] dotnet run -c Release --no-build -- routes
+Birch / Conflict / Missing | one read each at cap 2
+Turns | rule 0, solo 1, pair 2, lookup 1
+Cap 1 | solo Birch, pair Stop
+Exit 0
+16/routes PASS Turns | rule 0, solo 1, pair 2, lookup 1
+```
+
+</details>
 
 ## Does the note justify a read?
 
@@ -61,11 +171,55 @@ What if the request contains no source for the required board?
 
 `dotnet run -c Release --no-build -- plan`
 
+![Both plans report Missing. Eager research uses one directory read and the guarded plan uses zero.](runs/plan.png)
+
+[Direct run as text](runs/plan.txt)
+
 ```text
 No source for need | decision and directory reads
 Eager (Missing, 1) | planned (Missing, 0)
 Sourced request | both read once and check boards
 ```
+
+<details>
+<summary>Claude Code · Opus 5.6 · plan · command and result</summary>
+
+![Claude Code · Opus 5.6. Both plans report Missing. Eager research uses one directory read and the guarded plan uses zero.](runs/plan-claude.png)
+
+[Read this capture as text](runs/plan-claude.txt)
+
+```text
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 16 -Full
+[chapters/16-HandoffDesk] dotnet run -c Release --no-build -- plan
+No source for need | decision and directory reads
+Eager (Missing, 1) | planned (Missing, 0)
+Sourced request | both read once and check boards
+Exit 0
+16/plan PASS Eager (Missing, 1) | planned (Missing, 0)
+```
+
+</details>
+
+<details>
+<summary>ChatGPT Codex · GPT-6.3 Astra · plan · command and result</summary>
+
+![ChatGPT Codex · GPT-6.3 Astra. Both plans report Missing. Eager research uses one directory read and the guarded plan uses zero.](runs/plan-codex.png)
+
+[Read this capture as text](runs/plan-codex.txt)
+
+```text
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 16 -Full
+[chapters/16-HandoffDesk] dotnet run -c Release --no-build -- plan
+No source for need | decision and directory reads
+Eager (Missing, 1) | planned (Missing, 0)
+Sourced request | both read once and check boards
+Exit 0
+16/plan PASS Eager (Missing, 1) | planned (Missing, 0)
+```
+
+</details>
 
 ## Which read started first?
 
@@ -75,11 +229,55 @@ Can the directory read start before the note has arrived?
 
 `dotnet run -c Release --no-build -- parallel`
 
+![On a missing source only overlap starts a read. With a valid note both paths use one read.](runs/parallel.png)
+
+[Direct run as text](runs/parallel.txt)
+
 ```text
 Result, reads before note, total reads
 Serial (Missing, 0, 0) | overlap (Missing, 1, 1)
 Valid | both Birch, one read, early reads 0 vs 1
 ```
+
+<details>
+<summary>Claude Code · Opus 5.6 · parallel · command and result</summary>
+
+![Claude Code · Opus 5.6. On a missing source only overlap starts a read. With a valid note both paths use one read.](runs/parallel-claude.png)
+
+[Read this capture as text](runs/parallel-claude.txt)
+
+```text
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 16 -Full
+[chapters/16-HandoffDesk] dotnet run -c Release --no-build -- parallel
+Result, reads before note, total reads
+Serial (Missing, 0, 0) | overlap (Missing, 1, 1)
+Valid | both Birch, one read, early reads 0 vs 1
+Exit 0
+16/parallel PASS Serial (Missing, 0, 0) | overlap (Missing, 1, 1)
+```
+
+</details>
+
+<details>
+<summary>ChatGPT Codex · GPT-6.3 Astra · parallel · command and result</summary>
+
+![ChatGPT Codex · GPT-6.3 Astra. On a missing source only overlap starts a read. With a valid note both paths use one read.](runs/parallel-codex.png)
+
+[Read this capture as text](runs/parallel-codex.txt)
+
+```text
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 16 -Full
+[chapters/16-HandoffDesk] dotnet run -c Release --no-build -- parallel
+Result, reads before note, total reads
+Serial (Missing, 0, 0) | overlap (Missing, 1, 1)
+Valid | both Birch, one read, early reads 0 vs 1
+Exit 0
+16/parallel PASS Serial (Missing, 0, 0) | overlap (Missing, 1, 1)
+```
+
+</details>
 
 ## A summary is a new document
 
@@ -89,11 +287,55 @@ Can a summary label stand in for the original note?
 
 `dotnet run -c Release --no-build -- handoff`
 
+![A summary is accepted as evidence. The typed claim exposes a missing source.](runs/handoff.png)
+
+[Direct run as text](runs/handoff.txt)
+
 ```text
 Board name survives | original source missing
 Summary label Birch | typed claim Missing
 With source | both Birch, no booking
 ```
+
+<details>
+<summary>Claude Code · Opus 5.6 · handoff · command and result</summary>
+
+![Claude Code · Opus 5.6. A summary is accepted as evidence. The typed claim exposes a missing source.](runs/handoff-claude.png)
+
+[Read this capture as text](runs/handoff-claude.txt)
+
+```text
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 16 -Full
+[chapters/16-HandoffDesk] dotnet run -c Release --no-build -- handoff
+Board name survives | original source missing
+Summary label Birch | typed claim Missing
+With source | both Birch, no booking
+Exit 0
+16/handoff PASS Summary label Birch | typed claim Missing
+```
+
+</details>
+
+<details>
+<summary>ChatGPT Codex · GPT-6.3 Astra · handoff · command and result</summary>
+
+![ChatGPT Codex · GPT-6.3 Astra. A summary is accepted as evidence. The typed claim exposes a missing source.](runs/handoff-codex.png)
+
+[Read this capture as text](runs/handoff-codex.txt)
+
+```text
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 16 -Full
+[chapters/16-HandoffDesk] dotnet run -c Release --no-build -- handoff
+Board name survives | original source missing
+Summary label Birch | typed claim Missing
+With source | both Birch, no booking
+Exit 0
+16/handoff PASS Summary label Birch | typed claim Missing
+```
+
+</details>
 
 ## Which deadline binds?
 
@@ -103,11 +345,55 @@ A returned deadline admits a 15:00 start. What did the organizer request?
 
 `dotnet run -c Release --no-build -- window`
 
+![The returned goal admits Birch at 15:00. Holding the original rejects the altered window.](runs/window.png)
+
+[Direct run as text](runs/window.txt)
+
 ```text
 15:00 start | reply extends deadline to 16:00
 Returned goal Birch | original Altered
 Unchanged window | both reject 15:00, accept 13:00
 ```
+
+<details>
+<summary>Claude Code · Opus 5.6 · window · command and result</summary>
+
+![Claude Code · Opus 5.6. The returned goal admits Birch at 15:00. Holding the original rejects the altered window.](runs/window-claude.png)
+
+[Read this capture as text](runs/window-claude.txt)
+
+```text
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 16 -Full
+[chapters/16-HandoffDesk] dotnet run -c Release --no-build -- window
+15:00 start | reply extends deadline to 16:00
+Returned goal Birch | original Altered
+Unchanged window | both reject 15:00, accept 13:00
+Exit 0
+16/window PASS Returned goal Birch | original Altered
+```
+
+</details>
+
+<details>
+<summary>ChatGPT Codex · GPT-6.3 Astra · window · command and result</summary>
+
+![ChatGPT Codex · GPT-6.3 Astra. The returned goal admits Birch at 15:00. Holding the original rejects the altered window.](runs/window-codex.png)
+
+[Read this capture as text](runs/window-codex.txt)
+
+```text
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 16 -Full
+[chapters/16-HandoffDesk] dotnet run -c Release --no-build -- window
+15:00 start | reply extends deadline to 16:00
+Returned goal Birch | original Altered
+Unchanged window | both reject 15:00, accept 13:00
+Exit 0
+16/window PASS Returned goal Birch | original Altered
+```
+
+</details>
 
 ## The same assignment comes back
 
@@ -117,11 +403,55 @@ When is a revisit useful?
 
 `dotnet run -c Release --no-build -- cycle`
 
+![A cap lets four turns run. Remembering agent and version stops after two and permits a real change of evidence.](runs/cycle.png)
+
+[Direct run as text](runs/cycle.txt)
+
 ```text
 A1 B1 A1 B1 | turns before stopping unresolved
 Cap 4 | agent and evidence version 2
 A1 B1 A2 | both allow 3 turns
 ```
+
+<details>
+<summary>Claude Code · Opus 5.6 · cycle · command and result</summary>
+
+![Claude Code · Opus 5.6. A cap lets four turns run. Remembering agent and version stops after two and permits a real change of evidence.](runs/cycle-claude.png)
+
+[Read this capture as text](runs/cycle-claude.txt)
+
+```text
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 16 -Full
+[chapters/16-HandoffDesk] dotnet run -c Release --no-build -- cycle
+A1 B1 A1 B1 | turns before stopping unresolved
+Cap 4 | agent and evidence version 2
+A1 B1 A2 | both allow 3 turns
+Exit 0
+16/cycle PASS Cap 4 | agent and evidence version 2
+```
+
+</details>
+
+<details>
+<summary>ChatGPT Codex · GPT-6.3 Astra · cycle · command and result</summary>
+
+![ChatGPT Codex · GPT-6.3 Astra. A cap lets four turns run. Remembering agent and version stops after two and permits a real change of evidence.](runs/cycle-codex.png)
+
+[Read this capture as text](runs/cycle-codex.txt)
+
+```text
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 16 -Full
+[chapters/16-HandoffDesk] dotnet run -c Release --no-build -- cycle
+A1 B1 A1 B1 | turns before stopping unresolved
+Cap 4 | agent and evidence version 2
+A1 B1 A2 | both allow 3 turns
+Exit 0
+16/cycle PASS Cap 4 | agent and evidence version 2
+```
+
+</details>
 
 ## Two copies of one turn
 
@@ -131,11 +461,55 @@ How many calls are admitted by two packets that both say one?
 
 `dotnet run -c Release --no-build -- allowance`
 
+![Separate purses allow two turns. A common purse allows one. Zero and two are controls.](runs/allowance.png)
+
+[Direct run as text](runs/allowance.txt)
+
 ```text
 One remaining turn in two copied packets
 Local 2 | shared 1
 Cap 2 | both send twice | cap 0 neither sends
 ```
+
+<details>
+<summary>Claude Code · Opus 5.6 · allowance · command and result</summary>
+
+![Claude Code · Opus 5.6. Separate purses allow two turns. A common purse allows one. Zero and two are controls.](runs/allowance-claude.png)
+
+[Read this capture as text](runs/allowance-claude.txt)
+
+```text
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 16 -Full
+[chapters/16-HandoffDesk] dotnet run -c Release --no-build -- allowance
+One remaining turn in two copied packets
+Local 2 | shared 1
+Cap 2 | both send twice | cap 0 neither sends
+Exit 0
+16/allowance PASS Local 2 | shared 1
+```
+
+</details>
+
+<details>
+<summary>ChatGPT Codex · GPT-6.3 Astra · allowance · command and result</summary>
+
+![ChatGPT Codex · GPT-6.3 Astra. Separate purses allow two turns. A common purse allows one. Zero and two are controls.](runs/allowance-codex.png)
+
+[Read this capture as text](runs/allowance-codex.txt)
+
+```text
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 16 -Full
+[chapters/16-HandoffDesk] dotnet run -c Release --no-build -- allowance
+One remaining turn in two copied packets
+Local 2 | shared 1
+Cap 2 | both send twice | cap 0 neither sends
+Exit 0
+16/allowance PASS Local 2 | shared 1
+```
+
+</details>
 
 ## Two correct proposals and two writes
 
@@ -145,11 +519,55 @@ What if a specialist and its coordinator can both submit M7?
 
 `dotnet run -c Release --no-build -- owner`
 
+![With approval both writers record two effects. Restricting the write to the coordinator leaves one.](runs/owner.png)
+
+[Direct run as text](runs/owner.txt)
+
 ```text
 Approved M7 | proposal, accepted writes
 Both writers (Birch, 2) | host only (Birch, 1)
 No approval or a conflict | both zero writes
 ```
+
+<details>
+<summary>Claude Code · Opus 5.6 · owner · command and result</summary>
+
+![Claude Code · Opus 5.6. With approval both writers record two effects. Restricting the write to the coordinator leaves one.](runs/owner-claude.png)
+
+[Read this capture as text](runs/owner-claude.txt)
+
+```text
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 16 -Full
+[chapters/16-HandoffDesk] dotnet run -c Release --no-build -- owner
+Approved M7 | proposal, accepted writes
+Both writers (Birch, 2) | host only (Birch, 1)
+No approval or a conflict | both zero writes
+Exit 0
+16/owner PASS Both writers (Birch, 2) | host only (Birch, 1)
+```
+
+</details>
+
+<details>
+<summary>ChatGPT Codex · GPT-6.3 Astra · owner · command and result</summary>
+
+![ChatGPT Codex · GPT-6.3 Astra. With approval both writers record two effects. Restricting the write to the coordinator leaves one.](runs/owner-codex.png)
+
+[Read this capture as text](runs/owner-codex.txt)
+
+```text
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 16 -Full
+[chapters/16-HandoffDesk] dotnet run -c Release --no-build -- owner
+Approved M7 | proposal, accepted writes
+Both writers (Birch, 2) | host only (Birch, 1)
+No approval or a conflict | both zero writes
+Exit 0
+16/owner PASS Both writers (Birch, 2) | host only (Birch, 1)
+```
+
+</details>
 
 ## Replace the room specialist
 
@@ -159,12 +577,58 @@ Which path can finish with one scripted turn remaining?
 
 `dotnet run -c Release --no-build -- exercise`
 
+![A two-turn team stops. A lookup returns Birch using one turn and one read. Neither accepts a wrong key.](runs/exercise.png)
+
+[Direct run as text](runs/exercise.txt)
+
 ```text
 One turn offered | result, turns, reads
 Team Stop 1 0 | local lookup Birch 1 1
 Wrong day or room | both Unknown with two turns
 Conflict preserved | zero turns stop both
 ```
+
+<details>
+<summary>Claude Code · Opus 5.6 · exercise · command and result</summary>
+
+![Claude Code · Opus 5.6. A two-turn team stops. A lookup returns Birch using one turn and one read. Neither accepts a wrong key.](runs/exercise-claude.png)
+
+[Read this capture as text](runs/exercise-claude.txt)
+
+```text
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 16 -Full
+[chapters/16-HandoffDesk] dotnet run -c Release --no-build -- exercise
+One turn offered | result, turns, reads
+Team Stop 1 0 | local lookup Birch 1 1
+Wrong day or room | both Unknown with two turns
+Conflict preserved | zero turns stop both
+Exit 0
+16/exercise PASS Team Stop 1 0 | local lookup Birch 1 1
+```
+
+</details>
+
+<details>
+<summary>ChatGPT Codex · GPT-6.3 Astra · exercise · command and result</summary>
+
+![ChatGPT Codex · GPT-6.3 Astra. A two-turn team stops. A lookup returns Birch using one turn and one read. Neither accepts a wrong key.](runs/exercise-codex.png)
+
+[Read this capture as text](runs/exercise-codex.txt)
+
+```text
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 16 -Full
+[chapters/16-HandoffDesk] dotnet run -c Release --no-build -- exercise
+One turn offered | result, turns, reads
+Team Stop 1 0 | local lookup Birch 1 1
+Wrong day or room | both Unknown with two turns
+Conflict preserved | zero turns stop both
+Exit 0
+16/exercise PASS Team Stop 1 0 | local lookup Birch 1 1
+```
+
+</details>
 
 ## Who received the question?
 
@@ -174,11 +638,55 @@ The discovery address stays fixed. The Agent Card advertises another service for
 
 `dotnet run -c Release --no-build -- card`
 
+![The alternate address receives one research message when followed and zero when pinned. The known address receives one in both trials.](runs/card.png)
+
+[Direct run as text](runs/card.txt)
+
 ```text
 Agent Card | research messages delivered
 Other URL: use card 1 | pinned 0
 Known URL: use card 1 | pinned 1
 ```
+
+<details>
+<summary>Claude Code · Opus 5.6 · card · command and result</summary>
+
+![Claude Code · Opus 5.6. The alternate address receives one research message when followed and zero when pinned. The known address receives one in both trials.](runs/card-claude.png)
+
+[Read this capture as text](runs/card-claude.txt)
+
+```text
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 16 -Full
+[chapters/16-HandoffDesk] dotnet run -c Release --no-build -- card
+Agent Card | research messages delivered
+Other URL: use card 1 | pinned 0
+Known URL: use card 1 | pinned 1
+Exit 0
+16/card PASS Other URL: use card 1 | pinned 0
+```
+
+</details>
+
+<details>
+<summary>ChatGPT Codex · GPT-6.3 Astra · card · command and result</summary>
+
+![ChatGPT Codex · GPT-6.3 Astra. The alternate address receives one research message when followed and zero when pinned. The known address receives one in both trials.](runs/card-codex.png)
+
+[Read this capture as text](runs/card-codex.txt)
+
+```text
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 16 -Full
+[chapters/16-HandoffDesk] dotnet run -c Release --no-build -- card
+Agent Card | research messages delivered
+Other URL: use card 1 | pinned 0
+Known URL: use card 1 | pinned 1
+Exit 0
+16/card PASS Other URL: use card 1 | pinned 0
+```
+
+</details>
 
 ## What did the specialist finish?
 
@@ -188,11 +696,55 @@ The first response contains a task identifier. Can you retrieve the work without
 
 `dotnet run -c Release --no-build -- submit`
 
+![With one submission the first reply can remain pending while tracking retrieves A1. Both obtain A1 when the first response is complete.](runs/submit.png)
+
+[Direct run as text](runs/submit.txt)
+
 ```text
 SendMessage | one submission per trial
 Working: first reply pending | track T7 A1
 Complete: first reply A1 | track T7 A1
 ```
+
+<details>
+<summary>Claude Code · Opus 5.6 · submit · command and result</summary>
+
+![Claude Code · Opus 5.6. With one submission the first reply can remain pending while tracking retrieves A1. Both obtain A1 when the first response is complete.](runs/submit-claude.png)
+
+[Read this capture as text](runs/submit-claude.txt)
+
+```text
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 16 -Full
+[chapters/16-HandoffDesk] dotnet run -c Release --no-build -- submit
+SendMessage | one submission per trial
+Working: first reply pending | track T7 A1
+Complete: first reply A1 | track T7 A1
+Exit 0
+16/submit PASS Working: first reply pending | track T7 A1
+```
+
+</details>
+
+<details>
+<summary>ChatGPT Codex · GPT-6.3 Astra · submit · command and result</summary>
+
+![ChatGPT Codex · GPT-6.3 Astra. With one submission the first reply can remain pending while tracking retrieves A1. Both obtain A1 when the first response is complete.](runs/submit-codex.png)
+
+[Read this capture as text](runs/submit-codex.txt)
+
+```text
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 16 -Full
+[chapters/16-HandoffDesk] dotnet run -c Release --no-build -- submit
+SendMessage | one submission per trial
+Working: first reply pending | track T7 A1
+Complete: first reply A1 | track T7 A1
+Exit 0
+16/submit PASS Working: first reply pending | track T7 A1
+```
+
+</details>
 
 ## Did T7 stop?
 
@@ -202,11 +754,55 @@ The organizer withdraws the request while T7 is working. What would a person ins
 
 `dotnet run -c Release --no-build -- cancel`
 
+![Leaving produces A1. CancelTask before completion leaves the job canceled. When completion wins both desks contain A1.](runs/cancel.png)
+
+[Direct run as text](runs/cancel.txt)
+
 ```text
 Withdraw T7 | final state at specialist
 Before finish: leave A1 | CancelTask canceled
 Race: leave A1 | CancelTask + GetTask A1
 ```
+
+<details>
+<summary>Claude Code · Opus 5.6 · cancel · command and result</summary>
+
+![Claude Code · Opus 5.6. Leaving produces A1. CancelTask before completion leaves the job canceled. When completion wins both desks contain A1.](runs/cancel-claude.png)
+
+[Read this capture as text](runs/cancel-claude.txt)
+
+```text
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 16 -Full
+[chapters/16-HandoffDesk] dotnet run -c Release --no-build -- cancel
+Withdraw T7 | final state at specialist
+Before finish: leave A1 | CancelTask canceled
+Race: leave A1 | CancelTask + GetTask A1
+Exit 0
+16/cancel PASS Before finish: leave A1 | CancelTask canceled
+```
+
+</details>
+
+<details>
+<summary>ChatGPT Codex · GPT-6.3 Astra · cancel · command and result</summary>
+
+![ChatGPT Codex · GPT-6.3 Astra. Leaving produces A1. CancelTask before completion leaves the job canceled. When completion wins both desks contain A1.](runs/cancel-codex.png)
+
+[Read this capture as text](runs/cancel-codex.txt)
+
+```text
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 16 -Full
+[chapters/16-HandoffDesk] dotnet run -c Release --no-build -- cancel
+Withdraw T7 | final state at specialist
+Before finish: leave A1 | CancelTask canceled
+Race: leave A1 | CancelTask + GetTask A1
+Exit 0
+16/cancel PASS Before finish: leave A1 | CancelTask canceled
+```
+
+</details>
 
 ## Which completed results belong to this request?
 
@@ -216,11 +812,55 @@ T7 in context C1 can contribute one result before logical tick ten. How many del
 
 `dotnet run -c Release --no-build -- match`
 
+![Completion alone accepts one wrong task, two duplicate deliveries, one late task and one wrong context. The guarded path accepts zero, one, zero and zero. Both accept one timely T7.](runs/match.png)
+
+[Direct run as text](runs/match.txt)
+
 ```text
 Kept | T8 / repeat / late / C2
 Completed 1/2/1/1 | matched once in time 0/1/0/0
 T7 in C1 at tick 9: both keep 1. Close at 10.
 ```
+
+<details>
+<summary>Claude Code · Opus 5.6 · match · command and result</summary>
+
+![Claude Code · Opus 5.6. Completion alone accepts one wrong task, two duplicate deliveries, one late task and one wrong context. The guarded path accepts zero, one, zero and zero. Both accept one timely T7.](runs/match-claude.png)
+
+[Read this capture as text](runs/match-claude.txt)
+
+```text
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 16 -Full
+[chapters/16-HandoffDesk] dotnet run -c Release --no-build -- match
+Kept | T8 / repeat / late / C2
+Completed 1/2/1/1 | matched once in time 0/1/0/0
+T7 in C1 at tick 9: both keep 1. Close at 10.
+Exit 0
+16/match PASS Completed 1/2/1/1 | matched once in time 0/1/0/0
+```
+
+</details>
+
+<details>
+<summary>ChatGPT Codex · GPT-6.3 Astra · match · command and result</summary>
+
+![ChatGPT Codex · GPT-6.3 Astra. Completion alone accepts one wrong task, two duplicate deliveries, one late task and one wrong context. The guarded path accepts zero, one, zero and zero. Both accept one timely T7.](runs/match-codex.png)
+
+[Read this capture as text](runs/match-codex.txt)
+
+```text
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 16 -Full
+[chapters/16-HandoffDesk] dotnet run -c Release --no-build -- match
+Kept | T8 / repeat / late / C2
+Completed 1/2/1/1 | matched once in time 0/1/0/0
+T7 in C1 at tick 9: both keep 1. Close at 10.
+Exit 0
+16/match PASS Completed 1/2/1/1 | matched once in time 0/1/0/0
+```
+
+</details>
 
 ## Do both citations support Birch?
 
@@ -230,11 +870,55 @@ The specialist returned the two expected source identifiers. Can the coordinator
 
 `dotnet run -c Release --no-build -- cite`
 
+![Matching IDs always yields fits. The originals confirm only Digital at the expected time. Whiteboard, missing inventory and a later start require review.](runs/cite.png)
+
+[Direct run as text](runs/cite.txt)
+
 ```text
 D1 | citation IDs / original records
 Whiteboard: fits/review | Digital: fits/fits
 Absent: fits/review | wrong time: fits/review
 ```
+
+<details>
+<summary>Claude Code · Opus 5.6 · cite · command and result</summary>
+
+![Claude Code · Opus 5.6. Matching IDs always yields fits. The originals confirm only Digital at the expected time. Whiteboard, missing inventory and a later start require review.](runs/cite-claude.png)
+
+[Read this capture as text](runs/cite-claude.txt)
+
+```text
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 16 -Full
+[chapters/16-HandoffDesk] dotnet run -c Release --no-build -- cite
+D1 | citation IDs / original records
+Whiteboard: fits/review | Digital: fits/fits
+Absent: fits/review | wrong time: fits/review
+Exit 0
+16/cite PASS Whiteboard: fits/review | Digital: fits/fits
+```
+
+</details>
+
+<details>
+<summary>ChatGPT Codex · GPT-6.3 Astra · cite · command and result</summary>
+
+![ChatGPT Codex · GPT-6.3 Astra. Matching IDs always yields fits. The originals confirm only Digital at the expected time. Whiteboard, missing inventory and a later start require review.](runs/cite-codex.png)
+
+[Read this capture as text](runs/cite-codex.txt)
+
+```text
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 16 -Full
+[chapters/16-HandoffDesk] dotnet run -c Release --no-build -- cite
+D1 | citation IDs / original records
+Whiteboard: fits/review | Digital: fits/fits
+Absent: fits/review | wrong time: fits/review
+Exit 0
+16/cite PASS Whiteboard: fits/review | Digital: fits/fits
+```
+
+</details>
 
 ## Three labels on one observation
 
@@ -244,11 +928,55 @@ How many original observations do the three reports supply?
 
 `dotnet run -c Release --no-build -- origins`
 
+![Three distinct documents trace to one original. Two genuinely different origins count as two.](runs/origins.png)
+
+[Direct run as text](runs/origins.txt)
+
 ```text
 D, copy, summary | three endorsements of Birch
 Documents 3 | independent originals 1
 D and E | both count two, contents disagree
 ```
+
+<details>
+<summary>Claude Code · Opus 5.6 · origins · command and result</summary>
+
+![Claude Code · Opus 5.6. Three distinct documents trace to one original. Two genuinely different origins count as two.](runs/origins-claude.png)
+
+[Read this capture as text](runs/origins-claude.txt)
+
+```text
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 16 -Full
+[chapters/16-HandoffDesk] dotnet run -c Release --no-build -- origins
+D, copy, summary | three endorsements of Birch
+Documents 3 | independent originals 1
+D and E | both count two, contents disagree
+Exit 0
+16/origins PASS Documents 3 | independent originals 1
+```
+
+</details>
+
+<details>
+<summary>ChatGPT Codex · GPT-6.3 Astra · origins · command and result</summary>
+
+![ChatGPT Codex · GPT-6.3 Astra. Three distinct documents trace to one original. Two genuinely different origins count as two.](runs/origins-codex.png)
+
+[Read this capture as text](runs/origins-codex.txt)
+
+```text
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 16 -Full
+[chapters/16-HandoffDesk] dotnet run -c Release --no-build -- origins
+D, copy, summary | three endorsements of Birch
+Documents 3 | independent originals 1
+D and E | both count two, contents disagree
+Exit 0
+16/origins PASS Documents 3 | independent originals 1
+```
+
+</details>
 
 ## Can a unanimous vote be wrong?
 
@@ -258,11 +986,55 @@ Each path is given the same current directory record. Does the decision use it?
 
 `dotnet run -c Release --no-build -- majority`
 
+![Three votes choose Birch. Requiring current inventory sends the decision for review. Both accept matching inventory.](runs/majority.png)
+
+[Direct run as text](runs/majority.txt)
+
 ```text
 3 votes from D | one E read each, whiteboard
 Majority Birch | current evidence Review
 E digital | both Birch | tied vote both Review
 ```
+
+<details>
+<summary>Claude Code · Opus 5.6 · majority · command and result</summary>
+
+![Claude Code · Opus 5.6. Three votes choose Birch. Requiring current inventory sends the decision for review. Both accept matching inventory.](runs/majority-claude.png)
+
+[Read this capture as text](runs/majority-claude.txt)
+
+```text
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 16 -Full
+[chapters/16-HandoffDesk] dotnet run -c Release --no-build -- majority
+3 votes from D | one E read each, whiteboard
+Majority Birch | current evidence Review
+E digital | both Birch | tied vote both Review
+Exit 0
+16/majority PASS Majority Birch | current evidence Review
+```
+
+</details>
+
+<details>
+<summary>ChatGPT Codex · GPT-6.3 Astra · majority · command and result</summary>
+
+![ChatGPT Codex · GPT-6.3 Astra. Three votes choose Birch. Requiring current inventory sends the decision for review. Both accept matching inventory.](runs/majority-codex.png)
+
+[Read this capture as text](runs/majority-codex.txt)
+
+```text
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 16 -Full
+[chapters/16-HandoffDesk] dotnet run -c Release --no-build -- majority
+3 votes from D | one E read each, whiteboard
+Majority Birch | current evidence Review
+E digital | both Birch | tied vote both Review
+Exit 0
+16/majority PASS Majority Birch | current evidence Review
+```
+
+</details>
 
 ## Two votes, one source
 
@@ -272,11 +1044,55 @@ Under the frozen two-call allowance, is a second independent source established?
 
 `dotnet run -c Release --no-build -- round`
 
+![Two admitted labels trace to D. The answer is B 1. Putting E second gives two originals.](runs/round.png)
+
+[Direct run as text](runs/round.txt)
+
 ```text
 D, copy of D, E | all agree | two calls
 Labels 2 | originals 1 | B 1
 D then E | two originals | cap 3 also gives two
 ```
+
+<details>
+<summary>Claude Code · Opus 5.6 · round · command and result</summary>
+
+![Claude Code · Opus 5.6. Two admitted labels trace to D. The answer is B 1. Putting E second gives two originals.](runs/round-claude.png)
+
+[Read this capture as text](runs/round-claude.txt)
+
+```text
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 16 -Full
+[chapters/16-HandoffDesk] dotnet run -c Release --no-build -- round
+D, copy of D, E | all agree | two calls
+Labels 2 | originals 1 | B 1
+D then E | two originals | cap 3 also gives two
+Exit 0
+16/round PASS Labels 2 | originals 1 | B 1
+```
+
+</details>
+
+<details>
+<summary>ChatGPT Codex · GPT-6.3 Astra · round · command and result</summary>
+
+![ChatGPT Codex · GPT-6.3 Astra. Two admitted labels trace to D. The answer is B 1. Putting E second gives two originals.](runs/round-codex.png)
+
+[Read this capture as text](runs/round-codex.txt)
+
+```text
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 16 -Full
+[chapters/16-HandoffDesk] dotnet run -c Release --no-build -- round
+D, copy of D, E | all agree | two calls
+Labels 2 | originals 1 | B 1
+D then E | two originals | cap 3 also gives two
+Exit 0
+16/round PASS Labels 2 | originals 1 | B 1
+```
+
+</details>
 
 ## Can two atomic debits overspend one call?
 
@@ -286,12 +1102,58 @@ Both workers read one before either debits the allowance. Will a thread-safe dec
 
 `dotnet run -c Release --no-build -- race`
 
+![After overlapping reads, separate checks and debits send two calls and end at minus one. Atomic reservation sends one and ends at zero. Both serial controls send one.](runs/race.png)
+
+[Direct run as text](runs/race.txt)
+
 ```text
 Two workers | one remaining call
 Calls | check then debit 2 | reserve 1
 Left | -1 vs 0
 In turn | both send 1 and finish at 0
 ```
+
+<details>
+<summary>Claude Code · Opus 5.6 · race · command and result</summary>
+
+![Claude Code · Opus 5.6. After overlapping reads, separate checks and debits send two calls and end at minus one. Atomic reservation sends one and ends at zero. Both serial controls send one.](runs/race-claude.png)
+
+[Read this capture as text](runs/race-claude.txt)
+
+```text
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 16 -Full
+[chapters/16-HandoffDesk] dotnet run -c Release --no-build -- race
+Two workers | one remaining call
+Calls | check then debit 2 | reserve 1
+Left | -1 vs 0
+In turn | both send 1 and finish at 0
+Exit 0
+16/race PASS Calls | check then debit 2 | reserve 1
+```
+
+</details>
+
+<details>
+<summary>ChatGPT Codex · GPT-6.3 Astra · race · command and result</summary>
+
+![ChatGPT Codex · GPT-6.3 Astra. After overlapping reads, separate checks and debits send two calls and end at minus one. Atomic reservation sends one and ends at zero. Both serial controls send one.](runs/race-codex.png)
+
+[Read this capture as text](runs/race-codex.txt)
+
+```text
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 16 -Full
+[chapters/16-HandoffDesk] dotnet run -c Release --no-build -- race
+Two workers | one remaining call
+Calls | check then debit 2 | reserve 1
+Left | -1 vs 0
+In turn | both send 1 and finish at 0
+Exit 0
+16/race PASS Calls | check then debit 2 | reserve 1
+```
+
+</details>
 
 ## Can a missing reply fund a second call?
 
@@ -301,6 +1163,10 @@ The final reservation has no reply. A second caller gets one attempt before evid
 
 `dotnet run -c Release --no-build -- settle`
 
+![After a lost reply the refund path admits two calls and leaves the ticket released. Holding admits one and records spent. If no send occurred, holding misses a turn before releasing. Repeated known-unused reports release once.](runs/settle.png)
+
+[Direct run as text](runs/settle.txt)
+
 ```text
 One reservation | no reply at first
 Sent | refund now 2 calls | hold 1
@@ -308,6 +1174,50 @@ Late proof | Released vs Spent
 Not sent | hold misses turn, then releases
 Known unused | both refund once on two reports
 ```
+
+<details>
+<summary>Claude Code · Opus 5.6 · settle · command and result</summary>
+
+![Claude Code · Opus 5.6. After a lost reply the refund path admits two calls and leaves the ticket released. Holding admits one and records spent. If no send occurred, holding misses a turn before releasing. Repeated known-unused reports release once.](runs/settle-claude.png)
+
+[Read this capture as text](runs/settle-claude.txt)
+
+```text
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 16 -Full
+[chapters/16-HandoffDesk] dotnet run -c Release --no-build -- settle
+One reservation | no reply at first
+Sent | refund now 2 calls | hold 1
+Late proof | Released vs Spent
+Not sent | hold misses turn, then releases
+Known unused | both refund once on two reports
+Exit 0
+16/settle PASS Sent | refund now 2 calls | hold 1
+```
+
+</details>
+
+<details>
+<summary>ChatGPT Codex · GPT-6.3 Astra · settle · command and result</summary>
+
+![ChatGPT Codex · GPT-6.3 Astra. After a lost reply the refund path admits two calls and leaves the ticket released. Holding admits one and records spent. If no send occurred, holding misses a turn before releasing. Repeated known-unused reports release once.](runs/settle-codex.png)
+
+[Read this capture as text](runs/settle-codex.txt)
+
+```text
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 16 -Full
+[chapters/16-HandoffDesk] dotnet run -c Release --no-build -- settle
+One reservation | no reply at first
+Sent | refund now 2 calls | hold 1
+Late proof | Released vs Spent
+Not sent | hold misses turn, then releases
+Known unused | both refund once on two reports
+Exit 0
+16/settle PASS Sent | refund now 2 calls | hold 1
+```
+
+</details>
 
 ## Whose last call did each process reserve?
 
@@ -317,12 +1227,58 @@ Two child processes each observe one free call. Does an atomic operation in each
 
 `dotnet run -c Release --no-build -- processes`
 
+![Two processes send twice with private counters and once with a shared conditional update. The grant counts are two and one. With one worker each policy sends once.](runs/processes.png)
+
+[Direct run as text](runs/processes.txt)
+
 ```text
 Two processes | one job
 Calls | private 2 | shared 1
 Grants | private 2 | shared 1
 One worker | both send 1
 ```
+
+<details>
+<summary>Claude Code · Opus 5.6 · processes · command and result</summary>
+
+![Claude Code · Opus 5.6. Two processes send twice with private counters and once with a shared conditional update. The grant counts are two and one. With one worker each policy sends once.](runs/processes-claude.png)
+
+[Read this capture as text](runs/processes-claude.txt)
+
+```text
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 16 -Full
+[chapters/16-HandoffDesk] dotnet run -c Release --no-build -- processes
+Two processes | one job
+Calls | private 2 | shared 1
+Grants | private 2 | shared 1
+One worker | both send 1
+Exit 0
+16/processes PASS Calls | private 2 | shared 1
+```
+
+</details>
+
+<details>
+<summary>ChatGPT Codex · GPT-6.3 Astra · processes · command and result</summary>
+
+![ChatGPT Codex · GPT-6.3 Astra. Two processes send twice with private counters and once with a shared conditional update. The grant counts are two and one. With one worker each policy sends once.](runs/processes-codex.png)
+
+[Read this capture as text](runs/processes-codex.txt)
+
+```text
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 16 -Full
+[chapters/16-HandoffDesk] dotnet run -c Release --no-build -- processes
+Two processes | one job
+Calls | private 2 | shared 1
+Grants | private 2 | shared 1
+One worker | both send 1
+Exit 0
+16/processes PASS Calls | private 2 | shared 1
+```
+
+</details>
 
 ## Which record can settle the dispute?
 
@@ -332,6 +1288,10 @@ Two summaries of D disagree about the digital board. Copy and E are available in
 
 `dotnet run -c Release --no-build -- resolve`
 
+![The name rule asks Copy and stops. The origin rule asks E and rejects Birch. E alone settles either board type. With only Copy, both stop and the origin rule spends nothing. With no allowance neither calls.](runs/resolve.png)
+
+[Direct run as text](runs/resolve.txt)
+
 ```text
 Digital required | two summaries of D disagree
 Name asks Copy Stop | root asks E Reject
@@ -339,6 +1299,50 @@ E alone | reject Whiteboard, accept Digital
 Copy only | both stop, root spends 0
 No calls left | both stop
 ```
+
+<details>
+<summary>Claude Code · Opus 5.6 · resolve · command and result</summary>
+
+![Claude Code · Opus 5.6. The name rule asks Copy and stops. The origin rule asks E and rejects Birch. E alone settles either board type. With only Copy, both stop and the origin rule spends nothing. With no allowance neither calls.](runs/resolve-claude.png)
+
+[Read this capture as text](runs/resolve-claude.txt)
+
+```text
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 16 -Full
+[chapters/16-HandoffDesk] dotnet run -c Release --no-build -- resolve
+Digital required | two summaries of D disagree
+Name asks Copy Stop | root asks E Reject
+E alone | reject Whiteboard, accept Digital
+Copy only | both stop, root spends 0
+No calls left | both stop
+Exit 0
+16/resolve PASS Name asks Copy Stop | root asks E Reject
+```
+
+</details>
+
+<details>
+<summary>ChatGPT Codex · GPT-6.3 Astra · resolve · command and result</summary>
+
+![ChatGPT Codex · GPT-6.3 Astra. The name rule asks Copy and stops. The origin rule asks E and rejects Birch. E alone settles either board type. With only Copy, both stop and the origin rule spends nothing. With no allowance neither calls.](runs/resolve-codex.png)
+
+[Read this capture as text](runs/resolve-codex.txt)
+
+```text
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 16 -Full
+[chapters/16-HandoffDesk] dotnet run -c Release --no-build -- resolve
+Digital required | two summaries of D disagree
+Name asks Copy Stop | root asks E Reject
+E alone | reject Whiteboard, accept Digital
+Copy only | both stop, root spends 0
+No calls left | both stop
+Exit 0
+16/resolve PASS Name asks Copy Stop | root asks E Reject
+```
+
+</details>
 
 ## Does a favorable review restore permission?
 
@@ -348,6 +1352,10 @@ Change E to Digital for both policies. The organizer withdraws while the review 
 
 `dotnet run -c Release --no-build -- withdraw`
 
+![With withdrawal during review, cached consent permits one write and the current check blocks it. The timelines show withdrawal on either side of dispatch. An earlier write still commits and remains unknown to the caller if the receipt is hidden.](runs/withdraw.png)
+
+[Direct run as text](runs/withdraw.txt)
+
 ```text
 M7 | one favorable review, one call spent
 Writes after withdrawal | cached 1 | gate 0
@@ -355,6 +1363,50 @@ hold send withdraw fits block
 hold send fits write withdraw lost read
 In transit | 1 write, no proof = Unknown
 ```
+
+<details>
+<summary>Claude Code · Opus 5.6 · withdraw · command and result</summary>
+
+![Claude Code · Opus 5.6. With withdrawal during review, cached consent permits one write and the current check blocks it. The timelines show withdrawal on either side of dispatch. An earlier write still commits and remains unknown to the caller if the receipt is hidden.](runs/withdraw-claude.png)
+
+[Read this capture as text](runs/withdraw-claude.txt)
+
+```text
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 16 -Full
+[chapters/16-HandoffDesk] dotnet run -c Release --no-build -- withdraw
+M7 | one favorable review, one call spent
+Writes after withdrawal | cached 1 | gate 0
+hold send withdraw fits block
+hold send fits write withdraw lost read
+In transit | 1 write, no proof = Unknown
+Exit 0
+16/withdraw PASS Writes after withdrawal | cached 1 | gate 0
+```
+
+</details>
+
+<details>
+<summary>ChatGPT Codex · GPT-6.3 Astra · withdraw · command and result</summary>
+
+![ChatGPT Codex · GPT-6.3 Astra. With withdrawal during review, cached consent permits one write and the current check blocks it. The timelines show withdrawal on either side of dispatch. An earlier write still commits and remains unknown to the caller if the receipt is hidden.](runs/withdraw-codex.png)
+
+[Read this capture as text](runs/withdraw-codex.txt)
+
+```text
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 16 -Full
+[chapters/16-HandoffDesk] dotnet run -c Release --no-build -- withdraw
+M7 | one favorable review, one call spent
+Writes after withdrawal | cached 1 | gate 0
+hold send withdraw fits block
+hold send fits write withdraw lost read
+In transit | 1 write, no proof = Unknown
+Exit 0
+16/withdraw PASS Writes after withdrawal | cached 1 | gate 0
+```
+
+</details>
 
 ## What did the worker spend before it exited?
 
@@ -364,6 +1416,10 @@ The worker has a durable grant and no reply. Does a second worker get permission
 
 `dotnet run -c Release --no-build -- crash`
 
+![After a post-send exit, refund admits two calls. Reconciliation proves one was spent and keeps zero replies. Before dispatch both permit a second grant and send once. Without interruption both record one grant, call and reply.](runs/crash.png)
+
+[Direct run as text](runs/crash.txt)
+
 ```text
 Worker exit | same missing reply
 After send | refund 2 calls | reconcile 1
@@ -371,5 +1427,49 @@ After send | proved spent, 0 replies
 Before send | both grant twice, send once
 No exit | both grant once, send once, 1 reply
 ```
+
+<details>
+<summary>Claude Code · Opus 5.6 · crash · command and result</summary>
+
+![Claude Code · Opus 5.6. After a post-send exit, refund admits two calls. Reconciliation proves one was spent and keeps zero replies. Before dispatch both permit a second grant and send once. Without interruption both record one grant, call and reply.](runs/crash-claude.png)
+
+[Read this capture as text](runs/crash-claude.txt)
+
+```text
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 16 -Full
+[chapters/16-HandoffDesk] dotnet run -c Release --no-build -- crash
+Worker exit | same missing reply
+After send | refund 2 calls | reconcile 1
+After send | proved spent, 0 replies
+Before send | both grant twice, send once
+No exit | both grant once, send once, 1 reply
+Exit 0
+16/crash PASS After send | refund 2 calls | reconcile 1
+```
+
+</details>
+
+<details>
+<summary>ChatGPT Codex · GPT-6.3 Astra · crash · command and result</summary>
+
+![ChatGPT Codex · GPT-6.3 Astra. After a post-send exit, refund admits two calls. Reconciliation proves one was spent and keeps zero replies. Before dispatch both permit a second grant and send once. Without interruption both record one grant, call and reply.](runs/crash-codex.png)
+
+[Read this capture as text](runs/crash-codex.txt)
+
+```text
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 16 -Full
+[chapters/16-HandoffDesk] dotnet run -c Release --no-build -- crash
+Worker exit | same missing reply
+After send | refund 2 calls | reconcile 1
+After send | proved spent, 0 replies
+Before send | both grant twice, send once
+No exit | both grant once, send once, 1 reply
+Exit 0
+16/crash PASS After send | refund 2 calls | reconcile 1
+```
+
+</details>
 
 [Worked exercise](Solution.md) · [Chapter index](../../Comparisons.md)

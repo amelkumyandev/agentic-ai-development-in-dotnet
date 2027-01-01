@@ -1,0 +1,13 @@
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 16 -Full
+16/processes PASS Calls | private 2 | shared 1
+16/resolve PASS Name asks Copy Stop | root asks E Reject
+16/withdraw PASS Writes after withdrawal | cached 1 | gate 0
+16/crash PASS After send | refund 2 calls | reconcile 1
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 16 -Full
+16/processes PASS Calls | private 2 | shared 1
+16/resolve PASS Name asks Copy Stop | root asks E Reject
+16/withdraw PASS Writes after withdrawal | cached 1 | gate 0
+16/crash PASS After send | refund 2 calls | reconcile 1
+24/24 matched the published transcripts. All exits 0.

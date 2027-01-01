@@ -1,0 +1,5 @@
+[chapters/16-HandoffDesk] dotnet run -c Release --no-build -- handoff
+Board name survives | original source missing
+Summary label Birch | typed claim Missing
+With source | both Birch, no booking
+Exit 0

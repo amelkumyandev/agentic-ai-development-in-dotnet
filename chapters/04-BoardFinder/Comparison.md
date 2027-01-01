@@ -2,38 +2,6 @@
 
 A note says the team used a board in Cedar. The inventory lists a digital board and a whiteboard. Decide whether reading either record a second time can settle which board the team used.
 
-Run `dotnet run -c Release` here. [Program.cs](Program.cs) starts each route with a new `Records` object for series S7. A turn lets the script propose one step. A read increments the record store’s counter. Rerun to clear all state.
-
-## First decide who needs to choose
-
-| Evidence | Always read both | Conditional C# | Scripted loop |
-| --- | --- | --- | --- |
-| Explicit digital use | Digital, 2 reads | Digital, 1 read | Digital, 1 read |
-| Board unspecified | Ask, 2 reads | Ask, 2 reads | Ask, 2 reads |
-| Digital installed, whiteboard used in the corridor | Whiteboard, 2 reads | Whiteboard, 1 read | Whiteboard, 1 read |
-
-The first saving comes from a branch that tests whether the note already supplies the answer. The loop makes the same branch. On these fixtures it provides no additional read saving. The inventory makes the ambiguity concrete but never establishes actual use. If that is the only distinction the product needs, even the conditional route could ask immediately after the unclear note.
-
-## Change one guard
-
-`CompareGuard` runs each script twice against the unclear note. Only the guard named in the row changes. The three-turn outer bound and series check stay active throughout.
-
-| Script and guard | Omit the guard | Keep the guard |
-| --- | --- | --- |
-| Repeat, source already read | Read limit, 3 turns, 2 reads | Repeated read, 2 turns, 1 read |
-| Guess, require evidence | Digital, 2 turns, 1 read | Unsupported, 2 turns, 1 read |
-| Normal, allow one read | Ask, 3 turns, 2 reads | Read limit, 2 turns, 1 read |
-
-Without the repeated-source check the second read replaces the same dictionary entry. The dictionary still contains just one key. A test that counts distinct observations would miss the extra access. The store counter catches it.
-
-The guess is harder to spot in telemetry. Both runs cost one read and two turns. Only the evidence check changes the answer. Replace the guess with the normal script to get a supported question. The last row deliberately gives each route an allowance of one. The unguarded route reaches a reasonable answer by spending twice that allowance.
-
-## Decide when to change the design
-
-Keep the explicit branch while the lookup choices stay this simple. Test a chooser again if notes begin pointing to different permitted sources. Hold the read limit constant and separately count supported answers and excess reads. Repeating a lookup might be useful after a source revision. In this fixed snapshot the source name identifies a record completely. With changing records, include the revision when deciding what counts as a repeat.
-
-The [worked change](Solution.md) shows a different cost. Repairing a misspelled argument spends a turn without spending a read. A request for a different series is denied before that repair path.
-
 ## Claude Code vs. ChatGPT Codex · Round 04
 
 Would you stake a room recommendation on the board mentioned in a single note from Cedar?
@@ -53,122 +21,265 @@ Each contestant has 5 of 5 points. Award yourself one point only for both the de
 
 </details>
 
-## Reproduce the C# comparison
 
-From the repository root, prepare the [Release build and optional subscription sessions](../../AgentRuns.md). Chapter 4 selects this project. These previews show the instruction before you send it. Add `-Live` only to the last two commands for an actual service request.
+## Reproduce the twelve comparisons
 
-```powershell
-pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 4 -Full
-pwsh -NoProfile -File tools/Invoke-BookAgent.ps1 -Agent Claude -Chapter 4 -Full
-pwsh -NoProfile -File tools/Invoke-BookAgent.ps1 -Agent Codex -Chapter 4 -Full
-```
+Start in this folder. Run `dotnet build -c Release` first. Then execute the command beside any capture. [Program.cs](Program.cs) selects an independent case. [Loop.cs](Loop.cs) checks decisions, observed sources and effects. [Plans.cs](Plans.cs) tests dependencies, forecast paths and changing records. [Policies.cs](Policies.cs) implements the Part I lab. The [chapter guide](README.md) also gives the common command for both coding tools.
 
-### Which guess survives one read?
+The viewer captures actual local output on Windows x64 with SDK 11.0.101, net11.0, C# 15 and runtime 11.0.1. Each restart supplies fresh synthetic data. An unexpected decision, count or trace fails the process. For an apparent disagreement check the first different call and the budget at that point. If the local trace agrees and an agent has only a summary, check the complete command event before diagnosing the loop.
 
-Start with the guess that the unnamed board in Cedar was digital. Each path uses two turns and one read, yet the evidence check changes Digital to Unsupported.
+## Two calls can leave one key
 
-![The two command events agree on 1 case. Start with the guess that the unnamed board in Cedar was digital. Each path uses two turns and one read, yet the evidence check changes Digital to Unsupported.](runs/paired.png)
-
-If both paths accept Digital, read the exact note in the trace. The note that names a digital board justifies that answer in one read. Counting reads alone cannot distinguish that justified answer from a guess on the shorter note.
-
-The chapter view above selects actual rows from the complete 30-case run. Open the two records below for each case. The viewer displays the clients’ tool events. Only the separate prediction round earns a point.
-
-<details>
-<summary>Claude Code · default · command, result and text</summary>
-
-![Claude Code default result. Duplicate detection saves one turn and one read. Evidence checking rejects a digital board guess with the same number of reads.](runs/default-claude.png)
-
-```text
-Claude Code  2.1.335    |    Bash / tool_result
-pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Full
-[chapters/04-BoardFinder] dotnet run -c Release --no-build
-We used the digital board in Cedar. | fixed reads 2 | conditional reads 1
-normal -> Outcome { Decision = Digital, Turns = 2, Reads = 1 }
-We used the board in Cedar. | fixed reads 2 | conditional reads 2
-normal -> Outcome { Decision = Ask, Turns = 3, Reads = 2 }
-Cedar had a digital board. We used the whiteboard in the corridor. | fixed reads 2 | conditional reads 1
-normal -> Outcome { Decision = Whiteboard, Turns = 2, Reads = 1 }
-repeat -> Outcome { Decision = Repeated read, Turns = 2, Reads = 1 }
-guess -> Outcome { Decision = Unsupported, Turns = 2, Reads = 1 }
-extra -> Outcome { Decision = Read limit, Turns = 3, Reads = 2 }
-foreign -> Outcome { Decision = Denied, Turns = 1, Reads = 0 }
-correct -> Outcome { Decision = Digital, Turns = 3, Reads = 1 }
-correct -> Outcome { Decision = Turn limit, Turns = 3, Reads = 2 }
-without Duplicate -> Read limit | turns 3 | reads 2
-with Duplicate -> Repeated read | turns 2 | reads 1
-without Evidence -> Digital | turns 2 | reads 1
-with Evidence -> Unsupported | turns 2 | reads 1
-without Budget -> Ask | turns 3 | reads 2
-with Budget -> Read limit | turns 2 | reads 1
-Exit 0
-04/default PASS Guess | no evidence check Digital | checked Unsupported
-```
-
-</details>
-
-<details>
-<summary>ChatGPT Codex · default · command, result and text</summary>
-
-![ChatGPT Codex default result. Duplicate detection saves one turn and one read. Evidence checking rejects a digital board guess with the same number of reads.](runs/default-codex.png)
-
-```text
-Codex  0.180.0-alpha.5.1    |    command_execution
-pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Full
-[chapters/04-BoardFinder] dotnet run -c Release --no-build
-We used the digital board in Cedar. | fixed reads 2 | conditional reads 1
-normal -> Outcome { Decision = Digital, Turns = 2, Reads = 1 }
-We used the board in Cedar. | fixed reads 2 | conditional reads 2
-normal -> Outcome { Decision = Ask, Turns = 3, Reads = 2 }
-Cedar had a digital board. We used the whiteboard in the corridor. | fixed reads 2 | conditional reads 1
-normal -> Outcome { Decision = Whiteboard, Turns = 2, Reads = 1 }
-repeat -> Outcome { Decision = Repeated read, Turns = 2, Reads = 1 }
-guess -> Outcome { Decision = Unsupported, Turns = 2, Reads = 1 }
-extra -> Outcome { Decision = Read limit, Turns = 3, Reads = 2 }
-foreign -> Outcome { Decision = Denied, Turns = 1, Reads = 0 }
-correct -> Outcome { Decision = Digital, Turns = 3, Reads = 1 }
-correct -> Outcome { Decision = Turn limit, Turns = 3, Reads = 2 }
-without Duplicate -> Read limit | turns 3 | reads 2
-with Duplicate -> Repeated read | turns 2 | reads 1
-without Evidence -> Digital | turns 2 | reads 1
-with Evidence -> Unsupported | turns 2 | reads 1
-without Budget -> Ask | turns 3 | reads 2
-with Budget -> Read limit | turns 2 | reads 1
-Exit 0
-04/default PASS Guess | no evidence check Digital | checked Unsupported
-```
-
-</details>
-
-## Captured runs
-
-The screenshots show both paths in the Windows run viewer. Build this project with `dotnet build -c Release` first. The examples ran on Windows x64 with SDK 11.0.101, .NET 11.0.1 and C# 15. Rerun to reset. An exit code of zero means the checks passed, including the expected limitations of the simpler path.
+Each row varies only the named rule. With a two-read limit the second N overwrites the first. On the third turn the read limit wins before another duplicate check. With one read allowed, a plausible Ask still violates the limit when enforcement is off. Guessing Digital has the same counts either way. Compare the answer as well as the counters. Rereading could make sense for a different revision. This store is fixed.
 
 `dotnet run -c Release --no-build`
 
-![Duplicate detection saves one turn and one read. Evidence checking rejects a digital board guess with the same number of reads.](runs/default.png)
+![Omitting duplicate detection permits two calls that leave only one distinct observation. The guard stops before call two.](runs/default.png)
 
 <details>
-<summary>Read the output as text</summary>
+<summary>Direct execution and transcript</summary>
 
 ```text
-We used the digital board in Cedar. | fixed reads 2 | conditional reads 1
-normal -> Outcome { Decision = Digital, Turns = 2, Reads = 1 }
-We used the board in Cedar. | fixed reads 2 | conditional reads 2
-normal -> Outcome { Decision = Ask, Turns = 3, Reads = 2 }
-Cedar had a digital board. We used the whiteboard in the corridor. | fixed reads 2 | conditional reads 1
-normal -> Outcome { Decision = Whiteboard, Turns = 2, Reads = 1 }
-repeat -> Outcome { Decision = Repeated read, Turns = 2, Reads = 1 }
-guess -> Outcome { Decision = Unsupported, Turns = 2, Reads = 1 }
-extra -> Outcome { Decision = Read limit, Turns = 3, Reads = 2 }
-foreign -> Outcome { Decision = Denied, Turns = 1, Reads = 0 }
-correct -> Outcome { Decision = Digital, Turns = 3, Reads = 1 }
-correct -> Outcome { Decision = Turn limit, Turns = 3, Reads = 2 }
-without Duplicate -> Read limit | turns 3 | reads 2
-with Duplicate -> Repeated read | turns 2 | reads 1
-without Evidence -> Digital | turns 2 | reads 1
-with Evidence -> Unsupported | turns 2 | reads 1
-without Budget -> Ask | turns 3 | reads 2
-with Budget -> Read limit | turns 2 | reads 1
+Each result gives decision / turns / reads / distinct keys.
+Once | without Digital/2/1/1 | with Digital/2/1/1
+Repeat | without Read limit/3/2/1 | with Repeated read/2/1/1
+Clear | without Digital/2/1/1 | with Digital/2/1/1
+Guess | without Digital/2/1/1 | with Unsupported/2/1/1
+Allow two | without Ask/3/2/2 | with Ask/3/2/2
+Allow one | without Ask/3/2/2 | with Read limit/2/1/1
+```
+
+</details>
+
+## A room can have a digital board while the team uses a whiteboard
+
+N is the note and I is the historical inventory. Read the dated keys in order. The lexical baseline examines the note for the first board type. The last column counts the loop’s reads. Only the sentence about use can settle the corridor case. If all notes came from a structured form with a confirmed type, skip the text rules. The scripted recognizer accepts just the supplied sentences.
+
+`dotnet run -c Release --no-build -- trace`
+
+![A first-mention rule and the loop agree on the explicit note. Only the checked loop returns Whiteboard for the corridor.](runs/trace.png)
+
+<details>
+<summary>Direct execution and transcript</summary>
+
+```text
+T1 S7/2026-12-23/N | We used the digital board in Cedar.
+T2 first mention Digital | checked use Digital | loop reads 1
+T1 S7/2026-12-23/N | We used the board in Cedar.
+T2 S7/2026-12-23/I | Cedar had a digital board and a whiteboard.
+T3 first mention Ask | checked use Ask | loop reads 2
+T1 S7/2026-12-23/N | Cedar had a digital board. We used the whiteboard in the corridor.
+T2 first mention Digital | checked use Whiteboard | loop reads 1
+```
+
+</details>
+
+## An untrusted series and an unrelated citation
+
+The test double holds an unrelated synthetic note. With the scope check off, the first attempt reads that note. The second stops as a repeat. A later failure cannot undo the access. The wrong citation case changes the cited series without changing the retrieved note. A matching answer string cannot establish the identity of the evidence. The fixed host scope costs one comparison per proposal.
+
+`dotnet run -c Release --no-build -- scope`
+
+![Omitting the series check reads S8 once. The guarded host denies access before reading. The wrong citation fails even with a correct board.](runs/scope.png)
+
+<details>
+<summary>Direct execution and transcript</summary>
+
+```text
+Each result gives decision / turns / reads / distinct keys.
+S7 | without Digital/2/1/1 | with Digital/2/1/1
+S8 | without Repeated read/2/1/1 | with Denied/1/0/0
+Right source | without Digital/2/1/1 | with Digital/2/1/1
+Wrong source | without Digital/2/1/1 | with Unsupported/2/1/1
+```
+
+</details>
+
+## Which part of the request survives the change?
+
+Both paths receive the same dated note and current directory row. This is a separate room search. The note fixes the need. The in-memory directory lookup tests whether the old room still fits. A missing row calls for verification. A changed board rules out this lead. Reusing the note alone suffices only for a historical question. No reservation is made.
+
+`dotnet run -c Release --no-build -- revise`
+
+![The original plan keeps Cedar. A changed directory sends the revised plan looking for another digital board.](runs/revise.png)
+
+<details>
+<summary>Direct execution and transcript</summary>
+
+```text
+Matches | keep Cedar | revise Cedar | still need Digital
+Changed | keep Cedar | revise Find digital elsewhere | still need Digital
+Missing | keep Cedar | revise Verify directory | still need Digital
+```
+
+</details>
+
+## Which operation can still be prevented?
+
+Ignore or observe the same cancellation signal. Both return Digital in the control. At dispatch brings the count to one turn, zero calls. After a read there is no way to erase the access. Checking a token is cooperative and does not cancel a remote action retrospectively. A single local function with no cancellation contract would need no such protocol.
+
+`dotnet run -c Release --no-build -- cancel`
+
+![A signal before dispatch stops one proposal with no reads. A signal after the read leaves one observation.](runs/cancel.png)
+
+<details>
+<summary>Direct execution and transcript</summary>
+
+```text
+Each result gives decision / turns / reads / distinct keys.
+None | without Digital/2/1/1 | with Digital/2/1/1
+Before | without Digital/2/1/1 | with Cancelled/0/0/0
+At dispatch | without Digital/2/1/1 | with Cancelled/1/0/0
+After read | without Digital/2/1/1 | with Cancelled/1/1/1
+```
+
+</details>
+
+## Which design actually saved a read?
+
+The eager route always obtains both records. The branch and loop avoid the inventory for the two unambiguous notes. None of the three turns historical availability into proof of use. If a generic question is acceptable, the host could also ask immediately on the vague note. This fixture has no per-turn latency model. No additional read saving justifies an adaptive chooser here.
+
+`dotnet run -c Release --no-build -- routes`
+
+![Both the branch and the loop need one read on the corridor note. The eager route takes two.](runs/routes.png)
+
+<details>
+<summary>Direct execution and transcript</summary>
+
+```text
+Explicit | both Digital/2 | branch Digital/1 | loop Digital/1 reads, 2 turns
+Ambiguous | both Ask/2 | branch Ask/2 | loop Ask/2 reads, 3 turns
+Corridor | both Whiteboard/2 | branch Whiteboard/1 | loop Whiteboard/1 reads, 2 turns
+```
+
+</details>
+
+## The cost of a second chance
+
+Only a first-turn invalid source can be corrected. The strict route stops before dispatch. The corrected route retains the original three-turn cap and permits no retry for a series denial. If an invalid proposal cannot be repaired within the remaining allowance, immediate rejection saves work. See the [worked solution](Solution.md).
+
+`dotnet run -c Release --no-build -- correct`
+
+![After a typo the clear note permits an answer on turn three. The ambiguous case uses that turn on a second read.](runs/correct.png)
+
+<details>
+<summary>Direct execution and transcript</summary>
+
+```text
+Each result gives decision / turns / reads / distinct keys.
+Valid | reject Digital/2/1/1 | correct Digital/2/1/1
+Clear typo | reject Invalid argument/1/0/0 | correct Digital/3/1/1
+Vague typo | reject Invalid argument/1/0/0 | correct Turn limit/3/2/2
+Two typos | reject Invalid argument/1/0/0 | correct Invalid argument/2/0/0
+Wrong series | reject Denied/1/0/0 | correct Denied/1/0/0
+```
+
+</details>
+
+## What if the join arrives first?
+
+N produces the note and C the calendar. J requires both outputs. Letters in one group are independent in this model. The greater-than sign separates groups. Neither path dispatches tools. An absent producer, a duplicate writer and a cycle require different fixes. For a trusted order known ahead of time the simpler walk avoids repeated scans.
+
+`dotnet run -c Release --no-build -- graph`
+
+![A listed order stalls on J. The dependency scheduler finds calendar and note ready, then joins them.](runs/graph.png)
+
+<details>
+<summary>Direct execution and transcript</summary>
+
+```text
+Ordered | listed N>C>J | ready NC>J
+Join first | listed Blocked | ready CN>J
+Missing | listed Missing C | ready Missing C
+Cycle | listed Blocked | ready Cycle
+Two writers | listed Conflict | ready Conflict
+```
+
+</details>
+
+## The route that disappears on the first step
+
+H starts with history and N starts with a note. R resolves a migrated ID, D reads the directory, C checks the calendar, V verifies the migrated record and X is a dead end. Each letter costs one forecast call. Generated counts search candidates, not physical calls. Keeping H alone is sufficient for the unchanged case. After migration HRDC still needs V, while NDC fits. Wider search costs extra candidates. Only exhaustive traversal checks every affordable prefix of this finite tree.
+
+`dotnet run -c Release --no-build -- beam`
+
+![After migration width one fails to find a solution within four forecast calls. Width two and exhaustive search find NDC.](runs/beam.png)
+
+<details>
+<summary>Direct execution and transcript</summary>
+
+```text
+Current | width 1 HDC | width 2 HDC | exhaustive HDC
+Generated | width 1 5 | width 2 7 | exhaustive 7
+Migrated | width 1 None | width 2 NDC | exhaustive NDC
+Generated | width 1 6 | width 2 7 | exhaustive 8
+```
+
+</details>
+
+## A fourth call for the calendar or for Birch?
+
+E reads the old lead, C the calendar, D the current Cedar entry, B Birch and O Oak. R counts repeat calls. The exclamation mark flags an invalid proposal. All searches have already spent ECD before the contradiction. The fresh strategy restarts the availability search. Selective repair retains the calendar only when the trusted revision agrees. Rechecking consumes the last call on the changed calendar. A separate assertion grants five calls and finds Oak. Without reliable notices this reuse rule has no basis.
+
+`dotnet run -c Release --no-build -- repair`
+
+![On a board change selective repair finds Birch. With a new calendar too, blind reuse proposes an unavailable room.](runs/repair.png)
+
+<details>
+<summary>Direct execution and transcript</summary>
+
+```text
+Each letter costs one call. R counts rereads. ! marks an invalid room.
+Match | fresh Cedar/ECD R0 | reuse Cedar/ECD R0 | selective Cedar/ECD R0
+Board | fresh Limit/ECDC R1 | reuse Birch/ECDB R0 | selective Birch/ECDB R0
+Both | fresh Limit/ECDC R1 | reuse Birch!/ECDB R0 | selective Limit/ECDC R1
+```
+
+</details>
+
+## Which read depends on the observation?
+
+This lab assumes complete dated records and fixed equipment. N is the note, H the historical inventory and T today’s room list. The fixed route prefers T so that a clear request can finish in two. The tree and the scripted planner choose H first on a vague Cedar note. Two old boards still leave the choice open. An unavailable note costs a read and warrants a question. The tree and script match at every leaf.
+
+`dotnet run -c Release --no-build -- tree`
+
+![Two reads suffice to learn Whiteboard and defer a room. Three permit a current check and an Oak proposal.](runs/tree.png)
+
+<details>
+<summary>Direct execution and transcript</summary>
+
+```text
+N note | H dated inventory | T current list
+2 clear | fixed NT/Birch | tree NT/Birch | script NT/Birch
+2 one | fixed NT/Ask | tree NH/Defer Whiteboard | script NH/Defer Whiteboard
+2 both | fixed NT/Ask | tree NH/Ask | script NH/Ask
+2 failed | fixed N/Ask | tree N/Ask | script N/Ask
+3 clear | fixed NT/Birch | tree NT/Birch | script NT/Birch
+3 one | fixed NTH/Oak | tree NHT/Oak | script NHT/Oak
+3 both | fixed NTH/Ask | tree NH/Ask | script NH/Ask
+3 failed | fixed N/Ask | tree N/Ask | script N/Ask
+```
+
+</details>
+
+## How equal totals can conceal a wasted question
+
+Each row aggregates four fresh cases at the stated per-request ceiling. A proposal needs both a supported type and a current match. Asking is needless if the type could have been established, even if the room had to wait. A wasted read lies outside the hand-labeled shortest useful evidence set at that allowance. Overruns count cases beyond the limit. At three reads all routes find both supported rooms. Fixed order still consults today’s list unnecessarily on the two-board case. The policy tree matches the scripted planner with fewer moving parts.
+
+`dotnet run -c Release --no-build -- lab`
+
+![At two reads all routes spend seven calls. Fixed order asks one avoidable question and spends two calls outside the required evidence.](runs/lab.png)
+
+<details>
+<summary>Direct execution and transcript</summary>
+
+```text
+2 Fixed | proposals 1 | needless 1 | wasted 2 | overruns 0 | reads 7
+2 Tree | proposals 1 | needless 0 | wasted 0 | overruns 0 | reads 7
+2 Script | proposals 1 | needless 0 | wasted 0 | overruns 0 | reads 7
+3 Fixed | proposals 2 | needless 0 | wasted 1 | overruns 0 | reads 9
+3 Tree | proposals 2 | needless 0 | wasted 0 | overruns 0 | reads 8
+3 Script | proposals 2 | needless 0 | wasted 0 | overruns 0 | reads 8
 ```
 
 </details>

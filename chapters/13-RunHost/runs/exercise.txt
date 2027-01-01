@@ -1,0 +1,5 @@
+[chapters/13-RunHost] dotnet run -c Release --no-build -- exercise
+Slots 2 | linked Stop/Stop | sources Disconnect/Deadline
+Slots 1 | linked Stop/Stop | sources Disconnect/Deadline
+All four | one slow event, fresh read 1 2 3
+Exit 0

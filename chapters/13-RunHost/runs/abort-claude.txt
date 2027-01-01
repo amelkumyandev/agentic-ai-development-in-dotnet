@@ -1,0 +1,7 @@
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 13 -Full
+[chapters/13-RunHost] dotnet run -c Release --no-build -- abort
+Closed True | no token 1 | passed 0
+Closed False | no token 1 | passed 1
+Exit 0
+13/abort PASS Closed True | no token 1 | passed 0

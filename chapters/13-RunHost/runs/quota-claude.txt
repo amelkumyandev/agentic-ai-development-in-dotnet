@@ -1,0 +1,8 @@
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 13 -Full
+[chapters/13-RunHost] dotnet run -c Release --no-build -- quota
+quota | local peak 2 | shared peak 1
+Sequential | peak 1 in both
+Overlap    | provider allows 1 active call
+Exit 0
+13/quota PASS quota | local peak 2 | shared peak 1

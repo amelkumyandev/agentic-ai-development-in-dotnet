@@ -22,7 +22,7 @@ Stop at 12 slots and the policies agree. At 13, the example fits exactly. The st
 
 ## Reproduce the suite
 
-Omit `-Case bounds` for all seven [Chapter 2 comparisons](chapters/02-PromptWindow/Comparison.md). Use `-Chapter 0` for the introduction. All 185 comparisons in the [case list](tools/cases.json) matched their documented outputs in the direct run across 21 projects. The recorded protocol groups them by chapter, one command per client per chapter. A case screenshot shows its part of that command.
+Omit `-Case bounds` for all seven [Chapter 2 comparisons](chapters/02-PromptWindow/Comparison.md). Use `-Chapter 0` for the introduction. All 204 comparisons in the [case list](tools/cases.json) matched their documented outputs in the direct run across 21 projects. The recorded protocol groups them by chapter, one command per client per chapter. A case screenshot shows its part of that command.
 
 ```powershell
 pwsh -NoProfile -File Verify.ps1
@@ -95,7 +95,7 @@ A matching command still tells you what the C# program did. Attaching a model na
 
 ## Recorded outcomes
 
-The first complete run covered 166 cases. Chapter 12 expanded from one case to twenty. We ran that chapter again directly and through both clients at [the new source revision](https://github.com/amelkumyandev/agentic-ai-development-in-dotnet/tree/30a79173d357e4e39e7ecc86824cedb103385104/chapters/12-EvidenceBoundary). Together the 165 unchanged cases and 20 current Chapter 12 cases matched their direct runs in both clients. The clients executed the same cases even when the baseline deliberately allowed a wrong result. The [contest](Contest.md) tests the models’ own answers separately. In Chapters 5 and 8, the Codex sandbox also blocked an attempt to read the runner script. Each requested comparison still ran once. Those blocked requests appear in the client diagnostics, outside the successful command events.
+The first complete run covered 166 cases. Chapter 12 expanded from one case to twenty. We ran that chapter again directly and through both clients at [the new source revision](https://github.com/amelkumyandev/agentic-ai-development-in-dotnet/tree/30a79173d357e4e39e7ecc86824cedb103385104/chapters/12-EvidenceBoundary). Chapter 13 also expanded from one case to twenty at [the RunHost revision](https://github.com/amelkumyandev/agentic-ai-development-in-dotnet/tree/6a3a51eed3d8ab37490ea35922ba92a7d80ff381/chapters/13-RunHost). The two updated chapters and the remaining 164 cases matched their direct runs in both clients. The HTTP test compares identifier relationships across the three recordings. The clients executed the same cases even when the baseline deliberately allowed a wrong result. The [contest](Contest.md) tests the models’ own answers separately. In Chapters 5 and 8, the Codex sandbox also blocked an attempt to read the runner script. Each requested comparison still ran once. Those blocked requests appear in the client diagnostics, outside the successful command events.
 
 ## What the model labels establish
 
@@ -108,4 +108,4 @@ The 1 January 2027 experiment used Windows x64, PowerShell 7.7.0, SDK 11.0.101, 
 
 Both clients received an explicit `high` effort request. Claude Code also emitted an `unrecognized_model` warning on its own error stream. The matching client records support the model label. They leave the effort actually applied by the service unverified. The Codex command event lacks a model field. The public checker follows the thread ID to one matching local session under `CODEX_HOME/sessions`, checks the turn context for `high` and rejects recorded model changes or reroutes.
 
-Both clients could take the same scheduling questions and execute the same PowerShell command through subscription sign-in. That gives us a common task. Client instructions, tool permissions and sampling can differ. Equal effort labels establish neither equal computation nor a fixed backend snapshot. The 185 deterministic comparisons check reproducibility. Only the separate [21 prediction rounds](Contest.md) affect the contest score.
+Both clients could take the same scheduling questions and execute the same PowerShell command through subscription sign-in. That gives us a common task. Client instructions, tool permissions and sampling can differ. Equal effort labels establish neither equal computation nor a fixed backend snapshot. The 204 deterministic comparisons check reproducibility. Only the separate [21 prediction rounds](Contest.md) affect the contest score.

@@ -1,0 +1,8 @@
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 13 -Full
+[chapters/13-RunHost] dotnet run -c Release --no-build -- expiry
+expiry | suffix 3 | snapshot 3 Found Birch, Read complete
+Kept 2 3 | after 1 both return events 2 3
+Kept 3   | after 2 return 3, after 3 no events
+Exit 0
+13/expiry PASS expiry | suffix 3 | snapshot 3 Found Birch, Read complete

@@ -1,7 +1,25 @@
 ChatGPT Codex · GPT-6.3 Astra    |    command_execution
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 13 -Full
 13/default PASS Second request | two slots HTTP 200 | one slot HTTP 429
+13/scope PASS B | singleton 2 | scoped 1
+13/stream PASS Reading | any Done | end Unknown
+13/abort PASS Closed True | no token 1 | passed 0
+13/cleanup PASS Fault True | tail False | finally True
+13/worker PASS Late True | borrowed Disposed | own scope Birch
+13/capacity PASS Slots 1 | refused after False | during True
+13/exercise PASS Slots 2 | linked Stop/Stop | sources Disconnect/Deadline
+13/signals PASS True/True | first Caller | flags Both
+13/round PASS A3 | release on close A1B1A3 | on completion A1B1A4
 Claude Code · Opus 5.6    |    Bash / tool_result
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 13 -Full
 13/default PASS Second request | two slots HTTP 200 | one slot HTTP 429
-1/1 matched the published transcripts. All exits 0.
+13/scope PASS B | singleton 2 | scoped 1
+13/stream PASS Reading | any Done | end Unknown
+13/abort PASS Closed True | no token 1 | passed 0
+13/cleanup PASS Fault True | tail False | finally True
+13/worker PASS Late True | borrowed Disposed | own scope Birch
+13/capacity PASS Slots 1 | refused after False | during True
+13/exercise PASS Slots 2 | linked Stop/Stop | sources Disconnect/Deadline
+13/signals PASS True/True | first Caller | flags Both
+13/round PASS A3 | release on close A1B1A3 | on completion A1B1A4
+20/20 matched the published transcripts. All exits 0.

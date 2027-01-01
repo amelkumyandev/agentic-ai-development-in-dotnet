@@ -1,0 +1,4 @@
+[chapters/13-RunHost] dotnet run -c Release --no-build -- abort
+Closed True | no token 1 | passed 0
+Closed False | no token 1 | passed 1
+Exit 0

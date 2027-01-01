@@ -1,0 +1,25 @@
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 13 -Full
+13/buffer PASS Before read | DropOldest 3 | Wait 2 pulls
+13/receipt PASS Full | stream Unknown | task Birch
+13/tenants PASS AAB | shared AA/B | split AB/A
+13/queue PASS Queued | shared AA/B 6 | split AB/A 6
+13/cancellation PASS During cleanup | early True | held False
+13/quota PASS quota | local peak 2 | shared peak 1
+13/starvation PASS starvation | priority AAAA | FIFO ABAA
+13/resume PASS resume | restart calls 2 | replay calls 1
+13/expiry PASS expiry | suffix 3 | snapshot 3 Found Birch, Read complete
+13/identity PASS identity | ID only Found Birch | bound Denied
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 13 -Full
+13/buffer PASS Before read | DropOldest 3 | Wait 2 pulls
+13/receipt PASS Full | stream Unknown | task Birch
+13/tenants PASS AAB | shared AA/B | split AB/A
+13/queue PASS Queued | shared AA/B 6 | split AB/A 6
+13/cancellation PASS During cleanup | early True | held False
+13/quota PASS quota | local peak 2 | shared peak 1
+13/starvation PASS starvation | priority AAAA | FIFO ABAA
+13/resume PASS resume | restart calls 2 | replay calls 1
+13/expiry PASS expiry | suffix 3 | snapshot 3 Found Birch, Read complete
+13/identity PASS identity | ID only Found Birch | bound Denied
+20/20 matched the published transcripts. All exits 0.

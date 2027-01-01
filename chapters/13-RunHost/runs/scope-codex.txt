@@ -1,0 +1,8 @@
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 13 -Full
+[chapters/13-RunHost] dotnet run -c Release --no-build -- scope
+B | singleton 2 | scoped 1
+Same ID as A | True / False
+Within A after await | same ID, event 2 in both
+Exit 0
+13/scope PASS B | singleton 2 | scoped 1

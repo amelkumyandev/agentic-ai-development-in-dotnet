@@ -1,0 +1,4 @@
+[chapters/13-RunHost] dotnet run -c Release --no-build -- cleanup
+Fault True | tail False | finally True
+Fault False | tail True | finally True
+Exit 0

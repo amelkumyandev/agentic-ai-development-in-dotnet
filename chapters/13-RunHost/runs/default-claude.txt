@@ -4,14 +4,14 @@ pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 13 -Full
 Two slots | second request 200 | 3 events
 Closing the slow reader.
 Read cancelled. Capacity released.
-764978b126154746b7b13efcb52dbeb6 1 Reading
-764978b126154746b7b13efcb52dbeb6 2 Found Birch
-764978b126154746b7b13efcb52dbeb6 3 Read complete
+30ea2db56a8740ef8961a15274fd673e 1 Reading
+30ea2db56a8740ef8961a15274fd673e 2 Found Birch
+30ea2db56a8740ef8961a15274fd673e 3 Read complete
 One slot | second request 429 | 0 events
 Closing the slow reader.
 Read cancelled. Capacity released.
-6b53b3e048e14d6b949de9f205fe1333 1 Reading
-6b53b3e048e14d6b949de9f205fe1333 2 Found Birch
-6b53b3e048e14d6b949de9f205fe1333 3 Read complete
+b0e5c84676c841acb5995aa3546d520a 1 Reading
+b0e5c84676c841acb5995aa3546d520a 2 Found Birch
+b0e5c84676c841acb5995aa3546d520a 3 Read complete
 Exit 0
 13/default PASS Second request | two slots HTTP 200 | one slot HTTP 429

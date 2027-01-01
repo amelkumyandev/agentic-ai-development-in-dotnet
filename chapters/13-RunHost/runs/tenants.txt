@@ -1,0 +1,4 @@
+[chapters/13-RunHost] dotnet run -c Release --no-build -- tenants
+AAB | shared AA/B | split AB/A
+Admitted/refused | AB both AB/ | AA AA/ vs A/A
+Exit 0

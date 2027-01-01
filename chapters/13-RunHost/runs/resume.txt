@@ -1,0 +1,6 @@
+[chapters/13-RunHost] dotnet run -c Release --no-build -- resume
+resume | restart calls 2 | replay calls 1
+Connected | both 1 call, events 1 2 3
+Restart   | 1 1 2 3
+Replay    | 1 2 3
+Exit 0

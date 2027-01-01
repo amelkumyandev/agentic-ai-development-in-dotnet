@@ -1,0 +1,7 @@
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 13 -Full
+[chapters/13-RunHost] dotnet run -c Release --no-build -- capacity
+Slots 1 | refused after False | during True
+Slots 2 | refused after False | during False
+Exit 0
+13/capacity PASS Slots 1 | refused after False | during True

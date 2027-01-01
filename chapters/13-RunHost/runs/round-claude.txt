@@ -1,0 +1,8 @@
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 13 -Full
+[chapters/13-RunHost] dotnet run -c Release --no-build -- round
+A3 | release on close A1B1A3 | on completion A1B1A4
+Round 13 | B 3
+Without A3 | both A1B1A4
+Exit 0
+13/round PASS A3 | release on close A1B1A3 | on completion A1B1A4

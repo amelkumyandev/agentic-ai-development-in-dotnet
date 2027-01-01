@@ -1,0 +1,6 @@
+[chapters/13-RunHost] dotnet run -c Release --no-build -- stream
+Reading | any Done | end Unknown
+Found Birch | any Done | end Unknown
+Read complete | any Done | end Done
+Failed | any Failed | end Failed
+Exit 0

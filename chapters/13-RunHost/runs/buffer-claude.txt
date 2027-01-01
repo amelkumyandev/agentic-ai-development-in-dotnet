@@ -1,0 +1,8 @@
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 13 -Full
+[chapters/13-RunHost] dotnet run -c Release --no-build -- buffer
+Before read | DropOldest 3 | Wait 2 pulls
+Seen | 3 vs 123
+Single update | both see 1
+Exit 0
+13/buffer PASS Before read | DropOldest 3 | Wait 2 pulls

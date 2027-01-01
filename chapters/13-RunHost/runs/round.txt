@@ -1,0 +1,5 @@
+[chapters/13-RunHost] dotnet run -c Release --no-build -- round
+A3 | release on close A1B1A3 | on completion A1B1A4
+Round 13 | B 3
+Without A3 | both A1B1A4
+Exit 0

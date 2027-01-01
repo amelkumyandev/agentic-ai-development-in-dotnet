@@ -1,0 +1,4 @@
+[chapters/13-RunHost] dotnet run -c Release --no-build -- queue
+Queued | shared AA/B 6 | split AB/A 6
+Waited/refused and total ticks | AB both wait 3 each
+Exit 0

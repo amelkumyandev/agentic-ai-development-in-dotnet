@@ -1,0 +1,6 @@
+[chapters/13-RunHost] dotnet run -c Release --no-build -- signals
+True/True | first Caller | flags Both
+False/True | first Deadline | flags Deadline
+True/False | first Caller | flags Caller
+False/False | first Neither | flags Neither
+Exit 0

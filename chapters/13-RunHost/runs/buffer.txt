@@ -1,0 +1,5 @@
+[chapters/13-RunHost] dotnet run -c Release --no-build -- buffer
+Before read | DropOldest 3 | Wait 2 pulls
+Seen | 3 vs 123
+Single update | both see 1
+Exit 0

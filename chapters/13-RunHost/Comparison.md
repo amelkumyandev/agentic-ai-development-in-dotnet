@@ -35,6 +35,22 @@ pwsh -NoProfile -File tools/Invoke-BookAgent.ps1 -Agent Codex -Chapter 13 -Full
 
 The [project guide](README.md) describes the starter, reset and full suite. Every scheduled action is local. Only the starter and exercise use real HTTP. Other cases isolate scheduling decisions in memory. The synthetic directory makes no bookings. Each case tests both the useful result and the effect under examination. The application makes no model calls.
 
+The [tested project](https://github.com/amelkumyandev/agentic-ai-development-in-dotnet/tree/6a3a51eed3d8ab37490ea35922ba92a7d80ff381/chapters/13-RunHost) ran on Windows x64 with SDK 11.0.101, C# 15, net11.0, .NET 11.0.1 and PowerShell 7.7.0. We used the Release build throughout.
+
+### Read the paired results
+
+Claude Code ‒ Opus 5.6 (client 2.1.335) and ChatGPT Codex ‒ GPT-6.3 Astra (client 0.180.0-alpha.5.1) each ran the same chapter command. Both requested high effort. Claude Code warned about the model name. Its initialization, assistant messages and usage record reported `claude-opus-5-6`. The Codex session and turn context reported `gpt-6.3-astra` with high effort. The Codex client flagged its older effort option and recorded the requested value. These labels do not establish equal computing budgets. [How to verify a run](../../AgentRuns.md).
+
+The Windows viewer displays each client’s recorded command result. Each panel shows ten rows from one twenty-case command. Open a case for both complete extracts and the independent direct result. A pass includes reproducing the deliberate failures. It earns no prediction points. Round 13 uses the original blind answers. The run identifiers are generated afresh. Compare their order of first appearance and the three events under each one. If a summary disagrees, check the command and exit status, then locate the first different line in the full result.
+
+![Both clients show the ten checks from the HTTP test through the prediction replay.](runs/paired.png)
+
+[Read the first ten paired checks](runs/paired.txt)
+
+![Both clients show the ten checks on channel pressure, admission, scale and replay.](runs/paired-advanced.png)
+
+[Read the advanced checks](runs/paired-advanced.txt)
+
 ## When does the second caller get an answer?
 
 Call Birch after the first event, while the slow request is still open. How many simultaneous directory reads does each admission policy permit?
@@ -43,20 +59,82 @@ Call Birch after the first event, while the slow request is still open. How many
 
 `dotnet run -c Release --no-build`
 
+![The second request gets 200 and three events with two slots, then 429 and no events with one. After cancellation both hosts deliver three fresh events.](runs/default.png)
+
+[Direct run as text](runs/default.txt)
+
 ```text
 Two slots | second request 200 | 3 events
 Closing the slow reader.
 Read cancelled. Capacity released.
-c2fee2dac62d47c294933cbf4c6893bd 1 Reading
-c2fee2dac62d47c294933cbf4c6893bd 2 Found Birch
-c2fee2dac62d47c294933cbf4c6893bd 3 Read complete
+e8cb1226595242b9bc9a535aecf5a9cd 1 Reading
+e8cb1226595242b9bc9a535aecf5a9cd 2 Found Birch
+e8cb1226595242b9bc9a535aecf5a9cd 3 Read complete
 One slot | second request 429 | 0 events
 Closing the slow reader.
 Read cancelled. Capacity released.
-1da68ca9bd1143708d0961024fcbab3c 1 Reading
-1da68ca9bd1143708d0961024fcbab3c 2 Found Birch
-1da68ca9bd1143708d0961024fcbab3c 3 Read complete
+4104b1dcf727400bba703620655bfb24 1 Reading
+4104b1dcf727400bba703620655bfb24 2 Found Birch
+4104b1dcf727400bba703620655bfb24 3 Read complete
 ```
+
+<details>
+<summary>Claude Code · Opus 5.6 · default · command and result</summary>
+
+![Claude Code · Opus 5.6. The second request gets 200 and three events with two slots, then 429 and no events with one. After cancellation both hosts deliver three fresh events.](runs/default-claude.png)
+
+[Read this capture as text](runs/default-claude.txt)
+
+```text
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 13 -Full
+[chapters/13-RunHost] dotnet run -c Release --no-build
+Two slots | second request 200 | 3 events
+Closing the slow reader.
+Read cancelled. Capacity released.
+30ea2db56a8740ef8961a15274fd673e 1 Reading
+30ea2db56a8740ef8961a15274fd673e 2 Found Birch
+30ea2db56a8740ef8961a15274fd673e 3 Read complete
+One slot | second request 429 | 0 events
+Closing the slow reader.
+Read cancelled. Capacity released.
+b0e5c84676c841acb5995aa3546d520a 1 Reading
+b0e5c84676c841acb5995aa3546d520a 2 Found Birch
+b0e5c84676c841acb5995aa3546d520a 3 Read complete
+Exit 0
+13/default PASS Second request | two slots HTTP 200 | one slot HTTP 429
+```
+
+</details>
+
+<details>
+<summary>ChatGPT Codex · GPT-6.3 Astra · default · command and result</summary>
+
+![ChatGPT Codex · GPT-6.3 Astra. The second request gets 200 and three events with two slots, then 429 and no events with one. After cancellation both hosts deliver three fresh events.](runs/default-codex.png)
+
+[Read this capture as text](runs/default-codex.txt)
+
+```text
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 13 -Full
+[chapters/13-RunHost] dotnet run -c Release --no-build
+Two slots | second request 200 | 3 events
+Closing the slow reader.
+Read cancelled. Capacity released.
+5db2fecda9484f77977fd8119ffd9c47 1 Reading
+5db2fecda9484f77977fd8119ffd9c47 2 Found Birch
+5db2fecda9484f77977fd8119ffd9c47 3 Read complete
+One slot | second request 429 | 0 events
+Closing the slow reader.
+Read cancelled. Capacity released.
+9807beaa513044119dc299c0e1cd0280 1 Reading
+9807beaa513044119dc299c0e1cd0280 2 Found Birch
+9807beaa513044119dc299c0e1cd0280 3 Read complete
+Exit 0
+13/default PASS Second request | two slots HTTP 200 | one slot HTTP 429
+```
+
+</details>
 
 ## A new request starts at two
 
@@ -66,11 +144,55 @@ Does crossing an await create a new run? Try crossing a scope boundary instead.
 
 `dotnet run -c Release --no-build -- scope`
 
+![B gets event two and A’s ID with a singleton. A new scope gives B its own ID and event one. Within A both return event two.](runs/scope.png)
+
+[Direct run as text](runs/scope.txt)
+
 ```text
 B | singleton 2 | scoped 1
 Same ID as A | True / False
 Within A after await | same ID, event 2 in both
 ```
+
+<details>
+<summary>Claude Code · Opus 5.6 · scope · command and result</summary>
+
+![Claude Code · Opus 5.6. B gets event two and A’s ID with a singleton. A new scope gives B its own ID and event one. Within A both return event two.](runs/scope-claude.png)
+
+[Read this capture as text](runs/scope-claude.txt)
+
+```text
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 13 -Full
+[chapters/13-RunHost] dotnet run -c Release --no-build -- scope
+B | singleton 2 | scoped 1
+Same ID as A | True / False
+Within A after await | same ID, event 2 in both
+Exit 0
+13/scope PASS B | singleton 2 | scoped 1
+```
+
+</details>
+
+<details>
+<summary>ChatGPT Codex · GPT-6.3 Astra · scope · command and result</summary>
+
+![ChatGPT Codex · GPT-6.3 Astra. B gets event two and A’s ID with a singleton. A new scope gives B its own ID and event one. Within A both return event two.](runs/scope-codex.png)
+
+[Read this capture as text](runs/scope-codex.txt)
+
+```text
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 13 -Full
+[chapters/13-RunHost] dotnet run -c Release --no-build -- scope
+B | singleton 2 | scoped 1
+Same ID as A | True / False
+Within A after await | same ID, event 2 in both
+Exit 0
+13/scope PASS B | singleton 2 | scoped 1
+```
+
+</details>
 
 ## Can progress stand in for completion?
 
@@ -80,12 +202,58 @@ What can the organizer say if the connection ends just after Found Birch?
 
 `dotnet run -c Release --no-build -- stream`
 
+![Reading and Found Birch each give Done versus Unknown. Both recognize the full read and the explicit failure.](runs/stream.png)
+
+[Direct run as text](runs/stream.txt)
+
 ```text
 Reading | any Done | end Unknown
 Found Birch | any Done | end Unknown
 Read complete | any Done | end Done
 Failed | any Failed | end Failed
 ```
+
+<details>
+<summary>Claude Code · Opus 5.6 · stream · command and result</summary>
+
+![Claude Code · Opus 5.6. Reading and Found Birch each give Done versus Unknown. Both recognize the full read and the explicit failure.](runs/stream-claude.png)
+
+[Read this capture as text](runs/stream-claude.txt)
+
+```text
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 13 -Full
+[chapters/13-RunHost] dotnet run -c Release --no-build -- stream
+Reading | any Done | end Unknown
+Found Birch | any Done | end Unknown
+Read complete | any Done | end Done
+Failed | any Failed | end Failed
+Exit 0
+13/stream PASS Reading | any Done | end Unknown
+```
+
+</details>
+
+<details>
+<summary>ChatGPT Codex · GPT-6.3 Astra · stream · command and result</summary>
+
+![ChatGPT Codex · GPT-6.3 Astra. Reading and Found Birch each give Done versus Unknown. Both recognize the full read and the explicit failure.](runs/stream-codex.png)
+
+[Read this capture as text](runs/stream-codex.txt)
+
+```text
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 13 -Full
+[chapters/13-RunHost] dotnet run -c Release --no-build -- stream
+Reading | any Done | end Unknown
+Found Birch | any Done | end Unknown
+Read complete | any Done | end Done
+Failed | any Failed | end Failed
+Exit 0
+13/stream PASS Reading | any Done | end Unknown
+```
+
+</details>
 
 ## A read after cancellation
 
@@ -95,10 +263,52 @@ If the caller leaves before dispatch, does the tool still inspect the directory?
 
 `dotnet run -c Release --no-build -- abort`
 
+![The tool reads once without a token and zero times with the token after a disconnect. It reads once in both connected controls.](runs/abort.png)
+
+[Direct run as text](runs/abort.txt)
+
 ```text
 Closed True | no token 1 | passed 0
 Closed False | no token 1 | passed 1
 ```
+
+<details>
+<summary>Claude Code · Opus 5.6 · abort · command and result</summary>
+
+![Claude Code · Opus 5.6. The tool reads once without a token and zero times with the token after a disconnect. It reads once in both connected controls.](runs/abort-claude.png)
+
+[Read this capture as text](runs/abort-claude.txt)
+
+```text
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 13 -Full
+[chapters/13-RunHost] dotnet run -c Release --no-build -- abort
+Closed True | no token 1 | passed 0
+Closed False | no token 1 | passed 1
+Exit 0
+13/abort PASS Closed True | no token 1 | passed 0
+```
+
+</details>
+
+<details>
+<summary>ChatGPT Codex · GPT-6.3 Astra · abort · command and result</summary>
+
+![ChatGPT Codex · GPT-6.3 Astra. The tool reads once without a token and zero times with the token after a disconnect. It reads once in both connected controls.](runs/abort-codex.png)
+
+[Read this capture as text](runs/abort-codex.txt)
+
+```text
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 13 -Full
+[chapters/13-RunHost] dotnet run -c Release --no-build -- abort
+Closed True | no token 1 | passed 0
+Closed False | no token 1 | passed 1
+Exit 0
+13/abort PASS Closed True | no token 1 | passed 0
+```
+
+</details>
 
 ## A permit lost on failure
 
@@ -108,10 +318,52 @@ After a directory error, can another caller enter?
 
 `dotnet run -c Release --no-build -- cleanup`
 
+![The retry fails after an exception when release sits on the success path. Finally restores admission. Both admit after success.](runs/cleanup.png)
+
+[Direct run as text](runs/cleanup.txt)
+
 ```text
 Fault True | tail False | finally True
 Fault False | tail True | finally True
 ```
+
+<details>
+<summary>Claude Code · Opus 5.6 · cleanup · command and result</summary>
+
+![Claude Code · Opus 5.6. The retry fails after an exception when release sits on the success path. Finally restores admission. Both admit after success.](runs/cleanup-claude.png)
+
+[Read this capture as text](runs/cleanup-claude.txt)
+
+```text
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 13 -Full
+[chapters/13-RunHost] dotnet run -c Release --no-build -- cleanup
+Fault True | tail False | finally True
+Fault False | tail True | finally True
+Exit 0
+13/cleanup PASS Fault True | tail False | finally True
+```
+
+</details>
+
+<details>
+<summary>ChatGPT Codex · GPT-6.3 Astra · cleanup · command and result</summary>
+
+![ChatGPT Codex · GPT-6.3 Astra. The retry fails after an exception when release sits on the success path. Finally restores admission. Both admit after success.](runs/cleanup-codex.png)
+
+[Read this capture as text](runs/cleanup-codex.txt)
+
+```text
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 13 -Full
+[chapters/13-RunHost] dotnet run -c Release --no-build -- cleanup
+Fault True | tail False | finally True
+Fault False | tail True | finally True
+Exit 0
+13/cleanup PASS Fault True | tail False | finally True
+```
+
+</details>
 
 ## Who owns a deferred read?
 
@@ -121,10 +373,52 @@ Can an accepted job borrow the previous request’s directory reader?
 
 `dotnet run -c Release --no-build -- worker`
 
+![Late work sees Disposed through a borrowed reader and Birch through a new scope. During the request both read Birch.](runs/worker.png)
+
+[Direct run as text](runs/worker.txt)
+
 ```text
 Late True | borrowed Disposed | own scope Birch
 Late False | borrowed Birch | own scope Birch
 ```
+
+<details>
+<summary>Claude Code · Opus 5.6 · worker · command and result</summary>
+
+![Claude Code · Opus 5.6. Late work sees Disposed through a borrowed reader and Birch through a new scope. During the request both read Birch.](runs/worker-claude.png)
+
+[Read this capture as text](runs/worker-claude.txt)
+
+```text
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 13 -Full
+[chapters/13-RunHost] dotnet run -c Release --no-build -- worker
+Late True | borrowed Disposed | own scope Birch
+Late False | borrowed Birch | own scope Birch
+Exit 0
+13/worker PASS Late True | borrowed Disposed | own scope Birch
+```
+
+</details>
+
+<details>
+<summary>ChatGPT Codex · GPT-6.3 Astra · worker · command and result</summary>
+
+![ChatGPT Codex · GPT-6.3 Astra. Late work sees Disposed through a borrowed reader and Birch through a new scope. During the request both read Birch.](runs/worker-codex.png)
+
+[Read this capture as text](runs/worker-codex.txt)
+
+```text
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 13 -Full
+[chapters/13-RunHost] dotnet run -c Release --no-build -- worker
+Late True | borrowed Disposed | own scope Birch
+Late False | borrowed Birch | own scope Birch
+Exit 0
+13/worker PASS Late True | borrowed Disposed | own scope Birch
+```
+
+</details>
 
 ## Can a sequential test catch the bug?
 
@@ -134,10 +428,52 @@ Does the second attempt test a limit of one if the first permit has already been
 
 `dotnet run -c Release --no-build -- capacity`
 
+![A one-slot gate refuses only the overlapping probe. With two slots both schedules succeed.](runs/capacity.png)
+
+[Direct run as text](runs/capacity.txt)
+
 ```text
 Slots 1 | refused after False | during True
 Slots 2 | refused after False | during False
 ```
+
+<details>
+<summary>Claude Code · Opus 5.6 · capacity · command and result</summary>
+
+![Claude Code · Opus 5.6. A one-slot gate refuses only the overlapping probe. With two slots both schedules succeed.](runs/capacity-claude.png)
+
+[Read this capture as text](runs/capacity-claude.txt)
+
+```text
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 13 -Full
+[chapters/13-RunHost] dotnet run -c Release --no-build -- capacity
+Slots 1 | refused after False | during True
+Slots 2 | refused after False | during False
+Exit 0
+13/capacity PASS Slots 1 | refused after False | during True
+```
+
+</details>
+
+<details>
+<summary>ChatGPT Codex · GPT-6.3 Astra · capacity · command and result</summary>
+
+![ChatGPT Codex · GPT-6.3 Astra. A one-slot gate refuses only the overlapping probe. With two slots both schedules succeed.](runs/capacity-codex.png)
+
+[Read this capture as text](runs/capacity-codex.txt)
+
+```text
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 13 -Full
+[chapters/13-RunHost] dotnet run -c Release --no-build -- capacity
+Slots 1 | refused after False | during True
+Slots 2 | refused after False | during False
+Exit 0
+13/capacity PASS Slots 1 | refused after False | during True
+```
+
+</details>
 
 ## The caller left or the clock expired
 
@@ -147,11 +483,55 @@ Keep the reader connected and expire just the slow operation. Which observation 
 
 `dotnet run -c Release --no-build -- exercise`
 
+![At both capacities the linked signal says Stop twice. The sources distinguish Disconnect from Deadline. All four recover.](runs/exercise.png)
+
+[Direct run as text](runs/exercise.txt)
+
 ```text
 Slots 2 | linked Stop/Stop | sources Disconnect/Deadline
 Slots 1 | linked Stop/Stop | sources Disconnect/Deadline
 All four | one slow event, fresh read 1 2 3
 ```
+
+<details>
+<summary>Claude Code · Opus 5.6 · exercise · command and result</summary>
+
+![Claude Code · Opus 5.6. At both capacities the linked signal says Stop twice. The sources distinguish Disconnect from Deadline. All four recover.](runs/exercise-claude.png)
+
+[Read this capture as text](runs/exercise-claude.txt)
+
+```text
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 13 -Full
+[chapters/13-RunHost] dotnet run -c Release --no-build -- exercise
+Slots 2 | linked Stop/Stop | sources Disconnect/Deadline
+Slots 1 | linked Stop/Stop | sources Disconnect/Deadline
+All four | one slow event, fresh read 1 2 3
+Exit 0
+13/exercise PASS Slots 2 | linked Stop/Stop | sources Disconnect/Deadline
+```
+
+</details>
+
+<details>
+<summary>ChatGPT Codex · GPT-6.3 Astra · exercise · command and result</summary>
+
+![ChatGPT Codex · GPT-6.3 Astra. At both capacities the linked signal says Stop twice. The sources distinguish Disconnect from Deadline. All four recover.](runs/exercise-codex.png)
+
+[Read this capture as text](runs/exercise-codex.txt)
+
+```text
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 13 -Full
+[chapters/13-RunHost] dotnet run -c Release --no-build -- exercise
+Slots 2 | linked Stop/Stop | sources Disconnect/Deadline
+Slots 1 | linked Stop/Stop | sources Disconnect/Deadline
+All four | one slow event, fresh read 1 2 3
+Exit 0
+13/exercise PASS Slots 2 | linked Stop/Stop | sources Disconnect/Deadline
+```
+
+</details>
 
 ## Two signals at once
 
@@ -161,12 +541,58 @@ If two flags are already true when the catch filters run, which one came first?
 
 `dotnet run -c Release --no-build -- signals`
 
+![Caller wins the priority rule when both flags are set. The alternative records Both. Single and empty controls agree.](runs/signals.png)
+
+[Direct run as text](runs/signals.txt)
+
 ```text
 True/True | first Caller | flags Both
 False/True | first Deadline | flags Deadline
 True/False | first Caller | flags Caller
 False/False | first Neither | flags Neither
 ```
+
+<details>
+<summary>Claude Code · Opus 5.6 · signals · command and result</summary>
+
+![Claude Code · Opus 5.6. Caller wins the priority rule when both flags are set. The alternative records Both. Single and empty controls agree.](runs/signals-claude.png)
+
+[Read this capture as text](runs/signals-claude.txt)
+
+```text
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 13 -Full
+[chapters/13-RunHost] dotnet run -c Release --no-build -- signals
+True/True | first Caller | flags Both
+False/True | first Deadline | flags Deadline
+True/False | first Caller | flags Caller
+False/False | first Neither | flags Neither
+Exit 0
+13/signals PASS True/True | first Caller | flags Both
+```
+
+</details>
+
+<details>
+<summary>ChatGPT Codex · GPT-6.3 Astra · signals · command and result</summary>
+
+![ChatGPT Codex · GPT-6.3 Astra. Caller wins the priority rule when both flags are set. The alternative records Both. Single and empty controls agree.](runs/signals-codex.png)
+
+[Read this capture as text](runs/signals-codex.txt)
+
+```text
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 13 -Full
+[chapters/13-RunHost] dotnet run -c Release --no-build -- signals
+True/True | first Caller | flags Both
+False/True | first Deadline | flags Deadline
+True/False | first Caller | flags Caller
+False/False | first Neither | flags Neither
+Exit 0
+13/signals PASS True/True | first Caller | flags Both
+```
+
+</details>
 
 ## Which A caller took the slot?
 
@@ -176,11 +602,55 @@ Can a release policy change who starts while leaving the total unchanged?
 
 `dotnet run -c Release --no-build -- round`
 
+![Releasing on close admits A1 B1 A3. Waiting for completion admits A1 B1 A4. The frozen answer is B 3.](runs/round.png)
+
+[Direct run as text](runs/round.txt)
+
 ```text
 A3 | release on close A1B1A3 | on completion A1B1A4
 Round 13 | B 3
 Without A3 | both A1B1A4
 ```
+
+<details>
+<summary>Claude Code · Opus 5.6 · round · command and result</summary>
+
+![Claude Code · Opus 5.6. Releasing on close admits A1 B1 A3. Waiting for completion admits A1 B1 A4. The frozen answer is B 3.](runs/round-claude.png)
+
+[Read this capture as text](runs/round-claude.txt)
+
+```text
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 13 -Full
+[chapters/13-RunHost] dotnet run -c Release --no-build -- round
+A3 | release on close A1B1A3 | on completion A1B1A4
+Round 13 | B 3
+Without A3 | both A1B1A4
+Exit 0
+13/round PASS A3 | release on close A1B1A3 | on completion A1B1A4
+```
+
+</details>
+
+<details>
+<summary>ChatGPT Codex · GPT-6.3 Astra · round · command and result</summary>
+
+![ChatGPT Codex · GPT-6.3 Astra. Releasing on close admits A1 B1 A3. Waiting for completion admits A1 B1 A4. The frozen answer is B 3.](runs/round-codex.png)
+
+[Read this capture as text](runs/round-codex.txt)
+
+```text
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 13 -Full
+[chapters/13-RunHost] dotnet run -c Release --no-build -- round
+A3 | release on close A1B1A3 | on completion A1B1A4
+Round 13 | B 3
+Without A3 | both A1B1A4
+Exit 0
+13/round PASS A3 | release on close A1B1A3 | on completion A1B1A4
+```
+
+</details>
 
 ## How far did the producer get?
 
@@ -190,11 +660,55 @@ One update fits in the channel. Can the writer ask the source for update 3 befor
 
 `dotnet run -c Release --no-build -- buffer`
 
+![Before the first read DropOldest pulls three items and Wait pulls two. The reader sees 3 versus 123. Both deliver the single update.](runs/buffer.png)
+
+[Direct run as text](runs/buffer.txt)
+
 ```text
 Before read | DropOldest 3 | Wait 2 pulls
 Seen | 3 vs 123
 Single update | both see 1
 ```
+
+<details>
+<summary>Claude Code · Opus 5.6 · buffer · command and result</summary>
+
+![Claude Code · Opus 5.6. Before the first read DropOldest pulls three items and Wait pulls two. The reader sees 3 versus 123. Both deliver the single update.](runs/buffer-claude.png)
+
+[Read this capture as text](runs/buffer-claude.txt)
+
+```text
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 13 -Full
+[chapters/13-RunHost] dotnet run -c Release --no-build -- buffer
+Before read | DropOldest 3 | Wait 2 pulls
+Seen | 3 vs 123
+Single update | both see 1
+Exit 0
+13/buffer PASS Before read | DropOldest 3 | Wait 2 pulls
+```
+
+</details>
+
+<details>
+<summary>ChatGPT Codex · GPT-6.3 Astra · buffer · command and result</summary>
+
+![ChatGPT Codex · GPT-6.3 Astra. Before the first read DropOldest pulls three items and Wait pulls two. The reader sees 3 versus 123. Both deliver the single update.](runs/buffer-codex.png)
+
+[Read this capture as text](runs/buffer-codex.txt)
+
+```text
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 13 -Full
+[chapters/13-RunHost] dotnet run -c Release --no-build -- buffer
+Before read | DropOldest 3 | Wait 2 pulls
+Seen | 3 vs 123
+Single update | both see 1
+Exit 0
+13/buffer PASS Before read | DropOldest 3 | Wait 2 pulls
+```
+
+</details>
 
 ## Where did the result go?
 
@@ -204,10 +718,52 @@ If progress already fills the channel, how does the caller learn that the direct
 
 `dotnet run -c Release --no-build -- receipt`
 
+![The full channel loses the terminal Birch and leaves Unknown. The separate task carries Birch. With the channel initially empty both return Birch.](runs/receipt.png)
+
+[Direct run as text](runs/receipt.txt)
+
 ```text
 Full | stream Unknown | task Birch
 Empty | both Birch
 ```
+
+<details>
+<summary>Claude Code · Opus 5.6 · receipt · command and result</summary>
+
+![Claude Code · Opus 5.6. The full channel loses the terminal Birch and leaves Unknown. The separate task carries Birch. With the channel initially empty both return Birch.](runs/receipt-claude.png)
+
+[Read this capture as text](runs/receipt-claude.txt)
+
+```text
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 13 -Full
+[chapters/13-RunHost] dotnet run -c Release --no-build -- receipt
+Full | stream Unknown | task Birch
+Empty | both Birch
+Exit 0
+13/receipt PASS Full | stream Unknown | task Birch
+```
+
+</details>
+
+<details>
+<summary>ChatGPT Codex · GPT-6.3 Astra · receipt · command and result</summary>
+
+![ChatGPT Codex · GPT-6.3 Astra. The full channel loses the terminal Birch and leaves Unknown. The separate task carries Birch. With the channel initially empty both return Birch.](runs/receipt-codex.png)
+
+[Read this capture as text](runs/receipt-codex.txt)
+
+```text
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 13 -Full
+[chapters/13-RunHost] dotnet run -c Release --no-build -- receipt
+Full | stream Unknown | task Birch
+Empty | both Birch
+Exit 0
+13/receipt PASS Full | stream Unknown | task Birch
+```
+
+</details>
 
 ## Who gets the second permit?
 
@@ -217,10 +773,52 @@ Three requests arrive in order A, A, B. With two available permits, can both pol
 
 `dotnet run -c Release --no-build -- tenants`
 
+![With arrivals AAB the shared pool grants AA and refuses B. The split grants AB and refuses A. Both admit AB. With AA alone the split refuses the second A.](runs/tenants.png)
+
+[Direct run as text](runs/tenants.txt)
+
 ```text
 AAB | shared AA/B | split AB/A
 Admitted/refused | AB both AB/ | AA AA/ vs A/A
 ```
+
+<details>
+<summary>Claude Code · Opus 5.6 · tenants · command and result</summary>
+
+![Claude Code · Opus 5.6. With arrivals AAB the shared pool grants AA and refuses B. The split grants AB and refuses A. Both admit AB. With AA alone the split refuses the second A.](runs/tenants-claude.png)
+
+[Read this capture as text](runs/tenants-claude.txt)
+
+```text
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 13 -Full
+[chapters/13-RunHost] dotnet run -c Release --no-build -- tenants
+AAB | shared AA/B | split AB/A
+Admitted/refused | AB both AB/ | AA AA/ vs A/A
+Exit 0
+13/tenants PASS AAB | shared AA/B | split AB/A
+```
+
+</details>
+
+<details>
+<summary>ChatGPT Codex · GPT-6.3 Astra · tenants · command and result</summary>
+
+![ChatGPT Codex · GPT-6.3 Astra. With arrivals AAB the shared pool grants AA and refuses B. The split grants AB and refuses A. Both admit AB. With AA alone the split refuses the second A.](runs/tenants-codex.png)
+
+[Read this capture as text](runs/tenants-codex.txt)
+
+```text
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 13 -Full
+[chapters/13-RunHost] dotnet run -c Release --no-build -- tenants
+AAB | shared AA/B | split AB/A
+Admitted/refused | AB both AB/ | AA AA/ vs A/A
+Exit 0
+13/tenants PASS AAB | shared AA/B | split AB/A
+```
+
+</details>
 
 ## Which tenant spent the waiting time?
 
@@ -230,10 +828,52 @@ One A and one B are already active. Which of the next requests A, A, B wait when
 
 `dotnet run -c Release --no-build -- queue`
 
+![With two occupied permits, the shared queue takes AA and refuses B. The split takes AB and refuses A. Both incur six assigned waiting ticks. With AB both wait three ticks each.](runs/queue.png)
+
+[Direct run as text](runs/queue.txt)
+
 ```text
 Queued | shared AA/B 6 | split AB/A 6
 Waited/refused and total ticks | AB both wait 3 each
 ```
+
+<details>
+<summary>Claude Code · Opus 5.6 · queue · command and result</summary>
+
+![Claude Code · Opus 5.6. With two occupied permits, the shared queue takes AA and refuses B. The split takes AB and refuses A. Both incur six assigned waiting ticks. With AB both wait three ticks each.](runs/queue-claude.png)
+
+[Read this capture as text](runs/queue-claude.txt)
+
+```text
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 13 -Full
+[chapters/13-RunHost] dotnet run -c Release --no-build -- queue
+Queued | shared AA/B 6 | split AB/A 6
+Waited/refused and total ticks | AB both wait 3 each
+Exit 0
+13/queue PASS Queued | shared AA/B 6 | split AB/A 6
+```
+
+</details>
+
+<details>
+<summary>ChatGPT Codex · GPT-6.3 Astra · queue · command and result</summary>
+
+![ChatGPT Codex · GPT-6.3 Astra. With two occupied permits, the shared queue takes AA and refuses B. The split takes AB and refuses A. Both incur six assigned waiting ticks. With AB both wait three ticks each.](runs/queue-codex.png)
+
+[Read this capture as text](runs/queue-codex.txt)
+
+```text
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 13 -Full
+[chapters/13-RunHost] dotnet run -c Release --no-build -- queue
+Queued | shared AA/B 6 | split AB/A 6
+Waited/refused and total ticks | AB both wait 3 each
+Exit 0
+13/queue PASS Queued | shared AA/B 6 | split AB/A 6
+```
+
+</details>
 
 ## When is a cancelled slot free?
 
@@ -243,10 +883,52 @@ Cancellation has been requested and the first run still has cleanup to do. Can a
 
 `dotnet run -c Release --no-build -- cancellation`
 
+![During cleanup early release admits the next request and holding the lease refuses it. Both admit a request after cleanup. The last probe succeeds.](runs/cancellation.png)
+
+[Direct run as text](runs/cancellation.txt)
+
 ```text
 During cleanup | early True | held False
 After cleanup | both admit | probe succeeds
 ```
+
+<details>
+<summary>Claude Code · Opus 5.6 · cancellation · command and result</summary>
+
+![Claude Code · Opus 5.6. During cleanup early release admits the next request and holding the lease refuses it. Both admit a request after cleanup. The last probe succeeds.](runs/cancellation-claude.png)
+
+[Read this capture as text](runs/cancellation-claude.txt)
+
+```text
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 13 -Full
+[chapters/13-RunHost] dotnet run -c Release --no-build -- cancellation
+During cleanup | early True | held False
+After cleanup | both admit | probe succeeds
+Exit 0
+13/cancellation PASS During cleanup | early True | held False
+```
+
+</details>
+
+<details>
+<summary>ChatGPT Codex · GPT-6.3 Astra · cancellation · command and result</summary>
+
+![ChatGPT Codex · GPT-6.3 Astra. During cleanup early release admits the next request and holding the lease refuses it. Both admit a request after cleanup. The last probe succeeds.](runs/cancellation-codex.png)
+
+[Read this capture as text](runs/cancellation-codex.txt)
+
+```text
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 13 -Full
+[chapters/13-RunHost] dotnet run -c Release --no-build -- cancellation
+During cleanup | early True | held False
+After cleanup | both admit | probe succeeds
+Exit 0
+13/cancellation PASS During cleanup | early True | held False
+```
+
+</details>
 
 ## Who owns the last permit?
 
@@ -256,11 +938,55 @@ Two hosts each have a limit of one. Can a provider with one remaining slot recei
 
 `dotnet run -c Release --no-build -- quota`
 
+![Two local gates admit two overlapping calls. Sharing one gate limits the peak to one. Both allow sequential work.](runs/quota.png)
+
+[Direct run as text](runs/quota.txt)
+
 ```text
 quota | local peak 2 | shared peak 1
 Sequential | peak 1 in both
 Overlap    | provider allows 1 active call
 ```
+
+<details>
+<summary>Claude Code · Opus 5.6 · quota · command and result</summary>
+
+![Claude Code · Opus 5.6. Two local gates admit two overlapping calls. Sharing one gate limits the peak to one. Both allow sequential work.](runs/quota-claude.png)
+
+[Read this capture as text](runs/quota-claude.txt)
+
+```text
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 13 -Full
+[chapters/13-RunHost] dotnet run -c Release --no-build -- quota
+quota | local peak 2 | shared peak 1
+Sequential | peak 1 in both
+Overlap    | provider allows 1 active call
+Exit 0
+13/quota PASS quota | local peak 2 | shared peak 1
+```
+
+</details>
+
+<details>
+<summary>ChatGPT Codex · GPT-6.3 Astra · quota · command and result</summary>
+
+![ChatGPT Codex · GPT-6.3 Astra. Two local gates admit two overlapping calls. Sharing one gate limits the peak to one. Both allow sequential work.](runs/quota-codex.png)
+
+[Read this capture as text](runs/quota-codex.txt)
+
+```text
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 13 -Full
+[chapters/13-RunHost] dotnet run -c Release --no-build -- quota
+quota | local peak 2 | shared peak 1
+Sequential | peak 1 in both
+Overlap    | provider allows 1 active call
+Exit 0
+13/quota PASS quota | local peak 2 | shared peak 1
+```
+
+</details>
 
 ## Which tenant never finishes?
 
@@ -270,12 +996,58 @@ One job finishes on each of four turns. Has every tenant received any service?
 
 `dotnet run -c Release --no-build -- starvation`
 
+![Four completions under each rule. A priority produces AAAA with B still waiting. Arrival order produces ABAA with A still waiting.](runs/starvation.png)
+
+[Direct run as text](runs/starvation.txt)
+
 ```text
 starvation | priority AAAA | FIFO ABAA
 A alone    | both AAAA, nobody waiting
 A priority | left B
 In order   | left A
 ```
+
+<details>
+<summary>Claude Code · Opus 5.6 · starvation · command and result</summary>
+
+![Claude Code · Opus 5.6. Four completions under each rule. A priority produces AAAA with B still waiting. Arrival order produces ABAA with A still waiting.](runs/starvation-claude.png)
+
+[Read this capture as text](runs/starvation-claude.txt)
+
+```text
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 13 -Full
+[chapters/13-RunHost] dotnet run -c Release --no-build -- starvation
+starvation | priority AAAA | FIFO ABAA
+A alone    | both AAAA, nobody waiting
+A priority | left B
+In order   | left A
+Exit 0
+13/starvation PASS starvation | priority AAAA | FIFO ABAA
+```
+
+</details>
+
+<details>
+<summary>ChatGPT Codex · GPT-6.3 Astra · starvation · command and result</summary>
+
+![ChatGPT Codex · GPT-6.3 Astra. Four completions under each rule. A priority produces AAAA with B still waiting. Arrival order produces ABAA with A still waiting.](runs/starvation-codex.png)
+
+[Read this capture as text](runs/starvation-codex.txt)
+
+```text
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 13 -Full
+[chapters/13-RunHost] dotnet run -c Release --no-build -- starvation
+starvation | priority AAAA | FIFO ABAA
+A alone    | both AAAA, nobody waiting
+A priority | left B
+In order   | left A
+Exit 0
+13/starvation PASS starvation | priority AAAA | FIFO ABAA
+```
+
+</details>
 
 ## A second connection or a second run?
 
@@ -285,12 +1057,58 @@ The reader has processed event 1. How many times must the scripted agent run to 
 
 `dotnet run -c Release --no-build -- resume`
 
+![After event 1, restart calls the agent twice in total and the reader sees 1 1 2 3. Replay uses one call and the reader sees 1 2 3.](runs/resume.png)
+
+[Direct run as text](runs/resume.txt)
+
 ```text
 resume | restart calls 2 | replay calls 1
 Connected | both 1 call, events 1 2 3
 Restart   | 1 1 2 3
 Replay    | 1 2 3
 ```
+
+<details>
+<summary>Claude Code · Opus 5.6 · resume · command and result</summary>
+
+![Claude Code · Opus 5.6. After event 1, restart calls the agent twice in total and the reader sees 1 1 2 3. Replay uses one call and the reader sees 1 2 3.](runs/resume-claude.png)
+
+[Read this capture as text](runs/resume-claude.txt)
+
+```text
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 13 -Full
+[chapters/13-RunHost] dotnet run -c Release --no-build -- resume
+resume | restart calls 2 | replay calls 1
+Connected | both 1 call, events 1 2 3
+Restart   | 1 1 2 3
+Replay    | 1 2 3
+Exit 0
+13/resume PASS resume | restart calls 2 | replay calls 1
+```
+
+</details>
+
+<details>
+<summary>ChatGPT Codex · GPT-6.3 Astra · resume · command and result</summary>
+
+![ChatGPT Codex · GPT-6.3 Astra. After event 1, restart calls the agent twice in total and the reader sees 1 1 2 3. Replay uses one call and the reader sees 1 2 3.](runs/resume-codex.png)
+
+[Read this capture as text](runs/resume-codex.txt)
+
+```text
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 13 -Full
+[chapters/13-RunHost] dotnet run -c Release --no-build -- resume
+resume | restart calls 2 | replay calls 1
+Connected | both 1 call, events 1 2 3
+Restart   | 1 1 2 3
+Replay    | 1 2 3
+Exit 0
+13/resume PASS resume | restart calls 2 | replay calls 1
+```
+
+</details>
 
 ## Which event fell out of the window?
 
@@ -300,11 +1118,55 @@ If the reader processed 1 and the oldest retained event is 3, can the host safel
 
 `dotnet run -c Release --no-build -- expiry`
 
+![After ID 1 both paths can deliver retained events 2 and 3. With only 3 retained the suffix omits Birch. The snapshot supplies version 3, Found Birch and Read complete.](runs/expiry.png)
+
+[Direct run as text](runs/expiry.txt)
+
 ```text
 expiry | suffix 3 | snapshot 3 Found Birch, Read complete
 Kept 2 3 | after 1 both return events 2 3
 Kept 3   | after 2 return 3, after 3 no events
 ```
+
+<details>
+<summary>Claude Code · Opus 5.6 · expiry · command and result</summary>
+
+![Claude Code · Opus 5.6. After ID 1 both paths can deliver retained events 2 and 3. With only 3 retained the suffix omits Birch. The snapshot supplies version 3, Found Birch and Read complete.](runs/expiry-claude.png)
+
+[Read this capture as text](runs/expiry-claude.txt)
+
+```text
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 13 -Full
+[chapters/13-RunHost] dotnet run -c Release --no-build -- expiry
+expiry | suffix 3 | snapshot 3 Found Birch, Read complete
+Kept 2 3 | after 1 both return events 2 3
+Kept 3   | after 2 return 3, after 3 no events
+Exit 0
+13/expiry PASS expiry | suffix 3 | snapshot 3 Found Birch, Read complete
+```
+
+</details>
+
+<details>
+<summary>ChatGPT Codex · GPT-6.3 Astra · expiry · command and result</summary>
+
+![ChatGPT Codex · GPT-6.3 Astra. After ID 1 both paths can deliver retained events 2 and 3. With only 3 retained the suffix omits Birch. The snapshot supplies version 3, Found Birch and Read complete.](runs/expiry-codex.png)
+
+[Read this capture as text](runs/expiry-codex.txt)
+
+```text
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 13 -Full
+[chapters/13-RunHost] dotnet run -c Release --no-build -- expiry
+expiry | suffix 3 | snapshot 3 Found Birch, Read complete
+Kept 2 3 | after 1 both return events 2 3
+Kept 3   | after 2 return 3, after 3 no events
+Exit 0
+13/expiry PASS expiry | suffix 3 | snapshot 3 Found Birch, Read complete
+```
+
+</details>
 
 ## Is event 2 enough to identify a reader?
 
@@ -314,10 +1176,54 @@ Keep the event ID fixed. Change only the viewer and then only the run. Which req
 
 `dotnet run -c Release --no-build -- identity`
 
+![Ann reading R1 receives Found Birch through both routes. ID lookup also returns it to Ben or for R2. Binding the owner and run denies both mismatches.](runs/identity.png)
+
+[Direct run as text](runs/identity.txt)
+
 ```text
 identity | ID only Found Birch | bound Denied
 ID only | own Found Birch | Ben Found Birch | R2 Found Birch
 Bound | own Found Birch | Ben Denied | R2 Denied
 ```
+
+<details>
+<summary>Claude Code · Opus 5.6 · identity · command and result</summary>
+
+![Claude Code · Opus 5.6. Ann reading R1 receives Found Birch through both routes. ID lookup also returns it to Ben or for R2. Binding the owner and run denies both mismatches.](runs/identity-claude.png)
+
+[Read this capture as text](runs/identity-claude.txt)
+
+```text
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 13 -Full
+[chapters/13-RunHost] dotnet run -c Release --no-build -- identity
+identity | ID only Found Birch | bound Denied
+ID only | own Found Birch | Ben Found Birch | R2 Found Birch
+Bound | own Found Birch | Ben Denied | R2 Denied
+Exit 0
+13/identity PASS identity | ID only Found Birch | bound Denied
+```
+
+</details>
+
+<details>
+<summary>ChatGPT Codex · GPT-6.3 Astra · identity · command and result</summary>
+
+![ChatGPT Codex · GPT-6.3 Astra. Ann reading R1 receives Found Birch through both routes. ID lookup also returns it to Ben or for R2. Binding the owner and run denies both mismatches.](runs/identity-codex.png)
+
+[Read this capture as text](runs/identity-codex.txt)
+
+```text
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 13 -Full
+[chapters/13-RunHost] dotnet run -c Release --no-build -- identity
+identity | ID only Found Birch | bound Denied
+ID only | own Found Birch | Ben Found Birch | R2 Found Birch
+Bound | own Found Birch | Ben Denied | R2 Denied
+Exit 0
+13/identity PASS identity | ID only Found Birch | bound Denied
+```
+
+</details>
 
 [Worked exercise](Solution.md) · [Chapter index](../../Comparisons.md)

@@ -1,0 +1,7 @@
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 13 -Full
+[chapters/13-RunHost] dotnet run -c Release --no-build -- cleanup
+Fault True | tail False | finally True
+Fault False | tail True | finally True
+Exit 0
+13/cleanup PASS Fault True | tail False | finally True

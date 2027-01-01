@@ -1,0 +1,4 @@
+[chapters/13-RunHost] dotnet run -c Release --no-build -- cancellation
+During cleanup | early True | held False
+After cleanup | both admit | probe succeeds
+Exit 0

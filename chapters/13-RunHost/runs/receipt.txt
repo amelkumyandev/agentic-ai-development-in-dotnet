@@ -1,0 +1,4 @@
+[chapters/13-RunHost] dotnet run -c Release --no-build -- receipt
+Full | stream Unknown | task Birch
+Empty | both Birch
+Exit 0

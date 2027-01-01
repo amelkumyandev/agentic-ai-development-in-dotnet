@@ -8,7 +8,7 @@ Start with [RouteChoice](chapters/01-RouteChoice/) to decide when a workflow is 
 
 [Play the 21 prediction rounds](Contest.md) against Claude Code (Opus 5.6) and ChatGPT Codex (GPT-6.3 Astra). Each client received the questions in one batch with `high` effort requested. Keep your own score. The last design lab asks whether two correct bookings justify a release.
 
-A separate set of 185 C# comparisons earns no points. [Run the same commands through both clients](AgentRuns.md) or reproduce the results locally without a subscription. Each guide pairs the screenshots with text so you can compare the decision and its consequences line by line.
+A separate set of 204 C# comparisons earns no points. [Run the same commands through both clients](AgentRuns.md) or reproduce the results locally without a subscription. Each guide pairs the screenshots with text so you can compare the decision and its consequences line by line.
 
 ## Run one chapter
 

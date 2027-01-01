@@ -1,0 +1,9 @@
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 13 -Full
+[chapters/13-RunHost] dotnet run -c Release --no-build -- signals
+True/True | first Caller | flags Both
+False/True | first Deadline | flags Deadline
+True/False | first Caller | flags Caller
+False/False | first Neither | flags Neither
+Exit 0
+13/signals PASS True/True | first Caller | flags Both

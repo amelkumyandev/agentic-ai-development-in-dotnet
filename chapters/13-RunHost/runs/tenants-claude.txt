@@ -1,0 +1,7 @@
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 13 -Full
+[chapters/13-RunHost] dotnet run -c Release --no-build -- tenants
+AAB | shared AA/B | split AB/A
+Admitted/refused | AB both AB/ | AA AA/ vs A/A
+Exit 0
+13/tenants PASS AAB | shared AA/B | split AB/A

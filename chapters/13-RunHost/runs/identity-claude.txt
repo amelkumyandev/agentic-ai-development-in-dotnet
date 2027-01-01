@@ -1,0 +1,8 @@
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 13 -Full
+[chapters/13-RunHost] dotnet run -c Release --no-build -- identity
+identity | ID only Found Birch | bound Denied
+ID only | own Found Birch | Ben Found Birch | R2 Found Birch
+Bound | own Found Birch | Ben Denied | R2 Denied
+Exit 0
+13/identity PASS identity | ID only Found Birch | bound Denied

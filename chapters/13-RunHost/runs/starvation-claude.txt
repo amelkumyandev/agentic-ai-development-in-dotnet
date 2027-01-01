@@ -1,0 +1,9 @@
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 13 -Full
+[chapters/13-RunHost] dotnet run -c Release --no-build -- starvation
+starvation | priority AAAA | FIFO ABAA
+A alone    | both AAAA, nobody waiting
+A priority | left B
+In order   | left A
+Exit 0
+13/starvation PASS starvation | priority AAAA | FIFO ABAA

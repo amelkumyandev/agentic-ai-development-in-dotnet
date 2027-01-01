@@ -1,23 +1,89 @@
 # Chapter 11. Memory across sessions
 
-[Open PreferenceStore source](Program.cs)    [Project file](PreferenceStore.csproj)
+Alex saved Digital as a standing preference. For meeting M7 Alex asks for Whiteboard. Which board should the host use for M8? Run the starter before you read the [comparisons and prediction round](Comparison.md).
 
-[Compare the two approaches](Comparison.md)    [Comparison checks](Comparison.cs)
+## Start with a single meeting
 
-Distinguish a saved room preference from an instruction for one meeting. The two profiles, permissions and dates are synthetic.
+From this folder use the .NET 11 SDK. [PreferenceStore](PreferenceStore.csproj) targets net11.0 and C# 15. The lock file fixes Microsoft.EntityFrameworkCore.SqlServer at 11.0.1 and records transitive dependencies. The first restore may need NuGet access. Once restored, the examples use only local synthetic data. No model, calendar or subscription is required.
 
-Run from this folder with the .NET 11 SDK.
-
-```shell
+```sh
+dotnet restore --locked-mode
 dotnet run -c Release
 ```
 
-A second .NET process reads the saved files. Alex gets Digital after a one-meeting Whiteboard request. Sam gets Whiteboard. A replacement without consent leaves the old preference intact. At the exact expiry instant Alex has no active preference. Deleting Alex's file preserves Sam's preference.
+The first row repeats Digital. The second uses Whiteboard today and separates the two policies tomorrow. [Comparison.cs](Comparison.cs) checks the permitted writes, account and meeting identifiers, source and order of competing edits. The caller is assumed to have authenticated the account and assigned an unambiguous sequence to the instructions.
 
-The program uses a fresh temporary directory and removes it on exit. Rerun to reset. This single-writer exercise stores plain test data. It assumes trusted account identities and omits real account authentication.
+```sh
+dotnet run -c Release -- consent
+dotnet run -c Release -- scope
+dotnet run -c Release -- precedence
+```
 
-**Exercise.** Cache a preference, delete its backing file and demonstrate how to avoid a stale cache hit.
+## Cross a process boundary
 
-[Check your solution](Solution.md).
+[Sessions.cs](Sessions.cs) creates a new temporary directory per file experiment. The restart mode launches the same assembly with the dotnet host, gives the child the temporary path and waits up to 15 seconds. The process has a new dictionary. Alex and Sam have independent records. The fixed clock starts at 09:00 UTC on 4 June 2026. Alex’s permission ends exactly one day later. File storage assumes trusted local metadata and one writer. It is a teaching fixture with no encryption or crash recovery.
 
-[All chapter projects](../../README.md)    [Next chapter. When a document gives the agent an order](../12-EvidenceBoundary/)
+```sh
+dotnet run -c Release -- restart
+dotnet run -c Release -- isolate
+dotnet run -c Release -- expiry
+```
+
+**Exercise.** Warm a cache for Alex and Sam. Let Alex correct Digital to Paper, then delete Alex’s preference. Predict the next read for each account. Inspect the file and the cache separately before opening the [worked solution](Solution.md).
+
+```sh
+dotnet run -c Release -- exercise
+dotnet run -c Release -- payload
+dotnet run -c Release -- round
+```
+
+The payload test compares serialized JSON strings locally. The last command calculates Round 11 under the original interval rules. The published scores come from the recorded predictions.
+
+## Ask what was known on Wednesday
+
+[History.cs](History.cs) separates the day in question from the date of the evidence available to answer it. A Friday entry applies from Monday. A later correction shortens the interval. The business case needs no database.
+
+```sh
+dotnet run -c Release -- effective
+dotnet run -c Release -- asof
+dotnet run -c Release -- order
+dotnet run -c Release -- business
+```
+
+The following case needs **Windows with SQL Server Express LocalDB** and permission to create and drop a private database in the default MSSQLLocalDB instance. [Temporal.cs](Temporal.cs) creates a unique PreferenceStudy_ database, reads two actual SQL Server versions with EF Core and verifies deletion on the normal path. It uses the database clock, independent of the synthetic June dates. The recorded LocalDB version was 17.0.4025.3. Terminating the process abruptly can leave its temporary files or study database behind. No connection to a remote server is needed.
+
+```sh
+dotnet run -c Release -- sql
+```
+
+## Follow all the copies
+
+[Derived.cs](Derived.cs) checks a summary, a cached answer, a small vector search, late updates, request contents, independent observations and the withdrawal of a derived suggestion. Three short histories use their own versions and clocks. The examples model eligibility and do not demonstrate secure erasure. The two JSON readers deliberately differ. The payload case omits a missing board. The request case sends the property with a null value.
+
+```sh
+dotnet run -c Release -- copies
+dotnet run -c Release -- delayed
+dotnet run -c Release -- request
+dotnet run -c Release -- roots
+dotnet run -c Release -- retract
+```
+
+## Repeat and reset
+
+[Program.cs](Program.cs) dispatches the cases. Each new invocation recreates the scenarios. The file tests clean up their temporary directory on exit. Exit 0 means the selected assertions passed, including the counterexamples. An unknown mode returns 2. Use the first command for nineteen cases without a database. The second adds the LocalDB experiment.
+
+```sh
+dotnet run -c Release -- portable
+dotnet run -c Release -- all
+```
+
+From the repository root, use PowerShell 7 to build the chapter and compare its twenty transcripts. The last two commands preview the requests for both clients. See [subscription runs](../../AgentRuns.md) before choosing live execution. The recorded configuration used Windows x64, SDK 11.0.101, .NET 11.0.1 and Release.
+
+```powershell
+pwsh -NoProfile -File Verify.ps1 -Chapter 11
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 11 -Full
+pwsh -NoProfile -File tools/Invoke-BookAgent.ps1 -Agent Claude -Chapter 11 -Full
+pwsh -NoProfile -File tools/Invoke-BookAgent.ps1 -Agent Codex -Chapter 11 -Full
+```
+
+[All chapters](../../README.md)    [Next chapter. When a document gives the agent an order](../12-EvidenceBoundary/)

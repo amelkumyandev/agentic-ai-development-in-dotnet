@@ -15,7 +15,7 @@ if ($Case) { $command += " -Case $Case" }
 if ($Full) { $command += ' -Full' }
 
 $task = @"
-Run exactly this one command once in the repository root and wait for completion. Use a foreground shell with a 300000 ms timeout. Do not change any files or run other commands. If blocked, stop. Report only the final count line or the first error.
+Run exactly this one command once in the repository root and wait for completion. Use a foreground shell with a 300000 ms timeout. Keep the complete command output in the tool event. Do not add a pipe, tail, redirection, filter or wrapper. Do not change files or run other commands. If blocked, stop. In your final chat reply alone, report the count line or the first error.
 $command
 "@
 if (!$Live) {

@@ -113,3 +113,14 @@ pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 7 -Full
 ```
 
 Each client executed the second command once. Both recorded tool events matched the full direct output for 17 cases. The viewer shows those events. The canceled wait and propagated cancellation both returned Late. The child recorded one read and zero reads respectively with the controlled ordering. The HTTP endpoint and grant records are local simulations. No hosted model selected a room or tool. The 17 cases replace one earlier case and bring the local suite to 91. Only the separate prediction counts toward the score.
+
+## Chapter 8 and the version that Alex approved
+
+On 1 January 2027 Claude Code Pro 2.1.335 (claude-opus-5-5) and ChatGPT Codex CLI 0.180.0-alpha.5.1 ran [ApprovalDesk](chapters/08-ApprovalDesk/Comparison.md) at revision `f02ba545be1e52d92a04fc57ab8551f0c5ce3923`. The Codex event did not identify a model build. Each client received the same prompt in the prepared checkout. The host used Windows x64, PowerShell 7.7.0, SDK 11.0.101, C# 15, .NET 11.0.1 Release and SQL Server Express LocalDB 17.0.4025.3.
+
+```powershell
+pwsh -NoProfile -File Verify.ps1 -Chapter 8
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 8 -Full
+```
+
+The first command prepares the project. Both clients executed the second command once. The two tool events matched all 19 direct results. The Windows viewer shows the captured events. Both runs kept Oak after the tracked write detected a changed SQL Server rowversion. The Part II lab uses fixed vectors and scripted revisions. The clients ran the experiment and the separate prediction earns the points. The 19 cases replace one earlier case and bring the suite to 109.

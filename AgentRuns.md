@@ -79,3 +79,13 @@ pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 4 -Full
 ```
 
 Both complete events matched the direct transcript, including the failed search at beam width one and the unsupported proposal under blind calendar reuse. The controls are deliberately synthetic. Neither coding tool chose a room. The existing Round 04 prediction is scored separately. This chapter replaces one earlier case with twelve, bringing the local suite at that point to 51 comparisons. The recorded runs cover different batches.
+
+## Chapter 5 and the published executable
+
+On 1 January 2027 we prepared [RoomTools](chapters/05-RoomTools/README.md) at `45cc228cca3502da24da374a848f4c9d1c63ffd5` with `pwsh -NoProfile -File Verify.ps1 -Chapter 5`. The win-x64 child used self-contained full trimming. Claude Code Pro 2.1.335 (claude-opus-5-5) and ChatGPT Codex CLI 0.180.0-alpha.5.1 received the same prompt in the isolated checkout. The Codex event did not identify a model build.
+
+```powershell
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 5 -Full
+```
+
+A separate Codex request to read the runner script was blocked by policy. The command above completed once in each client. Both full outputs matched the direct execution on all 12 comparisons, including the lost digit and the read before a second JSON value. The [screenshots](chapters/05-RoomTools/Comparison.md) show the verified command events in the Windows viewer. The programs chose the test inputs. The clients earned no points for executing them. This batch replaces the original single Chapter 5 case and brings the local suite to 62. Earlier chapter runs retain their original totals.

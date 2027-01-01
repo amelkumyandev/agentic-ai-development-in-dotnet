@@ -1,8 +1,28 @@
-using System.Globalization;
-using System.Text.Json;
+using static WindowReader;
 using Microsoft.Extensions.AI;
 
 const string request = "Find a digital board between 13:00 and 14:00.";
+string mode = args.Length == 0 ? "default" : args[0];
+if (args.Length > 1 || mode is not ("default" or "all" or
+    "messages" or "fields" or "values" or "completion" or
+    "replay" or "grammar" or "evidence" or "calibrate" or "dates" or
+    "pipeline"))
+{
+    Console.Error.WriteLine("Unknown mode. See README.md.");
+    return 2;
+}
+if (mode is "messages" or "all") await Exchange.MessagesAsync();
+if (mode is "fields" or "all") BoundaryCases.Fields();
+if (mode is "values" or "all") BoundaryCases.Values();
+if (mode is "completion" or "all") await Exchange.CompletionAsync();
+if (mode is "replay" or "all") await Exchange.ReplayAsync();
+if (mode is "grammar" or "all") Decoding.Grammar();
+if (mode is "evidence" or "all") Decoding.Evidence();
+if (mode is "calibrate" or "all") Calibration.Run();
+if (mode is "dates" or "all") BoundaryCases.Dates();
+if (mode is "pipeline" or "all") await Exchange.PipelineAsync();
+if (mode is not ("default" or "all")) return 0;
+
 await Check("""{"start":"13:00","end":"14:00","board":"digital"}""", "Search");
 await Check("""{"start":"13:00","end":"12:00","board":"digital"}""", "End must follow start");
 await Check("""{"start":"13:00","board":"digital"}""", "Missing end");
@@ -21,13 +41,15 @@ await Compare("wrong board", """{"start":"13:00","end":"14:00","board":"whiteboa
 await Compare("unknown", """{"start":"13:00","end":"14:00","board":null}""",
     "Clarify board", "Clarify board", "Clarify board");
 
+return 0;
+
 static async Task Compare(string label, string fixture,
     string shape, string domain, string confirmed)
 {
     string text = await Reply(fixture);
     var parsed = ParseFields(text);
     var checkedValue = Validate(parsed);
-    var verified = Confirm(checkedValue);
+    var verified = Project(Confirm(checkedValue));
     Trace("fields", parsed, shape);
     Trace("domain", checkedValue, domain);
     Trace("confirmed", verified, confirmed);
@@ -52,7 +74,8 @@ static async Task<string> Reply(string fixture)
 {
     using IChatClient client = new FixtureClient(fixture);
     var reply = await client.GetResponseAsync([
-        new ChatMessage(ChatRole.System, "Return start, end and board as JSON. Use null for unknowns."),
+        new ChatMessage(ChatRole.System,
+            "Return start, end and board as JSON. Use null for unknowns."),
         new ChatMessage(ChatRole.User, request)
     ], new ChatOptions { ResponseFormat = ChatResponseFormat.Json });
 
@@ -61,7 +84,7 @@ static async Task<string> Reply(string fixture)
 
 static async Task Check(string fixture, string expected)
 {
-    var (status, proposal) = Confirm(Validate(ParseFields(await Reply(fixture))));
+    var (status, proposal) = Project(Read(await Reply(fixture)));
     if (status != expected || (proposal is not null) != (expected == "Search"))
         throw new InvalidOperationException($"Unexpected decision for {fixture}.");
     if (proposal is { } value && !Search(value))
@@ -69,64 +92,9 @@ static async Task Check(string fixture, string expected)
     Console.WriteLine($"{fixture} -> {status}");
 }
 
-static (string Status, Window? Query) ParseFields(string text)
-{
-    try
-    {
-        using var json = JsonDocument.Parse(text, new() { AllowDuplicateProperties = false });
-        var root = json.RootElement;
-        if (root.ValueKind != JsonValueKind.Object)
-            return ("Expected object", null);
-
-        // This search accepts times on the office's current day only.
-        if (root.TryGetProperty("date", out _))
-            return ("Ask for zone", null);
-        foreach (string field in new[] { "start", "end", "board" })
-        {
-            if (!root.TryGetProperty(field, out var item))
-                return ($"Missing {field}", null);
-            if (item.ValueKind != JsonValueKind.String)
-                return ($"Clarify {field}", null);
-        }
-        if (!TimeOnly.TryParseExact(root.GetProperty("start").GetString(), "HH:mm",
-                CultureInfo.InvariantCulture, DateTimeStyles.None, out var start) ||
-            !TimeOnly.TryParseExact(root.GetProperty("end").GetString(), "HH:mm",
-                CultureInfo.InvariantCulture, DateTimeStyles.None, out var end))
-            return ("Use HH:mm", null);
-        var board = root.GetProperty("board").GetString()!;
-        return ("Parsed", new Window(start, end, board));
-    }
-    catch (JsonException)
-    {
-        return ("Invalid JSON", null);
-    }
-}
-
-static (string Status, Window? Query) Validate((string Status, Window? Query) input)
-{
-    if (input.Query is not { } value)
-        return input;
-    if (value.Start >= value.End)
-        return ("End must follow start", null);
-    return value.Board is "digital" or "whiteboard"
-        ? ("Validated", value)
-        : ("Clarify board", null);
-}
-
-static (string Status, Window? Query) Confirm((string Status, Window? Query) input)
-{
-    if (input.Query is not { } value)
-        return input;
-    // The organizer supplied these fields independently on a form.
-    var confirmed = new Window(new(13, 0), new(14, 0), "digital");
-    return value == confirmed ? ("Search", value) : ("Confirm request", null);
-}
-
 // This inventory contains exactly one matching slot.
 static bool Search(Window query) =>
     query == new Window(new(13, 0), new(14, 0), "digital");
-
-record Window(TimeOnly Start, TimeOnly End, string Board);
 
 sealed class FixtureClient(string fixture) : IChatClient
 {

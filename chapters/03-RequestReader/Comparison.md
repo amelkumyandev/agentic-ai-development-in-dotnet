@@ -56,94 +56,21 @@ pwsh -NoProfile -File tools/Invoke-BookAgent.ps1 -Agent Claude -Chapter 3 -Full
 pwsh -NoProfile -File tools/Invoke-BookAgent.ps1 -Agent Codex -Chapter 3 -Full
 ```
 
-### Did the search need to run?
 
-Trace the request whose end precedes its start. Checking the fields alone calls inventory once and reports no match, while checking time order identifies the bad interval before the search.
+Each local image comes from a Release process in the Windows viewer. For the paired experiment, both coding clients ran the same Chapter 3 command. The viewer reads their tool results. A correct prediction and a successful execution answer different questions. The program never opens a real calendar. Only the separate round above earns a point.
 
-![The two command events agree on 1 case. Trace the request whose end precedes its start. Checking the fields alone calls inventory once and reports no match, while checking time order identifies the bad interval before the search.](runs/paired.png)
+Build first from this project folder with `dotnet build -c Release`. The captured environment used Windows x64, SDK 11.0.101, .NET 11.0.1, C# 15 and Microsoft.Extensions.AI.Abstractions 11.1.0. The [field and date checks](WindowReader.cs), [boundary cases](BoundaryCases.cs), [chat experiments](Exchange.cs), [grammar and evidence](Decoding.cs) and [threshold study](Calibration.cs) all reset on each run.
 
-If a run reports zero searches, inspect the reason before crediting the interval check. The null board stops at the earlier field check. A valid whiteboard request gets past both checks and still needs an independent confirmation to expose the substitution.
+## Three gates before inventory
 
-The chapter view above selects actual rows from the complete 30-case run. Open the two records below for each case. The viewer displays the clients’ tool events. Only the separate prediction round earns a point.
-
-<details>
-<summary>Claude Code · default · command, result and text</summary>
-
-![Claude Code default result. The reversed interval and substituted board both waste a search. Domain checks catch the reversal. Confirmation catches the board change.](runs/default-claude.png)
-
-```text
-Claude Code  2.1.335    |    Bash / tool_result
-pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Full
-[chapters/03-RequestReader] dotnet run -c Release --no-build
-{"start":"13:00","end":"14:00","board":"digital"} -> Search
-{"start":"13:00","end":"12:00","board":"digital"} -> End must follow start
-{"start":"13:00","board":"digital"} -> Missing end
-{"start":"13:00","end":null,"board":"digital"} -> Clarify end
-{"start":"13:00","end":"14:00","board":"both"} -> Clarify board
-{"start":"13:00","end":"14:00","board":"digital","date":"2026-12-30"} -> Ask for zone
-incomplete -> Invalid JSON
-matched | fields -> Found | searches 1
-matched | domain -> Found | searches 1
-matched | confirmed -> Found | searches 1
-reversed | fields -> No match | searches 1
-reversed | domain -> End must follow start | searches 0
-reversed | confirmed -> End must follow start | searches 0
-wrong board | fields -> No match | searches 1
-wrong board | domain -> No match | searches 1
-wrong board | confirmed -> Confirm request | searches 0
-unknown | fields -> Clarify board | searches 0
-unknown | domain -> Clarify board | searches 0
-unknown | confirmed -> Clarify board | searches 0
-Exit 0
-03/default PASS Reversed times | fields 1 search | domain 0 searches
-```
-
-</details>
-
-<details>
-<summary>ChatGPT Codex · default · command, result and text</summary>
-
-![ChatGPT Codex default result. The reversed interval and substituted board both waste a search. Domain checks catch the reversal. Confirmation catches the board change.](runs/default-codex.png)
-
-```text
-Codex  0.180.0-alpha.5.1    |    command_execution
-pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Full
-[chapters/03-RequestReader] dotnet run -c Release --no-build
-{"start":"13:00","end":"14:00","board":"digital"} -> Search
-{"start":"13:00","end":"12:00","board":"digital"} -> End must follow start
-{"start":"13:00","board":"digital"} -> Missing end
-{"start":"13:00","end":null,"board":"digital"} -> Clarify end
-{"start":"13:00","end":"14:00","board":"both"} -> Clarify board
-{"start":"13:00","end":"14:00","board":"digital","date":"2026-12-30"} -> Ask for zone
-incomplete -> Invalid JSON
-matched | fields -> Found | searches 1
-matched | domain -> Found | searches 1
-matched | confirmed -> Found | searches 1
-reversed | fields -> No match | searches 1
-reversed | domain -> End must follow start | searches 0
-reversed | confirmed -> End must follow start | searches 0
-wrong board | fields -> No match | searches 1
-wrong board | domain -> No match | searches 1
-wrong board | confirmed -> Confirm request | searches 0
-unknown | fields -> Clarify board | searches 0
-unknown | domain -> Clarify board | searches 0
-unknown | confirmed -> Clarify board | searches 0
-Exit 0
-03/default PASS Reversed times | fields 1 search | domain 0 searches
-```
-
-</details>
-
-## Captured runs
-
-The screenshots show both paths in the Windows run viewer. Build this project with `dotnet build -c Release` first. The examples ran on Windows x64 with SDK 11.0.101, .NET 11.0.1 and C# 15. Rerun to reset. An exit code of zero means the checks passed, including the expected limitations of the simpler path.
+Check both the answer and the counter. A room shortage and a bad request have different repairs. Confirming every field adds a turn if the host has no independent form.
 
 `dotnet run -c Release --no-build`
 
-![The reversed interval and substituted board both waste a search. Domain checks catch the reversal. Confirmation catches the board change.](runs/default.png)
+![The reversed interval triggers a search under field checks alone. The time check saves that call. A substituted board survives until confirmation.](runs/default.png)
 
 <details>
-<summary>Read the output as text</summary>
+<summary>Direct execution and transcript</summary>
 
 ```text
 {"start":"13:00","end":"14:00","board":"digital"} -> Search
@@ -165,6 +92,229 @@ wrong board | confirmed -> Confirm request | searches 0
 unknown | fields -> Clarify board | searches 0
 unknown | domain -> Clarify board | searches 0
 unknown | confirmed -> Clarify board | searches 0
+```
+
+</details>
+
+## What the client actually received
+
+The ordinary request has one label. A newline in a user message creates a second textual label. Role metadata survives without guessing at boundaries. Keeping the message objects costs some structure. A flat display is fine for a person reading a log. The same fixture also shows that requesting a schema changes the options while the supplied answer stays fixed.
+
+`dotnet run -c Release --no-build -- messages`
+
+![A quoted label raises the text count to two. Exactly one message has the system role.](runs/messages.png)
+
+<details>
+<summary>Direct execution and transcript</summary>
+
+```text
+Plain | system labels=1 | system messages=1
+Quoted | system labels=2 | system messages=1
+JSON schema=False | named schema=window_v1 | same text=True
+```
+
+</details>
+
+## Which spelling survives the clock conversion?
+
+The second end overwrites noon when duplicates are allowed. A permissive reader ignores reserve. Reading a 12-hour clock accepts a different notation. Compare one relaxation at a time. Only the final two rows stop after parsing. Their round-trip comparison rejects an alternate midnight spelling at the price of an extra formatting operation. A tolerant display importer can choose differently.
+
+`dotnet run -c Release --no-build -- fields`
+
+![Last-wins parsing accepts a duplicate and permissive binding accepts an extra member. On .NET 11.0.1 the exact parser reads 24:00 as 00:00.](runs/fields.png)
+
+<details>
+<summary>Direct execution and transcript</summary>
+
+```text
+canonical | LastWins Search | strict Search
+duplicate | LastWins Search | strict Invalid JSON
+canonical | Extras Search | strict Search
+extra | Extras Search | strict Unknown field
+canonical | LooseClock Search | strict Search
+12-hour | LooseClock Search | strict Use HH:mm
+00:00 | exact 00:00 | canonical Parsed
+24:00 | exact 00:00 | canonical Use HH:mm
+```
+
+</details>
+
+## Two ways to lose an end time
+
+A nullable end is enough if the recovery action is identical. The document reader preserves why the value is missing. The copied record is equal by value. A default union has neither case payload, so the switch must give that state an explicit outcome.
+
+`dotnet run -c Release --no-build -- values`
+
+![A nullable projection collapses absent and null. The decision keeps separate reasons. A default union produces no query.](runs/values.png)
+
+<details>
+<summary>Direct execution and transcript</summary>
+
+```text
+present | nullable 14:00 | decision Search
+absent | nullable null | decision Missing end
+null | nullable null | decision Clarify end
+Copy | same reference False | record equal True
+Default union | No decision | no query
+```
+
+</details>
+
+## Stop before consuming a plausible answer
+
+The fixture uses its own refusal marker. The reason and the content are both checked. Ignoring cancellation yields a reply in both schedules. Forwarding it before dispatch avoids a call. During a wait, one call is already counted. The counter cannot establish that a remote service stopped.
+
+`dotnet run -c Release --no-build -- completion`
+
+![Refusal, length and filtering all accompany readable text. Passing cancellation before dispatch prevents the call.](runs/completion.png)
+
+<details>
+<summary>Direct execution and transcript</summary>
+
+```text
+Complete | text=14:00 | checked=14:00
+Refusal | text=14:00 | checked=Refused
+Length | text=14:00 | checked=Incomplete
+Cut JSON | text=Bad JSON | checked=Incomplete
+Filter | text=14:00 | checked=Filtered
+No reason | text=14:00 | checked=Incomplete
+Before | ignore=Reply calls=1 | pass=Cancelled calls=0
+During | ignore=Reply calls=1 | pass=Cancelled calls=1
+```
+
+</details>
+
+## Can the recording answer this turn?
+
+A full key catches edits made without bumping a label. Raw schema text also makes harmless whitespace cost a miss. The shorter key is valid for a single frozen configuration. The saved response is in memory and this study issues only one client call.
+
+`dotnet run -c Release --no-build -- replay`
+
+![An input-only key reuses an old reply after prompt or schema changes. The complete key misses.](runs/replay.png)
+
+<details>
+<summary>Direct execution and transcript</summary>
+
+```text
+Same | input=14:00 | versioned=14:00
+Prompt version | input=14:00 | versioned=Miss
+Schema name | input=14:00 | versioned=Miss
+Prompt body | input=14:00 | versioned=Miss
+Schema body | input=14:00 | versioned=Miss
+New input | input=Miss | versioned=Miss
+```
+
+</details>
+
+## When a good first character hides a bad token
+
+The local language admits just three compact objects. It tests every split of each legal form. Scanning a short list is easy to audit here. A large grammar needs a different representation. This example makes no claim about a provider’s implementation.
+
+`dotnet run -c Release --no-build -- grammar`
+
+![The first character check accepts an extra exclamation mark. The complete-token check rejects it and premature termination.](runs/grammar.png)
+
+<details>
+<summary>Direct execution and transcript</summary>
+
+```text
+{"room":" + B"} | first=True whole=True
+{"room":" + B"}! | first=True whole=False
+{"room":" + X | first=False whole=False
+{"room": + nu | first=True whole=True
+{"room":nu + ll} | first=True whole=True
+{"room":nu + <end> | first=True whole=False
+{"room":null} + <end> | first=True whole=True
+```
+
+</details>
+
+## Can a perfect parse rate hide bad evidence?
+
+Only the choice set changes. The fixed scorer overvalues asking for N2. Removing both hidden codes makes even a lucky guess unsupported. For the second check the requested note stays N1. A C answer citing N2 is true of that other record and still wrong for N1.
+
+`dotnet run -c Release --no-build -- evidence`
+
+![All four replies parse in each run. An unknown option prevents two unsupported codes but creates one needless question.](runs/evidence.png)
+
+<details>
+<summary>Direct execution and transcript</summary>
+
+```text
+Required | parsed=4 malformed=0 unsupported=2 justified=0 needless=0
+Optional | parsed=4 malformed=0 unsupported=0 justified=2 needless=1
+Original | {"room":"B"} N1 | shape=Pass evidence=Supported
+Substitute | {"room":"C"} N1 | shape=Pass evidence=Unsupported
+Wrong citation | {"room":"C"} N2 | shape=Pass evidence=Unsupported
+```
+
+</details>
+
+## Choose the cutoff before opening the test set
+
+An error costs four and a question costs one. On development cases both 75 and 90 cost six. Select 75 for higher coverage and freeze it. The 75 percent group then misses two of four. The held-out result supports keeping the simple ask policy under these assigned costs. It supplies no population error estimate.
+
+`dotnet run -c Release --no-build -- calibrate`
+
+![A cutoff of 75 wins the development tie. On held-out cases it costs ten units, versus twelve for answering every time and eight for asking every time.](runs/calibrate.png)
+
+<details>
+<summary>Direct execution and transcript</summary>
+
+```text
+Dev | cut=0 coverage=8/8 errors=2 cost=8
+Dev | cut=75 coverage=6/8 errors=1 cost=6
+Dev | cut=90 coverage=2/8 errors=0 cost=6
+Dev | cut=101 coverage=0/8 errors=0 cost=8
+Held | score=60% expected error=40% observed=1/2
+Held | score=75% expected error=25% observed=2/4
+Held | score=90% expected error=10% observed=0/2
+Held | cut=0 coverage=8/8 errors=3 cost=12
+Held | cut=75 coverage=6/8 errors=2 cost=10
+Held | cut=101 coverage=0/8 errors=0 cost=8
+```
+
+</details>
+
+## The single-date exercise
+
+Neither a bare zone nor a bare date supplies both fields. The recovered value still represents only one inventory day. Compare the guard in WindowReader.cs with the original policy, then try a different confirmed day using the worked solution.
+
+`dotnet run -c Release --no-build -- dates`
+
+![The extension admits the one matching date and zone. It rejects the following day.](runs/dates.png)
+
+<details>
+<summary>Direct execution and transcript</summary>
+
+```text
+today | original Search | UTC Search
+date only | original Ask for zone | UTC Ask for zone
+zone only | original Ask for date | UTC Ask for date
+matched | original Date unsupported | UTC Search
+next day | original Date unsupported | UTC Date outside inventory
+other zone | original Date unsupported | UTC Ask for zone
+```
+
+</details>
+
+## Which reply may actually reach inventory?
+
+Each row changes one property of the control. The fields path skips authorization on a synthetic inventory only. The other checks happen before dispatch. A slash separates the result from the call count. Zero calls can result from several different problems, so read the reason too.
+
+`dotnet run -c Release --no-build -- pipeline`
+
+![A valid answer gives both routes one hit. An incomplete reply, a reversal, a substitution or missing permission prevents a guarded read.](runs/pipeline.png)
+
+<details>
+<summary>Direct execution and transcript</summary>
+
+```text
+matched | fields Found/1 | guarded Found/1
+length | fields Found/1 | guarded Incomplete/0
+reversed | fields No match/1 | guarded End must follow start/0
+changed | fields No match/1 | guarded Confirm request/0
+denied | fields Found/1 | guarded Denied/0
 ```
 
 </details>

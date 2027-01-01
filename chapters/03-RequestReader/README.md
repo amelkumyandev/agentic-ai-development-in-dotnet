@@ -1,31 +1,59 @@
 # Chapter 3. From a chat response to a C# value
 
-[Open RequestReader source](Program.cs)    [Project file](RequestReader.csproj)
+An organizer confirms a digital board from 13:00 to 14:00. The reply gives noon as the end. Does the host blame inventory, ask for a correction or start a search? Predict the call count before running the starter.
 
-Use [IChatClient](https://learn.microsoft.com/en-us/dotnet/ai/ichatclient) with hand-authored JSON replies. The local client checks the request shape and returns a fixture. This exercise tests validation of complete replies without a live model.
+## Run locally
 
-[Compare the two approaches in code](Comparison.md)    Trace a legal but unconfirmed board through three checks.
+From this directory use the .NET 11 SDK. The project targets net11.0 and C# 15. Restore the locked Microsoft.Extensions.AI.Abstractions 11.1.0 package once. No model account is needed. All replies, ranked choices, inventory records, percentages and losses are synthetic.
 
-## Run
-
-From this directory, run
-
-```shell
+```sh
+dotnet restore --locked-mode
 dotnet run -c Release
 ```
 
-In the guarded route only the confirmed digital-board interval reaches the synthetic search. The comparison also counts calls from two weaker routes. An absent end field reports `Missing end`. An explicit null produces `Clarify end`.
+The default example holds the reply fixed while the fields, domain and confirmation checks get progressively stronger. Run one study at a time or run the complete suite with the last command.
 
-## Failure check and reset
+```sh
+dotnet run -c Release -- messages
+dotnet run -c Release -- fields
+dotnet run -c Release -- values
+dotnet run -c Release -- completion
+dotnet run -c Release -- replay
+dotnet run -c Release -- grammar
+dotnet run -c Release -- evidence
+dotnet run -c Release -- calibrate
+dotnet run -c Release -- dates
+dotnet run -c Release -- pipeline
+dotnet run -c Release -- all
+```
 
-An end before the start produces `End must follow start`. Restoring 14:00 yields a valid interval. Malformed JSON and unknown equipment stop before search. A failed assertion exits with a nonzero status.
+| Start here | Follow the value |
+| --- | --- |
+| [Program.cs](Program.cs) | Launch a single mode. Compare the three inventory checks with one complete scripted response. |
+| [Exchange.cs](Exchange.cs) | Inspect roles, request a named schema, check the response envelope, cancel a pending call, replay an exact match and run the final search. |
+| [WindowReader.cs](WindowReader.cs) | Reject unexpected fields, keep null distinct from omission and project a decision into a search or a reason to stop. |
+| [BoundaryCases.cs](BoundaryCases.cs) | Change one rule, try midnight, check the default union and test the UTC exercise. |
+| [Decoding.cs](Decoding.cs) | Step through a tiny language, hide two room codes and score the evidence behind each answer. |
+| [Calibration.cs](Calibration.cs) | Choose a threshold on eight development rows. Pay for mistakes and questions on eight separate rows. |
 
-Run the same command again. Every run rebuilds the in-memory examples.
+## Reproduce both coding tools
+
+See [the comparison guide](Comparison.md) for the local recordings, both clients’ command results, transcripts and the score for Round 03. From the repository root these commands select the chapter. Only the first runs the examples. The others preview the two requests.
+
+```powershell
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 3 -Full
+pwsh -NoProfile -File tools/Invoke-BookAgent.ps1 -Agent Claude -Chapter 3 -Full
+pwsh -NoProfile -File tools/Invoke-BookAgent.ps1 -Agent Codex -Chapter 3 -Full
+```
+
+For a live coding session first read the [conditions for subscription runs](../../AgentRuns.md). The coding tool starts the program. It never chooses the fixture's room. The separate [prediction contest](../../Contest.md) gives each entrant the same decision and count to predict.
+
+## Break a check and reset
+
+In a disposable checkout change the interval comparison in [WindowReader.cs](WindowReader.cs) from `>=` to `>`. Run the fields mode. The equal-time case must fail. Restore the comparison and rebuild before using any command that skips the build. Each run creates new fixtures and leaves the calendar untouched. An invalid mode returns 2. A failed assertion stops the run.
 
 ## Exercise
 
-A dated request needs a time zone. Extend the parser to accept 2026-12-30 in UTC, the one dated slot in this office fixture. Keep asking for the zone when it is missing and reject dates outside the fixture.
+Accept an explicitly dated slot only on 2026-12-30 in UTC. Keep the ordinary undated path working. Neither a bare date nor a bare zone supplies both facts. Predict what should happen if only the day changes, then read the [worked solution](Solution.md).
 
-[Check your solution](Solution.md)
-
-[All chapter projects](../../README.md)    [Next chapter. Build a bounded agent loop](../04-BoardFinder/)
+[All chapters](../../README.md) · [Chapter 4](../04-BoardFinder/)

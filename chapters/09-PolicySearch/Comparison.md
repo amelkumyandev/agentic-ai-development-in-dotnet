@@ -64,7 +64,7 @@ pwsh -NoProfile -File tools/Invoke-BookAgent.ps1 -Agent Codex -Chapter 9 -Full
 
 ### How did the search lose P4?
 
-In the X trial, three passages receive scores and the winner falls outside the caller’s scope. Checking scope first leaves two passages to score and returns P4.
+The C# fixture uses a different set of passages. P4 is eligible here. In the X trial, three passages receive scores and the winner falls outside the caller’s scope. Checking scope first leaves two passages to score and returns P4.
 
 ![The two command events agree on 1 case. In the X trial, three passages receive scores and the winner falls outside the caller’s scope. Checking scope first leaves two passages to score and returns P4.](runs/paired.png)
 

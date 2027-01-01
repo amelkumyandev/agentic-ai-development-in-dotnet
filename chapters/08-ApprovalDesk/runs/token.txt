@@ -1,0 +1,8 @@
+[chapters/08-ApprovalDesk] dotnet run -c Release --no-build -- token
+Before save ExecuteUpdate        tracked token
+none        Saved/Birch7         Saved/Birch7
+edit        Zero/Oak7            Conflict/Oak7
+revoke      Zero/Cedar7          Conflict/Cedar7
+delete      Zero/Missing         Conflict/Missing
+Reply/stored room and version. Zero = 0 rows updated.
+Exit 0

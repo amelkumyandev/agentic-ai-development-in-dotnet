@@ -1,0 +1,13 @@
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 3 -Full
+[chapters/03-RequestReader] dotnet run -c Release --no-build -- completion
+Complete | text=14:00 | checked=14:00
+Refusal | text=14:00 | checked=Refused
+Length | text=14:00 | checked=Incomplete
+Cut JSON | text=Bad JSON | checked=Incomplete
+Filter | text=14:00 | checked=Filtered
+No reason | text=14:00 | checked=Incomplete
+Before | ignore=Reply calls=1 | pass=Cancelled calls=0
+During | ignore=Reply calls=1 | pass=Cancelled calls=1
+Exit 0
+03/completion PASS Refusal | text=14:00 | checked=Refused | before calls=1 vs calls=0

@@ -1,0 +1,6 @@
+[chapters/11-PreferenceStore] dotnet run -c Release --no-build -- scope
+Account  meeting  last for owner   scoped
+Alex     M7       Whiteboard       Whiteboard
+Alex     M8       Whiteboard       Digital
+Sam      M7       none             none
+Exit 0

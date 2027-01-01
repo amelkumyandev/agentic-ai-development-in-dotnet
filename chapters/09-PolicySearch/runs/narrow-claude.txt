@@ -1,0 +1,10 @@
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 9 -Full
+[chapters/09-PolicySearch] dotnet run -c Release --no-build -- narrow
+Question      next room hit         target test
+Display       Yes P4 1              Yes P4 1
+Pen works     Decline P4+U1 2       Yes P4+T1 2
+Pen fails     Decline P4+U1 2       No P4+T1 2
+No test       Decline P4+U1 2       Decline P4 2
+Exit 0
+09/narrow PASS Pen works Decline P4+U1 vs Yes P4+T1

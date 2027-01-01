@@ -1,0 +1,7 @@
+[chapters/07-DirectoryBridge] dotnet run -c Release --no-build
+Contract   listed  name only   pinned     (calls/outcome)
+normal     2       1/Cedar     1/Cedar
+purpose    2       1/Cedar     0/Stop
+schema     2       1/Error     0/Stop
+rename     2       0/Stop      0/Stop
+Exit 0

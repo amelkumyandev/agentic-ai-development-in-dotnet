@@ -1,0 +1,25 @@
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 9 -Full
+09/exact PASS Pen 7 vs 10 | Lift 10 vs 10
+09/graph PASS Pen best 180/185/180 | unreachable 16 147
+09/effort PASS hits 40/20/32 of 40 | bytes 9224 vs 16700
+09/relevance PASS Video recall 5/5 | topic 8/7
+09/fusion PASS overlap P8 + T1 -> P4 0.032258
+09/duplicate PASS P8,P8,P4 P4 P8 0.032522 P4 0.032522
+09/rerank PASS pen width 1 decline | width 2 T1 tested
+09/narrow PASS Pen works Decline P4+U1 vs Yes P4+T1
+09/contradict PASS Outage Yes P4+T1+T2 vs Review P4+T1+S1
+09/trace PASS third read Test/T2 vs Service/S1 | Yes vs Review
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 9 -Full
+09/exact PASS Pen 7 vs 10 | Lift 10 vs 10
+09/graph PASS Pen best 180/185/180 | unreachable 16 147
+09/effort PASS hits 40/20/32 of 40 | bytes 9224 vs 16700
+09/relevance PASS Video recall 5/5 | topic 8/7
+09/fusion PASS overlap P8 + T1 -> P4 0.032258
+09/duplicate PASS P8,P8,P4 P4 P8 0.032522 P4 0.032522
+09/rerank PASS pen width 1 decline | width 2 T1 tested
+09/narrow PASS Pen works Decline P4+U1 vs Yes P4+T1
+09/contradict PASS Outage Yes P4+T1+T2 vs Review P4+T1+S1
+09/trace PASS third read Test/T2 vs Service/S1 | Yes vs Review
+20/20 matched the published transcripts. All exits 0.

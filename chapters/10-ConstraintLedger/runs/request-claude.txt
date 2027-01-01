@@ -1,0 +1,9 @@
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 10 -Full
+[chapters/10-ConstraintLedger] dotnet run -c Release --no-build -- request
+Draft 15:00 hits 1   rebuilt U1  hits 1   calls 1
+Draft none  hits 2   rebuilt U1  hits 1   calls 1
+Draft 15:00 hits 1   rebuilt U4  hits 0   calls 1
+Draft 15:00 hits 1   rebuilt ask hits 0   calls 0
+Exit 0
+10/request PASS U4 hits 0 calls 1 | ask 0

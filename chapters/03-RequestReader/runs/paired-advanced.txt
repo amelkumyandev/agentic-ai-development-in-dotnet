@@ -1,0 +1,15 @@
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 3 -Full
+03/grammar PASS {"room":" + B"}! | first=True whole=False
+03/evidence PASS Required unsupported=2 | optional unsupported=0 needless=1
+03/calibrate PASS Held costs | all cost=12 | chosen cost=10 | ask cost=8
+03/dates PASS matched | original Date unsupported | UTC Search
+03/pipeline PASS denied | fields Found/1 | guarded Denied/0
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 3 -Full
+03/grammar PASS {"room":" + B"}! | first=True whole=False
+03/evidence PASS Required unsupported=2 | optional unsupported=0 needless=1
+03/calibrate PASS Held costs | all cost=12 | chosen cost=10 | ask cost=8
+03/dates PASS matched | original Date unsupported | UTC Search
+03/pipeline PASS denied | fields Found/1 | guarded Denied/0
+11/11 matched the published transcripts. All exits 0.

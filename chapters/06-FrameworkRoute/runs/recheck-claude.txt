@@ -1,0 +1,10 @@
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 6 -Full
+[chapters/06-FrameworkRoute] dotnet run -c Release --no-build -- recheck
+Same key hit       trust hit     verify now    (reply/reads)
+still allowed      ZeroSteps/1   ZeroSteps/1
+access revoked     ZeroSteps/1   Revoked/0
+no reads left      ZeroSteps/1   Spent/0
+lost both          ZeroSteps/1   Revoked, Spent/0
+Exit 0
+06/recheck PASS access revoked ZeroSteps/1 Revoked/0

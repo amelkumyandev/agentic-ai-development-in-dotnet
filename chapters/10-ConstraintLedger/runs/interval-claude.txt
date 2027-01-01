@@ -1,0 +1,10 @@
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 10 -Full
+[chapters/10-ConstraintLedger] dotnet run -c Release --no-build -- interval
+May   room   ID only   dated join
+ 1    R7     yes       yes A1+I1
+ 5    R7     yes       yes A1+I1
+ 8    R7     yes       hold
+ 5    R8     hold      hold
+Exit 0
+10/interval PASS May 8 yes | hold

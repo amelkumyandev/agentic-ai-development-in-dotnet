@@ -1,0 +1,10 @@
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 4 -Full
+[chapters/04-BoardFinder] dotnet run -c Release --no-build -- cancel
+Each result gives decision / turns / reads / distinct keys.
+None | without Digital/2/1/1 | with Digital/2/1/1
+Before | without Digital/2/1/1 | with Cancelled/0/0/0
+At dispatch | without Digital/2/1/1 | with Cancelled/1/0/0
+After read | without Digital/2/1/1 | with Cancelled/1/1/1
+Exit 0
+04/cancel PASS At dispatch | without Digital/2/1/1 | with Cancelled/1/0/0

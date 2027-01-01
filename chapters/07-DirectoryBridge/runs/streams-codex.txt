@@ -1,0 +1,9 @@
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 7 -Full
+[chapters/07-DirectoryBridge] dotnet run -c Release --no-build -- streams
+First output line    mixed/logs    split/logs
+quiet                id=7/0        id=7/0
+log before reply     Invalid/0     id=7/1
+Logs count diagnostics on the error stream only.
+Exit 0
+07/streams PASS log before reply Invalid/0 vs id=7/1

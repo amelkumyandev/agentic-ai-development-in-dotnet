@@ -1,0 +1,7 @@
+[chapters/11-PreferenceStore] dotnet run -c Release --no-build -- order
+Day   known by   filter first   version first
+3     8          R2             R2
+4     5          R1             R1
+4     8          R1             -
+10    8          -              -
+Exit 0

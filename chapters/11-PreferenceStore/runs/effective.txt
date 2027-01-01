@@ -1,0 +1,7 @@
+[chapters/11-PreferenceStore] dotnet run -c Release --no-build -- effective
+June   recorded as start   effective start
+1      none                Digital
+3      none                Digital
+5      Digital             Digital
+10     none                none
+Exit 0

@@ -1,0 +1,9 @@
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 8 -Full
+[chapters/08-ApprovalDesk] dotnet run -c Release --no-build -- preview
+UTC   destination   inspected move and affected guest
+D1    Birch 13:00   D1 v7 Cedar 15:00 -> Birch 13:00 | Kim -> Kim
+D1    Birch 13:00   D1 v7 Cedar 15:00 -> Birch 13:00 | Kim -> Lee
+D1    Oak 13:00     D1 v7 Cedar 15:00 -> Oak 13:00 | Kim -> Kim
+Exit 0
+08/preview PASS Both show Birch 13:00 | guest Kim vs Lee

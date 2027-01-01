@@ -1,0 +1,10 @@
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 7 -Full
+[chapters/07-DirectoryBridge] dotnet run -c Release --no-build -- identity
+Cedar    Result/grant requests/directory calls/reads
+Case             app alone          delegated
+host refused     Denied/0/0/0       Denied/0/0/0
+user A           Board/1/1/1        Board/1/1/1
+user B           Board/1/1/1        Denied/1/1/0
+Exit 0
+07/identity PASS user B Board/1/1/1 Denied/1/1/0

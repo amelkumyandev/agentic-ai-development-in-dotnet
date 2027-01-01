@@ -1,0 +1,8 @@
+[chapters/05-RoomTools] dotnet run -c Release --no-build -- limits
+Fixture: 61 bytes, depth 2, final fragment at synthetic t=10 ms
+Case                 relaxed          bounded   (status/reads)
+exact limits         Found/1          Found/1
+one extra byte       Found/1          Size/0
+depth cap 1          Found/1          Invalid/0
+one ms late          Found/1          Late/0
+Exit 0

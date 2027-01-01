@@ -1,0 +1,11 @@
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 2 -Full
+[chapters/02-PromptWindow] dotnet run -c Release --no-build -- tokens
+'Find a room' words=3 tokens=3 [10086, 264, 3130]
+'Birch' words=1 tokens=3 [33, 404, 331]
+' Birch' words=1 tokens=1 [88088]
+'Find Birch at 13:00.' words=4 tokens=8 [10086, 88088, 520, 220, 1032, 25, 410, 13]
+Six slots | words=True tokens=False
+book + ing | apart=2 joined=1
+Exit 0
+02/tokens PASS Six slots | words=True tokens=False | words=4 tokens=8

@@ -1,0 +1,14 @@
+[chapters/01-RouteChoice] dotnet run -c Release --no-build -- study
+Batch minutes for six requests
+Resolved   Ask now   Read first
+       0        30           36
+       1        30           31
+       2        30           26
+       3        30           21
+       4        30           16
+       5        30           11
+       6        30            6
+First saving at 2/6.
+P(digital | saved image) = 3/4
+Board still unconfirmed. Ask the organizer.
+Exit 0

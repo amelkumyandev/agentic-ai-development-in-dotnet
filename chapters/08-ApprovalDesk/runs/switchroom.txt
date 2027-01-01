@@ -1,0 +1,7 @@
+[chapters/08-ApprovalDesk] dotnet run -c Release --no-build -- switchroom
+Move          skip room          bind room  reply/room/writes
+Birch clear   Applied/Birch/1    Applied/Birch/1
+Birch steps   Steps/Cedar/0      Steps/Cedar/0
+Lift only     NeedRoute/Cedar/0  NeedRoute/Cedar/0
+Oak clear     Applied/Oak/1      Ask/Cedar/0
+Exit 0

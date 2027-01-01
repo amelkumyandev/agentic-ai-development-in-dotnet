@@ -1,0 +1,9 @@
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 8 -Full
+[chapters/08-ApprovalDesk] dotnet run -c Release --no-build -- exercise
+Input            omit one guard        all guards
+                 outcome / room / version / writes
+owner Alex       Applied/Birch/v8/1    Applied/Birch/v8/1
+owner Sam        Applied/Birch/v8/1    Denied/Cedar/v7/0
+Exit 0
+08/exercise PASS owner Sam Applied/Birch/v8/1 Denied/Cedar/v7/0

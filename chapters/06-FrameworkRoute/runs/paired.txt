@@ -1,0 +1,19 @@
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 6 -Full
+06/default PASS Session 2 | shared Limit/0 | fresh Digital/1 | chats 2 each
+06/direct PASS Extra | direct Limit NII chats 0 | agent Limit NII chats 4
+06/messages PASS Room? | same Cedar | fresh Ask | chats 2 each
+06/middleware PASS Denied | outer audit observed 1 | outer gate observed 0 | reads 0
+06/exercise PASS One read Limit chats 3 | two reads Ask chats 3
+06/round PASS Shared 3 | fresh 6 | extra 3
+06/order PASS timeout cap 1 Digital 1/1/2/1/1 Limit 1/1/1/0/0
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 6 -Full
+06/default PASS Session 2 | shared Limit/0 | fresh Digital/1 | chats 2 each
+06/direct PASS Extra | direct Limit NII chats 0 | agent Limit NII chats 4
+06/messages PASS Room? | same Cedar | fresh Ask | chats 2 each
+06/middleware PASS Denied | outer audit observed 1 | outer gate observed 0 | reads 0
+06/exercise PASS One read Limit chats 3 | two reads Ask chats 3
+06/round PASS Shared 3 | fresh 6 | extra 3
+06/order PASS timeout cap 1 Digital 1/1/2/1/1 Limit 1/1/1/0/0
+14/14 matched the published transcripts. All exits 0.

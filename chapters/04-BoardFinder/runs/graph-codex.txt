@@ -1,0 +1,10 @@
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 4 -Full
+[chapters/04-BoardFinder] dotnet run -c Release --no-build -- graph
+Ordered | listed N>C>J | ready NC>J
+Join first | listed Blocked | ready CN>J
+Missing | listed Missing C | ready Missing C
+Cycle | listed Blocked | ready Cycle
+Two writers | listed Conflict | ready Conflict
+Exit 0
+04/graph PASS Join first | listed Blocked | ready CN>J

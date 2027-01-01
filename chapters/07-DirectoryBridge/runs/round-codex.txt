@@ -1,0 +1,11 @@
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 7 -Full
+[chapters/07-DirectoryBridge] dotnet run -c Release --no-build -- round
+Contract   listed  name only   pinned     (calls/outcome)
+normal     2       1/Cedar     1/Cedar
+purpose    2       1/Cedar     0/Stop
+schema     2       1/Error     0/Stop
+both       2       1/Error     0/Stop
+Name 4 | pinned 1 | avoided 3
+Exit 0
+07/round PASS Name 4 | pinned 1 | avoided 3

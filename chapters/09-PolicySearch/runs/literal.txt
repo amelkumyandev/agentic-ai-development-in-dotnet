@@ -1,0 +1,7 @@
+[chapters/09-PolicySearch] dotnet run -c Release --no-build -- literal
+Query            literal    cosine
+B17              P4         P4
+digital board    none       P4
+C12              P8         none
+catering         none       none
+Exit 0

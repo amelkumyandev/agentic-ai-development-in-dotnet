@@ -1,0 +1,7 @@
+[chapters/11-PreferenceStore] dotnet run -c Release --no-build -- sql
+June   snapshot   latest   as of   as of + day
+3      R1         Digital  Digital Digital
+4      R1         none     Digital Digital
+4      R2         none     Digital none
+LocalDB study database removed.
+Exit 0

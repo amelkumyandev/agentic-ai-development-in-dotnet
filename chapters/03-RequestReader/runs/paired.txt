@@ -1,0 +1,17 @@
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 3 -Full
+03/default PASS Reversed times | fields 1 search | domain 0 searches
+03/messages PASS Quoted | system labels=2 | system messages=1
+03/fields PASS 24:00 | exact 00:00 | canonical Use HH:mm
+03/values PASS Absent null / Missing end | null null / Clarify end
+03/completion PASS Refusal | text=14:00 | checked=Refused | before calls=1 vs calls=0
+03/replay PASS Prompt body | input=14:00 | versioned=Miss
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 3 -Full
+03/default PASS Reversed times | fields 1 search | domain 0 searches
+03/messages PASS Quoted | system labels=2 | system messages=1
+03/fields PASS 24:00 | exact 00:00 | canonical Use HH:mm
+03/values PASS Absent null / Missing end | null null / Clarify end
+03/completion PASS Refusal | text=14:00 | checked=Refused | before calls=1 vs calls=0
+03/replay PASS Prompt body | input=14:00 | versioned=Miss
+11/11 matched the published transcripts. All exits 0.

@@ -1,0 +1,6 @@
+[chapters/04-BoardFinder] dotnet run -c Release --no-build -- beam
+Current | width 1 HDC | width 2 HDC | exhaustive HDC
+Generated | width 1 5 | width 2 7 | exhaustive 7
+Migrated | width 1 None | width 2 NDC | exhaustive NDC
+Generated | width 1 6 | width 2 7 | exhaustive 8
+Exit 0

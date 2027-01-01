@@ -1,163 +1,111 @@
-# Run one experiment with Codex and Claude Code
+# Run one experiment with Claude Code and ChatGPT Codex
 
-A coding tool can tell you that every check passed even if its command never ran. We saw a quieter version of this failure in the first Codex attempt. The client exited with zero after reporting an approval failure. The C# process had produced no output. Counting that exit alone would have credited a run that never happened.
-
-We repeated the request with automatic review in an isolated checkout. The completed command produced the original 29 results. Claude Code independently ran the same command. The [comparison index](Comparisons.md) leads to the screenshots and text for each case, including both sides of every C# comparison.
+Both clients report `PASS`. One of the C# policies just threw away an example that fit. Can you spot the mistake before the summary line?
 
 ## Establish a local answer first
 
-Use a fresh copy of the public examples, the .NET 11 SDK and PowerShell 7.3 or later. Run these commands from the repository root. Only the restore needs package access. Rebuild after a source change. The comparison command deliberately uses the existing Release binaries.
+Use a fresh checkout, the .NET 11 SDK and PowerShell 7.3 or later. From the repository root, prepare Chapter 2 and run one comparison. The first restore needs package access. No model subscription is required.
 
 ```powershell
-dotnet restore AgenticAI.slnx --locked-mode
-dotnet build AgenticAI.slnx -c Release --no-restore
+pwsh -NoProfile -File Verify.ps1 -Chapter 2
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 2 -Case bounds -Full
 ```
 
-At 12 positions the strict and inclusive checks both drop the example. At 13 the strict check drops it and the inclusive check keeps it. If you end your test at 12, you have equal results and no evidence about the boundary.
+Look at the last two rows in the [direct output](chapters/02-PromptWindow/runs/bounds.txt).
 
-Omit `-Case bounds` for all seven Chapter 2 cases. Before running Chapter 5 or the full suite, also run `pwsh -NoProfile -File Verify.ps1 -Chapter 5` once to prepare the trimmed child. Repeat after code changes. Omit both selectors for the introduction and all 20 chapters. A complete run also needs SQL Server Express LocalDB on Windows for Chapter 8. [Prepare the SQL case or use the portable route](chapters/08-ApprovalDesk/README.md). Chapter 0 selects the introduction. The [case list](tools/cases.json) maps each mode to a project. The [local runner](tools/Run-Comparisons.ps1) starts each C# program, reads its complete output and checks it against the transcript in that project. It stops at the first mismatch, unexpected error stream, nonzero exit or per-case timeout of 60 seconds. The compact rows select values from the observed output. Use `-Full` to inspect every line.
-
-## Preview the identical task
-
-```powershell
-pwsh -NoProfile -File tools/Invoke-BookAgent.ps1 -Agent Codex -Chapter 2 -Case bounds -Full
-pwsh -NoProfile -File tools/Invoke-BookAgent.ps1 -Agent Claude -Chapter 2 -Case bounds -Full
+```text
+   12   Drop         Drop
+   13   Drop         Keep
 ```
 
-Both commands print the request and stop. The last line is the exact command you can also give to either coding tool in a session rooted at this checkout.
+Stop at 12 slots and the policies agree. At 13, the example fits exactly. The strict test still drops it. The inclusive test keeps it. Both [Claude Code](chapters/02-PromptWindow/runs/bounds-claude.txt) and [ChatGPT Codex](chapters/02-PromptWindow/runs/bounds-codex.txt) reproduced that split. A passing check means the example exposed the expected difference. Which behavior belongs in your application depends on whether the limit includes the last slot.
+
+## Reproduce the suite
+
+Omit `-Case bounds` for all seven [Chapter 2 comparisons](chapters/02-PromptWindow/Comparison.md). Use `-Chapter 0` for the introduction. All 166 comparisons in the [case list](tools/cases.json) matched their documented outputs in the direct run across 21 projects. The recorded protocol groups them by chapter, one command per client per chapter. A case screenshot shows its part of that command.
+
+```powershell
+pwsh -NoProfile -File Verify.ps1
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Full
+```
+
+[Verify.ps1](Verify.ps1) restores locked dependencies, builds Release, runs each starter and prepares and tests the self-contained trimmed executable for [Chapter 5](chapters/05-RoomTools/README.md). The second command runs every comparison locally in one pass. For the recorded batch size, add `-Chapter N` and substitute a number from 0 through 20. Rebuild after editing source. The [runner](tools/Run-Comparisons.ps1) uses `dotnet run -c Release --no-build` so an old binary can pass a check against an old transcript.
+
+The full suite requires Windows and SQL Server Express LocalDB. Chapter 8 uses a temporary table. Chapter 11 needs permission to create and drop a disposable temporal database. With no LocalDB, follow the portable instructions for [Chapter 8](chapters/08-ApprovalDesk/README.md) and [Chapter 11](chapters/11-PreferenceStore/README.md). Chapter 13 needs a loopback port. The [Chapter 9 timing study](chapters/09-PolicySearch/Measurements.md) uses separate launches. Time spent waiting for a client has no part in those measurements.
+
+## Preview the request
+
+```powershell
+pwsh -NoProfile -File tools/Invoke-BookAgent.ps1 -Agent Claude -Chapter 2 -Full
+pwsh -NoProfile -File tools/Invoke-BookAgent.ps1 -Agent Codex -Chapter 2 -Full
+```
+
+Both previews stop after printing the selected model, requested effort and task. The last line is the same command in each. The prompt asks for one execution, with no extra commands or output filters. The client may poll the same running process. To narrow both previews to the boundary example, add `-Case bounds`.
 
 ## Run through each subscription
 
-Use this optional route only in a clean checkout with synthetic data. Each live invocation runs the selected comparisons locally and asks one external service to run the same command. The request, workspace context and tool output can reach the service. Keep secrets, private files and account details out of the workspace. Check the selected account and allowance first. Stop before exceeding your allowance. No subscription is needed for the direct run.
-
-The tested Windows clients used ChatGPT sign-in for Codex and a Claude Pro sign-in for Claude Code. The [launcher](tools/Invoke-BookAgent.ps1) checks the sign-in and refuses common API key and gateway overrides. It requests automatic review for Codex in the workspace sandbox. This permits reviewed operations beyond a single command. The Claude Code invocation offers Bash, allows the requested command, rejects other permission prompts and sets three turns and a one-dollar CLI budget parameter. These controls differ. The two runs have the same synthetic application permissions. Neither wrapper is a security boundary. The budget parameter is not a subscription price or a guarantee about billing.
+Use a clean, disposable checkout containing only public examples and synthetic data. Live requests can send the prompt, workspace context and command output to the selected service. Keep secrets and private files out of the checkout. Check the account, client permissions and remaining allowance first. The [launcher](tools/Invoke-BookAgent.ps1) checks sign-in and rejects common API key and gateway overrides. Each `-Live` invocation first runs a local reference, then requests one client execution.
 
 ```powershell
-pwsh -NoProfile -File tools/Invoke-BookAgent.ps1 -Agent Codex -Chapter 2 -Case bounds -Full -Live
-pwsh -NoProfile -File tools/Invoke-BookAgent.ps1 -Agent Claude -Chapter 2 -Case bounds -Full -Live
+pwsh -NoProfile -File tools/Invoke-BookAgent.ps1 -Agent Claude -Chapter 2 -Full -Live
+pwsh -NoProfile -File tools/Invoke-BookAgent.ps1 -Agent Codex -Chapter 2 -Full -Live
 ```
 
-Interrupt a run with Ctrl+C. Check for a remaining task in the client before repeating it. The prompt requests a five-minute foreground timeout. It does not impose a deadline on the client or network. If a large response is truncated, select one case at a time. If the client cannot run the command, keep that failure visible and use the direct command to isolate the problem. Each program constructs fresh fixtures. Discard the temporary checkout after use. The launcher keeps command events in memory and prints checked program output.
+* **Claude Code** gets Bash with the requested command allowed, `dontAsk` permissions, strict MCP configuration, three turns, `--no-session-persistence` and `--max-budget-usd 1`. That last option is a CLI budget setting. Check your plan separately for charges and usage limits.
+* **ChatGPT Codex** runs with `--ignore-user-config --no-read-memories --no-subagents --json --approve-for-me`. Automatic review can allow operations beyond the requested command. The run is **non-ephemeral** so the model check can read the matching local session record. Discarding the checkout leaves that session history in place.
 
-## Read the evidence
+The launchers depend on the clients’ permission systems. Inspect those settings before using them. Ctrl+C interrupts a run. Check for a remaining task before repeating it. The prompt requests up to 300 seconds where a timeout is available. The client and network can take longer. Stop if a subscription reaches its limit. Keep failures separate from completed attempts.
 
-The [event reader](tools/Read-BookRun.ps1) requires a completed Codex command or a matching Claude Code Bash request and successful tool result. An assistant’s final sentence cannot supply either. It compares actual tool output to a separate local execution. It accepts Windows or Unix line endings and final line terminators. Chapter 13 assigns new request identifiers. We map those identifiers in order of first appearance so changing which request owns an event still fails. All other data, including the order of the lines, must agree. An unfamiliar event format can require review even when the underlying program works.
+## Check the evidence
 
-In each chapter guide the paired image shows the case summaries. Expand each tool’s capture for its full command output and text. The screenshots show the book’s Windows viewer reading actual command events from the two clients. The Codex event includes a process exit code. The Claude Code event supplies the tool result and error status. The C# exit lines inside both captures come from the runner. A batch can therefore pass even when a deliberately weak policy made the wrong decision.
+1. The local runner locates the documented command in the project’s `Comparison.md` and checks the child’s output against its first text transcript. It stops on a mismatch, standard error, a nonzero exit or a 60-second limit per child. With `-Full` you can inspect every line behind a `PASS` summary.
+2. The [event reader](tools/Read-BookRun.ps1) pairs one Claude Code Bash request with a successful `tool_result` by ID and checks its output and error fields. For Codex it pairs the start and completion of one `command_execution` by ID and command and checks for exit zero. It checks the requested command and successful completion of the client turn. A chat reply alone earns no credit.
+3. The reader compares the command output with the direct run in order. It allows Windows or Unix line endings and trailing line breaks. [Chapter 13](chapters/13-RunHost/Comparison.md) generates fresh request IDs. Replacing each ID by its order of first appearance preserves which events belong together. Reusing one ID for both requests still fails.
+4. The [model check](tools/Confirm-BookModel.ps1) checks the client metadata separately. A missing session, an unexpected model or an unfamiliar event layout leaves the result unverified. If a capture is cut short, run a single case and label it separately.
 
-## Conditions of the recorded run
+The [chapter guides](Comparisons.md) show screenshots from the book’s Windows viewer. It displays direct output and extracts from the clients’ recorded command events. Each picture has a text equivalent. A paired view compares summaries. Expand the individual captures for the command, output and result. The inner `Exit 0` comes from the local runner. The public extracts omit private session logs.
 
-On 1 January 2027 both clients ran `pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Full` from a checkout of revision `5e696f659f2e10295705d244528ea6d9822b4d99`. Each tool returned 30 matching comparisons across 21 projects. We checked every line against a direct execution, including both paths in the release lab. The earlier 29-case run and the separate Chapter 2 boundary check also passed through both clients. The question and answer scripts are separate from the evidence for the C# commands.
+## Where to look for a wrong decision
 
-| Setting | Observed value |
+Choose a row, predict the difference and inspect the two paths before reading the clients’ summaries. For example, add `-Chapter 8 -Case replay -Full` to the local runner to see how a second write can leave the same room on the calendar.
+
+| Guide and case | What to check |
 | --- | --- |
-| Local environment | Windows x64, PowerShell 7.7.0, SDK 11.0.101, net11.0, C# 15, .NET 11.0.1, Release |
-| Codex | CLI 0.180.0-alpha.5.1, ephemeral run, automatic review. The command event did not identify the model build. |
-| Claude Code | CLI 2.1.335, reported model `claude-opus-5-5`, Pro session. The provider build and serving region were unavailable. |
-| Controls | Identical task text, fixture, program, case order and assertions. Different client shells and permission handling. |
-| Scope | Local C# execution with synthetic inputs. The two coding agents launched the program. Neither supplied the scheduling decisions. |
+| [3 · `default`](chapters/03-RequestReader/Comparison.md) | Did reversed meeting times trigger a search? |
+| [4 · `cancel`](chapters/04-BoardFinder/Comparison.md) | Did the host read the board after cancellation? |
+| [5 · `limits`](chapters/05-RoomTools/Comparison.md) | Did a reply one millisecond late still count as a match? |
+| [6 · `default`](chapters/06-FrameworkRoute/Comparison.md) | Did opening another session restore the read allowance? |
+| [7 · `result`](chapters/07-DirectoryBridge/Comparison.md) | Did the host accept a stale reply? |
+| [8 · `replay`](chapters/08-ApprovalDesk/Comparison.md) | Compare write counts for the second attempt at Birch. |
+| [9 · `judge`](chapters/09-PolicySearch/Comparison.md) | Does retrieving the expected policy establish support for the claim? |
+| [10 · `revision`](chapters/10-ConstraintLedger/Comparison.md) | Which instruction survives when an old revision arrives last? |
+| [11 · `expiry`](chapters/11-PreferenceStore/Comparison.md) | At the exact expiry time, can a saved preference still choose the board? |
 
-Compare the same case down the page to test the effect of a recommendation. Compare it across clients to test reproducibility. If both clients reproduce a wrong expectation, the transcript check can still pass. Keep a separate requirement, such as the organizer’s confirmed deadline, against which to judge the outcome.
+## Would you catch a different model?
 
-## Chapter 3 after the expansion
+Try the [introduction](samples/MoveReceipt/Comparison.md). In the first row each client reports `ReportMoved` and `PauseForReview`. Hide the client names. Which program output lets you identify the model? We tested this by changing copies of the records in memory after the run.
 
-On 1 January 2027 we ran all 11 [RequestReader comparisons](chapters/03-RequestReader/Comparison.md) from revision `a3c1ca22cbdd4c56d02a44f2db8c63ce7bf4b74f` with the same environment and client versions as above. The complete local suite now has 40 cases. The expanded paired run covers Chapter 3 alone.
+| Change to the recorded evidence | Command, exit and transcript | Model check |
+| --- | --- | --- |
+| Keep the two original records | Both pass | Both pass |
+| Remove the Claude Code usage field | Pass | Cannot confirm Opus 5.6 |
+| Give Codex a thread ID with no matching local session | Pass | Cannot confirm GPT-6.3 Astra |
 
-```powershell
-pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 3 -Full
-```
+A matching command still tells you what the C# program did. Attaching a model name requires separate evidence. The [model checker](tools/Confirm-BookModel.ps1) stops the comparison if that evidence is missing.
 
-On the first attempt Claude Code proposed piping the result to `tail -n 5`. The command was blocked. Five lines would have hidden most of the checks. We clarified for both tools that the command must run unmodified, with the complete output retained in the tool event. We repeated both runs. The Codex outer shell omitted its optional profile switch. The inner PowerShell command above was identical. The reader accepts either outer wrapper and still rejects a changed inner command. Both completed events matched the direct run on all 11 cases. The prediction score in Round 03 is a separate test.
+## Recorded outcomes
 
-## Chapter 4 and the first design lab
+We ran 21 chapter commands directly and 21 in each client. All 166 cases matched the direct run in both clients. The clients executed the same cases even when the baseline deliberately allowed a wrong result. The [contest](Contest.md) tests the models’ own answers separately. In Chapters 5 and 8, the Codex sandbox also blocked an attempt to read the runner script. Each requested comparison still ran once. Those blocked requests appear in the client diagnostics, outside the successful command events.
 
-On 1 January 2027 we ran the 12 [BoardFinder comparisons](chapters/04-BoardFinder/Comparison.md) from revision `950bc75bd6911245fe1c8910d977599cf5d4123a` with the client versions and environment above. Both clients received the same prompt in the isolated checkout. Each completed the following command once.
+## What the model labels establish
 
-```powershell
-pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 4 -Full
-```
+The 1 January 2027 experiment used Windows x64, PowerShell 7.7.0, SDK 11.0.101, `net11.0`, C# 15, .NET 11.0.1 and Release builds. The [tested revision](https://github.com/amelkumyandev/agentic-ai-development-in-dotnet/tree/d5d04c0f9747ceef63d06aef2acead2dfcf3d993) fixes the C# source, manifest, local runner, questions and key. Use the launchers in this checkout for the model selections below.
 
-Both complete events matched the direct transcript, including the failed search at beam width one and the unsupported proposal under blind calendar reuse. The controls are deliberately synthetic. Neither coding tool chose a room. The existing Round 04 prediction is scored separately. This chapter replaces one earlier case with twelve, bringing the local suite at that point to 51 comparisons. The recorded runs cover different batches.
+| Client and sign-in | Requested model | Evidence for the label |
+| --- | --- | --- |
+| Claude Code 2.1.335, Claude Pro | Opus 5.6, `claude-opus-5-6` | The initialization event, assistant messages and sole model in the usage record agreed. |
+| ChatGPT Codex CLI 0.180.0-alpha.5.1, ChatGPT | GPT-6.3 Astra, `gpt-6.3-astra` | The local thread and turn metadata agreed on model and effort. |
 
-## Chapter 5 and the published executable
+Both clients received an explicit `high` effort request. Claude Code also emitted an `unrecognized_model` warning on its own error stream. The matching client records support the model label. They leave the effort actually applied by the service unverified. The Codex command event lacks a model field. The public checker follows the thread ID to one matching local session under `CODEX_HOME/sessions`, checks the turn context for `high` and rejects recorded model changes or reroutes.
 
-On 1 January 2027 we prepared [RoomTools](chapters/05-RoomTools/README.md) at `45cc228cca3502da24da374a848f4c9d1c63ffd5` with `pwsh -NoProfile -File Verify.ps1 -Chapter 5`. The win-x64 child used self-contained full trimming. Claude Code Pro 2.1.335 (claude-opus-5-5) and ChatGPT Codex CLI 0.180.0-alpha.5.1 received the same prompt in the isolated checkout. The Codex event did not identify a model build.
-
-```powershell
-pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 5 -Full
-```
-
-A separate Codex request to read the runner script was blocked by policy. The command above completed once in each client. Both full outputs matched the direct execution on all 12 comparisons, including the lost digit and the read before a second JSON value. The [screenshots](chapters/05-RoomTools/Comparison.md) show the verified command events in the Windows viewer. The programs chose the test inputs. The clients earned no points for executing them. This batch replaces the original single Chapter 5 case and brings the local suite to 62. Earlier chapter runs retain their original totals.
-
-## Chapter 6 and the cost of a retry
-
-On 1 January 2027 Claude Code Pro 2.1.335 (claude-opus-5-5) and ChatGPT Codex CLI 0.180.0-alpha.5.1 ran the same 14 [FrameworkRoute comparisons](chapters/06-FrameworkRoute/Comparison.md). The application used Microsoft.Agents.AI 1.29.0 and Microsoft.Extensions.AI 11.0.1 with local scripts. The Codex event did not name a model build.
-
-```powershell
-pwsh -NoProfile -File Verify.ps1 -Chapter 6
-pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 6 -Full
-```
-
-The first command prepares the project. The second is the shared task. On the first pass both clients matched the runner, including an incorrect summary for the exercise. A two-word row label shifted the fields. The underlying output showed three chat calls for either read budget. We corrected the field selection, used a clean checkout of `d88ad91fad2116b287766827f438250850c2793d` and repeated the direct and both client runs. Only that summary changed. A separate Codex request to inspect the runner was blocked on the first pass. The comparison command itself completed in both passes.
-
-The final screenshots show the verified command events in a Windows viewer. Both complete outputs matched the direct run. One logical turn caused two simulated sends with the outer quota. Moving the quota inside the retry stopped the second send. This tests the host and its measurement points. There is no model ranking or new prediction point. The 14 cases replace one earlier case, bringing the local total to 75.
-
-## Chapter 7 and the read after cancellation
-
-On 1 January 2027 both subscription clients ran [DirectoryBridge](chapters/07-DirectoryBridge/Comparison.md) from revision `838d7e1c9ba7705cfcd102e220dc4674f2753279` in the same prepared local checkout. Claude Code Pro 2.1.335 reported claude-opus-5-5. The ChatGPT Codex CLI 0.180.0-alpha.5.1 event omitted a model build. The prompts were identical. The host used PowerShell 7.7.0, Windows x64, SDK 11.0.101, C# 15 and .NET 11.0.1 Release.
-
-```powershell
-pwsh -NoProfile -File Verify.ps1 -Chapter 7
-pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 7 -Full
-```
-
-Each client executed the second command once. Both recorded tool events matched the full direct output for 17 cases. The viewer shows those events. The canceled wait and propagated cancellation both returned Late. The child recorded one read and zero reads respectively with the controlled ordering. The HTTP endpoint and grant records are local simulations. No hosted model selected a room or tool. The 17 cases replace one earlier case and bring the local suite to 91. Only the separate prediction counts toward the score.
-
-## Chapter 8 and the version that Alex approved
-
-On 1 January 2027 Claude Code Pro 2.1.335 (claude-opus-5-5) and ChatGPT Codex CLI 0.180.0-alpha.5.1 ran [ApprovalDesk](chapters/08-ApprovalDesk/Comparison.md) at revision `f02ba545be1e52d92a04fc57ab8551f0c5ce3923`. The Codex event did not identify a model build. Each client received the same prompt in the prepared checkout. The host used Windows x64, PowerShell 7.7.0, SDK 11.0.101, C# 15, .NET 11.0.1 Release and SQL Server Express LocalDB 17.0.4025.3.
-
-```powershell
-pwsh -NoProfile -File Verify.ps1 -Chapter 8
-pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 8 -Full
-```
-
-The first command prepares the project. Both clients executed the second command once. The two tool events matched all 19 direct results. The Windows viewer shows the captured events. Both runs kept Oak after the tracked write detected a changed SQL Server rowversion. The Part II lab uses fixed vectors and scripted revisions. The clients ran the experiment and the separate prediction earns the points. The 19 cases replace one earlier case and bring the suite to 109.
-
-## Chapter 9 and the passage that never arrived
-
-On 1 January 2027 Claude Code Pro 2.1.335 (claude-opus-5-5) and ChatGPT Codex CLI 0.180.0-alpha.5.1 each ran [PolicySearch](chapters/09-PolicySearch/Comparison.md) at `bd9fd8c400f9726a0f9f37eec4d3383047c75726`. The Codex event did not identify a model build. The two clients received the same prompt in a clean, prepared checkout. The host used Windows x64, PowerShell 7.7.0, SDK 11.0.101, C# 15 and .NET 11.0.1 Release.
-
-```powershell
-pwsh -NoProfile -File Verify.ps1 -Chapter 9
-pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 9 -Full
-```
-
-The first command prepares the project. Both clients executed the second command once. The Windows viewer shows recorded tool output. All twenty cases matched the direct run, including the IDs delivered to a simulated recipient and the conflicting reports found on the final read. The effort case times the same three search paths and checks each result. Its transcript contains invariant counts. [Observed latency](chapters/09-PolicySearch/Measurements.md) comes from five separate local launches. No hosted search or model ranks the documents. Running the tests earns no prediction point. These twenty cases replace the earlier single case and bring the suite to 128.
-
-## Chapter 10 and the missing deadline
-
-On 1 January 2027 Claude Code Pro 2.1.335 (claude-opus-5-5) and ChatGPT Codex CLI 0.180.0-alpha.5.1 each ran [ConstraintLedger](chapters/10-ConstraintLedger/Comparison.md) from the same isolated checkout at `4dc93409ed28d3c26685dbdeeada8f7bfac55288`. The Codex event did not identify the model. Each client reproduced the twenty direct results, including the unchanged correction at three input positions and the broken chain after withdrawing I1.
-
-```powershell
-pwsh -NoProfile -File Verify.ps1 -Chapter 10
-pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 10 -Full
-```
-
-The host ran the first command to prepare the checkout. Both clients received identical instructions for the second command. Both clients completed the requested command exactly once. The Codex client also reported an unsupported PowerShell snapshot and a separate attempt to inspect the runner script that its sandbox rejected. That extra read did not run. The single completed comparison command exited 0 and its complete output matched the direct run.
-
-The Windows viewer shows recorded command events, with a full transcript for each case. The local tokenizer counts only the final question and evidence text. The C# readers and summaries are scripted. These checks cannot rank either client’s ability to summarize a conversation. Round 10 uses the earlier predictions and awards no points for executing code.
-
-## Chapter 11 and the preference that survived deletion
-
-On 1 January 2027 Claude Code Pro 2.1.335 (claude-opus-5-5) and ChatGPT Codex CLI 0.180.0-alpha.5.1 each ran [PreferenceStore](chapters/11-PreferenceStore/Comparison.md) from the same isolated checkout at `8b6cf00b4a31fbc2c40649b0a7d4d7e6afcc6bf5`. The Codex event did not identify the model. Each client reproduced the twenty direct results, including a child process reading the saved preference, the SQL Server temporal query and an obsolete save arriving after deletion.
-
-```powershell
-pwsh -NoProfile -File Verify.ps1 -Chapter 11
-pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 11 -Full
-```
-
-The host ran the first command to prepare the checkout. Both clients received identical instructions for the second command. Claude Code completed the command on its first attempt. Two Codex turns stopped before execution over the requested timeout. A third turn with the same prompt completed the command. Codex also reported that a PowerShell snapshot was unavailable and its sandbox blocked two attempts to inspect the runner script. Neither read ran. Each client executed the requested comparison command once, with exit 0.
-
-The Windows viewer shows recorded command events, with a full transcript for each case. The C# readers use local, synthetic records. These checks cannot tell us what either client remembers about its users. Round 11 uses the earlier predictions and awards no points for executing code.
+Both clients could take the same scheduling questions and execute the same PowerShell command through subscription sign-in. That gives us a common task. Client instructions, tool permissions and sampling can differ. Equal effort labels establish neither equal computation nor a fixed backend snapshot. The 166 deterministic comparisons check reproducibility. Only the separate [21 prediction rounds](Contest.md) affect the contest score.

@@ -1,0 +1,11 @@
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 3 -Full
+[chapters/03-RequestReader] dotnet run -c Release --no-build -- dates
+today | original Search | UTC Search
+date only | original Ask for zone | UTC Ask for zone
+zone only | original Ask for date | UTC Ask for date
+matched | original Date unsupported | UTC Search
+next day | original Date unsupported | UTC Date outside inventory
+other zone | original Date unsupported | UTC Ask for zone
+Exit 0
+03/dates PASS matched | original Date unsupported | UTC Search

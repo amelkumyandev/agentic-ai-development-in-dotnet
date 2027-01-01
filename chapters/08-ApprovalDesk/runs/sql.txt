@@ -1,0 +1,7 @@
+[chapters/08-ApprovalDesk] dotnet run -c Release --no-build -- sql
+LocalDB     key only         tracked rowversion
+same        Saved/Birch      Saved/Birch
+changed     Saved/Birch      Conflict/Oak
+WHERE [Id] = @p1 AND [Stamp] = @p2;
+Stamp before save. Each result is reply/stored room.
+Exit 0

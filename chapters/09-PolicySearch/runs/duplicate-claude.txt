@@ -1,0 +1,8 @@
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 9 -Full
+[chapters/09-PolicySearch] dotnet run -c Release --no-build -- duplicate
+Lexical    vector   count repeated IDs    one vote per list
+P8,P4      P4       P4 0.032522           P4 0.032522
+P8,P8,P4   P4       P8 0.032522           P4 0.032522
+Exit 0
+09/duplicate PASS P8,P8,P4 P4 P8 0.032522 P4 0.032522

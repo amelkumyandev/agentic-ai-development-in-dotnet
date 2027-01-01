@@ -1,0 +1,5 @@
+[samples/MoveReceipt] dotnet run -c Release --no-build -- compare
+Unknown     assume=ReportMoved lookup=PauseForReview
+Committed   assume=ReportMoved lookup=ReportMoved
+SlotTaken   assume=ReportMoved lookup=RecheckAvailability
+Exit 0

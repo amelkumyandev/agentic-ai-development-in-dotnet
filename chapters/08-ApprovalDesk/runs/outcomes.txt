@@ -1,0 +1,7 @@
+[chapters/08-ApprovalDesk] dotnet run -c Release --no-build -- outcomes
+Answer     Boolean   reason      writes
+Pending    False     Pending     0
+No         False     Rejected    0
+Canceled   False     Canceled    0
+Yes        True      Applied     1
+Exit 0

@@ -1,0 +1,8 @@
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 20 -Full
+[chapters/20-ReviewDesk] dotnet run -c Release --no-build -- finish
+Final bookings alone | accepted 5040
+Also check order | accepted 192
+Exactly one late receipt among legal histories | 70
+Exit 0
+20/finish PASS Bookings 5040 | order 192 | one late 70

@@ -1,0 +1,10 @@
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 18 -Full
+[chapters/18-RunTrace] dotnet run -c Release --no-build
+M7  move=reply-lost  lookup=confirmed
+M8  move=reply-lost  lookup=confirmed
+M7 without the lookup span = unknown
+Synthetic private marker rejected.
+M7 | any lookup=confirmed | matching=unknown | after M7 lookup=confirmed
+Exit 0
+18/default PASS M7 | any lookup=confirmed | matching=unknown | after M7 lookup=confirmed

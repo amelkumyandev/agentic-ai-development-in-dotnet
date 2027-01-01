@@ -1,0 +1,6 @@
+[chapters/07-DirectoryBridge] dotnet run -c Release --no-build -- consent
+Cedar    Result/grant requests/directory calls/reads
+Case             retry once         stop
+granted          Board/1/1/1        Board/1/1/1
+missing          Consent/2/0/0      Consent/1/0/0
+Exit 0

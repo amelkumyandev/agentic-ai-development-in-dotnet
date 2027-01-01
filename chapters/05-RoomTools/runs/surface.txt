@@ -1,0 +1,5 @@
+[chapters/05-RoomTools] dotnet run -c Release --no-build -- surface
+Read-only task    both tools          inventory only     (reads/writes)
+reserve           Reserved/0/1        UnknownTool/0/0
+inventory         Cedar/1/0           Cedar/1/0
+Exit 0

@@ -1,0 +1,8 @@
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 9 -Full
+[chapters/09-PolicySearch] dotnet run -c Release --no-build -- chunk
+Note       first sentence   with exception    source IDs
+P4         Unknown          Unknown           P4.1
+P6         Unknown          No                P6.1,P6.2
+Exit 0
+09/chunk PASS P6 Unknown No P6.1,P6.2

@@ -1,0 +1,9 @@
+[chapters/09-PolicySearch] dotnet run -c Release --no-build -- exercise
+Same query       ID only    newest then ID
+P4 alone         P4         P4
+P9 first         P4         P9
+P4 first         P4         P9
+equal date       P4         P4
+future P9        P4         P4
+weaker P9        P4         P4
+Exit 0

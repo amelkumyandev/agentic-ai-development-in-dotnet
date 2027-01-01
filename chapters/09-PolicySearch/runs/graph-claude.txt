@@ -1,0 +1,13 @@
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 9 -Full
+[chapters/09-PolicySearch] dotnet run -c Release --no-build -- graph
+Pen scan  180 176 185 16 158 106 112 147 204 81
+ef=10     185 112 81 219 87 35 248 53 34 19
+Path      L4 172>172 L3 172>172 L2 172>251 L1 251>185 L0 185>185
+ef=40     180 176 185 158 106 112 204 81 219 87
+Path      L4 172>172 L3 172>172 L2 172>251 L1 251>185 L0 185>180
+Each step shows a layer, its entry ID and the best ID found.
+Union of paths from L4 ID 172: 239 of 256 IDs.
+Unreachable IDs in Pen top ten: 16 147
+Exit 0
+09/graph PASS Pen best 180/185/180 | unreachable 16 147

@@ -1,0 +1,8 @@
+[chapters/09-PolicySearch] dotnet run -c Release --no-build -- cite
+Draft       check ID           require exact quote
+display     accept             accept
+pen         accept             decline
+other room  accept             decline
+paraphrase  accept             decline
+absent      decline            decline
+Exit 0

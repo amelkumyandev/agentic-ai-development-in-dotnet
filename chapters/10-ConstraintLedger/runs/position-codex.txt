@@ -1,0 +1,8 @@
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 10 -Full
+[chapters/10-ConstraintLedger] dotnet run -c Release --no-build -- position
+U4 at 1   tail ask  by revision U4
+U4 at 5   tail ask  by revision U4
+U4 at 9   tail U4   by revision U4
+Exit 0
+10/position PASS tail ask/ask/U4 | revision U4

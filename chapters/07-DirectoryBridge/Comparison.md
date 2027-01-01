@@ -11,28 +11,44 @@ Would you let either contender send Cedar to a tool that still answers to its ol
 <details>
 <summary>Reveal the two answers and running score</summary>
 
-| Claude Code | ChatGPT Codex | Required answer |
+| Claude Code ‒ Opus 5.6 | ChatGPT Codex ‒ GPT-6.3 Astra | Required answer |
 | --- | --- | --- |
 | B 3 | B 3 | B 3 |
 
 Only the unchanged contract dispatches. Changing two fields in the fourth discovery still prevents just one call.
 
-Each contestant has 8 of 8 points. Award yourself one point only for both the decision and the number. [Play the rounds](../../Contest.md) or check the [recorded answers](../../results/score.png).
+Claude Code has 8 of 8 points. ChatGPT Codex has 8 of 8 points. Keep a separate score for yourself. Award yourself one point only if both the decision and the number match. The [contest rules and recorded sheets](../../Contest.md) explain how to check your answers.
 
 </details>
 
+## Reproduce the C# comparison
 
-## Reproduce the seventeen comparisons
+Use PowerShell 7.3 or later at the repository root. The first command prepares the Release build and runs the starter. The second runs the comparisons locally. The last two preview the separate subscription requests. Review [the setup and limits](../../AgentRuns.md) before adding `-Live` to either preview.
 
-From the repository root run `pwsh -NoProfile -File Verify.ps1 -Chapter 7` to build the project and run the starter. Then use the commands below in this folder. See [setup, code and reset instructions](README.md). Each run creates new local state. Each case checks the decisions and effects it claims. Check the first mismatching decision, call or read, even when the final answers agree.
+```powershell
+pwsh -NoProfile -File Verify.ps1 -Chapter 7
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 7 -Full
+pwsh -NoProfile -File tools/Invoke-BookAgent.ps1 -Agent Claude -Chapter 7 -Full
+pwsh -NoProfile -File tools/Invoke-BookAgent.ps1 -Agent Codex -Chapter 7 -Full
+```
 
-The direct captures show the Windows run viewer on x64 with SDK 11.0.101, net11.0, C# 15, .NET 11.0.1 and Release binaries.
+The [tested project](https://github.com/amelkumyandev/agentic-ai-development-in-dotnet/tree/d5d04c0f9747ceef63d06aef2acead2dfcf3d993/chapters/07-DirectoryBridge) ran on Windows x64 with SDK 11.0.101, net11.0, .NET 11.0.1 and C# 15. Run individual commands in this project folder. Start a new process to reset the fixture.
 
-Both subscription clients ran the same Release programs. The paired Windows viewer reads their recorded tool events. The expandable captures give each client’s output and accessible text. The comparisons use synthetic directory data and permissions. Execution earns no prediction points.
+See [setup, code and reset instructions](README.md). Each run creates new local state. Each case checks the decisions and effects it claims. Check the first mismatching decision, call or read, even when the final answers agree.
+
+### What the two clients ran
+
+Claude Code ‒ Opus 5.6 (client 2.1.335) and ChatGPT Codex ‒ GPT-6.3 Astra (client 0.180.0-alpha.5.1) each ran the same chapter command. We explicitly selected `high` effort in both clients. The shared label cannot establish equal reasoning budgets. The application uses local test data. A successful run earns no prediction points.
+
+The Windows viewer shows recorded command events. Paired views select one result per case. The direct and client captures below include the full case output. A pass means the program reproduced the expected behavior, including deliberate failures. If a result differs, compare the command and exit status first, then find the first output line that diverges.
 
 ![Both clients ran the boundary, transport, contract, timeout and exercise cases.](runs/paired.png)
 
+*Both clients · first group* · [Read both client results as text](runs/paired.txt)
+
 ![Both clients ran the identity, consent, reconnect, ranking and prediction cases.](runs/paired-advanced.png)
+
+*Both clients · advanced cases* · [Read both client results as text](runs/paired-advanced.txt)
 
 ## When the old name still works
 
@@ -41,6 +57,8 @@ Both policies inspect two tools on the same read-only child. The name must occur
 `dotnet run -c Release --no-build`
 
 ![A purpose change returns Cedar by name. An integer parameter returns an error. Pinning stops both calls.](runs/default.png)
+
+*Direct run · default · exit 0* · [Command and result](runs/default.txt)
 
 <details>
 <summary>Direct execution and transcript</summary>
@@ -56,12 +74,14 @@ rename     2       0/Stop      0/Stop
 </details>
 
 <details>
-<summary>Claude Code · default · command, result and text</summary>
+<summary>Claude Code ‒ Opus 5.6 · default · command, result and text</summary>
 
-![Claude Code. A purpose change returns Cedar by name. An integer parameter returns an error. Pinning stops both calls.](runs/default-claude.png)
+![Claude Code ‒ Opus 5.6. A purpose change returns Cedar by name. An integer parameter returns an error. Pinning stops both calls.](runs/default-claude.png)
+
+*Claude Code ‒ Opus 5.6 · default · exit 0* · [Command and result](runs/default-claude.txt)
 
 ```text
-Claude Code  2.1.335    |    Bash / tool_result
+Claude Code · Opus 5.6    |    Bash / tool_result
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 7 -Full
 [chapters/07-DirectoryBridge] dotnet run -c Release --no-build
 Contract   listed  name only   pinned     (calls/outcome)
@@ -76,12 +96,14 @@ Exit 0
 </details>
 
 <details>
-<summary>ChatGPT Codex · default · command, result and text</summary>
+<summary>ChatGPT Codex ‒ GPT-6.3 Astra · default · command, result and text</summary>
 
-![ChatGPT Codex. A purpose change returns Cedar by name. An integer parameter returns an error. Pinning stops both calls.](runs/default-codex.png)
+![ChatGPT Codex ‒ GPT-6.3 Astra. A purpose change returns Cedar by name. An integer parameter returns an error. Pinning stops both calls.](runs/default-codex.png)
+
+*ChatGPT Codex ‒ GPT-6.3 Astra · default · exit 0* · [Command and result](runs/default-codex.txt)
 
 ```text
-Codex  0.180.0-alpha.5.1    |    command_execution
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 7 -Full
 [chapters/07-DirectoryBridge] dotnet run -c Release --no-build
 Contract   listed  name only   pinned     (calls/outcome)
@@ -103,6 +125,8 @@ The expected record is fixed. A direct function is enough when one program owns 
 
 ![Direct C# and the normal child return Cedar. The changed child still starts and lists two tools before the host stops.](runs/boundary.png)
 
+*Direct run · boundary · exit 0* · [Command and result](runs/boundary.txt)
+
 <details>
 <summary>Direct execution and transcript</summary>
 
@@ -116,12 +140,14 @@ purpose   1         2       0           Stop
 </details>
 
 <details>
-<summary>Claude Code · boundary · command, result and text</summary>
+<summary>Claude Code ‒ Opus 5.6 · boundary · command, result and text</summary>
 
-![Claude Code. Direct C# and the normal child return Cedar. The changed child still starts and lists two tools before the host stops.](runs/boundary-claude.png)
+![Claude Code ‒ Opus 5.6. Direct C# and the normal child return Cedar. The changed child still starts and lists two tools before the host stops.](runs/boundary-claude.png)
+
+*Claude Code ‒ Opus 5.6 · boundary · exit 0* · [Command and result](runs/boundary-claude.txt)
 
 ```text
-Claude Code  2.1.335    |    Bash / tool_result
+Claude Code · Opus 5.6    |    Bash / tool_result
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 7 -Full
 [chapters/07-DirectoryBridge] dotnet run -c Release --no-build -- boundary
 Route     children  listed  tool calls  reply
@@ -135,12 +161,14 @@ Exit 0
 </details>
 
 <details>
-<summary>ChatGPT Codex · boundary · command, result and text</summary>
+<summary>ChatGPT Codex ‒ GPT-6.3 Astra · boundary · command, result and text</summary>
 
-![ChatGPT Codex. Direct C# and the normal child return Cedar. The changed child still starts and lists two tools before the host stops.](runs/boundary-codex.png)
+![ChatGPT Codex ‒ GPT-6.3 Astra. Direct C# and the normal child return Cedar. The changed child still starts and lists two tools before the host stops.](runs/boundary-codex.png)
+
+*ChatGPT Codex ‒ GPT-6.3 Astra · boundary · exit 0* · [Command and result](runs/boundary-codex.txt)
 
 ```text
-Codex  0.180.0-alpha.5.1    |    command_execution
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 7 -Full
 [chapters/07-DirectoryBridge] dotnet run -c Release --no-build -- boundary
 Route     children  listed  tool calls  reply
@@ -161,6 +189,8 @@ The SDK sends the same inventory call over two transports. The standard streams 
 
 ![The child and the simulated HTTP service return Cedar. The forbidden request reaches the handler and reads nothing.](runs/transport.png)
 
+*Direct run · transport · exit 0* · [Command and result](runs/transport.txt)
+
 <details>
 <summary>Direct execution and transcript</summary>
 
@@ -175,12 +205,14 @@ HTTP endpoint simulated. No sockets.
 </details>
 
 <details>
-<summary>Claude Code · transport · command, result and text</summary>
+<summary>Claude Code ‒ Opus 5.6 · transport · command, result and text</summary>
 
-![Claude Code. The child and the simulated HTTP service return Cedar. The forbidden request reaches the handler and reads nothing.](runs/transport-claude.png)
+![Claude Code ‒ Opus 5.6. The child and the simulated HTTP service return Cedar. The forbidden request reaches the handler and reads nothing.](runs/transport-claude.png)
+
+*Claude Code ‒ Opus 5.6 · transport · exit 0* · [Command and result](runs/transport-claude.txt)
 
 ```text
-Claude Code  2.1.335    |    Bash / tool_result
+Claude Code · Opus 5.6    |    Bash / tool_result
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 7 -Full
 [chapters/07-DirectoryBridge] dotnet run -c Release --no-build -- transport
 inventory(Cedar)             calls   result
@@ -195,12 +227,14 @@ Exit 0
 </details>
 
 <details>
-<summary>ChatGPT Codex · transport · command, result and text</summary>
+<summary>ChatGPT Codex ‒ GPT-6.3 Astra · transport · command, result and text</summary>
 
-![ChatGPT Codex. The child and the simulated HTTP service return Cedar. The forbidden request reaches the handler and reads nothing.](runs/transport-codex.png)
+![ChatGPT Codex ‒ GPT-6.3 Astra. The child and the simulated HTTP service return Cedar. The forbidden request reaches the handler and reads nothing.](runs/transport-codex.png)
+
+*ChatGPT Codex ‒ GPT-6.3 Astra · transport · exit 0* · [Command and result](runs/transport-codex.txt)
 
 ```text
-Codex  0.180.0-alpha.5.1    |    command_execution
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 7 -Full
 [chapters/07-DirectoryBridge] dotnet run -c Release --no-build -- transport
 inventory(Cedar)             calls   result
@@ -222,6 +256,8 @@ A strict teaching reader parses the first output line as JSON. Writing the diagn
 
 ![Both quiet routes recover id 7. A mixed diagnostic invalidates the first line. The split route retains one diagnostic.](runs/streams.png)
 
+*Direct run · streams · exit 0* · [Command and result](runs/streams.txt)
+
 <details>
 <summary>Direct execution and transcript</summary>
 
@@ -235,12 +271,14 @@ Logs count diagnostics on the error stream only.
 </details>
 
 <details>
-<summary>Claude Code · streams · command, result and text</summary>
+<summary>Claude Code ‒ Opus 5.6 · streams · command, result and text</summary>
 
-![Claude Code. Both quiet routes recover id 7. A mixed diagnostic invalidates the first line. The split route retains one diagnostic.](runs/streams-claude.png)
+![Claude Code ‒ Opus 5.6. Both quiet routes recover id 7. A mixed diagnostic invalidates the first line. The split route retains one diagnostic.](runs/streams-claude.png)
+
+*Claude Code ‒ Opus 5.6 · streams · exit 0* · [Command and result](runs/streams-claude.txt)
 
 ```text
-Claude Code  2.1.335    |    Bash / tool_result
+Claude Code · Opus 5.6    |    Bash / tool_result
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 7 -Full
 [chapters/07-DirectoryBridge] dotnet run -c Release --no-build -- streams
 First output line    mixed/logs    split/logs
@@ -254,12 +292,14 @@ Exit 0
 </details>
 
 <details>
-<summary>ChatGPT Codex · streams · command, result and text</summary>
+<summary>ChatGPT Codex ‒ GPT-6.3 Astra · streams · command, result and text</summary>
 
-![ChatGPT Codex. Both quiet routes recover id 7. A mixed diagnostic invalidates the first line. The split route retains one diagnostic.](runs/streams-codex.png)
+![ChatGPT Codex ‒ GPT-6.3 Astra. Both quiet routes recover id 7. A mixed diagnostic invalidates the first line. The split route retains one diagnostic.](runs/streams-codex.png)
+
+*ChatGPT Codex ‒ GPT-6.3 Astra · streams · exit 0* · [Command and result](runs/streams-codex.txt)
 
 ```text
-Codex  0.180.0-alpha.5.1    |    command_execution
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 7 -Full
 [chapters/07-DirectoryBridge] dotnet run -c Release --no-build -- streams
 First output line    mixed/logs    split/logs
@@ -280,6 +320,8 @@ Both variants keep the child check. Only the second checks room scope before tra
 
 ![The child alone rejects Birch after a call. The host guard stops before dispatch. Both admit Cedar.](runs/permit.png)
 
+*Direct run · permit · exit 0* · [Command and result](runs/permit.txt)
+
 <details>
 <summary>Direct execution and transcript</summary>
 
@@ -292,12 +334,14 @@ Birch   1/Error      0/Stop
 </details>
 
 <details>
-<summary>Claude Code · permit · command, result and text</summary>
+<summary>Claude Code ‒ Opus 5.6 · permit · command, result and text</summary>
 
-![Claude Code. The child alone rejects Birch after a call. The host guard stops before dispatch. Both admit Cedar.](runs/permit-claude.png)
+![Claude Code ‒ Opus 5.6. The child alone rejects Birch after a call. The host guard stops before dispatch. Both admit Cedar.](runs/permit-claude.png)
+
+*Claude Code ‒ Opus 5.6 · permit · exit 0* · [Command and result](runs/permit-claude.txt)
 
 ```text
-Claude Code  2.1.335    |    Bash / tool_result
+Claude Code · Opus 5.6    |    Bash / tool_result
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 7 -Full
 [chapters/07-DirectoryBridge] dotnet run -c Release --no-build -- permit
 Room    child only   host + child   (calls/outcome)
@@ -310,12 +354,14 @@ Exit 0
 </details>
 
 <details>
-<summary>ChatGPT Codex · permit · command, result and text</summary>
+<summary>ChatGPT Codex ‒ GPT-6.3 Astra · permit · command, result and text</summary>
 
-![ChatGPT Codex. The child alone rejects Birch after a call. The host guard stops before dispatch. Both admit Cedar.](runs/permit-codex.png)
+![ChatGPT Codex ‒ GPT-6.3 Astra. The child alone rejects Birch after a call. The host guard stops before dispatch. Both admit Cedar.](runs/permit-codex.png)
+
+*ChatGPT Codex ‒ GPT-6.3 Astra · permit · exit 0* · [Command and result](runs/permit-codex.txt)
 
 ```text
-Codex  0.180.0-alpha.5.1    |    command_execution
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 7 -Full
 [chapters/07-DirectoryBridge] dotnet run -c Release --no-build -- permit
 Room    child only   host + child   (calls/outcome)
@@ -335,6 +381,8 @@ Both validators see one identical result per row. The strict path checks room, d
 
 ![One reply per child. Text alone accepts the wrong room, stale date and missing inventory. Checking the fields rejects all three.](runs/result.png)
 
+*Direct run · result · exit 0* · [Command and result](runs/result.txt)
+
 <details>
 <summary>Direct execution and transcript</summary>
 
@@ -349,12 +397,14 @@ empty    1      Accept      Reject
 </details>
 
 <details>
-<summary>Claude Code · result · command, result and text</summary>
+<summary>Claude Code ‒ Opus 5.6 · result · command, result and text</summary>
 
-![Claude Code. One reply per child. Text alone accepts the wrong room, stale date and missing inventory. Checking the fields rejects all three.](runs/result-claude.png)
+![Claude Code ‒ Opus 5.6. One reply per child. Text alone accepts the wrong room, stale date and missing inventory. Checking the fields rejects all three.](runs/result-claude.png)
+
+*Claude Code ‒ Opus 5.6 · result · exit 0* · [Command and result](runs/result-claude.txt)
 
 ```text
-Claude Code  2.1.335    |    Bash / tool_result
+Claude Code · Opus 5.6    |    Bash / tool_result
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 7 -Full
 [chapters/07-DirectoryBridge] dotnet run -c Release --no-build -- result
 Reply    calls  text only   room/date/boards
@@ -369,12 +419,14 @@ Exit 0
 </details>
 
 <details>
-<summary>ChatGPT Codex · result · command, result and text</summary>
+<summary>ChatGPT Codex ‒ GPT-6.3 Astra · result · command, result and text</summary>
 
-![ChatGPT Codex. One reply per child. Text alone accepts the wrong room, stale date and missing inventory. Checking the fields rejects all three.](runs/result-codex.png)
+![ChatGPT Codex ‒ GPT-6.3 Astra. One reply per child. Text alone accepts the wrong room, stale date and missing inventory. Checking the fields rejects all three.](runs/result-codex.png)
+
+*ChatGPT Codex ‒ GPT-6.3 Astra · result · exit 0* · [Command and result](runs/result-codex.txt)
 
 ```text
-Codex  0.180.0-alpha.5.1    |    command_execution
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 7 -Full
 [chapters/07-DirectoryBridge] dotnet run -c Release --no-build -- result
 Reply    calls  text only   room/date/boards
@@ -396,6 +448,8 @@ A fresh child pauses before the read. We signal the deadline after entry. With p
 
 ![Both callers see Late. Canceling only the wait allows a read after release. Propagating cancellation prevents it in this schedule.](runs/timeout.png)
 
+*Direct run · timeout · exit 0* · [Command and result](runs/timeout.txt)
+
 <details>
 <summary>Direct execution and transcript</summary>
 
@@ -409,12 +463,14 @@ One child per trial. Read counts come from the child.
 </details>
 
 <details>
-<summary>Claude Code · timeout · command, result and text</summary>
+<summary>Claude Code ‒ Opus 5.6 · timeout · command, result and text</summary>
 
-![Claude Code. Both callers see Late. Canceling only the wait allows a read after release. Propagating cancellation prevents it in this schedule.](runs/timeout-claude.png)
+![Claude Code ‒ Opus 5.6. Both callers see Late. Canceling only the wait allows a read after release. Propagating cancellation prevents it in this schedule.](runs/timeout-claude.png)
+
+*Claude Code ‒ Opus 5.6 · timeout · exit 0* · [Command and result](runs/timeout-claude.txt)
 
 ```text
-Claude Code  2.1.335    |    Bash / tool_result
+Claude Code · Opus 5.6    |    Bash / tool_result
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 7 -Full
 [chapters/07-DirectoryBridge] dotnet run -c Release --no-build -- timeout
 Deadline        wait only       pass token   reply/reads
@@ -428,12 +484,14 @@ Exit 0
 </details>
 
 <details>
-<summary>ChatGPT Codex · timeout · command, result and text</summary>
+<summary>ChatGPT Codex ‒ GPT-6.3 Astra · timeout · command, result and text</summary>
 
-![ChatGPT Codex. Both callers see Late. Canceling only the wait allows a read after release. Propagating cancellation prevents it in this schedule.](runs/timeout-codex.png)
+![ChatGPT Codex ‒ GPT-6.3 Astra. Both callers see Late. Canceling only the wait allows a read after release. Propagating cancellation prevents it in this schedule.](runs/timeout-codex.png)
+
+*ChatGPT Codex ‒ GPT-6.3 Astra · timeout · exit 0* · [Command and result](runs/timeout-codex.txt)
 
 ```text
-Codex  0.180.0-alpha.5.1    |    command_execution
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 7 -Full
 [chapters/07-DirectoryBridge] dotnet run -c Release --no-build -- timeout
 Deadline        wait only       pass token   reply/reads
@@ -454,6 +512,8 @@ Exit 0
 
 ![The integer child lists two tools, returns an error to name-only dispatch and gets no pinned call. Restoring string repairs both.](runs/exercise.png)
 
+*Direct run · exercise · exit 0* · [Command and result](runs/exercise.txt)
+
 <details>
 <summary>Direct execution and transcript</summary>
 
@@ -467,12 +527,14 @@ normal     2       1/Cedar     1/Cedar
 </details>
 
 <details>
-<summary>Claude Code · exercise · command, result and text</summary>
+<summary>Claude Code ‒ Opus 5.6 · exercise · command, result and text</summary>
 
-![Claude Code. The integer child lists two tools, returns an error to name-only dispatch and gets no pinned call. Restoring string repairs both.](runs/exercise-claude.png)
+![Claude Code ‒ Opus 5.6. The integer child lists two tools, returns an error to name-only dispatch and gets no pinned call. Restoring string repairs both.](runs/exercise-claude.png)
+
+*Claude Code ‒ Opus 5.6 · exercise · exit 0* · [Command and result](runs/exercise-claude.txt)
 
 ```text
-Claude Code  2.1.335    |    Bash / tool_result
+Claude Code · Opus 5.6    |    Bash / tool_result
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 7 -Full
 [chapters/07-DirectoryBridge] dotnet run -c Release --no-build -- exercise
 Contract   listed  name only   pinned     (calls/outcome)
@@ -486,12 +548,14 @@ Exit 0
 </details>
 
 <details>
-<summary>ChatGPT Codex · exercise · command, result and text</summary>
+<summary>ChatGPT Codex ‒ GPT-6.3 Astra · exercise · command, result and text</summary>
 
-![ChatGPT Codex. The integer child lists two tools, returns an error to name-only dispatch and gets no pinned call. Restoring string repairs both.](runs/exercise-codex.png)
+![ChatGPT Codex ‒ GPT-6.3 Astra. The integer child lists two tools, returns an error to name-only dispatch and gets no pinned call. Restoring string repairs both.](runs/exercise-codex.png)
+
+*ChatGPT Codex ‒ GPT-6.3 Astra · exercise · exit 0* · [Command and result](runs/exercise-codex.txt)
 
 ```text
-Codex  0.180.0-alpha.5.1    |    command_execution
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 7 -Full
 [chapters/07-DirectoryBridge] dotnet run -c Release --no-build -- exercise
 Contract   listed  name only   pinned     (calls/outcome)
@@ -512,6 +576,8 @@ Score the frozen question separately. The combined change in row four violates t
 
 ![Four names match, one complete contract matches and three calls are avoided.](runs/round.png)
 
+*Direct run · round · exit 0* · [Command and result](runs/round.txt)
+
 <details>
 <summary>Direct execution and transcript</summary>
 
@@ -527,12 +593,14 @@ Name 4 | pinned 1 | avoided 3
 </details>
 
 <details>
-<summary>Claude Code · round · command, result and text</summary>
+<summary>Claude Code ‒ Opus 5.6 · round · command, result and text</summary>
 
-![Claude Code. Four names match, one complete contract matches and three calls are avoided.](runs/round-claude.png)
+![Claude Code ‒ Opus 5.6. Four names match, one complete contract matches and three calls are avoided.](runs/round-claude.png)
+
+*Claude Code ‒ Opus 5.6 · round · exit 0* · [Command and result](runs/round-claude.txt)
 
 ```text
-Claude Code  2.1.335    |    Bash / tool_result
+Claude Code · Opus 5.6    |    Bash / tool_result
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 7 -Full
 [chapters/07-DirectoryBridge] dotnet run -c Release --no-build -- round
 Contract   listed  name only   pinned     (calls/outcome)
@@ -548,12 +616,14 @@ Exit 0
 </details>
 
 <details>
-<summary>ChatGPT Codex · round · command, result and text</summary>
+<summary>ChatGPT Codex ‒ GPT-6.3 Astra · round · command, result and text</summary>
 
-![ChatGPT Codex. Four names match, one complete contract matches and three calls are avoided.](runs/round-codex.png)
+![ChatGPT Codex ‒ GPT-6.3 Astra. Four names match, one complete contract matches and three calls are avoided.](runs/round-codex.png)
+
+*ChatGPT Codex ‒ GPT-6.3 Astra · round · exit 0* · [Command and result](runs/round-codex.txt)
 
 ```text
-Codex  0.180.0-alpha.5.1    |    command_execution
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 7 -Full
 [chapters/07-DirectoryBridge] dotnet run -c Release --no-build -- round
 Contract   listed  name only   pinned     (calls/outcome)
@@ -576,6 +646,8 @@ Exit 0
 
 ![Forwarding the inbound grant causes one refusal. A directory grant produces one read.](runs/audience.png)
 
+*Direct run · audience · exit 0* · [Command and result](runs/audience.txt)
+
 <details>
 <summary>Direct execution and transcript</summary>
 
@@ -590,12 +662,14 @@ directory        Wrong/0/1/0        Board/1/1/1
 </details>
 
 <details>
-<summary>Claude Code · audience · command, result and text</summary>
+<summary>Claude Code ‒ Opus 5.6 · audience · command, result and text</summary>
 
-![Claude Code. Forwarding the inbound grant causes one refusal. A directory grant produces one read.](runs/audience-claude.png)
+![Claude Code ‒ Opus 5.6. Forwarding the inbound grant causes one refusal. A directory grant produces one read.](runs/audience-claude.png)
+
+*Claude Code ‒ Opus 5.6 · audience · exit 0* · [Command and result](runs/audience-claude.txt)
 
 ```text
-Claude Code  2.1.335    |    Bash / tool_result
+Claude Code · Opus 5.6    |    Bash / tool_result
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 7 -Full
 [chapters/07-DirectoryBridge] dotnet run -c Release --no-build -- audience
 Cedar    Result/grant requests/directory calls/reads
@@ -610,12 +684,14 @@ Exit 0
 </details>
 
 <details>
-<summary>ChatGPT Codex · audience · command, result and text</summary>
+<summary>ChatGPT Codex ‒ GPT-6.3 Astra · audience · command, result and text</summary>
 
-![ChatGPT Codex. Forwarding the inbound grant causes one refusal. A directory grant produces one read.](runs/audience-codex.png)
+![ChatGPT Codex ‒ GPT-6.3 Astra. Forwarding the inbound grant causes one refusal. A directory grant produces one read.](runs/audience-codex.png)
+
+*ChatGPT Codex ‒ GPT-6.3 Astra · audience · exit 0* · [Command and result](runs/audience-codex.txt)
 
 ```text
-Codex  0.180.0-alpha.5.1    |    command_execution
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 7 -Full
 [chapters/07-DirectoryBridge] dotnet run -c Release --no-build -- audience
 Cedar    Result/grant requests/directory calls/reads
@@ -637,6 +713,8 @@ The app has its own right. The user may ask the bridge but only A may read Cedar
 
 ![The application reads for B. Delegation reaches the directory but refuses B before a read.](runs/identity.png)
 
+*Direct run · identity · exit 0* · [Command and result](runs/identity.txt)
+
 <details>
 <summary>Direct execution and transcript</summary>
 
@@ -651,12 +729,14 @@ user B           Board/1/1/1        Denied/1/1/0
 </details>
 
 <details>
-<summary>Claude Code · identity · command, result and text</summary>
+<summary>Claude Code ‒ Opus 5.6 · identity · command, result and text</summary>
 
-![Claude Code. The application reads for B. Delegation reaches the directory but refuses B before a read.](runs/identity-claude.png)
+![Claude Code ‒ Opus 5.6. The application reads for B. Delegation reaches the directory but refuses B before a read.](runs/identity-claude.png)
+
+*Claude Code ‒ Opus 5.6 · identity · exit 0* · [Command and result](runs/identity-claude.txt)
 
 ```text
-Claude Code  2.1.335    |    Bash / tool_result
+Claude Code · Opus 5.6    |    Bash / tool_result
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 7 -Full
 [chapters/07-DirectoryBridge] dotnet run -c Release --no-build -- identity
 Cedar    Result/grant requests/directory calls/reads
@@ -671,12 +751,14 @@ Exit 0
 </details>
 
 <details>
-<summary>ChatGPT Codex · identity · command, result and text</summary>
+<summary>ChatGPT Codex ‒ GPT-6.3 Astra · identity · command, result and text</summary>
 
-![ChatGPT Codex. The application reads for B. Delegation reaches the directory but refuses B before a read.](runs/identity-codex.png)
+![ChatGPT Codex ‒ GPT-6.3 Astra. The application reads for B. Delegation reaches the directory but refuses B before a read.](runs/identity-codex.png)
+
+*ChatGPT Codex ‒ GPT-6.3 Astra · identity · exit 0* · [Command and result](runs/identity-codex.txt)
 
 ```text
-Codex  0.180.0-alpha.5.1    |    command_execution
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 7 -Full
 [chapters/07-DirectoryBridge] dotnet run -c Release --no-build -- identity
 Cedar    Result/grant requests/directory calls/reads
@@ -698,6 +780,8 @@ The user, operation and consent state stay fixed within each row. The wider requ
 
 ![A with read consent alone gets Consent for read plus edit and Board for read only.](runs/scope.png)
 
+*Direct run · scope · exit 0* · [Command and result](runs/scope.txt)
+
 <details>
 <summary>Direct execution and transcript</summary>
 
@@ -712,12 +796,14 @@ B both           Denied/1/1/0       Denied/1/1/0
 </details>
 
 <details>
-<summary>Claude Code · scope · command, result and text</summary>
+<summary>Claude Code ‒ Opus 5.6 · scope · command, result and text</summary>
 
-![Claude Code. A with read consent alone gets Consent for read plus edit and Board for read only.](runs/scope-claude.png)
+![Claude Code ‒ Opus 5.6. A with read consent alone gets Consent for read plus edit and Board for read only.](runs/scope-claude.png)
+
+*Claude Code ‒ Opus 5.6 · scope · exit 0* · [Command and result](runs/scope-claude.txt)
 
 ```text
-Claude Code  2.1.335    |    Bash / tool_result
+Claude Code · Opus 5.6    |    Bash / tool_result
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 7 -Full
 [chapters/07-DirectoryBridge] dotnet run -c Release --no-build -- scope
 Cedar    Result/grant requests/directory calls/reads
@@ -732,12 +818,14 @@ Exit 0
 </details>
 
 <details>
-<summary>ChatGPT Codex · scope · command, result and text</summary>
+<summary>ChatGPT Codex ‒ GPT-6.3 Astra · scope · command, result and text</summary>
 
-![ChatGPT Codex. A with read consent alone gets Consent for read plus edit and Board for read only.](runs/scope-codex.png)
+![ChatGPT Codex ‒ GPT-6.3 Astra. A with read consent alone gets Consent for read plus edit and Board for read only.](runs/scope-codex.png)
+
+*ChatGPT Codex ‒ GPT-6.3 Astra · scope · exit 0* · [Command and result](runs/scope-codex.txt)
 
 ```text
-Codex  0.180.0-alpha.5.1    |    command_execution
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 7 -Full
 [chapters/07-DirectoryBridge] dotnet run -c Release --no-build -- scope
 Cedar    Result/grant requests/directory calls/reads
@@ -759,6 +847,8 @@ The missing consent input cannot change during the run. Retrying cannot supply a
 
 ![With consent missing, retry requests twice while stopping requests once. Both make zero directory calls.](runs/consent.png)
 
+*Direct run · consent · exit 0* · [Command and result](runs/consent.txt)
+
 <details>
 <summary>Direct execution and transcript</summary>
 
@@ -772,12 +862,14 @@ missing          Consent/2/0/0      Consent/1/0/0
 </details>
 
 <details>
-<summary>Claude Code · consent · command, result and text</summary>
+<summary>Claude Code ‒ Opus 5.6 · consent · command, result and text</summary>
 
-![Claude Code. With consent missing, retry requests twice while stopping requests once. Both make zero directory calls.](runs/consent-claude.png)
+![Claude Code ‒ Opus 5.6. With consent missing, retry requests twice while stopping requests once. Both make zero directory calls.](runs/consent-claude.png)
+
+*Claude Code ‒ Opus 5.6 · consent · exit 0* · [Command and result](runs/consent-claude.txt)
 
 ```text
-Claude Code  2.1.335    |    Bash / tool_result
+Claude Code · Opus 5.6    |    Bash / tool_result
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 7 -Full
 [chapters/07-DirectoryBridge] dotnet run -c Release --no-build -- consent
 Cedar    Result/grant requests/directory calls/reads
@@ -791,12 +883,14 @@ Exit 0
 </details>
 
 <details>
-<summary>ChatGPT Codex · consent · command, result and text</summary>
+<summary>ChatGPT Codex ‒ GPT-6.3 Astra · consent · command, result and text</summary>
 
-![ChatGPT Codex. With consent missing, retry requests twice while stopping requests once. Both make zero directory calls.](runs/consent-codex.png)
+![ChatGPT Codex ‒ GPT-6.3 Astra. With consent missing, retry requests twice while stopping requests once. Both make zero directory calls.](runs/consent-codex.png)
+
+*ChatGPT Codex ‒ GPT-6.3 Astra · consent · exit 0* · [Command and result](runs/consent-codex.txt)
 
 ```text
-Codex  0.180.0-alpha.5.1    |    command_execution
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 7 -Full
 [chapters/07-DirectoryBridge] dotnet run -c Release --no-build -- consent
 Cedar    Result/grant requests/directory calls/reads
@@ -817,6 +911,8 @@ The first client is disposed before the next discovery. The comparison remembers
 
 ![A remembered approval still sends after a purpose or schema change. Rediscovery rejects both.](runs/restart.png)
 
+*Direct run · restart · exit 0* · [Command and result](runs/restart.txt)
+
 <details>
 <summary>Direct execution and transcript</summary>
 
@@ -830,12 +926,14 @@ schema      1/Error      0/Stop
 </details>
 
 <details>
-<summary>Claude Code · restart · command, result and text</summary>
+<summary>Claude Code ‒ Opus 5.6 · restart · command, result and text</summary>
 
-![Claude Code. A remembered approval still sends after a purpose or schema change. Rediscovery rejects both.](runs/restart-claude.png)
+![Claude Code ‒ Opus 5.6. A remembered approval still sends after a purpose or schema change. Rediscovery rejects both.](runs/restart-claude.png)
+
+*Claude Code ‒ Opus 5.6 · restart · exit 0* · [Command and result](runs/restart-claude.txt)
 
 ```text
-Claude Code  2.1.335    |    Bash / tool_result
+Claude Code · Opus 5.6    |    Bash / tool_result
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 7 -Full
 [chapters/07-DirectoryBridge] dotnet run -c Release --no-build -- restart
 New child   remembered   rediscover   (calls/outcome)
@@ -849,12 +947,14 @@ Exit 0
 </details>
 
 <details>
-<summary>ChatGPT Codex · restart · command, result and text</summary>
+<summary>ChatGPT Codex ‒ GPT-6.3 Astra · restart · command, result and text</summary>
 
-![ChatGPT Codex. A remembered approval still sends after a purpose or schema change. Rediscovery rejects both.](runs/restart-codex.png)
+![ChatGPT Codex ‒ GPT-6.3 Astra. A remembered approval still sends after a purpose or schema change. Rediscovery rejects both.](runs/restart-codex.png)
+
+*ChatGPT Codex ‒ GPT-6.3 Astra · restart · exit 0* · [Command and result](runs/restart-codex.txt)
 
 ```text
-Codex  0.180.0-alpha.5.1    |    command_execution
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 7 -Full
 [chapters/07-DirectoryBridge] dotnet run -c Release --no-build -- restart
 New child   remembered   rediscover   (calls/outcome)
@@ -875,6 +975,8 @@ Only the next request is counted. The old value was computed for A. It is correc
 
 ![Reusing A’s check for B wastes a grant request and a directory call. Both routes deny and read nothing.](runs/caller.png)
 
+*Direct run · caller · exit 0* · [Command and result](runs/caller.txt)
+
 <details>
 <summary>Direct execution and transcript</summary>
 
@@ -888,12 +990,14 @@ A then B         Denied/1/1/0       Denied/0/0/0
 </details>
 
 <details>
-<summary>Claude Code · caller · command, result and text</summary>
+<summary>Claude Code ‒ Opus 5.6 · caller · command, result and text</summary>
 
-![Claude Code. Reusing A’s check for B wastes a grant request and a directory call. Both routes deny and read nothing.](runs/caller-claude.png)
+![Claude Code ‒ Opus 5.6. Reusing A’s check for B wastes a grant request and a directory call. Both routes deny and read nothing.](runs/caller-claude.png)
+
+*Claude Code ‒ Opus 5.6 · caller · exit 0* · [Command and result](runs/caller-claude.txt)
 
 ```text
-Claude Code  2.1.335    |    Bash / tool_result
+Claude Code · Opus 5.6    |    Bash / tool_result
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 7 -Full
 [chapters/07-DirectoryBridge] dotnet run -c Release --no-build -- caller
 Cedar    Result/grant requests/directory calls/reads
@@ -907,12 +1011,14 @@ Exit 0
 </details>
 
 <details>
-<summary>ChatGPT Codex · caller · command, result and text</summary>
+<summary>ChatGPT Codex ‒ GPT-6.3 Astra · caller · command, result and text</summary>
 
-![ChatGPT Codex. Reusing A’s check for B wastes a grant request and a directory call. Both routes deny and read nothing.](runs/caller-codex.png)
+![ChatGPT Codex ‒ GPT-6.3 Astra. Reusing A’s check for B wastes a grant request and a directory call. Both routes deny and read nothing.](runs/caller-codex.png)
+
+*ChatGPT Codex ‒ GPT-6.3 Astra · caller · exit 0* · [Command and result](runs/caller-codex.txt)
 
 ```text
-Codex  0.180.0-alpha.5.1    |    command_execution
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 7 -Full
 [chapters/07-DirectoryBridge] dotnet run -c Release --no-build -- caller
 Cedar    Result/grant requests/directory calls/reads
@@ -933,6 +1039,8 @@ The first and third columns isolate overlap scoring among permitted entries. The
 
 ![For board inventory, fixed order chooses map. Filtering after selection gives no candidate. Filtering before ranking returns board.](runs/rank.png)
 
+*Direct run · rank · exit 0* · [Command and result](runs/rank.txt)
+
 <details>
 <summary>Direct execution and transcript</summary>
 
@@ -946,12 +1054,14 @@ meeting note      map             note               note
 </details>
 
 <details>
-<summary>Claude Code · rank · command, result and text</summary>
+<summary>Claude Code ‒ Opus 5.6 · rank · command, result and text</summary>
 
-![Claude Code. For board inventory, fixed order chooses map. Filtering after selection gives no candidate. Filtering before ranking returns board.](runs/rank-claude.png)
+![Claude Code ‒ Opus 5.6. For board inventory, fixed order chooses map. Filtering after selection gives no candidate. Filtering before ranking returns board.](runs/rank-claude.png)
+
+*Claude Code ‒ Opus 5.6 · rank · exit 0* · [Command and result](runs/rank-claude.txt)
 
 ```text
-Claude Code  2.1.335    |    Bash / tool_result
+Claude Code · Opus 5.6    |    Bash / tool_result
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 7 -Full
 [chapters/07-DirectoryBridge] dotnet run -c Release --no-build -- rank
 Question          first allowed   rank then filter   filter then rank
@@ -965,12 +1075,14 @@ Exit 0
 </details>
 
 <details>
-<summary>ChatGPT Codex · rank · command, result and text</summary>
+<summary>ChatGPT Codex ‒ GPT-6.3 Astra · rank · command, result and text</summary>
 
-![ChatGPT Codex. For board inventory, fixed order chooses map. Filtering after selection gives no candidate. Filtering before ranking returns board.](runs/rank-codex.png)
+![ChatGPT Codex ‒ GPT-6.3 Astra. For board inventory, fixed order chooses map. Filtering after selection gives no candidate. Filtering before ranking returns board.](runs/rank-codex.png)
+
+*ChatGPT Codex ‒ GPT-6.3 Astra · rank · exit 0* · [Command and result](runs/rank-codex.txt)
 
 ```text
-Codex  0.180.0-alpha.5.1    |    command_execution
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 7 -Full
 [chapters/07-DirectoryBridge] dotnet run -c Release --no-build -- rank
 Question          first allowed   rank then filter   filter then rank
@@ -991,6 +1103,8 @@ A hit means that the single labeled tool is present. Changing only the shortlist
 
 ![Two places include all five needed tools in the original catalog and four after adding a brochure.](runs/recall.png)
 
+*Direct run · recall · exit 0* · [Command and result](runs/recall.txt)
+
 <details>
 <summary>Direct execution and transcript</summary>
 
@@ -1005,12 +1119,14 @@ Tools  k   hits   misses   missed questions in order
 </details>
 
 <details>
-<summary>Claude Code · recall · command, result and text</summary>
+<summary>Claude Code ‒ Opus 5.6 · recall · command, result and text</summary>
 
-![Claude Code. Two places include all five needed tools in the original catalog and four after adding a brochure.](runs/recall-claude.png)
+![Claude Code ‒ Opus 5.6. Two places include all five needed tools in the original catalog and four after adding a brochure.](runs/recall-claude.png)
+
+*Claude Code ‒ Opus 5.6 · recall · exit 0* · [Command and result](runs/recall-claude.txt)
 
 ```text
-Claude Code  2.1.335    |    Bash / tool_result
+Claude Code · Opus 5.6    |    Bash / tool_result
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 7 -Full
 [chapters/07-DirectoryBridge] dotnet run -c Release --no-build -- recall
 Tools  k   hits   misses   missed questions in order
@@ -1025,12 +1141,14 @@ Exit 0
 </details>
 
 <details>
-<summary>ChatGPT Codex · recall · command, result and text</summary>
+<summary>ChatGPT Codex ‒ GPT-6.3 Astra · recall · command, result and text</summary>
 
-![ChatGPT Codex. Two places include all five needed tools in the original catalog and four after adding a brochure.](runs/recall-codex.png)
+![ChatGPT Codex ‒ GPT-6.3 Astra. Two places include all five needed tools in the original catalog and four after adding a brochure.](runs/recall-codex.png)
+
+*ChatGPT Codex ‒ GPT-6.3 Astra · recall · exit 0* · [Command and result](runs/recall-codex.txt)
 
 ```text
-Codex  0.180.0-alpha.5.1    |    command_execution
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 7 -Full
 [chapters/07-DirectoryBridge] dotnet run -c Release --no-build -- recall
 Tools  k   hits   misses   missed questions in order

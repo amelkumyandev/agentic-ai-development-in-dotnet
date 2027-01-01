@@ -1,0 +1,5 @@
+[chapters/08-ApprovalDesk] dotnet run -c Release --no-build -- audit
+Full log       decision only          writes   text full/lean
+Applied        D1 Alex 7->8 Applied   1        yes/no
+Denied         D1 Alex 7->7 Denied    0        yes/no
+Exit 0

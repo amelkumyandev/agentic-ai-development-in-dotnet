@@ -1,0 +1,10 @@
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 11 -Full
+[chapters/11-PreferenceStore] dotnet run -c Release --no-build -- roots
+Inputs     consent   rows save   roots save   auto
+E1         True      1    False  1     False  False
+E1+S1      True      2    True   1     False  False
+E1+E2      True      2    True   2     True   True
+E1+E2      False     2    False  2     False  True
+Exit 0
+11/roots PASS E1+S1 True/False | no grant False/True

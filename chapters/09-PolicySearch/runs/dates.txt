@@ -1,0 +1,7 @@
+[chapters/09-PolicySearch] dotnet run -c Release --no-build -- dates
+Day          inclusive end    exclusive end
+2026-06-03   False            False
+2026-06-04   True             True
+2026-06-05   True             False
+2026-06-06   False            False
+Exit 0

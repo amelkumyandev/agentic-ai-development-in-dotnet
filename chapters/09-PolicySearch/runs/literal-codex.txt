@@ -1,0 +1,10 @@
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 9 -Full
+[chapters/09-PolicySearch] dotnet run -c Release --no-build -- literal
+Query            literal    cosine
+B17              P4         P4
+digital board    none       P4
+C12              P8         none
+catering         none       none
+Exit 0
+09/literal PASS digital board none/P4 | C12 P8/none

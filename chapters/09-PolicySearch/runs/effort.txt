@@ -1,0 +1,7 @@
+[chapters/09-PolicySearch] dotnet run -c Release --no-build -- effort
+Search    bytes   hits/40    Pen   Lift  Video  Loop
+Scan       9224      40      10     10     10    10
+ef=10     16700      20       3      4      5     8
+ef=40     16700      32       8      9      5    10
+Per search method: 960 warmups, 9600 timed calls, all checked.
+Exit 0

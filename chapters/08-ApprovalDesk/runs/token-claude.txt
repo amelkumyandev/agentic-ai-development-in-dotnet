@@ -1,0 +1,11 @@
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 8 -Full
+[chapters/08-ApprovalDesk] dotnet run -c Release --no-build -- token
+Before save ExecuteUpdate        tracked token
+none        Saved/Birch7         Saved/Birch7
+edit        Zero/Oak7            Conflict/Oak7
+revoke      Zero/Cedar7          Conflict/Cedar7
+delete      Zero/Missing         Conflict/Missing
+Reply/stored room and version. Zero = 0 rows updated.
+Exit 0
+08/token PASS edit Zero/Oak7 Conflict/Oak7

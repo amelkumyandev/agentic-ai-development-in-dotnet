@@ -1,0 +1,12 @@
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 3 -Full
+[chapters/03-RequestReader] dotnet run -c Release --no-build -- grammar
+{"room":" + B"} | first=True whole=True
+{"room":" + B"}! | first=True whole=False
+{"room":" + X | first=False whole=False
+{"room": + nu | first=True whole=True
+{"room":nu + ll} | first=True whole=True
+{"room":nu + <end> | first=True whole=False
+{"room":null} + <end> | first=True whole=True
+Exit 0
+03/grammar PASS {"room":" + B"}! | first=True whole=False

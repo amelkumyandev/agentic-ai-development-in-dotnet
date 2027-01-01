@@ -1,0 +1,11 @@
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 4 -Full
+[chapters/04-BoardFinder] dotnet run -c Release --no-build -- correct
+Each result gives decision / turns / reads / distinct keys.
+Valid | reject Digital/2/1/1 | correct Digital/2/1/1
+Clear typo | reject Invalid argument/1/0/0 | correct Digital/3/1/1
+Vague typo | reject Invalid argument/1/0/0 | correct Turn limit/3/2/2
+Two typos | reject Invalid argument/1/0/0 | correct Invalid argument/2/0/0
+Wrong series | reject Denied/1/0/0 | correct Denied/1/0/0
+Exit 0
+04/correct PASS Vague typo | reject Invalid argument/1/0/0 | correct Turn limit/3/2/2

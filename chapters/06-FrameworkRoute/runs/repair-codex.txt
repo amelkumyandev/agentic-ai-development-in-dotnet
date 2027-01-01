@@ -1,0 +1,11 @@
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 6 -Full
+[chapters/06-FrameworkRoute] dotnet run -c Release --no-build -- repair
+Cedar Lift + one revision. Check the failed rule or every rule.
+Revision       failed only       all rules     final host/reads
+Cedar Route    Pass              Pass          ZeroSteps/1
+Birch Route    Pass              WrongRoom     WrongRoom/0
+lost grant     Pass              Revoked       Revoked/0
+spent read     Pass              Spent         Spent/0
+Exit 0
+06/repair PASS Birch Route Pass WrongRoom WrongRoom/0

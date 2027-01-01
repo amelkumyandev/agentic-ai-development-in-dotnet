@@ -1,0 +1,12 @@
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 4 -Full
+[chapters/04-BoardFinder] dotnet run -c Release --no-build -- trace
+T1 S7/2026-12-23/N | We used the digital board in Cedar.
+T2 first mention Digital | checked use Digital | loop reads 1
+T1 S7/2026-12-23/N | We used the board in Cedar.
+T2 S7/2026-12-23/I | Cedar had a digital board and a whiteboard.
+T3 first mention Ask | checked use Ask | loop reads 2
+T1 S7/2026-12-23/N | Cedar had a digital board. We used the whiteboard in the corridor.
+T2 first mention Digital | checked use Whiteboard | loop reads 1
+Exit 0
+04/trace PASS T2 first mention Digital | checked use Whiteboard | loop reads 1

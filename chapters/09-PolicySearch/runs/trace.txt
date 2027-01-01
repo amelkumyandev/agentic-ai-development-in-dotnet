@@ -1,0 +1,11 @@
+[chapters/09-PolicySearch] dotnet run -c Release --no-build -- trace
+Case/read  repeat test            service check
+Working 1  Room/P4                Room/P4
+Working 2  Test/T1                Test/T1
+Working 3  Test/T2                Service/S1
+Result     Yes P4+T1+T2 3         Yes P4+T1+S1 3
+Outage  1  Room/P4                Room/P4
+Outage  2  Test/T1                Test/T1
+Outage  3  Test/T2                Service/S1
+Result     Yes P4+T1+T2 3         Review P4+T1+S1 3
+Exit 0

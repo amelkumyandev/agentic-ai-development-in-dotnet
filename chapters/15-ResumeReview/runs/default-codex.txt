@@ -1,0 +1,15 @@
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 15 -Full
+[chapters/15-ResumeReview] dotnet run -c Release --no-build
+before expiry | checkpoint=Submitted/2 | receipt check=Confirmed/1
+at expiry | checkpoint=Expired/1 | receipt check=Confirmed/1
+Simulated crash after M7 committed, before the checkpoint advanced.
+Confirmed         receipts=1
+AlreadyComplete   receipts=1
+Expired           receipts=0
+Submitted         receipts=1
+AlreadyComplete   receipts=1
+Incompatible      receipts=1
+Conflict          receipts=1
+Exit 0
+15/default PASS at expiry | checkpoint=Expired/1 | receipt check=Confirmed/1

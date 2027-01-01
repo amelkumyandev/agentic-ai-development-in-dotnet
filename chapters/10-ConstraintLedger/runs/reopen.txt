@@ -1,0 +1,6 @@
+[chapters/10-ConstraintLedger] dotnet run -c Release --no-build -- reopen
+I1        found IDs   same records
+original  True        True
+edited    True        False
+absent    False       False
+Exit 0

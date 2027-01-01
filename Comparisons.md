@@ -4,7 +4,9 @@ Each project runs both paths with local data. Open its guide for the commands, d
 
 ## Claude Code vs. ChatGPT Codex
 
-[Play the 21 prediction rounds](Contest.md) before revealing the answers. Then [run the same C# experiments through both coding tools](AgentRuns.md) or use the local runner without a subscription. Each project guide includes both clients’ command results, screenshots, text and a specific check to make when the results disagree. The last design lab asks whether two correct bookings justify a release.
+[Play the 21 prediction rounds](Contest.md) against Claude Code (Opus 5.6) and ChatGPT Codex (GPT-6.3 Astra). Each client received the questions in one batch with `high` effort requested. Keep your own score. The last design lab asks whether two correct bookings justify a release.
+
+A separate set of 166 C# comparisons earns no points. [Run the same commands through both clients](AgentRuns.md) or reproduce the results locally without a subscription. Each guide pairs the screenshots with text so you can compare the decision and its consequences line by line.
 
 | Chapter | Inspect the decision |
 | --- | --- |

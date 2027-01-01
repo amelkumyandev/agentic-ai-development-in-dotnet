@@ -1,0 +1,10 @@
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 7 -Full
+[chapters/07-DirectoryBridge] dotnet run -c Release --no-build -- result
+Reply    calls  text only   room/date/boards
+normal   1      Accept      Accept
+other    1      Accept      Reject
+stale    1      Accept      Reject
+empty    1      Accept      Reject
+Exit 0
+07/result PASS stale calls 1 | Accept vs Reject

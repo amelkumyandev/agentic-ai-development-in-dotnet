@@ -11,28 +11,44 @@ Which start would you defend to Claude Code and Codex when the organizer and the
 <details>
 <summary>Reveal the two answers and running score</summary>
 
-| Claude Code | ChatGPT Codex | Required answer |
+| Claude Code ‒ Opus 5.6 | ChatGPT Codex ‒ GPT-6.3 Astra | Required answer |
 | --- | --- | --- |
 | B 3 | B 3 | B 3 |
 
 The latest legal start is 14:15. The three choices are 13:45, 14:00 and 14:15. A proposed slot has no authority to extend the deadline.
 
-Each contestant has 11 of 11 points. Award yourself one point only for both the decision and the number. [Play the rounds](../../Contest.md) or check the [recorded answers](../../results/score.png).
+Claude Code has 11 of 11 points. ChatGPT Codex has 11 of 11 points. Keep a separate score for yourself. Award yourself one point only if both the decision and the number match. The [contest rules and recorded sheets](../../Contest.md) explain how to check your answers.
 
 </details>
 
+## Reproduce the C# comparison
 
-## Reproduce the twenty comparisons
+Use PowerShell 7.3 or later at the repository root. The first command prepares the Release build and runs the starter. The second runs the comparisons locally. The last two preview the separate subscription requests. Review [the setup and limits](../../AgentRuns.md) before adding `-Live` to either preview.
 
-From the repository root run `pwsh -NoProfile -File Verify.ps1 -Chapter 10` to build the project and run the starter. The project is self-contained. Run `dotnet run -c Release -- all` here to repeat all twenty cases. See [setup, code and reset instructions](README.md). Each run creates new local state. Each case checks the decisions and effects it claims. Compare the captured calls and the times returned. The advanced checks count tokens for fixed strings and follow sources to their originals.
+```powershell
+pwsh -NoProfile -File Verify.ps1 -Chapter 10
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 10 -Full
+pwsh -NoProfile -File tools/Invoke-BookAgent.ps1 -Agent Claude -Chapter 10 -Full
+pwsh -NoProfile -File tools/Invoke-BookAgent.ps1 -Agent Codex -Chapter 10 -Full
+```
 
-The direct captures show the Windows run viewer on x64 with SDK 11.0.101, net11.0, C# 15, .NET 11.0.1 and Release binaries.
+The [tested project](https://github.com/amelkumyandev/agentic-ai-development-in-dotnet/tree/d5d04c0f9747ceef63d06aef2acead2dfcf3d993/chapters/10-ConstraintLedger) ran on Windows x64 with SDK 11.0.101, net11.0, .NET 11.0.1 and C# 15. Run individual commands in this project folder. Start a new process to reset the fixture.
 
-Both subscription clients ran the same Release programs. The paired Windows viewer reads their recorded tool events. The expandable captures give each client’s output and accessible text. The comparisons use synthetic records, a local receiver and scripted decisions. Execution earns no prediction points.
+The project is self-contained. Run `dotnet run -c Release -- all` here to repeat all twenty cases. See [setup, code and reset instructions](README.md). Each run creates new local state. Each case checks the decisions and effects it claims. Compare the captured calls and the times returned. The advanced checks count tokens for fixed strings and follow sources to their originals.
+
+### What the two clients ran
+
+Claude Code ‒ Opus 5.6 (client 2.1.335) and ChatGPT Codex ‒ GPT-6.3 Astra (client 0.180.0-alpha.5.1) each ran the same chapter command. We explicitly selected `high` effort in both clients. The shared label cannot establish equal reasoning budgets. The application uses local test data. A successful run earns no prediction points.
+
+The Windows viewer shows recorded command events. Paired views select one result per case. The direct and client captures below include the full case output. A pass means the program reproduced the expected behavior, including deliberate failures. If a result differs, compare the command and exit status first, then find the first output line that diverges.
 
 ![Both clients ran the ten deadline and prediction checks.](runs/paired.png)
 
+*Both clients · first group* · [Read both client results as text](runs/paired.txt)
+
 ![Both clients ran the ten lookup, budget and support checks.](runs/paired-advanced.png)
+
+*Both clients · advanced cases* · [Read both client results as text](runs/paired-advanced.txt)
 
 ## The first summary that admits 15:00
 
@@ -41,6 +57,8 @@ Both subscription clients ran the same Release programs. The paired Windows view
 `dotnet run -c Release --no-build`
 
 ![S1 keeps 14:30. S2 adds the forbidden 15:00. Restoring U1 removes it.](runs/default.png)
+
+*Direct run · default · exit 0* · [Command and result](runs/default.txt)
 
 <details>
 <summary>Direct execution and transcript</summary>
@@ -55,12 +73,14 @@ First mismatch S2. Restored U1.
 </details>
 
 <details>
-<summary>Claude Code · default · command, result and text</summary>
+<summary>Claude Code ‒ Opus 5.6 · default · command, result and text</summary>
 
-![Claude Code. S1 keeps 14:30. S2 adds the forbidden 15:00. Restoring U1 removes it.](runs/default-claude.png)
+![Claude Code ‒ Opus 5.6. S1 keeps 14:30. S2 adds the forbidden 15:00. Restoring U1 removes it.](runs/default-claude.png)
+
+*Claude Code ‒ Opus 5.6 · default · exit 0* · [Command and result](runs/default-claude.txt)
 
 ```text
-Claude Code  2.1.335    |    Bash / tool_result
+Claude Code · Opus 5.6    |    Bash / tool_result
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 10 -Full
 [chapters/10-ConstraintLedger] dotnet run -c Release --no-build
 Draft   proposed       restored from U1
@@ -74,12 +94,14 @@ Exit 0
 </details>
 
 <details>
-<summary>ChatGPT Codex · default · command, result and text</summary>
+<summary>ChatGPT Codex ‒ GPT-6.3 Astra · default · command, result and text</summary>
 
-![ChatGPT Codex. S1 keeps 14:30. S2 adds the forbidden 15:00. Restoring U1 removes it.](runs/default-codex.png)
+![ChatGPT Codex ‒ GPT-6.3 Astra. S1 keeps 14:30. S2 adds the forbidden 15:00. Restoring U1 removes it.](runs/default-codex.png)
+
+*ChatGPT Codex ‒ GPT-6.3 Astra · default · exit 0* · [Command and result](runs/default-codex.txt)
 
 ```text
-Codex  0.180.0-alpha.5.1    |    command_execution
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 10 -Full
 [chapters/10-ConstraintLedger] dotnet run -c Release --no-build
 Draft   proposed       restored from U1
@@ -100,6 +122,8 @@ Holding the slots and U1 fixed, change one summary field per row. A time check a
 
 ![An omission, a later time and a softened requirement all admit 15:00. Restoring U1 rules it out.](runs/drift.png)
 
+*Direct run · drift · exit 0* · [Command and result](runs/drift.txt)
+
 <details>
 <summary>Direct execution and transcript</summary>
 
@@ -114,12 +138,14 @@ softened  14:30,15:00   force    14:30
 </details>
 
 <details>
-<summary>Claude Code · drift · command, result and text</summary>
+<summary>Claude Code ‒ Opus 5.6 · drift · command, result and text</summary>
 
-![Claude Code. An omission, a later time and a softened requirement all admit 15:00. Restoring U1 rules it out.](runs/drift-claude.png)
+![Claude Code ‒ Opus 5.6. An omission, a later time and a softened requirement all admit 15:00. Restoring U1 rules it out.](runs/drift-claude.png)
+
+*Claude Code ‒ Opus 5.6 · drift · exit 0* · [Command and result](runs/drift-claude.txt)
 
 ```text
-Claude Code  2.1.335    |    Bash / tool_result
+Claude Code · Opus 5.6    |    Bash / tool_result
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 10 -Full
 [chapters/10-ConstraintLedger] dotnet run -c Release --no-build -- drift
 Change    proposed      test     restored
@@ -134,12 +160,14 @@ Exit 0
 </details>
 
 <details>
-<summary>ChatGPT Codex · drift · command, result and text</summary>
+<summary>ChatGPT Codex ‒ GPT-6.3 Astra · drift · command, result and text</summary>
 
-![ChatGPT Codex. An omission, a later time and a softened requirement all admit 15:00. Restoring U1 rules it out.](runs/drift-codex.png)
+![ChatGPT Codex ‒ GPT-6.3 Astra. An omission, a later time and a softened requirement all admit 15:00. Restoring U1 rules it out.](runs/drift-codex.png)
+
+*ChatGPT Codex ‒ GPT-6.3 Astra · drift · exit 0* · [Command and result](runs/drift-codex.txt)
 
 ```text
-Codex  0.180.0-alpha.5.1    |    command_execution
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 10 -Full
 [chapters/10-ConstraintLedger] dotnet run -c Release --no-build -- drift
 Change    proposed      test     restored
@@ -161,6 +189,8 @@ The last three turns are a low-storage choice for this field if the source remai
 
 ![The last three turns work up to U2. S1 and a full search recover U1 after T4. With S2 only the search succeeds. Removing U1 defeats it.](runs/window.png)
 
+*Direct run · window · exit 0* · [Command and result](runs/window.txt)
+
 <details>
 <summary>Direct execution and transcript</summary>
 
@@ -174,12 +204,14 @@ T1..T4 S2  tail ask  summary ask  select ask
 </details>
 
 <details>
-<summary>Claude Code · window · command, result and text</summary>
+<summary>Claude Code ‒ Opus 5.6 · window · command, result and text</summary>
 
-![Claude Code. The last three turns work up to U2. S1 and a full search recover U1 after T4. With S2 only the search succeeds. Removing U1 defeats it.](runs/window-claude.png)
+![Claude Code ‒ Opus 5.6. The last three turns work up to U2. S1 and a full search recover U1 after T4. With S2 only the search succeeds. Removing U1 defeats it.](runs/window-claude.png)
+
+*Claude Code ‒ Opus 5.6 · window · exit 0* · [Command and result](runs/window-claude.txt)
 
 ```text
-Claude Code  2.1.335    |    Bash / tool_result
+Claude Code · Opus 5.6    |    Bash / tool_result
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 10 -Full
 [chapters/10-ConstraintLedger] dotnet run -c Release --no-build -- window
 U1..U2 S1  tail U1   summary U1   select U1
@@ -193,12 +225,14 @@ Exit 0
 </details>
 
 <details>
-<summary>ChatGPT Codex · window · command, result and text</summary>
+<summary>ChatGPT Codex ‒ GPT-6.3 Astra · window · command, result and text</summary>
 
-![ChatGPT Codex. The last three turns work up to U2. S1 and a full search recover U1 after T4. With S2 only the search succeeds. Removing U1 defeats it.](runs/window-codex.png)
+![ChatGPT Codex ‒ GPT-6.3 Astra. The last three turns work up to U2. S1 and a full search recover U1 after T4. With S2 only the search succeeds. Removing U1 defeats it.](runs/window-codex.png)
+
+*ChatGPT Codex ‒ GPT-6.3 Astra · window · exit 0* · [Command and result](runs/window-codex.txt)
 
 ```text
-Codex  0.180.0-alpha.5.1    |    command_execution
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 10 -Full
 [chapters/10-ConstraintLedger] dotnet run -c Release --no-build -- window
 U1..U2 S1  tail U1   summary U1   select U1
@@ -219,6 +253,8 @@ Look up the cited version, check its speaker, then match the strict time. Even i
 
 ![Only U1 at 15:00 passes. U2 has no deadline. U1 at 16:00 changes its value. A missing record and the directory’s T6 also fail.](runs/source.png)
 
+*Direct run · source · exit 0* · [Command and result](runs/source.txt)
+
 <details>
 <summary>Direct execution and transcript</summary>
 
@@ -233,12 +269,14 @@ T6 15:00  found True   supported False
 </details>
 
 <details>
-<summary>Claude Code · source · command, result and text</summary>
+<summary>Claude Code ‒ Opus 5.6 · source · command, result and text</summary>
 
-![Claude Code. Only U1 at 15:00 passes. U2 has no deadline. U1 at 16:00 changes its value. A missing record and the directory’s T6 also fail.](runs/source-claude.png)
+![Claude Code ‒ Opus 5.6. Only U1 at 15:00 passes. U2 has no deadline. U1 at 16:00 changes its value. A missing record and the directory’s T6 also fail.](runs/source-claude.png)
+
+*Claude Code ‒ Opus 5.6 · source · exit 0* · [Command and result](runs/source-claude.txt)
 
 ```text
-Claude Code  2.1.335    |    Bash / tool_result
+Claude Code · Opus 5.6    |    Bash / tool_result
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 10 -Full
 [chapters/10-ConstraintLedger] dotnet run -c Release --no-build -- source
 U1 15:00  found True   supported True
@@ -253,12 +291,14 @@ Exit 0
 </details>
 
 <details>
-<summary>ChatGPT Codex · source · command, result and text</summary>
+<summary>ChatGPT Codex ‒ GPT-6.3 Astra · source · command, result and text</summary>
 
-![ChatGPT Codex. Only U1 at 15:00 passes. U2 has no deadline. U1 at 16:00 changes its value. A missing record and the directory’s T6 also fail.](runs/source-codex.png)
+![ChatGPT Codex ‒ GPT-6.3 Astra. Only U1 at 15:00 passes. U2 has no deadline. U1 at 16:00 changes its value. A missing record and the directory’s T6 also fail.](runs/source-codex.png)
+
+*ChatGPT Codex ‒ GPT-6.3 Astra · source · exit 0* · [Command and result](runs/source-codex.txt)
 
 ```text
-Codex  0.180.0-alpha.5.1    |    command_execution
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 10 -Full
 [chapters/10-ConstraintLedger] dotnet run -c Release --no-build -- source
 U1 15:00  found True   supported True
@@ -280,6 +320,8 @@ Try the [exercise](README.md) first. [Ledger.cs](Ledger.cs) tests the original, 
 
 ![T5 alone widens the latest-time search to two. U4 narrows the organizer’s choice to zero. T5 cannot reverse that.](runs/exercise.png)
 
+*Direct run · exercise · exit 0* · [Command and result](runs/exercise.txt)
+
 <details>
 <summary>Direct execution and transcript</summary>
 
@@ -293,12 +335,14 @@ Latest T5 -> 2   organizer U4 -> 0
 </details>
 
 <details>
-<summary>Claude Code · exercise · command, result and text</summary>
+<summary>Claude Code ‒ Opus 5.6 · exercise · command, result and text</summary>
 
-![Claude Code. T5 alone widens the latest-time search to two. U4 narrows the organizer’s choice to zero. T5 cannot reverse that.](runs/exercise-claude.png)
+![Claude Code ‒ Opus 5.6. T5 alone widens the latest-time search to two. U4 narrows the organizer’s choice to zero. T5 cannot reverse that.](runs/exercise-claude.png)
+
+*Claude Code ‒ Opus 5.6 · exercise · exit 0* · [Command and result](runs/exercise-claude.txt)
 
 ```text
-Claude Code  2.1.335    |    Bash / tool_result
+Claude Code · Opus 5.6    |    Bash / tool_result
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 10 -Full
 [chapters/10-ConstraintLedger] dotnet run -c Release --no-build -- exercise
 Latest U1 -> 1   organizer U1 -> 1
@@ -312,12 +356,14 @@ Exit 0
 </details>
 
 <details>
-<summary>ChatGPT Codex · exercise · command, result and text</summary>
+<summary>ChatGPT Codex ‒ GPT-6.3 Astra · exercise · command, result and text</summary>
 
-![ChatGPT Codex. T5 alone widens the latest-time search to two. U4 narrows the organizer’s choice to zero. T5 cannot reverse that.](runs/exercise-codex.png)
+![ChatGPT Codex ‒ GPT-6.3 Astra. T5 alone widens the latest-time search to two. U4 narrows the organizer’s choice to zero. T5 cannot reverse that.](runs/exercise-codex.png)
+
+*ChatGPT Codex ‒ GPT-6.3 Astra · exercise · exit 0* · [Command and result](runs/exercise-codex.txt)
 
 ```text
-Codex  0.180.0-alpha.5.1    |    command_execution
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 10 -Full
 [chapters/10-ConstraintLedger] dotnet run -c Release --no-build -- exercise
 Latest U1 -> 1   organizer U1 -> 1
@@ -338,6 +384,8 @@ The sequence belongs to the source log for one task. Last arrival works in order
 
 ![U4 wins when the host uses its assigned sequence, even when U1 arrives again at the end.](runs/revision.png)
 
+*Direct run · revision · exit 0* · [Command and result](runs/revision.txt)
+
 <details>
 <summary>Direct execution and transcript</summary>
 
@@ -351,12 +399,14 @@ U4,U4      arrival U4   revision U4
 </details>
 
 <details>
-<summary>Claude Code · revision · command, result and text</summary>
+<summary>Claude Code ‒ Opus 5.6 · revision · command, result and text</summary>
 
-![Claude Code. U4 wins when the host uses its assigned sequence, even when U1 arrives again at the end.](runs/revision-claude.png)
+![Claude Code ‒ Opus 5.6. U4 wins when the host uses its assigned sequence, even when U1 arrives again at the end.](runs/revision-claude.png)
+
+*Claude Code ‒ Opus 5.6 · revision · exit 0* · [Command and result](runs/revision-claude.txt)
 
 ```text
-Claude Code  2.1.335    |    Bash / tool_result
+Claude Code · Opus 5.6    |    Bash / tool_result
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 10 -Full
 [chapters/10-ConstraintLedger] dotnet run -c Release --no-build -- revision
 U1,U4      arrival U4   revision U4
@@ -370,12 +420,14 @@ Exit 0
 </details>
 
 <details>
-<summary>ChatGPT Codex · revision · command, result and text</summary>
+<summary>ChatGPT Codex ‒ GPT-6.3 Astra · revision · command, result and text</summary>
 
-![ChatGPT Codex. U4 wins when the host uses its assigned sequence, even when U1 arrives again at the end.](runs/revision-codex.png)
+![ChatGPT Codex ‒ GPT-6.3 Astra. U4 wins when the host uses its assigned sequence, even when U1 arrives again at the end.](runs/revision-codex.png)
+
+*ChatGPT Codex ‒ GPT-6.3 Astra · revision · exit 0* · [Command and result](runs/revision-codex.txt)
 
 ```text
-Codex  0.180.0-alpha.5.1    |    command_execution
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 10 -Full
 [chapters/10-ConstraintLedger] dotnet run -c Release --no-build -- revision
 U1,U4      arrival U4   revision U4
@@ -396,6 +448,8 @@ Exit 0
 
 ![U4 causes one request that returns no starts. With no trusted rule the rebuilt path makes no request.](runs/request.png)
 
+*Direct run · request · exit 0* · [Command and result](runs/request.txt)
+
 <details>
 <summary>Direct execution and transcript</summary>
 
@@ -409,12 +463,14 @@ Draft 15:00 hits 1   rebuilt ask hits 0   calls 0
 </details>
 
 <details>
-<summary>Claude Code · request · command, result and text</summary>
+<summary>Claude Code ‒ Opus 5.6 · request · command, result and text</summary>
 
-![Claude Code. U4 causes one request that returns no starts. With no trusted rule the rebuilt path makes no request.](runs/request-claude.png)
+![Claude Code ‒ Opus 5.6. U4 causes one request that returns no starts. With no trusted rule the rebuilt path makes no request.](runs/request-claude.png)
+
+*Claude Code ‒ Opus 5.6 · request · exit 0* · [Command and result](runs/request-claude.txt)
 
 ```text
-Claude Code  2.1.335    |    Bash / tool_result
+Claude Code · Opus 5.6    |    Bash / tool_result
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 10 -Full
 [chapters/10-ConstraintLedger] dotnet run -c Release --no-build -- request
 Draft 15:00 hits 1   rebuilt U1  hits 1   calls 1
@@ -428,12 +484,14 @@ Exit 0
 </details>
 
 <details>
-<summary>ChatGPT Codex · request · command, result and text</summary>
+<summary>ChatGPT Codex ‒ GPT-6.3 Astra · request · command, result and text</summary>
 
-![ChatGPT Codex. U4 causes one request that returns no starts. With no trusted rule the rebuilt path makes no request.](runs/request-codex.png)
+![ChatGPT Codex ‒ GPT-6.3 Astra. U4 causes one request that returns no starts. With no trusted rule the rebuilt path makes no request.](runs/request-codex.png)
+
+*ChatGPT Codex ‒ GPT-6.3 Astra · request · exit 0* · [Command and result](runs/request-codex.txt)
 
 ```text
-Codex  0.180.0-alpha.5.1    |    command_execution
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 10 -Full
 [chapters/10-ConstraintLedger] dotnet run -c Release --no-build -- request
 Draft 15:00 hits 1   rebuilt U1  hits 1   calls 1
@@ -454,6 +512,8 @@ Prepare a request from the original history, then compare it with a fresh constr
 
 ![An unchanged U1 and a directory note both allow one search. An intervening correction or missing organizer record stops the second path.](runs/dispatch.png)
 
+*Direct run · dispatch · exit 0* · [Command and result](runs/dispatch.txt)
+
 <details>
 <summary>Direct execution and transcript</summary>
 
@@ -467,12 +527,14 @@ Last T4   use ask  once 1   recheck 0
 </details>
 
 <details>
-<summary>Claude Code · dispatch · command, result and text</summary>
+<summary>Claude Code ‒ Opus 5.6 · dispatch · command, result and text</summary>
 
-![Claude Code. An unchanged U1 and a directory note both allow one search. An intervening correction or missing organizer record stops the second path.](runs/dispatch-claude.png)
+![Claude Code ‒ Opus 5.6. An unchanged U1 and a directory note both allow one search. An intervening correction or missing organizer record stops the second path.](runs/dispatch-claude.png)
+
+*Claude Code ‒ Opus 5.6 · dispatch · exit 0* · [Command and result](runs/dispatch-claude.txt)
 
 ```text
-Claude Code  2.1.335    |    Bash / tool_result
+Claude Code · Opus 5.6    |    Bash / tool_result
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 10 -Full
 [chapters/10-ConstraintLedger] dotnet run -c Release --no-build -- dispatch
 Last T4   use U1   once 1   recheck 1
@@ -486,12 +548,14 @@ Exit 0
 </details>
 
 <details>
-<summary>ChatGPT Codex · dispatch · command, result and text</summary>
+<summary>ChatGPT Codex ‒ GPT-6.3 Astra · dispatch · command, result and text</summary>
 
-![ChatGPT Codex. An unchanged U1 and a directory note both allow one search. An intervening correction or missing organizer record stops the second path.](runs/dispatch-codex.png)
+![ChatGPT Codex ‒ GPT-6.3 Astra. An unchanged U1 and a directory note both allow one search. An intervening correction or missing organizer record stops the second path.](runs/dispatch-codex.png)
+
+*ChatGPT Codex ‒ GPT-6.3 Astra · dispatch · exit 0* · [Command and result](runs/dispatch-codex.txt)
 
 ```text
-Codex  0.180.0-alpha.5.1    |    command_execution
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 10 -Full
 [chapters/10-ConstraintLedger] dotnet run -c Release --no-build -- dispatch
 Last T4   use U1   once 1   recheck 1
@@ -512,6 +576,8 @@ Keep the remaining six turns and the available times identical. The frozen 15:00
 
 ![Only the rebuilt request admits 15:00 when U1 moves to 15:01. Both reject it for 14:59 and 15:00.](runs/pairs.png)
 
+*Direct run · pairs · exit 0* · [Command and result](runs/pairs.txt)
+
 <details>
 <summary>Direct execution and transcript</summary>
 
@@ -524,12 +590,14 @@ Before 15:01  15:00? frozen False  rebuilt True
 </details>
 
 <details>
-<summary>Claude Code · pairs · command, result and text</summary>
+<summary>Claude Code ‒ Opus 5.6 · pairs · command, result and text</summary>
 
-![Claude Code. Only the rebuilt request admits 15:00 when U1 moves to 15:01. Both reject it for 14:59 and 15:00.](runs/pairs-claude.png)
+![Claude Code ‒ Opus 5.6. Only the rebuilt request admits 15:00 when U1 moves to 15:01. Both reject it for 14:59 and 15:00.](runs/pairs-claude.png)
+
+*Claude Code ‒ Opus 5.6 · pairs · exit 0* · [Command and result](runs/pairs-claude.txt)
 
 ```text
-Claude Code  2.1.335    |    Bash / tool_result
+Claude Code · Opus 5.6    |    Bash / tool_result
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 10 -Full
 [chapters/10-ConstraintLedger] dotnet run -c Release --no-build -- pairs
 Before 14:59  15:00? frozen False  rebuilt False
@@ -542,12 +610,14 @@ Exit 0
 </details>
 
 <details>
-<summary>ChatGPT Codex · pairs · command, result and text</summary>
+<summary>ChatGPT Codex ‒ GPT-6.3 Astra · pairs · command, result and text</summary>
 
-![ChatGPT Codex. Only the rebuilt request admits 15:00 when U1 moves to 15:01. Both reject it for 14:59 and 15:00.](runs/pairs-codex.png)
+![ChatGPT Codex ‒ GPT-6.3 Astra. Only the rebuilt request admits 15:00 when U1 moves to 15:01. Both reject it for 14:59 and 15:00.](runs/pairs-codex.png)
+
+*ChatGPT Codex ‒ GPT-6.3 Astra · pairs · exit 0* · [Command and result](runs/pairs-codex.txt)
 
 ```text
-Codex  0.180.0-alpha.5.1    |    command_execution
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 10 -Full
 [chapters/10-ConstraintLedger] dotnet run -c Release --no-build -- pairs
 Before 14:59  15:00? frozen False  rebuilt False
@@ -567,6 +637,8 @@ Both filters use the same eight starts and clock. One implements the earlier rul
 
 ![Five starts pass a strict start limit. A 45-minute meeting ending by 15:00 permits only three, through 14:15.](runs/round.png)
 
+*Direct run · round · exit 0* · [Command and result](runs/round.txt)
+
 <details>
 <summary>Direct execution and transcript</summary>
 
@@ -578,12 +650,14 @@ finish  3   13:45 14:00 14:15
 </details>
 
 <details>
-<summary>Claude Code · round · command, result and text</summary>
+<summary>Claude Code ‒ Opus 5.6 · round · command, result and text</summary>
 
-![Claude Code. Five starts pass a strict start limit. A 45-minute meeting ending by 15:00 permits only three, through 14:15.](runs/round-claude.png)
+![Claude Code ‒ Opus 5.6. Five starts pass a strict start limit. A 45-minute meeting ending by 15:00 permits only three, through 14:15.](runs/round-claude.png)
+
+*Claude Code ‒ Opus 5.6 · round · exit 0* · [Command and result](runs/round-claude.txt)
 
 ```text
-Claude Code  2.1.335    |    Bash / tool_result
+Claude Code · Opus 5.6    |    Bash / tool_result
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 10 -Full
 [chapters/10-ConstraintLedger] dotnet run -c Release --no-build -- round
 start   5   13:45 14:00 14:15 14:30 14:45
@@ -595,12 +669,14 @@ Exit 0
 </details>
 
 <details>
-<summary>ChatGPT Codex · round · command, result and text</summary>
+<summary>ChatGPT Codex ‒ GPT-6.3 Astra · round · command, result and text</summary>
 
-![ChatGPT Codex. Five starts pass a strict start limit. A 45-minute meeting ending by 15:00 permits only three, through 14:15.](runs/round-codex.png)
+![ChatGPT Codex ‒ GPT-6.3 Astra. Five starts pass a strict start limit. A 45-minute meeting ending by 15:00 permits only three, through 14:15.](runs/round-codex.png)
+
+*ChatGPT Codex ‒ GPT-6.3 Astra · round · exit 0* · [Command and result](runs/round-codex.txt)
 
 ```text
-Codex  0.180.0-alpha.5.1    |    command_execution
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 10 -Full
 [chapters/10-ConstraintLedger] dotnet run -c Release --no-build -- round
 start   5   13:45 14:00 14:15 14:30 14:45
@@ -619,6 +695,8 @@ Exit 0
 
 ![Both plans find A1 and I1 directly under R7. Alder alone yields A1. Following R7 adds I1 and supports yes at exactly 53 tokens.](runs/hops.png)
 
+*Direct run · hops · exit 0* · [Command and result](runs/hops.txt)
+
 <details>
 <summary>Direct execution and transcript</summary>
 
@@ -633,12 +711,14 @@ Alder  follow  2       A1,I1  53          yes A1+I1
 </details>
 
 <details>
-<summary>Claude Code · hops · command, result and text</summary>
+<summary>Claude Code ‒ Opus 5.6 · hops · command, result and text</summary>
 
-![Claude Code. Both plans find A1 and I1 directly under R7. Alder alone yields A1. Following R7 adds I1 and supports yes at exactly 53 tokens.](runs/hops-claude.png)
+![Claude Code ‒ Opus 5.6. Both plans find A1 and I1 directly under R7. Alder alone yields A1. Following R7 adds I1 and supports yes at exactly 53 tokens.](runs/hops-claude.png)
+
+*Claude Code ‒ Opus 5.6 · hops · exit 0* · [Command and result](runs/hops-claude.txt)
 
 ```text
-Claude Code  2.1.335    |    Bash / tool_result
+Claude Code · Opus 5.6    |    Bash / tool_result
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 10 -Full
 [chapters/10-ConstraintLedger] dotnet run -c Release --no-build -- hops
 Key    plan    reads   IDs    tokens/53   result
@@ -653,12 +733,14 @@ Exit 0
 </details>
 
 <details>
-<summary>ChatGPT Codex · hops · command, result and text</summary>
+<summary>ChatGPT Codex ‒ GPT-6.3 Astra · hops · command, result and text</summary>
 
-![ChatGPT Codex. Both plans find A1 and I1 directly under R7. Alder alone yields A1. Following R7 adds I1 and supports yes at exactly 53 tokens.](runs/hops-codex.png)
+![ChatGPT Codex ‒ GPT-6.3 Astra. Both plans find A1 and I1 directly under R7. Alder alone yields A1. Following R7 adds I1 and supports yes at exactly 53 tokens.](runs/hops-codex.png)
+
+*ChatGPT Codex ‒ GPT-6.3 Astra · hops · exit 0* · [Command and result](runs/hops-codex.txt)
 
 ```text
-Codex  0.180.0-alpha.5.1    |    command_execution
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 10 -Full
 [chapters/10-ConstraintLedger] dotnet run -c Release --no-build -- hops
 Key    plan    reads   IDs    tokens/53   result
@@ -680,6 +762,8 @@ Exit 0
 
 ![Matching R7 alone still says yes on 8 May. The dated join withholds the claim. Both checks reject R8.](runs/interval.png)
 
+*Direct run · interval · exit 0* · [Command and result](runs/interval.txt)
+
 <details>
 <summary>Direct execution and transcript</summary>
 
@@ -694,12 +778,14 @@ May   room   ID only   dated join
 </details>
 
 <details>
-<summary>Claude Code · interval · command, result and text</summary>
+<summary>Claude Code ‒ Opus 5.6 · interval · command, result and text</summary>
 
-![Claude Code. Matching R7 alone still says yes on 8 May. The dated join withholds the claim. Both checks reject R8.](runs/interval-claude.png)
+![Claude Code ‒ Opus 5.6. Matching R7 alone still says yes on 8 May. The dated join withholds the claim. Both checks reject R8.](runs/interval-claude.png)
+
+*Claude Code ‒ Opus 5.6 · interval · exit 0* · [Command and result](runs/interval-claude.txt)
 
 ```text
-Claude Code  2.1.335    |    Bash / tool_result
+Claude Code · Opus 5.6    |    Bash / tool_result
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 10 -Full
 [chapters/10-ConstraintLedger] dotnet run -c Release --no-build -- interval
 May   room   ID only   dated join
@@ -714,12 +800,14 @@ Exit 0
 </details>
 
 <details>
-<summary>ChatGPT Codex · interval · command, result and text</summary>
+<summary>ChatGPT Codex ‒ GPT-6.3 Astra · interval · command, result and text</summary>
 
-![ChatGPT Codex. Matching R7 alone still says yes on 8 May. The dated join withholds the claim. Both checks reject R8.](runs/interval-codex.png)
+![ChatGPT Codex ‒ GPT-6.3 Astra. Matching R7 alone still says yes on 8 May. The dated join withholds the claim. Both checks reject R8.](runs/interval-codex.png)
+
+*ChatGPT Codex ‒ GPT-6.3 Astra · interval · exit 0* · [Command and result](runs/interval-codex.txt)
 
 ```text
-Codex  0.180.0-alpha.5.1    |    command_execution
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 10 -Full
 [chapters/10-ConstraintLedger] dotnet run -c Release --no-build -- interval
 May   room   ID only   dated join
@@ -741,6 +829,8 @@ Exit 0
 
 ![The three separate lines cost 52 tokens. Adding line feeds separately gives 54. Counting the joined input gives 53.](runs/budget.png)
 
+*Direct run · budget · exit 0* · [Command and result](runs/budget.txt)
+
 <details>
 <summary>Direct execution and transcript</summary>
 
@@ -756,12 +846,14 @@ limit   lines   add LF   joined
 </details>
 
 <details>
-<summary>Claude Code · budget · command, result and text</summary>
+<summary>Claude Code ‒ Opus 5.6 · budget · command, result and text</summary>
 
-![Claude Code. The three separate lines cost 52 tokens. Adding line feeds separately gives 54. Counting the joined input gives 53.](runs/budget-claude.png)
+![Claude Code ‒ Opus 5.6. The three separate lines cost 52 tokens. Adding line feeds separately gives 54. Counting the joined input gives 53.](runs/budget-claude.png)
+
+*Claude Code ‒ Opus 5.6 · budget · exit 0* · [Command and result](runs/budget-claude.txt)
 
 ```text
-Claude Code  2.1.335    |    Bash / tool_result
+Claude Code · Opus 5.6    |    Bash / tool_result
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 10 -Full
 [chapters/10-ConstraintLedger] dotnet run -c Release --no-build -- budget
 joined IDs at breaks 5380 and 198
@@ -777,12 +869,14 @@ Exit 0
 </details>
 
 <details>
-<summary>ChatGPT Codex · budget · command, result and text</summary>
+<summary>ChatGPT Codex ‒ GPT-6.3 Astra · budget · command, result and text</summary>
 
-![ChatGPT Codex. The three separate lines cost 52 tokens. Adding line feeds separately gives 54. Counting the joined input gives 53.](runs/budget-codex.png)
+![ChatGPT Codex ‒ GPT-6.3 Astra. The three separate lines cost 52 tokens. Adding line feeds separately gives 54. Counting the joined input gives 53.](runs/budget-codex.png)
+
+*ChatGPT Codex ‒ GPT-6.3 Astra · budget · exit 0* · [Command and result](runs/budget-codex.txt)
 
 ```text
-Codex  0.180.0-alpha.5.1    |    command_execution
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 10 -Full
 [chapters/10-ConstraintLedger] dotnet run -c Release --no-build -- budget
 joined IDs at breaks 5380 and 198
@@ -805,6 +899,8 @@ Exit 0
 
 ![Room names and keys alone take 33 tokens. Both methods say yes on 5 May. Only the 53-token form retains citations and withholds the claim on 8 May.](runs/compress.png)
 
+*Direct run · compress · exit 0* · [Command and result](runs/compress.txt)
+
 <details>
 <summary>Direct execution and transcript</summary>
 
@@ -817,12 +913,14 @@ May  names  dated   names only    dated evidence
 </details>
 
 <details>
-<summary>Claude Code · compress · command, result and text</summary>
+<summary>Claude Code ‒ Opus 5.6 · compress · command, result and text</summary>
 
-![Claude Code. Room names and keys alone take 33 tokens. Both methods say yes on 5 May. Only the 53-token form retains citations and withholds the claim on 8 May.](runs/compress-claude.png)
+![Claude Code ‒ Opus 5.6. Room names and keys alone take 33 tokens. Both methods say yes on 5 May. Only the 53-token form retains citations and withholds the claim on 8 May.](runs/compress-claude.png)
+
+*Claude Code ‒ Opus 5.6 · compress · exit 0* · [Command and result](runs/compress-claude.txt)
 
 ```text
-Claude Code  2.1.335    |    Bash / tool_result
+Claude Code · Opus 5.6    |    Bash / tool_result
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 10 -Full
 [chapters/10-ConstraintLedger] dotnet run -c Release --no-build -- compress
 May  names  dated   names only    dated evidence
@@ -835,12 +933,14 @@ Exit 0
 </details>
 
 <details>
-<summary>ChatGPT Codex · compress · command, result and text</summary>
+<summary>ChatGPT Codex ‒ GPT-6.3 Astra · compress · command, result and text</summary>
 
-![ChatGPT Codex. Room names and keys alone take 33 tokens. Both methods say yes on 5 May. Only the 53-token form retains citations and withholds the claim on 8 May.](runs/compress-codex.png)
+![ChatGPT Codex ‒ GPT-6.3 Astra. Room names and keys alone take 33 tokens. Both methods say yes on 5 May. Only the 53-token form retains citations and withholds the claim on 8 May.](runs/compress-codex.png)
+
+*ChatGPT Codex ‒ GPT-6.3 Astra · compress · exit 0* · [Command and result](runs/compress-codex.txt)
 
 ```text
-Codex  0.180.0-alpha.5.1    |    command_execution
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 10 -Full
 [chapters/10-ConstraintLedger] dotnet run -c Release --no-build -- compress
 May  names  dated   names only    dated evidence
@@ -860,6 +960,8 @@ Exit 0
 
 ![The original rows pass both checks. An edit to I1 preserves both keys while changing the record. Deleting I1 fails both checks.](runs/reopen.png)
 
+*Direct run · reopen · exit 0* · [Command and result](runs/reopen.txt)
+
 <details>
 <summary>Direct execution and transcript</summary>
 
@@ -873,12 +975,14 @@ absent    False       False
 </details>
 
 <details>
-<summary>Claude Code · reopen · command, result and text</summary>
+<summary>Claude Code ‒ Opus 5.6 · reopen · command, result and text</summary>
 
-![Claude Code. The original rows pass both checks. An edit to I1 preserves both keys while changing the record. Deleting I1 fails both checks.](runs/reopen-claude.png)
+![Claude Code ‒ Opus 5.6. The original rows pass both checks. An edit to I1 preserves both keys while changing the record. Deleting I1 fails both checks.](runs/reopen-claude.png)
+
+*Claude Code ‒ Opus 5.6 · reopen · exit 0* · [Command and result](runs/reopen-claude.txt)
 
 ```text
-Claude Code  2.1.335    |    Bash / tool_result
+Claude Code · Opus 5.6    |    Bash / tool_result
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 10 -Full
 [chapters/10-ConstraintLedger] dotnet run -c Release --no-build -- reopen
 I1        found IDs   same records
@@ -892,12 +996,14 @@ Exit 0
 </details>
 
 <details>
-<summary>ChatGPT Codex · reopen · command, result and text</summary>
+<summary>ChatGPT Codex ‒ GPT-6.3 Astra · reopen · command, result and text</summary>
 
-![ChatGPT Codex. The original rows pass both checks. An edit to I1 preserves both keys while changing the record. Deleting I1 fails both checks.](runs/reopen-codex.png)
+![ChatGPT Codex ‒ GPT-6.3 Astra. The original rows pass both checks. An edit to I1 preserves both keys while changing the record. Deleting I1 fails both checks.](runs/reopen-codex.png)
+
+*ChatGPT Codex ‒ GPT-6.3 Astra · reopen · exit 0* · [Command and result](runs/reopen-codex.txt)
 
 ```text
-Codex  0.180.0-alpha.5.1    |    command_execution
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 10 -Full
 [chapters/10-ConstraintLedger] dotnet run -c Release --no-build -- reopen
 I1        found IDs   same records
@@ -918,6 +1024,8 @@ Exit 0
 
 ![The last three turns lose U4 at positions one and five. The source order selects U4 in all three arrangements.](runs/position.png)
 
+*Direct run · position · exit 0* · [Command and result](runs/position.txt)
+
 <details>
 <summary>Direct execution and transcript</summary>
 
@@ -930,12 +1038,14 @@ U4 at 9   tail U4   by revision U4
 </details>
 
 <details>
-<summary>Claude Code · position · command, result and text</summary>
+<summary>Claude Code ‒ Opus 5.6 · position · command, result and text</summary>
 
-![Claude Code. The last three turns lose U4 at positions one and five. The source order selects U4 in all three arrangements.](runs/position-claude.png)
+![Claude Code ‒ Opus 5.6. The last three turns lose U4 at positions one and five. The source order selects U4 in all three arrangements.](runs/position-claude.png)
+
+*Claude Code ‒ Opus 5.6 · position · exit 0* · [Command and result](runs/position-claude.txt)
 
 ```text
-Claude Code  2.1.335    |    Bash / tool_result
+Claude Code · Opus 5.6    |    Bash / tool_result
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 10 -Full
 [chapters/10-ConstraintLedger] dotnet run -c Release --no-build -- position
 U4 at 1   tail ask  by revision U4
@@ -948,12 +1058,14 @@ Exit 0
 </details>
 
 <details>
-<summary>ChatGPT Codex · position · command, result and text</summary>
+<summary>ChatGPT Codex ‒ GPT-6.3 Astra · position · command, result and text</summary>
 
-![ChatGPT Codex. The last three turns lose U4 at positions one and five. The source order selects U4 in all three arrangements.](runs/position-codex.png)
+![ChatGPT Codex ‒ GPT-6.3 Astra. The last three turns lose U4 at positions one and five. The source order selects U4 in all three arrangements.](runs/position-codex.png)
+
+*ChatGPT Codex ‒ GPT-6.3 Astra · position · exit 0* · [Command and result](runs/position-codex.txt)
 
 ```text
-Codex  0.180.0-alpha.5.1    |    command_execution
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 10 -Full
 [chapters/10-ConstraintLedger] dotnet run -c Release --no-build -- position
 U4 at 1   tail ask  by revision U4
@@ -973,6 +1085,8 @@ Exit 0
 
 ![Replacing A1 and X1 with A1 and I1 recovers D4 for the May 5 reader. A reader using May 8 still reports a question mark.](runs/replay.png)
 
+*Direct run · replay · exit 0* · [Command and result](runs/replay.txt)
+
 <details>
 <summary>Direct execution and transcript</summary>
 
@@ -987,12 +1101,14 @@ May 08        A1+I1       ?        ?
 </details>
 
 <details>
-<summary>Claude Code · replay · command, result and text</summary>
+<summary>Claude Code ‒ Opus 5.6 · replay · command, result and text</summary>
 
-![Claude Code. Replacing A1 and X1 with A1 and I1 recovers D4 for the May 5 reader. A reader using May 8 still reports a question mark.](runs/replay-claude.png)
+![Claude Code ‒ Opus 5.6. Replacing A1 and X1 with A1 and I1 recovers D4 for the May 5 reader. A reader using May 8 still reports a question mark.](runs/replay-claude.png)
+
+*Claude Code ‒ Opus 5.6 · replay · exit 0* · [Command and result](runs/replay-claude.txt)
 
 ```text
-Claude Code  2.1.335    |    Bash / tool_result
+Claude Code · Opus 5.6    |    Bash / tool_result
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 10 -Full
 [chapters/10-ConstraintLedger] dotnet run -c Release --no-build -- replay
 Reader date   retrieved   answer   A1+I1 replay
@@ -1007,12 +1123,14 @@ Exit 0
 </details>
 
 <details>
-<summary>ChatGPT Codex · replay · command, result and text</summary>
+<summary>ChatGPT Codex ‒ GPT-6.3 Astra · replay · command, result and text</summary>
 
-![ChatGPT Codex. Replacing A1 and X1 with A1 and I1 recovers D4 for the May 5 reader. A reader using May 8 still reports a question mark.](runs/replay-codex.png)
+![ChatGPT Codex ‒ GPT-6.3 Astra. Replacing A1 and X1 with A1 and I1 recovers D4 for the May 5 reader. A reader using May 8 still reports a question mark.](runs/replay-codex.png)
+
+*ChatGPT Codex ‒ GPT-6.3 Astra · replay · exit 0* · [Command and result](runs/replay-codex.txt)
 
 ```text
-Codex  0.180.0-alpha.5.1    |    command_execution
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 10 -Full
 [chapters/10-ConstraintLedger] dotnet run -c Release --no-build -- replay
 Reader date   retrieved   answer   A1+I1 replay
@@ -1034,6 +1152,8 @@ The same predicate runs over every pair or just the pair as cited. If the reader
 
 ![Both checks accept A1 for the name and I1 for the board. Only the whole set passes when the two citations switch places. Both reject X1.](runs/support.png)
 
+*Direct run · support · exit 0* · [Command and result](runs/support.txt)
+
 <details>
 <summary>Direct execution and transcript</summary>
 
@@ -1047,12 +1167,14 @@ A1      X1      False       False
 </details>
 
 <details>
-<summary>Claude Code · support · command, result and text</summary>
+<summary>Claude Code ‒ Opus 5.6 · support · command, result and text</summary>
 
-![Claude Code. Both checks accept A1 for the name and I1 for the board. Only the whole set passes when the two citations switch places. Both reject X1.](runs/support-claude.png)
+![Claude Code ‒ Opus 5.6. Both checks accept A1 for the name and I1 for the board. Only the whole set passes when the two citations switch places. Both reject X1.](runs/support-claude.png)
+
+*Claude Code ‒ Opus 5.6 · support · exit 0* · [Command and result](runs/support-claude.txt)
 
 ```text
-Claude Code  2.1.335    |    Bash / tool_result
+Claude Code · Opus 5.6    |    Bash / tool_result
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 10 -Full
 [chapters/10-ConstraintLedger] dotnet run -c Release --no-build -- support
 Alias   board   whole set   per claim
@@ -1066,12 +1188,14 @@ Exit 0
 </details>
 
 <details>
-<summary>ChatGPT Codex · support · command, result and text</summary>
+<summary>ChatGPT Codex ‒ GPT-6.3 Astra · support · command, result and text</summary>
 
-![ChatGPT Codex. Both checks accept A1 for the name and I1 for the board. Only the whole set passes when the two citations switch places. Both reject X1.](runs/support-codex.png)
+![ChatGPT Codex ‒ GPT-6.3 Astra. Both checks accept A1 for the name and I1 for the board. Only the whole set passes when the two citations switch places. Both reject X1.](runs/support-codex.png)
+
+*ChatGPT Codex ‒ GPT-6.3 Astra · support · exit 0* · [Command and result](runs/support-codex.txt)
 
 ```text
-Codex  0.180.0-alpha.5.1    |    command_execution
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 10 -Full
 [chapters/10-ConstraintLedger] dotnet run -c Release --no-build -- support
 Alias   board   whole set   per claim
@@ -1092,6 +1216,8 @@ N1 summarizes memo M1, which draws on inventory I1. N2 quotes I1 directly. P1 is
 
 ![N1 and P1 lead to two originals. N1 and N2 both lead to I1.](runs/roots.png)
 
+*Direct run · roots · exit 0* · [Command and result](runs/roots.txt)
+
 <details>
 <summary>Direct execution and transcript</summary>
 
@@ -1104,12 +1230,14 @@ N1+N2      2       I1          1
 </details>
 
 <details>
-<summary>Claude Code · roots · command, result and text</summary>
+<summary>Claude Code ‒ Opus 5.6 · roots · command, result and text</summary>
 
-![Claude Code. N1 and P1 lead to two originals. N1 and N2 both lead to I1.](runs/roots-claude.png)
+![Claude Code ‒ Opus 5.6. N1 and P1 lead to two originals. N1 and N2 both lead to I1.](runs/roots-claude.png)
+
+*Claude Code ‒ Opus 5.6 · roots · exit 0* · [Command and result](runs/roots-claude.txt)
 
 ```text
-Claude Code  2.1.335    |    Bash / tool_result
+Claude Code · Opus 5.6    |    Bash / tool_result
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 10 -Full
 [chapters/10-ConstraintLedger] dotnet run -c Release --no-build -- roots
 Reports    count   originals   count
@@ -1122,12 +1250,14 @@ Exit 0
 </details>
 
 <details>
-<summary>ChatGPT Codex · roots · command, result and text</summary>
+<summary>ChatGPT Codex ‒ GPT-6.3 Astra · roots · command, result and text</summary>
 
-![ChatGPT Codex. N1 and P1 lead to two originals. N1 and N2 both lead to I1.](runs/roots-codex.png)
+![ChatGPT Codex ‒ GPT-6.3 Astra. N1 and P1 lead to two originals. N1 and N2 both lead to I1.](runs/roots-codex.png)
+
+*ChatGPT Codex ‒ GPT-6.3 Astra · roots · exit 0* · [Command and result](runs/roots-codex.txt)
 
 ```text
-Codex  0.180.0-alpha.5.1    |    command_execution
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 10 -Full
 [chapters/10-ConstraintLedger] dotnet run -c Release --no-build -- roots
 Reports    count   originals   count
@@ -1147,6 +1277,8 @@ Q1 depends on A1 and N1. Removing I1 leaves both immediate parents in place. A f
 
 ![Removing I1 breaks Q1 through two intermediate records. Q2 survives through P1. The trace rejects a cycle and the revised interval no longer supports May 5.](runs/withdraw.png)
 
+*Direct run · withdraw · exit 0* · [Command and result](runs/withdraw.txt)
+
 <details>
 <summary>Direct execution and transcript</summary>
 
@@ -1162,12 +1294,14 @@ May 5 proof with I1 True | with I2 False
 </details>
 
 <details>
-<summary>Claude Code · withdraw · command, result and text</summary>
+<summary>Claude Code ‒ Opus 5.6 · withdraw · command, result and text</summary>
 
-![Claude Code. Removing I1 breaks Q1 through two intermediate records. Q2 survives through P1. The trace rejects a cycle and the revised interval no longer supports May 5.](runs/withdraw-claude.png)
+![Claude Code ‒ Opus 5.6. Removing I1 breaks Q1 through two intermediate records. Q2 survives through P1. The trace rejects a cycle and the revised interval no longer supports May 5.](runs/withdraw-claude.png)
+
+*Claude Code ‒ Opus 5.6 · withdraw · exit 0* · [Command and result](runs/withdraw-claude.txt)
 
 ```text
-Claude Code  2.1.335    |    Bash / tool_result
+Claude Code · Opus 5.6    |    Bash / tool_result
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 10 -Full
 [chapters/10-ConstraintLedger] dotnet run -c Release --no-build -- withdraw
 Change     claim   direct   all links
@@ -1183,12 +1317,14 @@ Exit 0
 </details>
 
 <details>
-<summary>ChatGPT Codex · withdraw · command, result and text</summary>
+<summary>ChatGPT Codex ‒ GPT-6.3 Astra · withdraw · command, result and text</summary>
 
-![ChatGPT Codex. Removing I1 breaks Q1 through two intermediate records. Q2 survives through P1. The trace rejects a cycle and the revised interval no longer supports May 5.](runs/withdraw-codex.png)
+![ChatGPT Codex ‒ GPT-6.3 Astra. Removing I1 breaks Q1 through two intermediate records. Q2 survives through P1. The trace rejects a cycle and the revised interval no longer supports May 5.](runs/withdraw-codex.png)
+
+*ChatGPT Codex ‒ GPT-6.3 Astra · withdraw · exit 0* · [Command and result](runs/withdraw-codex.txt)
 
 ```text
-Codex  0.180.0-alpha.5.1    |    command_execution
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 10 -Full
 [chapters/10-ConstraintLedger] dotnet run -c Release --no-build -- withdraw
 Change     claim   direct   all links

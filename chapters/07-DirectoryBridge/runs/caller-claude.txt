@@ -1,0 +1,9 @@
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 7 -Full
+[chapters/07-DirectoryBridge] dotnet run -c Release --no-build -- caller
+Cedar    Result/grant requests/directory calls/reads
+Case             reuse A check      check now
+A then A         Board/1/1/1        Board/1/1/1
+A then B         Denied/1/1/0       Denied/0/0/0
+Exit 0
+07/caller PASS A then B Denied/1/1/0 Denied/0/0/0

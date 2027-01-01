@@ -1,0 +1,7 @@
+[chapters/06-FrameworkRoute] dotnet run -c Release --no-build -- round
+Session     shared reads    fresh reads    attempts each
+1           2               2              2
+2           1               2              2
+3           0               2              2
+Shared 3 | fresh 6 | extra 3
+Exit 0

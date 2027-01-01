@@ -1,0 +1,9 @@
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 5 -Full
+[chapters/05-RoomTools] dotnet run -c Release --no-build -- scope
+Host A              trust organizer     bind host     (room or code/reads)
+Birch claiming B    Birch/1             Denied/0
+Birch alone         Denied/0            Denied/0
+Cedar alone         Cedar/1             Cedar/1
+Exit 0
+05/scope PASS Birch claiming B Birch/1 Denied/0

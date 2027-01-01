@@ -1,0 +1,6 @@
+[chapters/10-ConstraintLedger] dotnet run -c Release --no-build
+Draft   proposed       restored from U1
+S1      14:30          14:30
+S2      14:30,15:00    14:30
+First mismatch S2. Restored U1.
+Exit 0

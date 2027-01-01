@@ -1,0 +1,6 @@
+[chapters/06-FrameworkRoute] dotnet run -c Release --no-build -- critique
+Proposal      self-review     C# feedback     (reply/revisions/reads)
+Cedar Route   ZeroSteps/0/1   ZeroSteps/0/1
+Cedar Lift    NeedRoute/1/0   ZeroSteps/1/1
+Birch Route   WrongRoom/0/0   WrongRoom/0/0
+Exit 0

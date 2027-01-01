@@ -1,0 +1,25 @@
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 8 -Full
+08/race PASS edit Saved/Birch8 Zero/Oak7
+08/token PASS edit Zero/Oak7 Conflict/Oak7
+08/sql PASS changed Saved/Birch Conflict/Oak
+08/conflict PASS revoke Conflict/Cedar7 Denied/Cedar7
+08/recovery PASS edit Retried/Birch8 Review/Oak7
+08/pairs PASS Birch 14:00 True False
+08/batch PASS last bad Review/Birch/Cedar/1 Review/Cedar/Cedar/0
+08/lab PASS Ready full 14 vs 18 | five 10 vs 14
+08/trace PASS 17 five Missing 2/1 | full Ready 2/2
+08/switchroom PASS Oak clear Applied/Oak/1 Ask/Cedar/0
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 8 -Full
+08/race PASS edit Saved/Birch8 Zero/Oak7
+08/token PASS edit Zero/Oak7 Conflict/Oak7
+08/sql PASS changed Saved/Birch Conflict/Oak
+08/conflict PASS revoke Conflict/Cedar7 Denied/Cedar7
+08/recovery PASS edit Retried/Birch8 Review/Oak7
+08/pairs PASS Birch 14:00 True False
+08/batch PASS last bad Review/Birch/Cedar/1 Review/Cedar/Cedar/0
+08/lab PASS Ready full 14 vs 18 | five 10 vs 14
+08/trace PASS 17 five Missing 2/1 | full Ready 2/2
+08/switchroom PASS Oak clear Applied/Oak/1 Ask/Cedar/0
+19/19 matched the published transcripts. All exits 0.

@@ -1,0 +1,14 @@
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 4 -Full
+[chapters/04-BoardFinder] dotnet run -c Release --no-build -- tree
+N note | H dated inventory | T current list
+2 clear | fixed NT/Birch | tree NT/Birch | script NT/Birch
+2 one | fixed NT/Ask | tree NH/Defer Whiteboard | script NH/Defer Whiteboard
+2 both | fixed NT/Ask | tree NH/Ask | script NH/Ask
+2 failed | fixed N/Ask | tree N/Ask | script N/Ask
+3 clear | fixed NT/Birch | tree NT/Birch | script NT/Birch
+3 one | fixed NTH/Oak | tree NHT/Oak | script NHT/Oak
+3 both | fixed NTH/Ask | tree NH/Ask | script NH/Ask
+3 failed | fixed N/Ask | tree N/Ask | script N/Ask
+Exit 0
+04/tree PASS 2 one | fixed NT/Ask | tree NH/Defer Whiteboard | script NH/Defer Whiteboard

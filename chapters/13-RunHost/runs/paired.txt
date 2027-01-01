@@ -1,0 +1,7 @@
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 13 -Full
+13/default PASS Second request | two slots HTTP 200 | one slot HTTP 429
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 13 -Full
+13/default PASS Second request | two slots HTTP 200 | one slot HTTP 429
+1/1 matched the published transcripts. All exits 0.

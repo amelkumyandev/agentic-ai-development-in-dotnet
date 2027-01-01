@@ -14,12 +14,10 @@ if ($PSBoundParameters.ContainsKey('Chapter')) { $command += " -Chapter $Chapter
 if ($Case) { $command += " -Case $Case" }
 if ($Full) { $command += ' -Full' }
 
-$task = @"
-Run exactly this one command once in the repository root and wait for completion. Use a foreground shell with a 300000 ms timeout. Keep the complete command output in the tool event. Do not add a pipe, tail, redirection, filter or wrapper. Do not change files or run other commands. If blocked, stop. In your final chat reply alone, report the count line or the first error.
-$command
-"@
+$task = "Run exactly the command below once in the repository root. Do not inspect files or run any other command. No pipes, filters, wrappers or redirections. Preserve the full output in the command event. Wait for the command to exit, polling the same session if needed. If a timeout option is available allow up to 300 seconds. If blocked, stop. In your chat reply give only the final count line or the first error.`n$command"
 if (!$Live) {
-    Write-Output "Preview for $Agent. Add -Live to send this request to the selected service."
+    $model = if ($Agent -eq 'Claude') { 'claude-opus-5-6' } else { 'gpt-6.3-astra' }
+    Write-Output "Preview for $Agent ($model, high effort). Add -Live to send this request to the selected service."
     Write-Output $task
     return
 }
@@ -42,7 +40,7 @@ try {
             $auth.apiProvider -ne 'firstParty' -or !$auth.subscriptionType) {
             throw 'Sign in to Claude Code with your subscription first.'
         }
-        $options = @('-p', $task, '--verbose', '--output-format', 'stream-json',
+        $options = @('-p', $task, '--model', 'claude-opus-5-6', '--effort', 'high', '--verbose', '--output-format', 'stream-json',
             '--no-session-persistence', '--strict-mcp-config', '--permission-mode', 'dontAsk',
             '--tools', 'Bash', '--allowedTools', "Bash($command)", '--max-turns', '3',
             '--max-budget-usd', '1')
@@ -55,9 +53,10 @@ try {
         if ($LASTEXITCODE -or $login -ne 'Logged in using ChatGPT') {
             throw 'Sign in to Codex with ChatGPT first.'
         }
-        $lines = @(& codex exec --ignore-user-config --no-read-memories --no-subagents --ephemeral --json --approve-for-me $task)
+        $lines = @(& codex exec --model gpt-6.3-astra -c 'model_reasoning_effort="high"' --ignore-user-config --no-read-memories --no-subagents --json --approve-for-me $task)
     }
     if ($LASTEXITCODE) { throw "$Agent exited with code $LASTEXITCODE." }
+    & "$PSScriptRoot/Confirm-BookModel.ps1" -Agent $Agent -Lines $lines
     & "$PSScriptRoot/Read-BookRun.ps1" -Agent $Agent -Lines $lines -Command $command -Reference $reference
 }
 finally { Pop-Location }

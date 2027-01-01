@@ -1,0 +1,16 @@
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 2 -Full
+[chapters/02-PromptWindow] dotnet run -c Release --no-build -- compare
+14 tail  | Ask before booking Find a room Example Birch
+14 rules | Ask before booking Find a room Example Birch
+14 tail  | before booking Find a room Example Find a room
+14 rules | Ask before booking Find a room
+10 tail  | Find a room Example Birch
+10 rules | STOP
+11 slots | skip tool=11 actual=13 protected=11
+Route              parsed  correct  writes
+A / parse only        3       1       1
+A / allowlist         3       1       0
+B / allowlist         3       3       0
+Exit 0
+02/compare PASS A writes | parse only 1 | allowlist 0 | actual=13 protected=11

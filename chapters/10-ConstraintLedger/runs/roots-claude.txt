@@ -1,0 +1,8 @@
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 10 -Full
+[chapters/10-ConstraintLedger] dotnet run -c Release --no-build -- roots
+Reports    count   originals   count
+N1+P1      2       I1+P1       2
+N1+N2      2       I1          1
+Exit 0
+10/roots PASS N1+N2 reports 2 | root I1 count 1

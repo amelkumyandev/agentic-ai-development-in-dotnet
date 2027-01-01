@@ -1,0 +1,9 @@
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 10 -Full
+[chapters/10-ConstraintLedger] dotnet run -c Release --no-build -- exercise
+Latest U1 -> 1   organizer U1 -> 1
+Latest T5 -> 2   organizer U1 -> 1
+Latest U4 -> 0   organizer U4 -> 0
+Latest T5 -> 2   organizer U4 -> 0
+Exit 0
+10/exercise PASS T5 2 | U4 0

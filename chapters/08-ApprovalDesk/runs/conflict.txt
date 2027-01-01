@@ -1,0 +1,8 @@
+[chapters/08-ApprovalDesk] dotnet run -c Release --no-build -- conflict
+Before save catch only           reload and inspect
+none        Saved/Birch7         Saved/Birch7
+edit        Conflict/Oak7        Review/Oak7
+revoke      Conflict/Cedar7      Denied/Cedar7
+delete      Conflict/Missing     Gone/Missing
+Reply/stored room and version. Zero = 0 rows updated.
+Exit 0

@@ -1,0 +1,11 @@
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 10 -Full
+[chapters/10-ConstraintLedger] dotnet run -c Release --no-build -- budget
+joined IDs at breaks 5380 and 198
+lines 52   add LF 54   joined 53
+limit   lines   add LF   joined
+54      send    send     send
+53      send    hold     send
+52      send    hold     hold
+Exit 0
+10/budget PASS lines 52 add LF 54 joined 53

@@ -1,0 +1,10 @@
+[chapters/05-RoomTools] dotnet run -c Release --no-build -- boundaries
+Tail                on root close    on frame end   (status/reads)
+empty               Found/1          Found/1
+whitespace          Found/1          Found/1
+second object       Invalid/1        Invalid/0
+duplicate room      Invalid/0        Invalid/0
+missing brace       Invalid/0        Invalid/0
+bad UTF-8           Invalid/0        Invalid/0
+outside scope       Denied/0         Denied/0
+Exit 0

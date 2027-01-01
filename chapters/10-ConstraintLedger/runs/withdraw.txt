@@ -1,0 +1,8 @@
+[chapters/10-ConstraintLedger] dotnet run -c Release --no-build -- withdraw
+Change     claim   direct   all links
+None       Q1      True     True
+Remove I1  Q1      True     False
+Remove I1  Q2      True     True
+Cycle      Q1      True     False
+May 5 proof with I1 True | with I2 False
+Exit 0

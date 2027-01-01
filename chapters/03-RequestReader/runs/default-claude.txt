@@ -1,0 +1,24 @@
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 3 -Full
+[chapters/03-RequestReader] dotnet run -c Release --no-build
+{"start":"13:00","end":"14:00","board":"digital"} -> Search
+{"start":"13:00","end":"12:00","board":"digital"} -> End must follow start
+{"start":"13:00","board":"digital"} -> Missing end
+{"start":"13:00","end":null,"board":"digital"} -> Clarify end
+{"start":"13:00","end":"14:00","board":"both"} -> Clarify board
+{"start":"13:00","end":"14:00","board":"digital","date":"2026-12-30"} -> Ask for zone
+incomplete -> Invalid JSON
+matched | fields -> Found | searches 1
+matched | domain -> Found | searches 1
+matched | confirmed -> Found | searches 1
+reversed | fields -> No match | searches 1
+reversed | domain -> End must follow start | searches 0
+reversed | confirmed -> End must follow start | searches 0
+wrong board | fields -> No match | searches 1
+wrong board | domain -> No match | searches 1
+wrong board | confirmed -> Confirm request | searches 0
+unknown | fields -> Clarify board | searches 0
+unknown | domain -> Clarify board | searches 0
+unknown | confirmed -> Clarify board | searches 0
+Exit 0
+03/default PASS Reversed times | fields 1 search | domain 0 searches

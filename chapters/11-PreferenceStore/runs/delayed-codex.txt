@@ -1,0 +1,11 @@
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 11 -Full
+[chapters/11-PreferenceStore] dotnet run -c Release --no-build -- delayed
+Event   arrival       versioned    retained version
+Save    Digital       Digital      1
+Delete  -             -            2
+Replay  Digital       -            2
+Grant   Whiteboard    Whiteboard   3
+Late    -             Whiteboard   3
+Exit 0
+11/delayed PASS v1 Digital/- | v2 -/Whiteboard

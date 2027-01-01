@@ -29,14 +29,20 @@ Times in microseconds. Each cell gives the 50th and 95th nearest-rank percentile
 
 | Launch | Scan | ef=10 | ef=40 |
 | --- | --- | --- | --- |
-| 1 | 10.60 / 11.60 | 4.70 / 5.60 | 12.60 / 15.60 |
-| 2 | 12.60 / 13.80 | 5.60 / 7.20 | 15.30 / 22.70 |
-| 3 | 12.80 / 20.60 | 5.90 / 11.90 | 16.60 / 38.30 |
-| 4 | 22.50 / 30.90 | 11.40 / 32.40 | 35.60 / 102.00 |
-| 5 | 14.10 / 15.60 | 6.30 / 8.50 | 17.40 / 28.40 |
-| Median of five statistics | 12.80 / 15.60 | 5.90 / 8.50 | 16.60 / 28.40 |
+| 1 | 20.90 / 29.40 | 8.70 / 19.20 | 24.90 / 60.30 |
+| 2 | 15.80 / 18.10 | 6.90 / 10.40 | 19.10 / 34.60 |
+| 3 | 15.50 / 16.90 | 6.70 / 8.10 | 18.10 / 25.40 |
+| 4 | 16.50 / 18.20 | 7.10 / 9.40 | 19.50 / 31.70 |
+| 5 | 21.20 / 24.50 | 9.20 / 14.90 | 25.90 / 49.00 |
+| Median of five statistics | 16.50 / 18.20 | 7.10 / 10.40 | 19.50 / 34.60 |
 
-All five launches are included. Launch four had a much longer tail on every path. These five observations describe variability on this machine. The data do not identify the cause. The two medians in a cell can come from different launches. They are neither pooled percentiles nor confidence intervals.
+The measurement session began at 2027-01-01 12:09 UTC. The [tested project](https://github.com/amelkumyandev/agentic-ai-development-in-dotnet/tree/d5d04c0f9747ceef63d06aef2acead2dfcf3d993/chapters/09-PolicySearch) ran directly on the desktop, separately from both client runs.
+
+The median p50 was 16.5 µs for the scan and 7.1 µs at width ten. The narrower graph search recovered only 20 of the 40 exact positions. Widening the search to forty recovered twelve more. Its median p50 was 19.5 µs, above the scan’s. Both graph searches maintain queues and track visited IDs.
+
+At width forty, p95 ranged from 25.4 µs in launch 3 to 60.3 µs in launch 1. We kept all five launches. These observations cannot tell us what caused the spread.
+
+How often did a graph search have both a lower p50 and a lower p95 than the scan in the same launch? Width ten met that condition in all five launches and width forty in none. The last row takes each median separately, so different launches can supply the two medians in a cell. These summaries provide no confidence interval.
 
 The scan representation takes 9,224 bytes. Adding graph links brings the serialized representation to 16,700 bytes for either width. These are the byte lengths written by the example, excluding the policy store and object overhead. Recall at ten was 40/40 for the reference, 20/40 at width ten and 32/40 at forty. Only four distinct questions were measured. Repeating them improves timing resolution without adding any new judgments about relevance.
 

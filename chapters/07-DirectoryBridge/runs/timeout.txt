@@ -1,0 +1,6 @@
+[chapters/07-DirectoryBridge] dotnet run -c Release --no-build -- timeout
+Deadline        wait only       pass token   reply/reads
+none            Cedar/1         Cedar/1
+while paused    Late/1          Late/0
+One child per trial. Read counts come from the child.
+Exit 0

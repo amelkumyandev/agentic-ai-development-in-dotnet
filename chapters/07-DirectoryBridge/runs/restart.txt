@@ -1,0 +1,6 @@
+[chapters/07-DirectoryBridge] dotnet run -c Release --no-build -- restart
+New child   remembered   rediscover   (calls/outcome)
+normal      1/Cedar      1/Cedar
+purpose     1/Cedar      0/Stop
+schema      1/Error      0/Stop
+Exit 0

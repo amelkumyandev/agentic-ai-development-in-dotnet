@@ -1,0 +1,9 @@
+[chapters/19-AgentLoad] dotnet run -c Release --no-build
+Synthetic accounting exercise. Prices in fictional credits.
+Fixed         correct=2/3 calls=4 max=110ms total=0.48 per correct=0.24
+Fixed | success charges only=0.12 | all charges=0.24 | omitted=0.24
+Adaptive      correct=2/3 calls=4 max=90ms total=0.36 per correct=0.18
+Adaptive | success charges only=0.12 | all charges=0.18 | omitted=0.12
+No successes  correct=0/3 calls=4 max=110ms total=0.48 per correct=undefined
+No successes | success charges only=undefined | all charges=undefined | omitted=0.48
+Exit 0

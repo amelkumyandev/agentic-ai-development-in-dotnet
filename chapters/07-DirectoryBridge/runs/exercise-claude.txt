@@ -1,0 +1,9 @@
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 7 -Full
+[chapters/07-DirectoryBridge] dotnet run -c Release --no-build -- exercise
+Contract   listed  name only   pinned     (calls/outcome)
+normal     2       1/Cedar     1/Cedar
+schema     2       1/Error     0/Stop
+normal     2       1/Cedar     1/Cedar
+Exit 0
+07/exercise PASS integer 1/Error vs 0/Stop | restored 1/Cedar

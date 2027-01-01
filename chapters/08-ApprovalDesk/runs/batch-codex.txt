@@ -1,0 +1,11 @@
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 8 -Full
+[chapters/08-ApprovalDesk] dotnet run -c Release --no-build -- batch
+Case          one by one               check whole batch
+              reply / D1 / D2 / writes
+original      Saved/Birch/Oak/2        Saved/Birch/Oak/2
+last bad      Review/Birch/Cedar/1     Review/Cedar/Cedar/0
+first bad     Review/Cedar/Cedar/0     Review/Cedar/Cedar/0
+duplicate     Duplicate/Cedar/Cedar/0  Duplicate/Cedar/Cedar/0
+Exit 0
+08/batch PASS last bad Review/Birch/Cedar/1 Review/Cedar/Cedar/0

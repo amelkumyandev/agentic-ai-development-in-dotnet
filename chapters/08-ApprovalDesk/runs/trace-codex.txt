@@ -1,0 +1,12 @@
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 8 -Full
+[chapters/08-ApprovalDesk] dotnet run -c Release --no-build -- trace
+Case         route?   first       revision  end        req/run
+01 rules     yes      Ready       -         Ready      1/1
+17 five      no       NeedRoute   Route     Missing    2/1
+17 full      yes      NeedRoute   Route     Ready      2/2
+12 script    yes      NeedRoute   -         NeedRoute  1/1
+12 rules     yes      NeedRoute   Route     Ready      2/2
+15 rules     yes      Steps       Oak       Ask        2/2
+Exit 0
+08/trace PASS 17 five Missing 2/1 | full Ready 2/2

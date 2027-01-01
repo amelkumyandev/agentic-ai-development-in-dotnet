@@ -1,0 +1,15 @@
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 3 -Full
+[chapters/03-RequestReader] dotnet run -c Release --no-build -- calibrate
+Dev | cut=0 coverage=8/8 errors=2 cost=8
+Dev | cut=75 coverage=6/8 errors=1 cost=6
+Dev | cut=90 coverage=2/8 errors=0 cost=6
+Dev | cut=101 coverage=0/8 errors=0 cost=8
+Held | score=60% expected error=40% observed=1/2
+Held | score=75% expected error=25% observed=2/4
+Held | score=90% expected error=10% observed=0/2
+Held | cut=0 coverage=8/8 errors=3 cost=12
+Held | cut=75 coverage=6/8 errors=2 cost=10
+Held | cut=101 coverage=0/8 errors=0 cost=8
+Exit 0
+03/calibrate PASS Held costs | all cost=12 | chosen cost=10 | ask cost=8

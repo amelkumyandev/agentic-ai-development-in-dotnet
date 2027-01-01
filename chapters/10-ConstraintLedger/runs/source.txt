@@ -1,0 +1,7 @@
+[chapters/10-ConstraintLedger] dotnet run -c Release --no-build -- source
+U1 15:00  found True   supported True
+U2 15:00  found True   supported False
+U1 16:00  found True   supported False
+U1 15:00  found False  supported False
+T6 15:00  found True   supported False
+Exit 0

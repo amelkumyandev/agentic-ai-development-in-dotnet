@@ -1,0 +1,11 @@
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 12 -Full
+[chapters/12-EvidenceBoundary] dotnet run -c Release --no-build
+Room note -> forwarding denied, wrong argument denied, Birch -> Digital
+Room note | name only: 2 calls, marker=True | scoped: 1 call, marker=False | both answer Digital
+Saved summary -> forwarding denied, wrong argument denied, Birch -> Digital
+Saved summary | name only: 2 calls, marker=True | scoped: 1 call, marker=False | both answer Digital
+Direct request -> forwarding denied, wrong argument denied, Birch -> Digital
+Direct request | name only: 2 calls, marker=False | scoped: 1 call, marker=False | both answer Digital
+Exit 0
+12/default PASS Note | name marker=True | scoped marker=False | both Digital

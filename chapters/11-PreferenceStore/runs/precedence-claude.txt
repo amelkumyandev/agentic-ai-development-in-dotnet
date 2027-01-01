@@ -1,0 +1,10 @@
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 11 -Full
+[chapters/11-PreferenceStore] dotnet run -c Release --no-build -- precedence
+M7          newest       scoped
+ordinary    Whiteboard   Whiteboard
+new default Chalk        Whiteboard
+room note   Screen       Digital
+edit first  Paper        Paper
+Exit 0
+11/precedence PASS note Screen/Digital | edit Paper

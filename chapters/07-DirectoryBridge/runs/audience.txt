@@ -1,0 +1,7 @@
+[chapters/07-DirectoryBridge] dotnet run -c Release --no-build -- audience
+Cedar    Result/grant requests/directory calls/reads
+Case             forward            exchange
+local            Status/0/0/0       Status/0/0/0
+wrong input      Wrong/0/0/0        Wrong/0/0/0
+directory        Wrong/0/1/0        Board/1/1/1
+Exit 0

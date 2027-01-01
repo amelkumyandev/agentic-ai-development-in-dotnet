@@ -1,0 +1,9 @@
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 4 -Full
+[chapters/04-BoardFinder] dotnet run -c Release --no-build -- repair
+Each letter costs one call. R counts rereads. ! marks an invalid room.
+Match | fresh Cedar/ECD R0 | reuse Cedar/ECD R0 | selective Cedar/ECD R0
+Board | fresh Limit/ECDC R1 | reuse Birch/ECDB R0 | selective Birch/ECDB R0
+Both | fresh Limit/ECDC R1 | reuse Birch!/ECDB R0 | selective Limit/ECDC R1
+Exit 0
+04/repair PASS Both | fresh Limit/ECDC R1 | reuse Birch!/ECDB R0 | selective Limit/ECDC R1

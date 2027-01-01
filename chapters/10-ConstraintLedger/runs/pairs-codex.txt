@@ -1,0 +1,8 @@
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 10 -Full
+[chapters/10-ConstraintLedger] dotnet run -c Release --no-build -- pairs
+Before 14:59  15:00? frozen False  rebuilt False
+Before 15:00  15:00? frozen False  rebuilt False
+Before 15:01  15:00? frozen False  rebuilt True
+Exit 0
+10/pairs PASS 15:01 frozen False | rebuilt True

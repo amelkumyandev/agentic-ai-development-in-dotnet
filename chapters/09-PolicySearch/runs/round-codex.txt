@@ -1,0 +1,10 @@
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 9 -Full
+[chapters/09-PolicySearch] dotnet run -c Release --no-build -- round
+Depth   limit then filter    filter then take two
+2       none                 P3,P5
+3       P3                   P3,P5
+4       P3                   P3,P5
+5       P3,P5                P3,P5
+Exit 0
+09/round PASS depth 2 none/P3,P5 | depth 5 P3,P5/P3,P5

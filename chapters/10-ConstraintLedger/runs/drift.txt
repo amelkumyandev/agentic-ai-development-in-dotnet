@@ -1,0 +1,7 @@
+[chapters/10-ConstraintLedger] dotnet run -c Release --no-build -- drift
+Change    proposed      test     restored
+same      14:30         ok       14:30
+omitted   14:30,15:00   missing  14:30
+replaced  14:30,15:00   time     14:30
+softened  14:30,15:00   force    14:30
+Exit 0

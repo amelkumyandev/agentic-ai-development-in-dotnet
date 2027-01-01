@@ -1,0 +1,10 @@
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 8 -Full
+[chapters/08-ApprovalDesk] dotnet run -c Release --no-build -- replay
+Attempt    omit version          check version
+           outcome / room / version / total writes
+1          Applied/Birch/v8/1    Applied/Birch/v8/1
+2          Applied/Birch/v9/2    Stale/Birch/v8/1
+Fresh Oak  Applied/Birch/v9/1    Stale/Oak/v8/0
+Exit 0
+08/replay PASS attempt 2 Applied/Birch/v9/2 vs Stale/Birch/v8/1

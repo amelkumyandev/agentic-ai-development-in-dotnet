@@ -1,0 +1,25 @@
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 10 -Full
+10/default PASS S2 14:30,15:00 | U1 14:30
+10/drift PASS missing time force | 14:30
+10/window PASS S2 tail ask | select U1
+10/source PASS T6 found True | supports False
+10/exercise PASS T5 2 | U4 0
+10/revision PASS U1,U4,U1 arrival U1 | revision U4
+10/request PASS U4 hits 0 calls 1 | ask 0
+10/dispatch PASS U4 once 1 | recheck 0
+10/pairs PASS 15:01 frozen False | rebuilt True
+10/round PASS start 5 | finish 3 last 14:15
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 10 -Full
+10/default PASS S2 14:30,15:00 | U1 14:30
+10/drift PASS missing time force | 14:30
+10/window PASS S2 tail ask | select U1
+10/source PASS T6 found True | supports False
+10/exercise PASS T5 2 | U4 0
+10/revision PASS U1,U4,U1 arrival U1 | revision U4
+10/request PASS U4 hits 0 calls 1 | ask 0
+10/dispatch PASS U4 once 1 | recheck 0
+10/pairs PASS 15:01 frozen False | rebuilt True
+10/round PASS start 5 | finish 3 last 14:15
+20/20 matched the published transcripts. All exits 0.

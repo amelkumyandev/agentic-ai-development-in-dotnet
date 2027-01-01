@@ -1,0 +1,10 @@
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 2 -Full
+[chapters/02-PromptWindow] dotnet run -c Release --no-build -- sample
+Greedy -> Find
+T=1   p=1.0 u=0.95 -> Other
+T=1   p=0.7 u=0.95 -> Ask
+T=0.5 p=0.7 u=0.95 -> Find
+Direct=NaN shifted=0.731059
+Exit 0
+02/sample PASS Direct=NaN shifted=0.731059 | Other -> Ask -> Find

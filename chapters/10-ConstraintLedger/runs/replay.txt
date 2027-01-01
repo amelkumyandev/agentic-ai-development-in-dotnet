@@ -1,0 +1,7 @@
+[chapters/10-ConstraintLedger] dotnet run -c Release --no-build -- replay
+Reader date   retrieved   answer   A1+I1 replay
+May 05        A1+X1       ?        D4
+May 05        A1+I1       D4       D4
+May 08        A1+X1       ?        ?
+May 08        A1+I1       ?        ?
+Exit 0

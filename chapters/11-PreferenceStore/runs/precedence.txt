@@ -1,0 +1,7 @@
+[chapters/11-PreferenceStore] dotnet run -c Release --no-build -- precedence
+M7          newest       scoped
+ordinary    Whiteboard   Whiteboard
+new default Chalk        Whiteboard
+room note   Screen       Digital
+edit first  Paper        Paper
+Exit 0

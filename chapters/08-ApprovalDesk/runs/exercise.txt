@@ -1,0 +1,6 @@
+[chapters/08-ApprovalDesk] dotnet run -c Release --no-build -- exercise
+Input            omit one guard        all guards
+                 outcome / room / version / writes
+owner Alex       Applied/Birch/v8/1    Applied/Birch/v8/1
+owner Sam        Applied/Birch/v8/1    Denied/Cedar/v7/0
+Exit 0

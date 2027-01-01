@@ -1,0 +1,9 @@
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 7 -Full
+[chapters/07-DirectoryBridge] dotnet run -c Release --no-build -- timeout
+Deadline        wait only       pass token   reply/reads
+none            Cedar/1         Cedar/1
+while paused    Late/1          Late/0
+One child per trial. Read counts come from the child.
+Exit 0
+07/timeout PASS paused Late/1 vs Late/0 (reply/reads)

@@ -1,0 +1,25 @@
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 11 -Full
+11/effective PASS June 3 none | Digital
+11/asof PASS June 4 by 5 none | Digital
+11/order PASS June 4 by 8 R1 | -
+11/sql PASS R1 day 4 none | Digital   R2 none
+11/business PASS June 4 by 8 Digital | none
+11/copies PASS D/D/D to -/-/- | rebuilt W/W/W
+11/delayed PASS v1 Digital/- | v2 -/Whiteboard
+11/request PASS {"Board":"Digital"} | {"Board":null}
+11/roots PASS E1+S1 True/False | no grant False/True
+11/retract PASS day 8 roots 1 | Digital to -
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 11 -Full
+11/effective PASS June 3 none | Digital
+11/asof PASS June 4 by 5 none | Digital
+11/order PASS June 4 by 8 R1 | -
+11/sql PASS R1 day 4 none | Digital   R2 none
+11/business PASS June 4 by 8 Digital | none
+11/copies PASS D/D/D to -/-/- | rebuilt W/W/W
+11/delayed PASS v1 Digital/- | v2 -/Whiteboard
+11/request PASS {"Board":"Digital"} | {"Board":null}
+11/roots PASS E1+S1 True/False | no grant False/True
+11/retract PASS day 8 roots 1 | Digital to -
+20/20 matched the published transcripts. All exits 0.

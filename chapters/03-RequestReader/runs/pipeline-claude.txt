@@ -1,0 +1,10 @@
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 3 -Full
+[chapters/03-RequestReader] dotnet run -c Release --no-build -- pipeline
+matched | fields Found/1 | guarded Found/1
+length | fields Found/1 | guarded Incomplete/0
+reversed | fields No match/1 | guarded End must follow start/0
+changed | fields No match/1 | guarded Confirm request/0
+denied | fields Found/1 | guarded Denied/0
+Exit 0
+03/pipeline PASS denied | fields Found/1 | guarded Denied/0

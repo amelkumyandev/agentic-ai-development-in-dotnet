@@ -1,0 +1,8 @@
+[chapters/05-RoomTools] dotnet run -c Release --no-build -- floor
+Floor       old strict     old skip        extended     (room or code/reads)
+omitted     Cedar/1        Cedar/1         Cedar/1
+null        Invalid/0      Cedar/1         Cedar/1
+2           Invalid/0      Cedar/1         Cedar/1
+3           Invalid/0      Cedar/1         Denied/0
+text        Invalid/0      Cedar/1         Invalid/0
+Exit 0

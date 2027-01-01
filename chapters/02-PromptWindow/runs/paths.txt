@@ -1,0 +1,8 @@
+[chapters/02-PromptWindow] dotnet run -c Release --no-build -- paths
+Find Room  0.30
+Find Space 0.24
+Find A     0.06
+Ask Board  0.40
+Best spelling -> Clarify
+Combined search -> 0.54
+Exit 0

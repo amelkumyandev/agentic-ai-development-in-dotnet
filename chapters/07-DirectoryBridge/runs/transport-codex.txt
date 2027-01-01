@@ -1,0 +1,10 @@
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 7 -Full
+[chapters/07-DirectoryBridge] dotnet run -c Release --no-build -- transport
+inventory(Cedar)             calls   result
+stdio child                    1     Cedar
+HTTP allow                     1     Cedar  reads 1
+HTTP deny                      1     403  reads 0
+HTTP endpoint simulated. No sockets.
+Exit 0
+07/transport PASS stdio Cedar | HTTP Cedar | denied 403 reads 0

@@ -1,0 +1,7 @@
+[chapters/05-RoomTools] dotnet run -c Release --no-build -- edges
+start s/duration | v1 minutes, v2 seconds
+0/60 min | unchecked [0,3600) busy reads 1 | checked [0,3600) busy reads 1
+0/71582789 min | unchecked [0,44) free reads 1 | checked reject reads 0
+v1 116 pairs | unchecked 22 reads 6 errors | checked 16 reads 0 errors
+v2 111 pairs | unchecked 29 reads 0 errors | checked 29 reads 0 errors
+Exit 0

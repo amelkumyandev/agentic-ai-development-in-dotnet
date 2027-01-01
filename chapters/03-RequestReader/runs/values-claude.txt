@@ -1,0 +1,10 @@
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 3 -Full
+[chapters/03-RequestReader] dotnet run -c Release --no-build -- values
+present | nullable 14:00 | decision Search
+absent | nullable null | decision Missing end
+null | nullable null | decision Clarify end
+Copy | same reference False | record equal True
+Default union | No decision | no query
+Exit 0
+03/values PASS Absent null / Missing end | null null / Clarify end

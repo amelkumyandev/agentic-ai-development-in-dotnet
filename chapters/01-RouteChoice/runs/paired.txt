@@ -1,0 +1,11 @@
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 1 -Full
+01/compare PASS Denied access | without reads=1 | with reads=0
+01/routes PASS Form reads=0 | fixed reads=1 | per turn reads=1 | all Birch
+01/study PASS 2 resolved | ask 30 min | read 26 min | First saving at 2/6.
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 1 -Full
+01/compare PASS Denied access | without reads=1 | with reads=0
+01/routes PASS Form reads=0 | fixed reads=1 | per turn reads=1 | all Birch
+01/study PASS 2 resolved | ask 30 min | read 26 min | First saving at 2/6.
+3/3 matched the published transcripts. All exits 0.

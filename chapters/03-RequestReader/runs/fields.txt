@@ -1,0 +1,10 @@
+[chapters/03-RequestReader] dotnet run -c Release --no-build -- fields
+canonical | LastWins Search | strict Search
+duplicate | LastWins Search | strict Invalid JSON
+canonical | Extras Search | strict Search
+extra | Extras Search | strict Unknown field
+canonical | LooseClock Search | strict Search
+12-hour | LooseClock Search | strict Use HH:mm
+00:00 | exact 00:00 | canonical Parsed
+24:00 | exact 00:00 | canonical Use HH:mm
+Exit 0

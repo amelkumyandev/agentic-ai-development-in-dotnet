@@ -1,0 +1,10 @@
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 6 -Full
+[chapters/06-FrameworkRoute] dotnet run -c Release --no-build
+Tool target    session    answer   attempts   new reads   chats
+shared         1          Digital  1          1           2
+shared         2          Limit    1          0           2
+fresh          1          Digital  1          1           2
+fresh          2          Digital  1          1           2
+Exit 0
+06/default PASS Session 2 | shared Limit/0 | fresh Digital/1 | chats 2 each

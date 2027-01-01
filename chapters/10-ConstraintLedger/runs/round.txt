@@ -1,0 +1,4 @@
+[chapters/10-ConstraintLedger] dotnet run -c Release --no-build -- round
+start   5   13:45 14:00 14:15 14:30 14:45
+finish  3   13:45 14:00 14:15
+Exit 0

@@ -1,0 +1,5 @@
+[chapters/10-ConstraintLedger] dotnet run -c Release --no-build -- roots
+Reports    count   originals   count
+N1+P1      2       I1+P1       2
+N1+N2      2       I1          1
+Exit 0

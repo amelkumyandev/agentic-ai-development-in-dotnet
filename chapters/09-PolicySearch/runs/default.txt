@@ -1,0 +1,8 @@
+[chapters/09-PolicySearch] dotnet run -c Release --no-build
+Extra    limit then filter     filter then limit
+         answer / scored IDs   answer / scored IDs
+-        P4/P4,P8              P4/P4,P8
+X        none/P4,P8,X          P4/P4,P8
+Old      none/P4,P8,Old        P4/P4,P8
+Future   none/P4,P8,Future     P4/P4,P8
+Exit 0

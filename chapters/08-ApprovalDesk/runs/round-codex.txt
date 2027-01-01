@@ -1,0 +1,12 @@
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 8 -Full
+[chapters/08-ApprovalDesk] dotnet run -c Release --no-build -- round
+UTC    ask  stored version only     stored + approved
+            outcome / room / version / total writes
+12:59  v7   Early/Cedar/v7/0        Early/Cedar/v7/0
+13:00  v7   Applied/Birch/v8/1      Applied/Birch/v8/1
+13:03  v7   Stale/Birch/v8/1        Stale/Birch/v8/1
+13:04  v8   Applied/Birch/v9/2      Changed/Birch/v8/1
+13:05  v7   Expired/Birch/v9/2      Expired/Birch/v8/1
+Exit 0
+08/round PASS 13:04 v8 Applied/Birch/v9/2 Changed/Birch/v8/1

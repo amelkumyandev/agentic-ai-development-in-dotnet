@@ -1,0 +1,7 @@
+[chapters/04-BoardFinder] dotnet run -c Release --no-build -- graph
+Ordered | listed N>C>J | ready NC>J
+Join first | listed Blocked | ready CN>J
+Missing | listed Missing C | ready Missing C
+Cycle | listed Blocked | ready Cycle
+Two writers | listed Conflict | ready Conflict
+Exit 0

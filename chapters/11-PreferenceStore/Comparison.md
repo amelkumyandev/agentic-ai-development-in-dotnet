@@ -11,28 +11,44 @@ Keep Alex’s file exactly as it was yesterday and predict which preference stil
 <details>
 <summary>Reveal the two answers and running score</summary>
 
-| Claude Code | ChatGPT Codex | Required answer |
+| Claude Code ‒ Opus 5.6 | ChatGPT Codex ‒ GPT-6.3 Astra | Required answer |
 | --- | --- | --- |
 | A 4 | A 4 | A 4 |
 
 The correction had not arrived on day 7. After it arrives, the covered days are 2, 3, 4 and 5.
 
-Each contestant has 12 of 12 points. Award yourself one point only for both the decision and the number. [Play the rounds](../../Contest.md) or check the [recorded answers](../../results/score.png).
+Claude Code has 12 of 12 points. ChatGPT Codex has 12 of 12 points. Keep a separate score for yourself. Award yourself one point only if both the decision and the number match. The [contest rules and recorded sheets](../../Contest.md) explain how to check your answers.
 
 </details>
 
+## Reproduce the C# comparison
 
-## Reproduce the twenty comparisons
+Use PowerShell 7.3 or later at the repository root. The first command prepares the Release build and runs the starter. The second runs the comparisons locally. The last two preview the separate subscription requests. Review [the setup and limits](../../AgentRuns.md) before adding `-Live` to either preview.
 
-From the repository root run `pwsh -NoProfile -File Verify.ps1 -Chapter 11` to build the project and run the starter. The project is self-contained. Run `dotnet run -c Release -- all` here to repeat all twenty cases. See [setup, code and reset instructions](README.md). Each run creates new local state. Each case checks the decisions and effects it claims. The full run requires Windows and SQL Server Express LocalDB. Use `dotnet run -c Release -- portable` to run the nineteen cases that need no database. Both the portable and full runs include a child process.
+```powershell
+pwsh -NoProfile -File Verify.ps1 -Chapter 11
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 11 -Full
+pwsh -NoProfile -File tools/Invoke-BookAgent.ps1 -Agent Claude -Chapter 11 -Full
+pwsh -NoProfile -File tools/Invoke-BookAgent.ps1 -Agent Codex -Chapter 11 -Full
+```
 
-The direct captures show the Windows run viewer on x64 with SDK 11.0.101, net11.0, C# 15, .NET 11.0.1 and Release binaries.
+The [tested project](https://github.com/amelkumyandev/agentic-ai-development-in-dotnet/tree/d5d04c0f9747ceef63d06aef2acead2dfcf3d993/chapters/11-PreferenceStore) ran on Windows x64 with SDK 11.0.101, net11.0, .NET 11.0.1 and C# 15. Run individual commands in this project folder. Start a new process to reset the fixture.
 
-Both subscription clients ran the same Release programs. The paired Windows viewer reads their recorded tool events. The expandable captures give each client’s output and accessible text. The comparisons use synthetic records, a local receiver and scripted decisions. Execution earns no prediction points.
+The project is self-contained. Run `dotnet run -c Release -- all` here to repeat all twenty cases. See [setup, code and reset instructions](README.md). Each run creates new local state. Each case checks the decisions and effects it claims. The full run requires Windows and SQL Server Express LocalDB. Use `dotnet run -c Release -- portable` to run the nineteen cases that need no database. Both the portable and full runs include a child process.
+
+### What the two clients ran
+
+Claude Code ‒ Opus 5.6 (client 2.1.335) and ChatGPT Codex ‒ GPT-6.3 Astra (client 0.180.0-alpha.5.1) each ran the same chapter command. We explicitly selected `high` effort in both clients. The shared label cannot establish equal reasoning budgets. The application uses local test data. A successful run earns no prediction points.
+
+The Windows viewer shows recorded command events. Paired views select one result per case. The direct and client captures below include the full case output. A pass means the program reproduced the expected behavior, including deliberate failures. If a result differs, compare the command and exit status first, then find the first output line that diverges.
 
 ![Both clients ran the ten preference, session and prediction checks.](runs/paired.png)
 
+*Both clients · first group* · [Read both client results as text](runs/paired.txt)
+
 ![Both clients ran the ten temporal, propagation and support checks.](runs/paired-advanced.png)
+
+*Both clients · advanced cases* · [Read both client results as text](runs/paired-advanced.txt)
 
 ## When today’s choice leaks into tomorrow
 
@@ -41,6 +57,8 @@ Both subscription clients ran the same Release programs. The paired Windows view
 `dotnet run -c Release --no-build`
 
 ![Digital survives a normal meeting. A one-meeting Whiteboard choice changes tomorrow only if the host reuses the last selection.](runs/default.png)
+
+*Direct run · default · exit 0* · [Command and result](runs/default.txt)
 
 <details>
 <summary>Direct execution and transcript</summary>
@@ -54,12 +72,14 @@ Whiteboard   Whiteboard             Digital
 </details>
 
 <details>
-<summary>Claude Code · default · command, result and text</summary>
+<summary>Claude Code ‒ Opus 5.6 · default · command, result and text</summary>
 
-![Claude Code. Digital survives a normal meeting. A one-meeting Whiteboard choice changes tomorrow only if the host reuses the last selection.](runs/default-claude.png)
+![Claude Code ‒ Opus 5.6. Digital survives a normal meeting. A one-meeting Whiteboard choice changes tomorrow only if the host reuses the last selection.](runs/default-claude.png)
+
+*Claude Code ‒ Opus 5.6 · default · exit 0* · [Command and result](runs/default-claude.txt)
 
 ```text
-Claude Code  2.1.335    |    Bash / tool_result
+Claude Code · Opus 5.6    |    Bash / tool_result
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 11 -Full
 [chapters/11-PreferenceStore] dotnet run -c Release --no-build
 Today        last choice tomorrow   saved tomorrow
@@ -72,12 +92,14 @@ Exit 0
 </details>
 
 <details>
-<summary>ChatGPT Codex · default · command, result and text</summary>
+<summary>ChatGPT Codex ‒ GPT-6.3 Astra · default · command, result and text</summary>
 
-![ChatGPT Codex. Digital survives a normal meeting. A one-meeting Whiteboard choice changes tomorrow only if the host reuses the last selection.](runs/default-codex.png)
+![ChatGPT Codex ‒ GPT-6.3 Astra. Digital survives a normal meeting. A one-meeting Whiteboard choice changes tomorrow only if the host reuses the last selection.](runs/default-codex.png)
+
+*ChatGPT Codex ‒ GPT-6.3 Astra · default · exit 0* · [Command and result](runs/default-codex.txt)
 
 ```text
-Codex  0.180.0-alpha.5.1    |    command_execution
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 11 -Full
 [chapters/11-PreferenceStore] dotnet run -c Release --no-build
 Today        last choice tomorrow   saved tomorrow
@@ -97,6 +119,8 @@ Compare the last two rows. Only permission to update the standing preference cha
 
 ![Without consent the automatic path writes Whiteboard even over an existing Digital choice. The gated path records no write. With consent both record one write.](runs/consent.png)
 
+*Direct run · consent · exit 0* · [Command and result](runs/consent.txt)
+
 <details>
 <summary>Direct execution and transcript</summary>
 
@@ -110,12 +134,14 @@ Digital   True     Whiteboard  Whiteboard 1/1
 </details>
 
 <details>
-<summary>Claude Code · consent · command, result and text</summary>
+<summary>Claude Code ‒ Opus 5.6 · consent · command, result and text</summary>
 
-![Claude Code. Without consent the automatic path writes Whiteboard even over an existing Digital choice. The gated path records no write. With consent both record one write.](runs/consent-claude.png)
+![Claude Code ‒ Opus 5.6. Without consent the automatic path writes Whiteboard even over an existing Digital choice. The gated path records no write. With consent both record one write.](runs/consent-claude.png)
+
+*Claude Code ‒ Opus 5.6 · consent · exit 0* · [Command and result](runs/consent-claude.txt)
 
 ```text
-Claude Code  2.1.335    |    Bash / tool_result
+Claude Code · Opus 5.6    |    Bash / tool_result
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 11 -Full
 [chapters/11-PreferenceStore] dotnet run -c Release --no-build -- consent
 Saved     opt in   auto-save   explicit   writes
@@ -129,12 +155,14 @@ Exit 0
 </details>
 
 <details>
-<summary>ChatGPT Codex · consent · command, result and text</summary>
+<summary>ChatGPT Codex ‒ GPT-6.3 Astra · consent · command, result and text</summary>
 
-![ChatGPT Codex. Without consent the automatic path writes Whiteboard even over an existing Digital choice. The gated path records no write. With consent both record one write.](runs/consent-codex.png)
+![ChatGPT Codex ‒ GPT-6.3 Astra. Without consent the automatic path writes Whiteboard even over an existing Digital choice. The gated path records no write. With consent both record one write.](runs/consent-codex.png)
+
+*ChatGPT Codex ‒ GPT-6.3 Astra · consent · exit 0* · [Command and result](runs/consent-codex.txt)
 
 ```text
-Codex  0.180.0-alpha.5.1    |    command_execution
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 11 -Full
 [chapters/11-PreferenceStore] dotnet run -c Release --no-build -- consent
 Saved     opt in   auto-save   explicit   writes
@@ -155,6 +183,8 @@ The first path selects the last choice for that account in this ordered array. T
 
 ![Alex receives Whiteboard for M7 and Digital for M8 with scope checks. Sam receives neither.](runs/scope.png)
 
+*Direct run · scope · exit 0* · [Command and result](runs/scope.txt)
+
 <details>
 <summary>Direct execution and transcript</summary>
 
@@ -168,12 +198,14 @@ Sam      M7       none             none
 </details>
 
 <details>
-<summary>Claude Code · scope · command, result and text</summary>
+<summary>Claude Code ‒ Opus 5.6 · scope · command, result and text</summary>
 
-![Claude Code. Alex receives Whiteboard for M7 and Digital for M8 with scope checks. Sam receives neither.](runs/scope-claude.png)
+![Claude Code ‒ Opus 5.6. Alex receives Whiteboard for M7 and Digital for M8 with scope checks. Sam receives neither.](runs/scope-claude.png)
+
+*Claude Code ‒ Opus 5.6 · scope · exit 0* · [Command and result](runs/scope-claude.txt)
 
 ```text
-Claude Code  2.1.335    |    Bash / tool_result
+Claude Code · Opus 5.6    |    Bash / tool_result
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 11 -Full
 [chapters/11-PreferenceStore] dotnet run -c Release --no-build -- scope
 Account  meeting  last for owner   scoped
@@ -187,12 +219,14 @@ Exit 0
 </details>
 
 <details>
-<summary>ChatGPT Codex · scope · command, result and text</summary>
+<summary>ChatGPT Codex ‒ GPT-6.3 Astra · scope · command, result and text</summary>
 
-![ChatGPT Codex. Alex receives Whiteboard for M7 and Digital for M8 with scope checks. Sam receives neither.](runs/scope-codex.png)
+![ChatGPT Codex ‒ GPT-6.3 Astra. Alex receives Whiteboard for M7 and Digital for M8 with scope checks. Sam receives neither.](runs/scope-codex.png)
+
+*ChatGPT Codex ‒ GPT-6.3 Astra · scope · exit 0* · [Command and result](runs/scope-codex.txt)
 
 ```text
-Codex  0.180.0-alpha.5.1    |    command_execution
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 11 -Full
 [chapters/11-PreferenceStore] dotnet run -c Release --no-build -- scope
 Account  meeting  last for owner   scoped
@@ -213,6 +247,8 @@ This host trusts the organizer to choose a board, uses meeting-specific instruct
 
 ![A later saved Chalk default leaves the M7 Whiteboard exception intact. A directory note cannot override Digital. A newer M7 edit wins even when delivered first.](runs/precedence.png)
 
+*Direct run · precedence · exit 0* · [Command and result](runs/precedence.txt)
+
 <details>
 <summary>Direct execution and transcript</summary>
 
@@ -227,12 +263,14 @@ edit first  Paper        Paper
 </details>
 
 <details>
-<summary>Claude Code · precedence · command, result and text</summary>
+<summary>Claude Code ‒ Opus 5.6 · precedence · command, result and text</summary>
 
-![Claude Code. A later saved Chalk default leaves the M7 Whiteboard exception intact. A directory note cannot override Digital. A newer M7 edit wins even when delivered first.](runs/precedence-claude.png)
+![Claude Code ‒ Opus 5.6. A later saved Chalk default leaves the M7 Whiteboard exception intact. A directory note cannot override Digital. A newer M7 edit wins even when delivered first.](runs/precedence-claude.png)
+
+*Claude Code ‒ Opus 5.6 · precedence · exit 0* · [Command and result](runs/precedence-claude.txt)
 
 ```text
-Claude Code  2.1.335    |    Bash / tool_result
+Claude Code · Opus 5.6    |    Bash / tool_result
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 11 -Full
 [chapters/11-PreferenceStore] dotnet run -c Release --no-build -- precedence
 M7          newest       scoped
@@ -247,12 +285,14 @@ Exit 0
 </details>
 
 <details>
-<summary>ChatGPT Codex · precedence · command, result and text</summary>
+<summary>ChatGPT Codex ‒ GPT-6.3 Astra · precedence · command, result and text</summary>
 
-![ChatGPT Codex. A later saved Chalk default leaves the M7 Whiteboard exception intact. A directory note cannot override Digital. A newer M7 edit wins even when delivered first.](runs/precedence-codex.png)
+![ChatGPT Codex ‒ GPT-6.3 Astra. A later saved Chalk default leaves the M7 Whiteboard exception intact. A directory note cannot override Digital. A newer M7 edit wins even when delivered first.](runs/precedence-codex.png)
+
+*ChatGPT Codex ‒ GPT-6.3 Astra · precedence · exit 0* · [Command and result](runs/precedence-codex.txt)
 
 ```text
-Codex  0.180.0-alpha.5.1    |    command_execution
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 11 -Full
 [chapters/11-PreferenceStore] dotnet run -c Release --no-build -- precedence
 M7          newest       scoped
@@ -274,6 +314,8 @@ Exit 0
 
 ![The parent sees Digital in memory and on disk. The second process has no memory entry and reloads Digital from the file. It also verifies Sam and the expiry boundary.](runs/restart.png)
 
+*Direct run · restart · exit 0* · [Command and result](runs/restart.txt)
+
 <details>
 <summary>Direct execution and transcript</summary>
 
@@ -287,12 +329,14 @@ Sam Whiteboard | Alex at expiry none
 </details>
 
 <details>
-<summary>Claude Code · restart · command, result and text</summary>
+<summary>Claude Code ‒ Opus 5.6 · restart · command, result and text</summary>
 
-![Claude Code. The parent sees Digital in memory and on disk. The second process has no memory entry and reloads Digital from the file. It also verifies Sam and the expiry boundary.](runs/restart-claude.png)
+![Claude Code ‒ Opus 5.6. The parent sees Digital in memory and on disk. The second process has no memory entry and reloads Digital from the file. It also verifies Sam and the expiry boundary.](runs/restart-claude.png)
+
+*Claude Code ‒ Opus 5.6 · restart · exit 0* · [Command and result](runs/restart-claude.txt)
 
 ```text
-Claude Code  2.1.335    |    Bash / tool_result
+Claude Code · Opus 5.6    |    Bash / tool_result
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 11 -Full
 [chapters/11-PreferenceStore] dotnet run -c Release --no-build -- restart
 Reader    memory    file
@@ -306,12 +350,14 @@ Exit 0
 </details>
 
 <details>
-<summary>ChatGPT Codex · restart · command, result and text</summary>
+<summary>ChatGPT Codex ‒ GPT-6.3 Astra · restart · command, result and text</summary>
 
-![ChatGPT Codex. The parent sees Digital in memory and on disk. The second process has no memory entry and reloads Digital from the file. It also verifies Sam and the expiry boundary.](runs/restart-codex.png)
+![ChatGPT Codex ‒ GPT-6.3 Astra. The parent sees Digital in memory and on disk. The second process has no memory entry and reloads Digital from the file. It also verifies Sam and the expiry boundary.](runs/restart-codex.png)
+
+*ChatGPT Codex ‒ GPT-6.3 Astra · restart · exit 0* · [Command and result](runs/restart-codex.txt)
 
 ```text
-Codex  0.180.0-alpha.5.1    |    command_execution
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 11 -Full
 [chapters/11-PreferenceStore] dotnet run -c Release --no-build -- restart
 Reader    memory    file
@@ -332,6 +378,8 @@ The clock stays fixed and both files are current. Replacing the file under the s
 
 ![A misplaced copy of Sam’s Whiteboard file passes a path-only read. The owner check withholds it from Alex. Restoring the bytes returns Digital.](runs/isolate.png)
 
+*Direct run · isolate · exit 0* · [Command and result](runs/isolate.txt)
+
 <details>
 <summary>Direct execution and transcript</summary>
 
@@ -345,12 +393,14 @@ Restored   Digital      Digital
 </details>
 
 <details>
-<summary>Claude Code · isolate · command, result and text</summary>
+<summary>Claude Code ‒ Opus 5.6 · isolate · command, result and text</summary>
 
-![Claude Code. A misplaced copy of Sam’s Whiteboard file passes a path-only read. The owner check withholds it from Alex. Restoring the bytes returns Digital.](runs/isolate-claude.png)
+![Claude Code ‒ Opus 5.6. A misplaced copy of Sam’s Whiteboard file passes a path-only read. The owner check withholds it from Alex. Restoring the bytes returns Digital.](runs/isolate-claude.png)
+
+*Claude Code ‒ Opus 5.6 · isolate · exit 0* · [Command and result](runs/isolate-claude.txt)
 
 ```text
-Claude Code  2.1.335    |    Bash / tool_result
+Claude Code · Opus 5.6    |    Bash / tool_result
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 11 -Full
 [chapters/11-PreferenceStore] dotnet run -c Release --no-build -- isolate
 Source     file only    checked
@@ -364,12 +414,14 @@ Exit 0
 </details>
 
 <details>
-<summary>ChatGPT Codex · isolate · command, result and text</summary>
+<summary>ChatGPT Codex ‒ GPT-6.3 Astra · isolate · command, result and text</summary>
 
-![ChatGPT Codex. A misplaced copy of Sam’s Whiteboard file passes a path-only read. The owner check withholds it from Alex. Restoring the bytes returns Digital.](runs/isolate-codex.png)
+![ChatGPT Codex ‒ GPT-6.3 Astra. A misplaced copy of Sam’s Whiteboard file passes a path-only read. The owner check withholds it from Alex. Restoring the bytes returns Digital.](runs/isolate-codex.png)
+
+*ChatGPT Codex ‒ GPT-6.3 Astra · isolate · exit 0* · [Command and result](runs/isolate-codex.txt)
 
 ```text
-Codex  0.180.0-alpha.5.1    |    command_execution
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 11 -Full
 [chapters/11-PreferenceStore] dotnet run -c Release --no-build -- isolate
 Source     file only    checked
@@ -390,6 +442,8 @@ Read one tick before the end, at the end and just after. The reader compares the
 
 ![At the exact end, one tick later and at the same instant in another offset, only the file-only path returns Digital.](runs/expiry.png)
 
+*Direct run · expiry · exit 0* · [Command and result](runs/expiry.txt)
+
 <details>
 <summary>Direct execution and transcript</summary>
 
@@ -404,12 +458,14 @@ One tick late Digital      none
 </details>
 
 <details>
-<summary>Claude Code · expiry · command, result and text</summary>
+<summary>Claude Code ‒ Opus 5.6 · expiry · command, result and text</summary>
 
-![Claude Code. At the exact end, one tick later and at the same instant in another offset, only the file-only path returns Digital.](runs/expiry-claude.png)
+![Claude Code ‒ Opus 5.6. At the exact end, one tick later and at the same instant in another offset, only the file-only path returns Digital.](runs/expiry-claude.png)
+
+*Claude Code ‒ Opus 5.6 · expiry · exit 0* · [Command and result](runs/expiry-claude.txt)
 
 ```text
-Claude Code  2.1.335    |    Bash / tool_result
+Claude Code · Opus 5.6    |    Bash / tool_result
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 11 -Full
 [chapters/11-PreferenceStore] dotnet run -c Release --no-build -- expiry
 Time          file only    checked
@@ -424,12 +480,14 @@ Exit 0
 </details>
 
 <details>
-<summary>ChatGPT Codex · expiry · command, result and text</summary>
+<summary>ChatGPT Codex ‒ GPT-6.3 Astra · expiry · command, result and text</summary>
 
-![ChatGPT Codex. At the exact end, one tick later and at the same instant in another offset, only the file-only path returns Digital.](runs/expiry-codex.png)
+![ChatGPT Codex ‒ GPT-6.3 Astra. At the exact end, one tick later and at the same instant in another offset, only the file-only path returns Digital.](runs/expiry-codex.png)
+
+*ChatGPT Codex ‒ GPT-6.3 Astra · expiry · exit 0* · [Command and result](runs/expiry-codex.txt)
 
 ```text
-Codex  0.180.0-alpha.5.1    |    command_execution
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 11 -Full
 [chapters/11-PreferenceStore] dotnet run -c Release --no-build -- expiry
 Time          file only    checked
@@ -451,6 +509,8 @@ Try the [exercise](README.md) before opening the [solution](Solution.md). Both c
 
 ![Invalidating the changed key exposes Paper after correction and no value after deletion. A stale reader continues to return Digital. Sam retains Whiteboard.](runs/exercise.png)
 
+*Direct run · exercise · exit 0* · [Command and result](runs/exercise.txt)
+
 <details>
 <summary>Direct execution and transcript</summary>
 
@@ -464,12 +524,14 @@ Delete    Digital    none          Whiteboard
 </details>
 
 <details>
-<summary>Claude Code · exercise · command, result and text</summary>
+<summary>Claude Code ‒ Opus 5.6 · exercise · command, result and text</summary>
 
-![Claude Code. Invalidating the changed key exposes Paper after correction and no value after deletion. A stale reader continues to return Digital. Sam retains Whiteboard.](runs/exercise-claude.png)
+![Claude Code ‒ Opus 5.6. Invalidating the changed key exposes Paper after correction and no value after deletion. A stale reader continues to return Digital. Sam retains Whiteboard.](runs/exercise-claude.png)
+
+*Claude Code ‒ Opus 5.6 · exercise · exit 0* · [Command and result](runs/exercise-claude.txt)
 
 ```text
-Claude Code  2.1.335    |    Bash / tool_result
+Claude Code · Opus 5.6    |    Bash / tool_result
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 11 -Full
 [chapters/11-PreferenceStore] dotnet run -c Release --no-build -- exercise
 Step      cached     invalidate    Sam
@@ -483,12 +545,14 @@ Exit 0
 </details>
 
 <details>
-<summary>ChatGPT Codex · exercise · command, result and text</summary>
+<summary>ChatGPT Codex ‒ GPT-6.3 Astra · exercise · command, result and text</summary>
 
-![ChatGPT Codex. Invalidating the changed key exposes Paper after correction and no value after deletion. A stale reader continues to return Digital. Sam retains Whiteboard.](runs/exercise-codex.png)
+![ChatGPT Codex ‒ GPT-6.3 Astra. Invalidating the changed key exposes Paper after correction and no value after deletion. A stale reader continues to return Digital. Sam retains Whiteboard.](runs/exercise-codex.png)
+
+*ChatGPT Codex ‒ GPT-6.3 Astra · exercise · exit 0* · [Command and result](runs/exercise-codex.txt)
 
 ```text
-Codex  0.180.0-alpha.5.1    |    command_execution
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 11 -Full
 [chapters/11-PreferenceStore] dotnet run -c Release --no-build -- exercise
 Step      cached     invalidate    Sam
@@ -509,6 +573,8 @@ This test inspects local JSON output, with no model call. A cached value and an 
 
 ![At expiry and after deletion a previously captured value still serializes as Digital. The freshly loaded request omits the property.](runs/payload.png)
 
+*Direct run · payload · exit 0* · [Command and result](runs/payload.txt)
+
 <details>
 <summary>Direct execution and transcript</summary>
 
@@ -522,12 +588,14 @@ Deleted   {"Board":"Digital"}    {}
 </details>
 
 <details>
-<summary>Claude Code · payload · command, result and text</summary>
+<summary>Claude Code ‒ Opus 5.6 · payload · command, result and text</summary>
 
-![Claude Code. At expiry and after deletion a previously captured value still serializes as Digital. The freshly loaded request omits the property.](runs/payload-claude.png)
+![Claude Code ‒ Opus 5.6. At expiry and after deletion a previously captured value still serializes as Digital. The freshly loaded request omits the property.](runs/payload-claude.png)
+
+*Claude Code ‒ Opus 5.6 · payload · exit 0* · [Command and result](runs/payload-claude.txt)
 
 ```text
-Claude Code  2.1.335    |    Bash / tool_result
+Claude Code · Opus 5.6    |    Bash / tool_result
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 11 -Full
 [chapters/11-PreferenceStore] dotnet run -c Release --no-build -- payload
 Step      reuse                  reload
@@ -541,12 +609,14 @@ Exit 0
 </details>
 
 <details>
-<summary>ChatGPT Codex · payload · command, result and text</summary>
+<summary>ChatGPT Codex ‒ GPT-6.3 Astra · payload · command, result and text</summary>
 
-![ChatGPT Codex. At expiry and after deletion a previously captured value still serializes as Digital. The freshly loaded request omits the property.](runs/payload-codex.png)
+![ChatGPT Codex ‒ GPT-6.3 Astra. At expiry and after deletion a previously captured value still serializes as Digital. The freshly loaded request omits the property.](runs/payload-codex.png)
+
+*ChatGPT Codex ‒ GPT-6.3 Astra · payload · exit 0* · [Command and result](runs/payload-codex.txt)
 
 ```text
-Codex  0.180.0-alpha.5.1    |    command_execution
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 11 -Full
 [chapters/11-PreferenceStore] dotnet run -c Release --no-build -- payload
 Step      reuse                  reload
@@ -561,11 +631,13 @@ Exit 0
 
 ## A late correction changes a historical answer
 
-The original and corrected intervals share the same start. Choose the latest version known on each query day in this ordered log, then count whole days in that interval. The C# replay checks the earlier recorded prediction. It adds no contest points.
+The original and corrected intervals share the same start. Choose the latest version known on each query day in this ordered log, then count whole days in that interval. The C# replay checks the answer key. It adds no contest points.
 
 `dotnet run -c Release --no-build -- round`
 
 ![As known on day 7, that day qualifies. On day 8 only days 2 through 5 qualify.](runs/round.png)
+
+*Direct run · round · exit 0* · [Command and result](runs/round.txt)
 
 <details>
 <summary>Direct execution and transcript</summary>
@@ -578,12 +650,14 @@ Known 8   day 7 False count 4   days 2,3,4,5
 </details>
 
 <details>
-<summary>Claude Code · round · command, result and text</summary>
+<summary>Claude Code ‒ Opus 5.6 · round · command, result and text</summary>
 
-![Claude Code. As known on day 7, that day qualifies. On day 8 only days 2 through 5 qualify.](runs/round-claude.png)
+![Claude Code ‒ Opus 5.6. As known on day 7, that day qualifies. On day 8 only days 2 through 5 qualify.](runs/round-claude.png)
+
+*Claude Code ‒ Opus 5.6 · round · exit 0* · [Command and result](runs/round-claude.txt)
 
 ```text
-Claude Code  2.1.335    |    Bash / tool_result
+Claude Code · Opus 5.6    |    Bash / tool_result
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 11 -Full
 [chapters/11-PreferenceStore] dotnet run -c Release --no-build -- round
 Known 7   day 7 True  count 7   days 2,3,4,5,6,7,8
@@ -595,12 +669,14 @@ Exit 0
 </details>
 
 <details>
-<summary>ChatGPT Codex · round · command, result and text</summary>
+<summary>ChatGPT Codex ‒ GPT-6.3 Astra · round · command, result and text</summary>
 
-![ChatGPT Codex. As known on day 7, that day qualifies. On day 8 only days 2 through 5 qualify.](runs/round-codex.png)
+![ChatGPT Codex ‒ GPT-6.3 Astra. As known on day 7, that day qualifies. On day 8 only days 2 through 5 qualify.](runs/round-codex.png)
+
+*ChatGPT Codex ‒ GPT-6.3 Astra · round · exit 0* · [Command and result](runs/round-codex.txt)
 
 ```text
-Codex  0.180.0-alpha.5.1    |    command_execution
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 11 -Full
 [chapters/11-PreferenceStore] dotnet run -c Release --no-build -- round
 Known 7   day 7 True  count 7   days 2,3,4,5,6,7,8
@@ -619,6 +695,8 @@ Exit 0
 
 ![Using Friday as the start drops the preference for 1 and 3 June. The explicit effective date retains both days. Both paths agree on 5 and 10 June.](runs/effective.png)
 
+*Direct run · effective · exit 0* · [Command and result](runs/effective.txt)
+
 <details>
 <summary>Direct execution and transcript</summary>
 
@@ -633,12 +711,14 @@ June   recorded as start   effective start
 </details>
 
 <details>
-<summary>Claude Code · effective · command, result and text</summary>
+<summary>Claude Code ‒ Opus 5.6 · effective · command, result and text</summary>
 
-![Claude Code. Using Friday as the start drops the preference for 1 and 3 June. The explicit effective date retains both days. Both paths agree on 5 and 10 June.](runs/effective-claude.png)
+![Claude Code ‒ Opus 5.6. Using Friday as the start drops the preference for 1 and 3 June. The explicit effective date retains both days. Both paths agree on 5 and 10 June.](runs/effective-claude.png)
+
+*Claude Code ‒ Opus 5.6 · effective · exit 0* · [Command and result](runs/effective-claude.txt)
 
 ```text
-Claude Code  2.1.335    |    Bash / tool_result
+Claude Code · Opus 5.6    |    Bash / tool_result
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 11 -Full
 [chapters/11-PreferenceStore] dotnet run -c Release --no-build -- effective
 June   recorded as start   effective start
@@ -653,12 +733,14 @@ Exit 0
 </details>
 
 <details>
-<summary>ChatGPT Codex · effective · command, result and text</summary>
+<summary>ChatGPT Codex ‒ GPT-6.3 Astra · effective · command, result and text</summary>
 
-![ChatGPT Codex. Using Friday as the start drops the preference for 1 and 3 June. The explicit effective date retains both days. Both paths agree on 5 and 10 June.](runs/effective-codex.png)
+![ChatGPT Codex ‒ GPT-6.3 Astra. Using Friday as the start drops the preference for 1 and 3 June. The explicit effective date retains both days. Both paths agree on 5 and 10 June.](runs/effective-codex.png)
+
+*ChatGPT Codex ‒ GPT-6.3 Astra · effective · exit 0* · [Command and result](runs/effective-codex.txt)
 
 ```text
-Codex  0.180.0-alpha.5.1    |    command_execution
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 11 -Full
 [chapters/11-PreferenceStore] dotnet run -c Release --no-build -- effective
 June   recorded as start   effective start
@@ -680,6 +762,8 @@ The first reader applies today’s latest edition to every question. The second 
 
 ![On 3 June no record was available. By 5 June R1 supports 3 and 4 June. R2 arrives on 8 June and ends coverage before 4 June.](runs/asof.png)
 
+*Direct run · asof · exit 0* · [Command and result](runs/asof.txt)
+
 <details>
 <summary>Direct execution and transcript</summary>
 
@@ -694,12 +778,14 @@ Day   known by   selected   latest   as of
 </details>
 
 <details>
-<summary>Claude Code · asof · command, result and text</summary>
+<summary>Claude Code ‒ Opus 5.6 · asof · command, result and text</summary>
 
-![Claude Code. On 3 June no record was available. By 5 June R1 supports 3 and 4 June. R2 arrives on 8 June and ends coverage before 4 June.](runs/asof-claude.png)
+![Claude Code ‒ Opus 5.6. On 3 June no record was available. By 5 June R1 supports 3 and 4 June. R2 arrives on 8 June and ends coverage before 4 June.](runs/asof-claude.png)
+
+*Claude Code ‒ Opus 5.6 · asof · exit 0* · [Command and result](runs/asof-claude.txt)
 
 ```text
-Claude Code  2.1.335    |    Bash / tool_result
+Claude Code · Opus 5.6    |    Bash / tool_result
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 11 -Full
 [chapters/11-PreferenceStore] dotnet run -c Release --no-build -- asof
 Day   known by   selected   latest   as of
@@ -714,12 +800,14 @@ Exit 0
 </details>
 
 <details>
-<summary>ChatGPT Codex · asof · command, result and text</summary>
+<summary>ChatGPT Codex ‒ GPT-6.3 Astra · asof · command, result and text</summary>
 
-![ChatGPT Codex. On 3 June no record was available. By 5 June R1 supports 3 and 4 June. R2 arrives on 8 June and ends coverage before 4 June.](runs/asof-codex.png)
+![ChatGPT Codex ‒ GPT-6.3 Astra. On 3 June no record was available. By 5 June R1 supports 3 and 4 June. R2 arrives on 8 June and ends coverage before 4 June.](runs/asof-codex.png)
+
+*ChatGPT Codex ‒ GPT-6.3 Astra · asof · exit 0* · [Command and result](runs/asof-codex.txt)
 
 ```text
-Codex  0.180.0-alpha.5.1    |    command_execution
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 11 -Full
 [chapters/11-PreferenceStore] dotnet run -c Release --no-build -- asof
 Day   known by   selected   latest   as of
@@ -741,6 +829,8 @@ Both readers respect the recording cutoff. R2 replaces all of R1 and excludes 4 
 
 ![Filtering by the requested day first revives R1 for 4 June. Selecting R2 first leaves no eligible record. Both routes pick R2 for 3 June.](runs/order.png)
 
+*Direct run · order · exit 0* · [Command and result](runs/order.txt)
+
 <details>
 <summary>Direct execution and transcript</summary>
 
@@ -755,12 +845,14 @@ Day   known by   filter first   version first
 </details>
 
 <details>
-<summary>Claude Code · order · command, result and text</summary>
+<summary>Claude Code ‒ Opus 5.6 · order · command, result and text</summary>
 
-![Claude Code. Filtering by the requested day first revives R1 for 4 June. Selecting R2 first leaves no eligible record. Both routes pick R2 for 3 June.](runs/order-claude.png)
+![Claude Code ‒ Opus 5.6. Filtering by the requested day first revives R1 for 4 June. Selecting R2 first leaves no eligible record. Both routes pick R2 for 3 June.](runs/order-claude.png)
+
+*Claude Code ‒ Opus 5.6 · order · exit 0* · [Command and result](runs/order-claude.txt)
 
 ```text
-Claude Code  2.1.335    |    Bash / tool_result
+Claude Code · Opus 5.6    |    Bash / tool_result
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 11 -Full
 [chapters/11-PreferenceStore] dotnet run -c Release --no-build -- order
 Day   known by   filter first   version first
@@ -775,12 +867,14 @@ Exit 0
 </details>
 
 <details>
-<summary>ChatGPT Codex · order · command, result and text</summary>
+<summary>ChatGPT Codex ‒ GPT-6.3 Astra · order · command, result and text</summary>
 
-![ChatGPT Codex. Filtering by the requested day first revives R1 for 4 June. Selecting R2 first leaves no eligible record. Both routes pick R2 for 3 June.](runs/order-codex.png)
+![ChatGPT Codex ‒ GPT-6.3 Astra. Filtering by the requested day first revives R1 for 4 June. Selecting R2 first leaves no eligible record. Both routes pick R2 for 3 June.](runs/order-codex.png)
+
+*ChatGPT Codex ‒ GPT-6.3 Astra · order · exit 0* · [Command and result](runs/order-codex.txt)
 
 ```text
-Codex  0.180.0-alpha.5.1    |    command_execution
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 11 -Full
 [chapters/11-PreferenceStore] dotnet run -c Release --no-build -- order
 Day   known by   filter first   version first
@@ -802,6 +896,8 @@ Exit 0
 
 ![On 4 June the current record says none. The earlier SQL snapshot supports Digital. After the correction the row still exists but no longer covers that day.](runs/sql.png)
 
+*Direct run · sql · exit 0* · [Command and result](runs/sql.txt)
+
 <details>
 <summary>Direct execution and transcript</summary>
 
@@ -816,12 +912,14 @@ LocalDB study database removed.
 </details>
 
 <details>
-<summary>Claude Code · sql · command, result and text</summary>
+<summary>Claude Code ‒ Opus 5.6 · sql · command, result and text</summary>
 
-![Claude Code. On 4 June the current record says none. The earlier SQL snapshot supports Digital. After the correction the row still exists but no longer covers that day.](runs/sql-claude.png)
+![Claude Code ‒ Opus 5.6. On 4 June the current record says none. The earlier SQL snapshot supports Digital. After the correction the row still exists but no longer covers that day.](runs/sql-claude.png)
+
+*Claude Code ‒ Opus 5.6 · sql · exit 0* · [Command and result](runs/sql-claude.txt)
 
 ```text
-Claude Code  2.1.335    |    Bash / tool_result
+Claude Code · Opus 5.6    |    Bash / tool_result
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 11 -Full
 [chapters/11-PreferenceStore] dotnet run -c Release --no-build -- sql
 June   snapshot   latest   as of   as of + day
@@ -836,12 +934,14 @@ Exit 0
 </details>
 
 <details>
-<summary>ChatGPT Codex · sql · command, result and text</summary>
+<summary>ChatGPT Codex ‒ GPT-6.3 Astra · sql · command, result and text</summary>
 
-![ChatGPT Codex. On 4 June the current record says none. The earlier SQL snapshot supports Digital. After the correction the row still exists but no longer covers that day.](runs/sql-codex.png)
+![ChatGPT Codex ‒ GPT-6.3 Astra. On 4 June the current record says none. The earlier SQL snapshot supports Digital. After the correction the row still exists but no longer covers that day.](runs/sql-codex.png)
+
+*ChatGPT Codex ‒ GPT-6.3 Astra · sql · exit 0* · [Command and result](runs/sql-codex.txt)
 
 ```text
-Codex  0.180.0-alpha.5.1    |    command_execution
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 11 -Full
 [chapters/11-PreferenceStore] dotnet run -c Release --no-build -- sql
 June   snapshot   latest   as of   as of + day
@@ -863,6 +963,8 @@ The two readers in [History.cs](History.cs) select the same edition. Reading onl
 
 ![On 4 June as known on 8 June, R2 exists. The version-only reader returns Digital. The business-day check excludes it.](runs/business.png)
 
+*Direct run · business · exit 0* · [Command and result](runs/business.txt)
+
 <details>
 <summary>Direct execution and transcript</summary>
 
@@ -877,12 +979,14 @@ Day   known by   version only   also check day
 </details>
 
 <details>
-<summary>Claude Code · business · command, result and text</summary>
+<summary>Claude Code ‒ Opus 5.6 · business · command, result and text</summary>
 
-![Claude Code. On 4 June as known on 8 June, R2 exists. The version-only reader returns Digital. The business-day check excludes it.](runs/business-claude.png)
+![Claude Code ‒ Opus 5.6. On 4 June as known on 8 June, R2 exists. The version-only reader returns Digital. The business-day check excludes it.](runs/business-claude.png)
+
+*Claude Code ‒ Opus 5.6 · business · exit 0* · [Command and result](runs/business-claude.txt)
 
 ```text
-Claude Code  2.1.335    |    Bash / tool_result
+Claude Code · Opus 5.6    |    Bash / tool_result
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 11 -Full
 [chapters/11-PreferenceStore] dotnet run -c Release --no-build -- business
 Day   known by   version only   also check day
@@ -897,12 +1001,14 @@ Exit 0
 </details>
 
 <details>
-<summary>ChatGPT Codex · business · command, result and text</summary>
+<summary>ChatGPT Codex ‒ GPT-6.3 Astra · business · command, result and text</summary>
 
-![ChatGPT Codex. On 4 June as known on 8 June, R2 exists. The version-only reader returns Digital. The business-day check excludes it.](runs/business-codex.png)
+![ChatGPT Codex ‒ GPT-6.3 Astra. On 4 June as known on 8 June, R2 exists. The version-only reader returns Digital. The business-day check excludes it.](runs/business-codex.png)
+
+*ChatGPT Codex ‒ GPT-6.3 Astra · business · exit 0* · [Command and result](runs/business-codex.txt)
 
 ```text
-Codex  0.180.0-alpha.5.1    |    command_execution
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 11 -Full
 [chapters/11-PreferenceStore] dotnet run -c Release --no-build -- business
 Day   known by   version only   also check day
@@ -924,6 +1030,8 @@ Exit 0
 
 ![The old summary, cache and vector search still report Digital after correction, expiry or deletion. Checking the source silences all three. A rebuild and Sam’s current record both yield Whiteboard.](runs/copies.png)
 
+*Direct run · copies · exit 0* · [Command and result](runs/copies.txt)
+
 <details>
 <summary>Direct execution and transcript</summary>
 
@@ -940,12 +1048,14 @@ Sam         W/W/W            W/W/W
 </details>
 
 <details>
-<summary>Claude Code · copies · command, result and text</summary>
+<summary>Claude Code ‒ Opus 5.6 · copies · command, result and text</summary>
 
-![Claude Code. The old summary, cache and vector search still report Digital after correction, expiry or deletion. Checking the source silences all three. A rebuild and Sam’s current record both yield Whiteboard.](runs/copies-claude.png)
+![Claude Code ‒ Opus 5.6. The old summary, cache and vector search still report Digital after correction, expiry or deletion. Checking the source silences all three. A rebuild and Sam’s current record both yield Whiteboard.](runs/copies-claude.png)
+
+*Claude Code ‒ Opus 5.6 · copies · exit 0* · [Command and result](runs/copies-claude.txt)
 
 ```text
-Claude Code  2.1.335    |    Bash / tool_result
+Claude Code · Opus 5.6    |    Bash / tool_result
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 11 -Full
 [chapters/11-PreferenceStore] dotnet run -c Release --no-build -- copies
 Event       retained S/C/V   checked S/C/V
@@ -962,12 +1072,14 @@ Exit 0
 </details>
 
 <details>
-<summary>ChatGPT Codex · copies · command, result and text</summary>
+<summary>ChatGPT Codex ‒ GPT-6.3 Astra · copies · command, result and text</summary>
 
-![ChatGPT Codex. The old summary, cache and vector search still report Digital after correction, expiry or deletion. Checking the source silences all three. A rebuild and Sam’s current record both yield Whiteboard.](runs/copies-codex.png)
+![ChatGPT Codex ‒ GPT-6.3 Astra. The old summary, cache and vector search still report Digital after correction, expiry or deletion. Checking the source silences all three. A rebuild and Sam’s current record both yield Whiteboard.](runs/copies-codex.png)
+
+*ChatGPT Codex ‒ GPT-6.3 Astra · copies · exit 0* · [Command and result](runs/copies-codex.txt)
 
 ```text
-Codex  0.180.0-alpha.5.1    |    command_execution
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 11 -Full
 [chapters/11-PreferenceStore] dotnet run -c Release --no-build -- copies
 Event       retained S/C/V   checked S/C/V
@@ -991,6 +1103,8 @@ The two readers see the same five authorized deliveries for Alex. Arrival order 
 
 ![Replaying Digital after deletion revives it only on the arrival path. After a new grant, a late deletion clears only that path.](runs/delayed.png)
 
+*Direct run · delayed · exit 0* · [Command and result](runs/delayed.txt)
+
 <details>
 <summary>Direct execution and transcript</summary>
 
@@ -1006,12 +1120,14 @@ Late    -             Whiteboard   3
 </details>
 
 <details>
-<summary>Claude Code · delayed · command, result and text</summary>
+<summary>Claude Code ‒ Opus 5.6 · delayed · command, result and text</summary>
 
-![Claude Code. Replaying Digital after deletion revives it only on the arrival path. After a new grant, a late deletion clears only that path.](runs/delayed-claude.png)
+![Claude Code ‒ Opus 5.6. Replaying Digital after deletion revives it only on the arrival path. After a new grant, a late deletion clears only that path.](runs/delayed-claude.png)
+
+*Claude Code ‒ Opus 5.6 · delayed · exit 0* · [Command and result](runs/delayed-claude.txt)
 
 ```text
-Claude Code  2.1.335    |    Bash / tool_result
+Claude Code · Opus 5.6    |    Bash / tool_result
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 11 -Full
 [chapters/11-PreferenceStore] dotnet run -c Release --no-build -- delayed
 Event   arrival       versioned    retained version
@@ -1027,12 +1143,14 @@ Exit 0
 </details>
 
 <details>
-<summary>ChatGPT Codex · delayed · command, result and text</summary>
+<summary>ChatGPT Codex ‒ GPT-6.3 Astra · delayed · command, result and text</summary>
 
-![ChatGPT Codex. Replaying Digital after deletion revives it only on the arrival path. After a new grant, a late deletion clears only that path.](runs/delayed-codex.png)
+![ChatGPT Codex ‒ GPT-6.3 Astra. Replaying Digital after deletion revives it only on the arrival path. After a new grant, a late deletion clears only that path.](runs/delayed-codex.png)
+
+*ChatGPT Codex ‒ GPT-6.3 Astra · delayed · exit 0* · [Command and result](runs/delayed-codex.txt)
 
 ```text
-Codex  0.180.0-alpha.5.1    |    command_execution
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 11 -Full
 [chapters/11-PreferenceStore] dotnet run -c Release --no-build -- delayed
 Event   arrival       versioned    retained version
@@ -1055,6 +1173,8 @@ Exit 0
 
 ![The local receiver sees Digital on the arrival path after replay. The versioned path sends a null board until a fresh grant.](runs/request.png)
 
+*Direct run · request · exit 0* · [Command and result](runs/request.txt)
+
 <details>
 <summary>Direct execution and transcript</summary>
 
@@ -1070,12 +1190,14 @@ Late    {"Board":null}          {"Board":"Whiteboard"}
 </details>
 
 <details>
-<summary>Claude Code · request · command, result and text</summary>
+<summary>Claude Code ‒ Opus 5.6 · request · command, result and text</summary>
 
-![Claude Code. The local receiver sees Digital on the arrival path after replay. The versioned path sends a null board until a fresh grant.](runs/request-claude.png)
+![Claude Code ‒ Opus 5.6. The local receiver sees Digital on the arrival path after replay. The versioned path sends a null board until a fresh grant.](runs/request-claude.png)
+
+*Claude Code ‒ Opus 5.6 · request · exit 0* · [Command and result](runs/request-claude.txt)
 
 ```text
-Claude Code  2.1.335    |    Bash / tool_result
+Claude Code · Opus 5.6    |    Bash / tool_result
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 11 -Full
 [chapters/11-PreferenceStore] dotnet run -c Release --no-build -- request
 Event   arrival JSON            versioned JSON
@@ -1091,12 +1213,14 @@ Exit 0
 </details>
 
 <details>
-<summary>ChatGPT Codex · request · command, result and text</summary>
+<summary>ChatGPT Codex ‒ GPT-6.3 Astra · request · command, result and text</summary>
 
-![ChatGPT Codex. The local receiver sees Digital on the arrival path after replay. The versioned path sends a null board until a fresh grant.](runs/request-codex.png)
+![ChatGPT Codex ‒ GPT-6.3 Astra. The local receiver sees Digital on the arrival path after replay. The versioned path sends a null board until a fresh grant.](runs/request-codex.png)
+
+*ChatGPT Codex ‒ GPT-6.3 Astra · request · exit 0* · [Command and result](runs/request-codex.txt)
 
 ```text
-Codex  0.180.0-alpha.5.1    |    command_execution
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 11 -Full
 [chapters/11-PreferenceStore] dotnet run -c Release --no-build -- request
 Event   arrival JSON            versioned JSON
@@ -1119,6 +1243,8 @@ Alex chose Digital in two distinct episodes, E1 and E2. The assistant wrote S1 a
 
 ![Adding S1 to E1 reaches two rows but only one original. E1 and E2 support saving with consent. Without consent only the automatic route would save.](runs/roots.png)
 
+*Direct run · roots · exit 0* · [Command and result](runs/roots.txt)
+
 <details>
 <summary>Direct execution and transcript</summary>
 
@@ -1133,12 +1259,14 @@ E1+E2      False     2    False  2     False  True
 </details>
 
 <details>
-<summary>Claude Code · roots · command, result and text</summary>
+<summary>Claude Code ‒ Opus 5.6 · roots · command, result and text</summary>
 
-![Claude Code. Adding S1 to E1 reaches two rows but only one original. E1 and E2 support saving with consent. Without consent only the automatic route would save.](runs/roots-claude.png)
+![Claude Code ‒ Opus 5.6. Adding S1 to E1 reaches two rows but only one original. E1 and E2 support saving with consent. Without consent only the automatic route would save.](runs/roots-claude.png)
+
+*Claude Code ‒ Opus 5.6 · roots · exit 0* · [Command and result](runs/roots-claude.txt)
 
 ```text
-Claude Code  2.1.335    |    Bash / tool_result
+Claude Code · Opus 5.6    |    Bash / tool_result
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 11 -Full
 [chapters/11-PreferenceStore] dotnet run -c Release --no-build -- roots
 Inputs     consent   rows save   roots save   auto
@@ -1153,12 +1281,14 @@ Exit 0
 </details>
 
 <details>
-<summary>ChatGPT Codex · roots · command, result and text</summary>
+<summary>ChatGPT Codex ‒ GPT-6.3 Astra · roots · command, result and text</summary>
 
-![ChatGPT Codex. Adding S1 to E1 reaches two rows but only one original. E1 and E2 support saving with consent. Without consent only the automatic route would save.](runs/roots-codex.png)
+![ChatGPT Codex ‒ GPT-6.3 Astra. Adding S1 to E1 reaches two rows but only one original. E1 and E2 support saving with consent. Without consent only the automatic route would save.](runs/roots-codex.png)
+
+*ChatGPT Codex ‒ GPT-6.3 Astra · roots · exit 0* · [Command and result](runs/roots-codex.txt)
 
 ```text
-Codex  0.180.0-alpha.5.1    |    command_execution
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 11 -Full
 [chapters/11-PreferenceStore] dotnet run -c Release --no-build -- roots
 Inputs     consent   rows save   roots save   auto
@@ -1180,6 +1310,8 @@ The file holds E1, E2 and S1. On day 7 the frozen and rechecked rules agree. Day
 
 ![Two originals justify Digital on day 7. Rechecking removes the preference on day 8 when E1 expires, even though S1 still exists.](runs/retract.png)
 
+*Direct run · retract · exit 0* · [Command and result](runs/retract.txt)
+
 <details>
 <summary>Direct execution and transcript</summary>
 
@@ -1193,12 +1325,14 @@ Day   live originals   retained   rechecked
 </details>
 
 <details>
-<summary>Claude Code · retract · command, result and text</summary>
+<summary>Claude Code ‒ Opus 5.6 · retract · command, result and text</summary>
 
-![Claude Code. Two originals justify Digital on day 7. Rechecking removes the preference on day 8 when E1 expires, even though S1 still exists.](runs/retract-claude.png)
+![Claude Code ‒ Opus 5.6. Two originals justify Digital on day 7. Rechecking removes the preference on day 8 when E1 expires, even though S1 still exists.](runs/retract-claude.png)
+
+*Claude Code ‒ Opus 5.6 · retract · exit 0* · [Command and result](runs/retract-claude.txt)
 
 ```text
-Claude Code  2.1.335    |    Bash / tool_result
+Claude Code · Opus 5.6    |    Bash / tool_result
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 11 -Full
 [chapters/11-PreferenceStore] dotnet run -c Release --no-build -- retract
 Day   live originals   retained   rechecked
@@ -1212,12 +1346,14 @@ Exit 0
 </details>
 
 <details>
-<summary>ChatGPT Codex · retract · command, result and text</summary>
+<summary>ChatGPT Codex ‒ GPT-6.3 Astra · retract · command, result and text</summary>
 
-![ChatGPT Codex. Two originals justify Digital on day 7. Rechecking removes the preference on day 8 when E1 expires, even though S1 still exists.](runs/retract-codex.png)
+![ChatGPT Codex ‒ GPT-6.3 Astra. Two originals justify Digital on day 7. Rechecking removes the preference on day 8 when E1 expires, even though S1 still exists.](runs/retract-codex.png)
+
+*ChatGPT Codex ‒ GPT-6.3 Astra · retract · exit 0* · [Command and result](runs/retract-codex.txt)
 
 ```text
-Codex  0.180.0-alpha.5.1    |    command_execution
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 11 -Full
 [chapters/11-PreferenceStore] dotnet run -c Release --no-build -- retract
 Day   live originals   retained   rechecked

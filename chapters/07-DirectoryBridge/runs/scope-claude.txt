@@ -1,0 +1,10 @@
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 7 -Full
+[chapters/07-DirectoryBridge] dotnet run -c Release --no-build -- scope
+Cedar    Result/grant requests/directory calls/reads
+Case             read + edit        read only
+A both           Board/1/1/1        Board/1/1/1
+A read only      Consent/1/0/0      Board/1/1/1
+B both           Denied/1/1/0       Denied/1/1/0
+Exit 0
+07/scope PASS A read only Consent/1/0/0 Board/1/1/1

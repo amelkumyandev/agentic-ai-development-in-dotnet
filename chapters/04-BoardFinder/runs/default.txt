@@ -1,0 +1,9 @@
+[chapters/04-BoardFinder] dotnet run -c Release --no-build
+Each result gives decision / turns / reads / distinct keys.
+Once | without Digital/2/1/1 | with Digital/2/1/1
+Repeat | without Read limit/3/2/1 | with Repeated read/2/1/1
+Clear | without Digital/2/1/1 | with Digital/2/1/1
+Guess | without Digital/2/1/1 | with Unsupported/2/1/1
+Allow two | without Ask/3/2/2 | with Ask/3/2/2
+Allow one | without Ask/3/2/2 | with Read limit/2/1/1
+Exit 0

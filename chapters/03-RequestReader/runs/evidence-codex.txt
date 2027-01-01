@@ -1,0 +1,10 @@
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 3 -Full
+[chapters/03-RequestReader] dotnet run -c Release --no-build -- evidence
+Required | parsed=4 malformed=0 unsupported=2 justified=0 needless=0
+Optional | parsed=4 malformed=0 unsupported=0 justified=2 needless=1
+Original | {"room":"B"} N1 | shape=Pass evidence=Supported
+Substitute | {"room":"C"} N1 | shape=Pass evidence=Unsupported
+Wrong citation | {"room":"C"} N2 | shape=Pass evidence=Unsupported
+Exit 0
+03/evidence PASS Required unsupported=2 | optional unsupported=0 needless=1

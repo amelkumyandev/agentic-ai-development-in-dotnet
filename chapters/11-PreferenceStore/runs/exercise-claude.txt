@@ -1,0 +1,9 @@
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 11 -Full
+[chapters/11-PreferenceStore] dotnet run -c Release --no-build -- exercise
+Step      cached     invalidate    Sam
+Before    Digital    Digital       Whiteboard
+Edit      Digital    Paper         Whiteboard
+Delete    Digital    none          Whiteboard
+Exit 0
+11/exercise PASS delete Digital | none Sam Whiteboard

@@ -1,0 +1,17 @@
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 5 -Full
+05/default PASS Birch then Cedar Cedar/1 Invalid/0
+05/surface PASS reserve Reserved/0/1 UnknownTool/0/0
+05/schema PASS 3540/2 | shape [3540,3660) free reads 1 | host reject reads 0
+05/scope PASS Birch claiming B Birch/1 Denied/0
+05/result PASS missing Error/1/0 Found/2/1
+05/floor PASS 3 Invalid/0 Cedar/1 Denied/0
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 5 -Full
+05/default PASS Birch then Cedar Cedar/1 Invalid/0
+05/surface PASS reserve Reserved/0/1 UnknownTool/0/0
+05/schema PASS 3540/2 | shape [3540,3660) free reads 1 | host reject reads 0
+05/scope PASS Birch claiming B Birch/1 Denied/0
+05/result PASS missing Error/1/0 Found/2/1
+05/floor PASS 3 Invalid/0 Cedar/1 Denied/0
+12/12 matched the published transcripts. All exits 0.

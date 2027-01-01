@@ -1,0 +1,6 @@
+[chapters/07-DirectoryBridge] dotnet run -c Release --no-build -- boundary
+Route     children  listed  tool calls  reply
+direct    0         0       0           Cedar
+normal    1         2       1           Cedar
+purpose   1         2       0           Stop
+Exit 0

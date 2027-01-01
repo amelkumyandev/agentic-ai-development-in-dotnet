@@ -1,0 +1,9 @@
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 10 -Full
+[chapters/10-ConstraintLedger] dotnet run -c Release --no-build -- reopen
+I1        found IDs   same records
+original  True        True
+edited    True        False
+absent    False       False
+Exit 0
+10/reopen PASS edited True False

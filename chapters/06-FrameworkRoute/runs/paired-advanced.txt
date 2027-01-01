@@ -1,0 +1,19 @@
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 6 -Full
+06/repeat PASS repeat tool 2/2 Digital 2/2 Duplicate 2/1
+06/capacity PASS cancel Sent/2/Sent Busy/1/Sent
+06/deadline PASS 6 + 5 Digital 11/2/1 Late 10/2/0
+06/keys PASS caller B Cedar miss
+06/recheck PASS access revoked ZeroSteps/1 Revoked/0
+06/critique PASS Cedar Lift NeedRoute/1/0 ZeroSteps/1/1
+06/repair PASS Birch Route Pass WrongRoom WrongRoom/0
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 6 -Full
+06/repeat PASS repeat tool 2/2 Digital 2/2 Duplicate 2/1
+06/capacity PASS cancel Sent/2/Sent Busy/1/Sent
+06/deadline PASS 6 + 5 Digital 11/2/1 Late 10/2/0
+06/keys PASS caller B Cedar miss
+06/recheck PASS access revoked ZeroSteps/1 Revoked/0
+06/critique PASS Cedar Lift NeedRoute/1/0 ZeroSteps/1/1
+06/repair PASS Birch Route Pass WrongRoom WrongRoom/0
+14/14 matched the published transcripts. All exits 0.

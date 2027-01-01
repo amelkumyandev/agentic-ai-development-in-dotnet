@@ -1,0 +1,7 @@
+[chapters/11-PreferenceStore] dotnet run -c Release --no-build -- asof
+Day   known by   selected   latest   as of
+3     3          -          Digital  none
+3     5          R1         Digital  Digital
+4     5          R1         none     Digital
+4     8          R2         none     none
+Exit 0

@@ -1,0 +1,8 @@
+[chapters/11-PreferenceStore] dotnet run -c Release --no-build -- request
+Event   arrival JSON            versioned JSON
+Save    {"Board":"Digital"}     {"Board":"Digital"}
+Delete  {"Board":null}          {"Board":null}
+Replay  {"Board":"Digital"}     {"Board":null}
+Grant   {"Board":"Whiteboard"}  {"Board":"Whiteboard"}
+Late    {"Board":null}          {"Board":"Whiteboard"}
+Exit 0

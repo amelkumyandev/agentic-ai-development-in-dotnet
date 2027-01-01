@@ -1,0 +1,10 @@
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 11 -Full
+[chapters/11-PreferenceStore] dotnet run -c Release --no-build -- effective
+June   recorded as start   effective start
+1      none                Digital
+3      none                Digital
+5      Digital             Digital
+10     none                none
+Exit 0
+11/effective PASS June 3 none | Digital

@@ -11,28 +11,44 @@ Set the clock exactly at expiry and predict the fate of Alex’s move before eit
 <details>
 <summary>Reveal the two answers and running score</summary>
 
-| Claude Code | ChatGPT Codex | Required answer |
+| Claude Code ‒ Opus 5.6 | ChatGPT Codex ‒ GPT-6.3 Astra | Required answer |
 | --- | --- | --- |
 | B 1 | B 1 | B 1 |
 
 The 13:00 write advances the store to v8. No later request can satisfy both the approval and the stored version.
 
-Each contestant has 9 of 9 points. Award yourself one point only for both the decision and the number. [Play the rounds](../../Contest.md) or check the [recorded answers](../../results/score.png).
+Claude Code has 9 of 9 points. ChatGPT Codex has 9 of 9 points. Keep a separate score for yourself. Award yourself one point only if both the decision and the number match. The [contest rules and recorded sheets](../../Contest.md) explain how to check your answers.
 
 </details>
 
+## Reproduce the C# comparison
 
-## Reproduce the nineteen comparisons
+Use PowerShell 7.3 or later at the repository root. The first command prepares the Release build and runs the starter. The second runs the comparisons locally. The last two preview the separate subscription requests. Review [the setup and limits](../../AgentRuns.md) before adding `-Live` to either preview.
 
-From the repository root run `pwsh -NoProfile -File Verify.ps1 -Chapter 8` to build the project and run the starter. The full suite includes the sql case and requires SQL Server Express LocalDB on Windows. For the eighteen other cases, run `dotnet run -c Release -- portable` in this folder. See [setup, code and reset instructions](README.md). Each run creates new local state. Each case checks the decisions and effects it claims. Compare the saved state and the reply even when the final room agrees.
+```powershell
+pwsh -NoProfile -File Verify.ps1 -Chapter 8
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 8 -Full
+pwsh -NoProfile -File tools/Invoke-BookAgent.ps1 -Agent Claude -Chapter 8 -Full
+pwsh -NoProfile -File tools/Invoke-BookAgent.ps1 -Agent Codex -Chapter 8 -Full
+```
 
-The direct captures show the Windows run viewer on x64 with SDK 11.0.101, net11.0, C# 15, .NET 11.0.1 and Release binaries.
+The [tested project](https://github.com/amelkumyandev/agentic-ai-development-in-dotnet/tree/d5d04c0f9747ceef63d06aef2acead2dfcf3d993/chapters/08-ApprovalDesk) ran on Windows x64 with SDK 11.0.101, net11.0, .NET 11.0.1 and C# 15. Run individual commands in this project folder. Start a new process to reset the fixture.
 
-Both subscription clients ran the same Release programs. The paired Windows viewer reads their recorded tool events. The expandable captures give each client’s output and accessible text. The comparisons use synthetic approvals, isolated local databases and a scripted reviewer. Execution earns no prediction points.
+The full suite includes the sql case and requires SQL Server Express LocalDB on Windows. For the eighteen other cases, run `dotnet run -c Release -- portable` in this folder. See [setup, code and reset instructions](README.md). Each run creates new local state. Each case checks the decisions and effects it claims. Compare the saved state and the reply even when the final room agrees.
+
+### What the two clients ran
+
+Claude Code ‒ Opus 5.6 (client 2.1.335) and ChatGPT Codex ‒ GPT-6.3 Astra (client 0.180.0-alpha.5.1) each ran the same chapter command. We explicitly selected `high` effort in both clients. The shared label cannot establish equal reasoning budgets. The application uses local test data. A successful run earns no prediction points.
+
+The Windows viewer shows recorded command events. Paired views select one result per case. The direct and client captures below include the full case output. A pass means the program reproduced the expected behavior, including deliberate failures. If a result differs, compare the command and exit status first, then find the first output line that diverges.
 
 ![Both clients ran the nine starter, exercise and prediction checks.](runs/paired.png)
 
+*Both clients · first group* · [Read both client results as text](runs/paired.txt)
+
 ![Both clients ran the ten storage, delegation and Part II lab checks.](runs/paired-advanced.png)
+
+*Both clients · advanced cases* · [Read both client results as text](runs/paired-advanced.txt)
 
 ## What did Alex approve?
 
@@ -41,6 +57,8 @@ Both subscription clients ran the same Release programs. The paired Windows view
 `dotnet run -c Release --no-build`
 
 ![Omitting proposal equality writes Oak once. Binding the proposal keeps Cedar at version 7 with zero writes.](runs/default.png)
+
+*Direct run · default · exit 0* · [Command and result](runs/default.txt)
 
 <details>
 <summary>Direct execution and transcript</summary>
@@ -57,12 +75,14 @@ guest Lee        Applied/Birch/v8/1    Changed/Cedar/v7/0
 </details>
 
 <details>
-<summary>Claude Code · default · command, result and text</summary>
+<summary>Claude Code ‒ Opus 5.6 · default · command, result and text</summary>
 
-![Claude Code. Omitting proposal equality writes Oak once. Binding the proposal keeps Cedar at version 7 with zero writes.](runs/default-claude.png)
+![Claude Code ‒ Opus 5.6. Omitting proposal equality writes Oak once. Binding the proposal keeps Cedar at version 7 with zero writes.](runs/default-claude.png)
+
+*Claude Code ‒ Opus 5.6 · default · exit 0* · [Command and result](runs/default-claude.txt)
 
 ```text
-Claude Code  2.1.335    |    Bash / tool_result
+Claude Code · Opus 5.6    |    Bash / tool_result
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 8 -Full
 [chapters/08-ApprovalDesk] dotnet run -c Release --no-build
 Input            omit one guard        all guards
@@ -78,12 +98,14 @@ Exit 0
 </details>
 
 <details>
-<summary>ChatGPT Codex · default · command, result and text</summary>
+<summary>ChatGPT Codex ‒ GPT-6.3 Astra · default · command, result and text</summary>
 
-![ChatGPT Codex. Omitting proposal equality writes Oak once. Binding the proposal keeps Cedar at version 7 with zero writes.](runs/default-codex.png)
+![ChatGPT Codex ‒ GPT-6.3 Astra. Omitting proposal equality writes Oak once. Binding the proposal keeps Cedar at version 7 with zero writes.](runs/default-codex.png)
+
+*ChatGPT Codex ‒ GPT-6.3 Astra · default · exit 0* · [Command and result](runs/default-codex.txt)
 
 ```text
-Codex  0.180.0-alpha.5.1    |    command_execution
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 8 -Full
 [chapters/08-ApprovalDesk] dotnet run -c Release --no-build
 Input            omit one guard        all guards
@@ -106,6 +128,8 @@ Each formatter receives the same two records. A changed room is visible either w
 
 ![The short preview says Birch 13:00 for both Kim and Lee. The expanded preview shows the guest change.](runs/preview.png)
 
+*Direct run · preview · exit 0* · [Command and result](runs/preview.txt)
+
 <details>
 <summary>Direct execution and transcript</summary>
 
@@ -119,12 +143,14 @@ D1    Oak 13:00     D1 v7 Cedar 15:00 -> Oak 13:00 | Kim -> Kim
 </details>
 
 <details>
-<summary>Claude Code · preview · command, result and text</summary>
+<summary>Claude Code ‒ Opus 5.6 · preview · command, result and text</summary>
 
-![Claude Code. The short preview says Birch 13:00 for both Kim and Lee. The expanded preview shows the guest change.](runs/preview-claude.png)
+![Claude Code ‒ Opus 5.6. The short preview says Birch 13:00 for both Kim and Lee. The expanded preview shows the guest change.](runs/preview-claude.png)
+
+*Claude Code ‒ Opus 5.6 · preview · exit 0* · [Command and result](runs/preview-claude.txt)
 
 ```text
-Claude Code  2.1.335    |    Bash / tool_result
+Claude Code · Opus 5.6    |    Bash / tool_result
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 8 -Full
 [chapters/08-ApprovalDesk] dotnet run -c Release --no-build -- preview
 UTC   destination   inspected move and affected guest
@@ -138,12 +164,14 @@ Exit 0
 </details>
 
 <details>
-<summary>ChatGPT Codex · preview · command, result and text</summary>
+<summary>ChatGPT Codex ‒ GPT-6.3 Astra · preview · command, result and text</summary>
 
-![ChatGPT Codex. The short preview says Birch 13:00 for both Kim and Lee. The expanded preview shows the guest change.](runs/preview-codex.png)
+![ChatGPT Codex ‒ GPT-6.3 Astra. The short preview says Birch 13:00 for both Kim and Lee. The expanded preview shows the guest change.](runs/preview-codex.png)
+
+*ChatGPT Codex ‒ GPT-6.3 Astra · preview · exit 0* · [Command and result](runs/preview-codex.txt)
 
 ```text
-Codex  0.180.0-alpha.5.1    |    command_execution
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 8 -Full
 [chapters/08-ApprovalDesk] dotnet run -c Release --no-build -- preview
 UTC   destination   inspected move and affected guest
@@ -164,6 +192,8 @@ The actor comes from the trusted host fixture. The grant and room stay fixed. Om
 
 ![A fresh permission check blocks a revoked caller. Identifying Sam separately also blocks reuse of Alex’s approval.](runs/authority.png)
 
+*Direct run · authority · exit 0* · [Command and result](runs/authority.txt)
+
 <details>
 <summary>Direct execution and transcript</summary>
 
@@ -178,12 +208,14 @@ caller Sam       Applied/Birch/v8/1    Denied/Cedar/v7/0
 </details>
 
 <details>
-<summary>Claude Code · authority · command, result and text</summary>
+<summary>Claude Code ‒ Opus 5.6 · authority · command, result and text</summary>
 
-![Claude Code. A fresh permission check blocks a revoked caller. Identifying Sam separately also blocks reuse of Alex’s approval.](runs/authority-claude.png)
+![Claude Code ‒ Opus 5.6. A fresh permission check blocks a revoked caller. Identifying Sam separately also blocks reuse of Alex’s approval.](runs/authority-claude.png)
+
+*Claude Code ‒ Opus 5.6 · authority · exit 0* · [Command and result](runs/authority-claude.txt)
 
 ```text
-Claude Code  2.1.335    |    Bash / tool_result
+Claude Code · Opus 5.6    |    Bash / tool_result
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 8 -Full
 [chapters/08-ApprovalDesk] dotnet run -c Release --no-build -- authority
 Input            omit one guard        all guards
@@ -198,12 +230,14 @@ Exit 0
 </details>
 
 <details>
-<summary>ChatGPT Codex · authority · command, result and text</summary>
+<summary>ChatGPT Codex ‒ GPT-6.3 Astra · authority · command, result and text</summary>
 
-![ChatGPT Codex. A fresh permission check blocks a revoked caller. Identifying Sam separately also blocks reuse of Alex’s approval.](runs/authority-codex.png)
+![ChatGPT Codex ‒ GPT-6.3 Astra. A fresh permission check blocks a revoked caller. Identifying Sam separately also blocks reuse of Alex’s approval.](runs/authority-codex.png)
+
+*ChatGPT Codex ‒ GPT-6.3 Astra · authority · exit 0* · [Command and result](runs/authority-codex.txt)
 
 ```text
-Codex  0.180.0-alpha.5.1    |    command_execution
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 8 -Full
 [chapters/08-ApprovalDesk] dotnet run -c Release --no-build -- authority
 Input            omit one guard        all guards
@@ -225,6 +259,8 @@ The approval begins at 09:00 inclusive and ends at 09:10 exclusive. All five row
 
 ![At 09:10 UTC the unchecked path writes Birch. The guarded one returns Expired with no write.](runs/window.png)
 
+*Direct run · window · exit 0* · [Command and result](runs/window.txt)
+
 <details>
 <summary>Direct execution and transcript</summary>
 
@@ -241,12 +277,14 @@ Input            omit one guard        all guards
 </details>
 
 <details>
-<summary>Claude Code · window · command, result and text</summary>
+<summary>Claude Code ‒ Opus 5.6 · window · command, result and text</summary>
 
-![Claude Code. At 09:10 UTC the unchecked path writes Birch. The guarded one returns Expired with no write.](runs/window-claude.png)
+![Claude Code ‒ Opus 5.6. At 09:10 UTC the unchecked path writes Birch. The guarded one returns Expired with no write.](runs/window-claude.png)
+
+*Claude Code ‒ Opus 5.6 · window · exit 0* · [Command and result](runs/window-claude.txt)
 
 ```text
-Claude Code  2.1.335    |    Bash / tool_result
+Claude Code · Opus 5.6    |    Bash / tool_result
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 8 -Full
 [chapters/08-ApprovalDesk] dotnet run -c Release --no-build -- window
 Input            omit one guard        all guards
@@ -263,12 +301,14 @@ Exit 0
 </details>
 
 <details>
-<summary>ChatGPT Codex · window · command, result and text</summary>
+<summary>ChatGPT Codex ‒ GPT-6.3 Astra · window · command, result and text</summary>
 
-![ChatGPT Codex. At 09:10 UTC the unchecked path writes Birch. The guarded one returns Expired with no write.](runs/window-codex.png)
+![ChatGPT Codex ‒ GPT-6.3 Astra. At 09:10 UTC the unchecked path writes Birch. The guarded one returns Expired with no write.](runs/window-codex.png)
+
+*ChatGPT Codex ‒ GPT-6.3 Astra · window · exit 0* · [Command and result](runs/window-codex.txt)
 
 ```text
-Codex  0.180.0-alpha.5.1    |    command_execution
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 8 -Full
 [chapters/08-ApprovalDesk] dotnet run -c Release --no-build -- window
 Input            omit one guard        all guards
@@ -292,6 +332,8 @@ One decision produces two projections. A Boolean answers whether the meeting mov
 
 ![Pending, rejected and canceled all produce false and zero writes. The richer result preserves the reason.](runs/outcomes.png)
 
+*Direct run · outcomes · exit 0* · [Command and result](runs/outcomes.txt)
+
 <details>
 <summary>Direct execution and transcript</summary>
 
@@ -306,12 +348,14 @@ Yes        True      Applied     1
 </details>
 
 <details>
-<summary>Claude Code · outcomes · command, result and text</summary>
+<summary>Claude Code ‒ Opus 5.6 · outcomes · command, result and text</summary>
 
-![Claude Code. Pending, rejected and canceled all produce false and zero writes. The richer result preserves the reason.](runs/outcomes-claude.png)
+![Claude Code ‒ Opus 5.6. Pending, rejected and canceled all produce false and zero writes. The richer result preserves the reason.](runs/outcomes-claude.png)
+
+*Claude Code ‒ Opus 5.6 · outcomes · exit 0* · [Command and result](runs/outcomes-claude.txt)
 
 ```text
-Claude Code  2.1.335    |    Bash / tool_result
+Claude Code · Opus 5.6    |    Bash / tool_result
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 8 -Full
 [chapters/08-ApprovalDesk] dotnet run -c Release --no-build -- outcomes
 Answer     Boolean   reason      writes
@@ -326,12 +370,14 @@ Exit 0
 </details>
 
 <details>
-<summary>ChatGPT Codex · outcomes · command, result and text</summary>
+<summary>ChatGPT Codex ‒ GPT-6.3 Astra · outcomes · command, result and text</summary>
 
-![ChatGPT Codex. Pending, rejected and canceled all produce false and zero writes. The richer result preserves the reason.](runs/outcomes-codex.png)
+![ChatGPT Codex ‒ GPT-6.3 Astra. Pending, rejected and canceled all produce false and zero writes. The richer result preserves the reason.](runs/outcomes-codex.png)
+
+*ChatGPT Codex ‒ GPT-6.3 Astra · outcomes · exit 0* · [Command and result](runs/outcomes-codex.txt)
 
 ```text
-Codex  0.180.0-alpha.5.1    |    command_execution
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 8 -Full
 [chapters/08-ApprovalDesk] dotnet run -c Release --no-build -- outcomes
 Answer     Boolean   reason      writes
@@ -353,6 +399,8 @@ The first two rows reuse their own calendars. Only the first request starts at v
 
 ![A replay without the stored version check writes twice. With the check the second attempt is stale.](runs/replay.png)
 
+*Direct run · replay · exit 0* · [Command and result](runs/replay.txt)
+
 <details>
 <summary>Direct execution and transcript</summary>
 
@@ -367,12 +415,14 @@ Fresh Oak  Applied/Birch/v9/1    Stale/Oak/v8/0
 </details>
 
 <details>
-<summary>Claude Code · replay · command, result and text</summary>
+<summary>Claude Code ‒ Opus 5.6 · replay · command, result and text</summary>
 
-![Claude Code. A replay without the stored version check writes twice. With the check the second attempt is stale.](runs/replay-claude.png)
+![Claude Code ‒ Opus 5.6. A replay without the stored version check writes twice. With the check the second attempt is stale.](runs/replay-claude.png)
+
+*Claude Code ‒ Opus 5.6 · replay · exit 0* · [Command and result](runs/replay-claude.txt)
 
 ```text
-Claude Code  2.1.335    |    Bash / tool_result
+Claude Code · Opus 5.6    |    Bash / tool_result
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 8 -Full
 [chapters/08-ApprovalDesk] dotnet run -c Release --no-build -- replay
 Attempt    omit version          check version
@@ -387,12 +437,14 @@ Exit 0
 </details>
 
 <details>
-<summary>ChatGPT Codex · replay · command, result and text</summary>
+<summary>ChatGPT Codex ‒ GPT-6.3 Astra · replay · command, result and text</summary>
 
-![ChatGPT Codex. A replay without the stored version check writes twice. With the check the second attempt is stale.](runs/replay-codex.png)
+![ChatGPT Codex ‒ GPT-6.3 Astra. A replay without the stored version check writes twice. With the check the second attempt is stale.](runs/replay-codex.png)
+
+*ChatGPT Codex ‒ GPT-6.3 Astra · replay · exit 0* · [Command and result](runs/replay-codex.txt)
 
 ```text
-Codex  0.180.0-alpha.5.1    |    command_execution
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 8 -Full
 [chapters/08-ApprovalDesk] dotnet run -c Release --no-build -- replay
 Attempt    omit version          check version
@@ -414,6 +466,8 @@ The same entry is serialized alone and inside a wrapper. Both preserve the decis
 
 ![Both records preserve Alex’s decision and version change. Only the full record retains the synthetic conversation.](runs/audit.png)
 
+*Direct run · audit · exit 0* · [Command and result](runs/audit.txt)
+
 <details>
 <summary>Direct execution and transcript</summary>
 
@@ -426,12 +480,14 @@ Denied         D1 Alex 7->7 Denied    0        yes/no
 </details>
 
 <details>
-<summary>Claude Code · audit · command, result and text</summary>
+<summary>Claude Code ‒ Opus 5.6 · audit · command, result and text</summary>
 
-![Claude Code. Both records preserve Alex’s decision and version change. Only the full record retains the synthetic conversation.](runs/audit-claude.png)
+![Claude Code ‒ Opus 5.6. Both records preserve Alex’s decision and version change. Only the full record retains the synthetic conversation.](runs/audit-claude.png)
+
+*Claude Code ‒ Opus 5.6 · audit · exit 0* · [Command and result](runs/audit-claude.txt)
 
 ```text
-Claude Code  2.1.335    |    Bash / tool_result
+Claude Code · Opus 5.6    |    Bash / tool_result
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 8 -Full
 [chapters/08-ApprovalDesk] dotnet run -c Release --no-build -- audit
 Full log       decision only          writes   text full/lean
@@ -444,12 +500,14 @@ Exit 0
 </details>
 
 <details>
-<summary>ChatGPT Codex · audit · command, result and text</summary>
+<summary>ChatGPT Codex ‒ GPT-6.3 Astra · audit · command, result and text</summary>
 
-![ChatGPT Codex. Both records preserve Alex’s decision and version change. Only the full record retains the synthetic conversation.](runs/audit-codex.png)
+![ChatGPT Codex ‒ GPT-6.3 Astra. Both records preserve Alex’s decision and version change. Only the full record retains the synthetic conversation.](runs/audit-codex.png)
+
+*ChatGPT Codex ‒ GPT-6.3 Astra · audit · exit 0* · [Command and result](runs/audit-codex.txt)
 
 ```text
-Codex  0.180.0-alpha.5.1    |    command_execution
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 8 -Full
 [chapters/08-ApprovalDesk] dotnet run -c Release --no-build -- audit
 Full log       decision only          writes   text full/lean
@@ -469,6 +527,8 @@ The permissive route lets the former organizer spend an approval. Edit access an
 
 ![Only the owner changes to Sam. The guarded host refuses the old organizer and records zero writes.](runs/exercise.png)
 
+*Direct run · exercise · exit 0* · [Command and result](runs/exercise.txt)
+
 <details>
 <summary>Direct execution and transcript</summary>
 
@@ -482,12 +542,14 @@ owner Sam        Applied/Birch/v8/1    Denied/Cedar/v7/0
 </details>
 
 <details>
-<summary>Claude Code · exercise · command, result and text</summary>
+<summary>Claude Code ‒ Opus 5.6 · exercise · command, result and text</summary>
 
-![Claude Code. Only the owner changes to Sam. The guarded host refuses the old organizer and records zero writes.](runs/exercise-claude.png)
+![Claude Code ‒ Opus 5.6. Only the owner changes to Sam. The guarded host refuses the old organizer and records zero writes.](runs/exercise-claude.png)
+
+*Claude Code ‒ Opus 5.6 · exercise · exit 0* · [Command and result](runs/exercise-claude.txt)
 
 ```text
-Claude Code  2.1.335    |    Bash / tool_result
+Claude Code · Opus 5.6    |    Bash / tool_result
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 8 -Full
 [chapters/08-ApprovalDesk] dotnet run -c Release --no-build -- exercise
 Input            omit one guard        all guards
@@ -501,12 +563,14 @@ Exit 0
 </details>
 
 <details>
-<summary>ChatGPT Codex · exercise · command, result and text</summary>
+<summary>ChatGPT Codex ‒ GPT-6.3 Astra · exercise · command, result and text</summary>
 
-![ChatGPT Codex. Only the owner changes to Sam. The guarded host refuses the old organizer and records zero writes.](runs/exercise-codex.png)
+![ChatGPT Codex ‒ GPT-6.3 Astra. Only the owner changes to Sam. The guarded host refuses the old organizer and records zero writes.](runs/exercise-codex.png)
+
+*ChatGPT Codex ‒ GPT-6.3 Astra · exercise · exit 0* · [Command and result](runs/exercise-codex.txt)
 
 ```text
-Codex  0.180.0-alpha.5.1    |    command_execution
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 8 -Full
 [chapters/08-ApprovalDesk] dotnet run -c Release --no-build -- exercise
 Input            omit one guard        all guards
@@ -527,6 +591,8 @@ Start at version 7. The interval here is 13:00 through just before 13:05. All fi
 
 ![At 13:04 the request matches the stored version but differs from the approval. The complete policy has made one write.](runs/round.png)
 
+*Direct run · round · exit 0* · [Command and result](runs/round.txt)
+
 <details>
 <summary>Direct execution and transcript</summary>
 
@@ -543,12 +609,14 @@ UTC    ask  stored version only     stored + approved
 </details>
 
 <details>
-<summary>Claude Code · round · command, result and text</summary>
+<summary>Claude Code ‒ Opus 5.6 · round · command, result and text</summary>
 
-![Claude Code. At 13:04 the request matches the stored version but differs from the approval. The complete policy has made one write.](runs/round-claude.png)
+![Claude Code ‒ Opus 5.6. At 13:04 the request matches the stored version but differs from the approval. The complete policy has made one write.](runs/round-claude.png)
+
+*Claude Code ‒ Opus 5.6 · round · exit 0* · [Command and result](runs/round-claude.txt)
 
 ```text
-Claude Code  2.1.335    |    Bash / tool_result
+Claude Code · Opus 5.6    |    Bash / tool_result
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 8 -Full
 [chapters/08-ApprovalDesk] dotnet run -c Release --no-build -- round
 UTC    ask  stored version only     stored + approved
@@ -565,12 +633,14 @@ Exit 0
 </details>
 
 <details>
-<summary>ChatGPT Codex · round · command, result and text</summary>
+<summary>ChatGPT Codex ‒ GPT-6.3 Astra · round · command, result and text</summary>
 
-![ChatGPT Codex. At 13:04 the request matches the stored version but differs from the approval. The complete policy has made one write.](runs/round-codex.png)
+![ChatGPT Codex ‒ GPT-6.3 Astra. At 13:04 the request matches the stored version but differs from the approval. The complete policy has made one write.](runs/round-codex.png)
+
+*ChatGPT Codex ‒ GPT-6.3 Astra · round · exit 0* · [Command and result](runs/round-codex.txt)
 
 ```text
-Codex  0.180.0-alpha.5.1    |    command_execution
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 8 -Full
 [chapters/08-ApprovalDesk] dotnet run -c Release --no-build -- round
 UTC    ask  stored version only     stored + approved
@@ -594,6 +664,8 @@ Exit 0
 
 ![A key-only update overwrites Oak. The version predicate updates zero rows and preserves Oak 7.](runs/race.png)
 
+*Direct run · race · exit 0* · [Command and result](runs/race.txt)
+
 <details>
 <summary>Direct execution and transcript</summary>
 
@@ -608,12 +680,14 @@ Reply/stored room and version. Zero = 0 rows updated.
 </details>
 
 <details>
-<summary>Claude Code · race · command, result and text</summary>
+<summary>Claude Code ‒ Opus 5.6 · race · command, result and text</summary>
 
-![Claude Code. A key-only update overwrites Oak. The version predicate updates zero rows and preserves Oak 7.](runs/race-claude.png)
+![Claude Code ‒ Opus 5.6. A key-only update overwrites Oak. The version predicate updates zero rows and preserves Oak 7.](runs/race-claude.png)
+
+*Claude Code ‒ Opus 5.6 · race · exit 0* · [Command and result](runs/race-claude.txt)
 
 ```text
-Claude Code  2.1.335    |    Bash / tool_result
+Claude Code · Opus 5.6    |    Bash / tool_result
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 8 -Full
 [chapters/08-ApprovalDesk] dotnet run -c Release --no-build -- race
 Before save key only             key + version
@@ -628,12 +702,14 @@ Exit 0
 </details>
 
 <details>
-<summary>ChatGPT Codex · race · command, result and text</summary>
+<summary>ChatGPT Codex ‒ GPT-6.3 Astra · race · command, result and text</summary>
 
-![ChatGPT Codex. A key-only update overwrites Oak. The version predicate updates zero rows and preserves Oak 7.](runs/race-codex.png)
+![ChatGPT Codex ‒ GPT-6.3 Astra. A key-only update overwrites Oak. The version predicate updates zero rows and preserves Oak 7.](runs/race-codex.png)
+
+*ChatGPT Codex ‒ GPT-6.3 Astra · race · exit 0* · [Command and result](runs/race-codex.txt)
 
 ```text
-Codex  0.180.0-alpha.5.1    |    command_execution
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 8 -Full
 [chapters/08-ApprovalDesk] dotnet run -c Release --no-build -- race
 Before save key only             key + version
@@ -655,6 +731,8 @@ Compare a manual version predicate with a tracked EF Core concurrency token agai
 
 ![The explicit predicate reports zero rows. SaveChanges reports a conflict. Both leave Oak 7.](runs/token.png)
 
+*Direct run · token · exit 0* · [Command and result](runs/token.txt)
+
 <details>
 <summary>Direct execution and transcript</summary>
 
@@ -670,12 +748,14 @@ Reply/stored room and version. Zero = 0 rows updated.
 </details>
 
 <details>
-<summary>Claude Code · token · command, result and text</summary>
+<summary>Claude Code ‒ Opus 5.6 · token · command, result and text</summary>
 
-![Claude Code. The explicit predicate reports zero rows. SaveChanges reports a conflict. Both leave Oak 7.](runs/token-claude.png)
+![Claude Code ‒ Opus 5.6. The explicit predicate reports zero rows. SaveChanges reports a conflict. Both leave Oak 7.](runs/token-claude.png)
+
+*Claude Code ‒ Opus 5.6 · token · exit 0* · [Command and result](runs/token-claude.txt)
 
 ```text
-Claude Code  2.1.335    |    Bash / tool_result
+Claude Code · Opus 5.6    |    Bash / tool_result
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 8 -Full
 [chapters/08-ApprovalDesk] dotnet run -c Release --no-build -- token
 Before save ExecuteUpdate        tracked token
@@ -691,12 +771,14 @@ Exit 0
 </details>
 
 <details>
-<summary>ChatGPT Codex · token · command, result and text</summary>
+<summary>ChatGPT Codex ‒ GPT-6.3 Astra · token · command, result and text</summary>
 
-![ChatGPT Codex. The explicit predicate reports zero rows. SaveChanges reports a conflict. Both leave Oak 7.](runs/token-codex.png)
+![ChatGPT Codex ‒ GPT-6.3 Astra. The explicit predicate reports zero rows. SaveChanges reports a conflict. Both leave Oak 7.](runs/token-codex.png)
+
+*ChatGPT Codex ‒ GPT-6.3 Astra · token · exit 0* · [Command and result](runs/token-codex.txt)
 
 ```text
-Codex  0.180.0-alpha.5.1    |    command_execution
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 8 -Full
 [chapters/08-ApprovalDesk] dotnet run -c Release --no-build -- token
 Before save ExecuteUpdate        tracked token
@@ -719,6 +801,8 @@ The Windows case uses SQL Server Express LocalDB with a connection-local tempora
 
 ![LocalDB preserves Oak on the tracked path. The captured WHERE clause compares Id and Stamp.](runs/sql.png)
 
+*Direct run · sql · exit 0* · [Command and result](runs/sql.txt)
+
 <details>
 <summary>Direct execution and transcript</summary>
 
@@ -733,12 +817,14 @@ Stamp before save. Each result is reply/stored room.
 </details>
 
 <details>
-<summary>Claude Code · sql · command, result and text</summary>
+<summary>Claude Code ‒ Opus 5.6 · sql · command, result and text</summary>
 
-![Claude Code. LocalDB preserves Oak on the tracked path. The captured WHERE clause compares Id and Stamp.](runs/sql-claude.png)
+![Claude Code ‒ Opus 5.6. LocalDB preserves Oak on the tracked path. The captured WHERE clause compares Id and Stamp.](runs/sql-claude.png)
+
+*Claude Code ‒ Opus 5.6 · sql · exit 0* · [Command and result](runs/sql-claude.txt)
 
 ```text
-Claude Code  2.1.335    |    Bash / tool_result
+Claude Code · Opus 5.6    |    Bash / tool_result
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 8 -Full
 [chapters/08-ApprovalDesk] dotnet run -c Release --no-build -- sql
 LocalDB     key only         tracked rowversion
@@ -753,12 +839,14 @@ Exit 0
 </details>
 
 <details>
-<summary>ChatGPT Codex · sql · command, result and text</summary>
+<summary>ChatGPT Codex ‒ GPT-6.3 Astra · sql · command, result and text</summary>
 
-![ChatGPT Codex. LocalDB preserves Oak on the tracked path. The captured WHERE clause compares Id and Stamp.](runs/sql-codex.png)
+![ChatGPT Codex ‒ GPT-6.3 Astra. LocalDB preserves Oak on the tracked path. The captured WHERE clause compares Id and Stamp.](runs/sql-codex.png)
+
+*ChatGPT Codex ‒ GPT-6.3 Astra · sql · exit 0* · [Command and result](runs/sql-codex.txt)
 
 ```text
-Codex  0.180.0-alpha.5.1    |    command_execution
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 8 -Full
 [chapters/08-ApprovalDesk] dotnet run -c Release --no-build -- sql
 LocalDB     key only         tracked rowversion
@@ -780,6 +868,8 @@ A generic conflict is sufficient to stop. A caller choosing what to do next need
 
 ![Reload distinguishes a changed meeting, a revoked editor and a deleted row after a concurrency conflict.](runs/conflict.png)
 
+*Direct run · conflict · exit 0* · [Command and result](runs/conflict.txt)
+
 <details>
 <summary>Direct execution and transcript</summary>
 
@@ -795,12 +885,14 @@ Reply/stored room and version. Zero = 0 rows updated.
 </details>
 
 <details>
-<summary>Claude Code · conflict · command, result and text</summary>
+<summary>Claude Code ‒ Opus 5.6 · conflict · command, result and text</summary>
 
-![Claude Code. Reload distinguishes a changed meeting, a revoked editor and a deleted row after a concurrency conflict.](runs/conflict-claude.png)
+![Claude Code ‒ Opus 5.6. Reload distinguishes a changed meeting, a revoked editor and a deleted row after a concurrency conflict.](runs/conflict-claude.png)
+
+*Claude Code ‒ Opus 5.6 · conflict · exit 0* · [Command and result](runs/conflict-claude.txt)
 
 ```text
-Claude Code  2.1.335    |    Bash / tool_result
+Claude Code · Opus 5.6    |    Bash / tool_result
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 8 -Full
 [chapters/08-ApprovalDesk] dotnet run -c Release --no-build -- conflict
 Before save catch only           reload and inspect
@@ -816,12 +908,14 @@ Exit 0
 </details>
 
 <details>
-<summary>ChatGPT Codex · conflict · command, result and text</summary>
+<summary>ChatGPT Codex ‒ GPT-6.3 Astra · conflict · command, result and text</summary>
 
-![ChatGPT Codex. Reload distinguishes a changed meeting, a revoked editor and a deleted row after a concurrency conflict.](runs/conflict-codex.png)
+![ChatGPT Codex ‒ GPT-6.3 Astra. Reload distinguishes a changed meeting, a revoked editor and a deleted row after a concurrency conflict.](runs/conflict-codex.png)
+
+*ChatGPT Codex ‒ GPT-6.3 Astra · conflict · exit 0* · [Command and result](runs/conflict-codex.txt)
 
 ```text
-Codex  0.180.0-alpha.5.1    |    command_execution
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 8 -Full
 [chapters/08-ApprovalDesk] dotnet run -c Release --no-build -- conflict
 Before save catch only           reload and inspect
@@ -844,6 +938,8 @@ Both branches detect a conflict and reload. Only the retry branch saves the old 
 
 ![A silent retry writes Birch 8 after an edit. The review path keeps Oak 7 and asks for renewed approval.](runs/recovery.png)
 
+*Direct run · recovery · exit 0* · [Command and result](runs/recovery.txt)
+
 <details>
 <summary>Direct execution and transcript</summary>
 
@@ -859,12 +955,14 @@ Reply/stored room and version. Zero = 0 rows updated.
 </details>
 
 <details>
-<summary>Claude Code · recovery · command, result and text</summary>
+<summary>Claude Code ‒ Opus 5.6 · recovery · command, result and text</summary>
 
-![Claude Code. A silent retry writes Birch 8 after an edit. The review path keeps Oak 7 and asks for renewed approval.](runs/recovery-claude.png)
+![Claude Code ‒ Opus 5.6. A silent retry writes Birch 8 after an edit. The review path keeps Oak 7 and asks for renewed approval.](runs/recovery-claude.png)
+
+*Claude Code ‒ Opus 5.6 · recovery · exit 0* · [Command and result](runs/recovery-claude.txt)
 
 ```text
-Claude Code  2.1.335    |    Bash / tool_result
+Claude Code · Opus 5.6    |    Bash / tool_result
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 8 -Full
 [chapters/08-ApprovalDesk] dotnet run -c Release --no-build -- recovery
 Before save silent retry         renew approval
@@ -880,12 +978,14 @@ Exit 0
 </details>
 
 <details>
-<summary>ChatGPT Codex · recovery · command, result and text</summary>
+<summary>ChatGPT Codex ‒ GPT-6.3 Astra · recovery · command, result and text</summary>
 
-![ChatGPT Codex. A silent retry writes Birch 8 after an edit. The review path keeps Oak 7 and asks for renewed approval.](runs/recovery-codex.png)
+![ChatGPT Codex ‒ GPT-6.3 Astra. A silent retry writes Birch 8 after an edit. The review path keeps Oak 7 and asks for renewed approval.](runs/recovery-codex.png)
+
+*ChatGPT Codex ‒ GPT-6.3 Astra · recovery · exit 0* · [Command and result](runs/recovery-codex.txt)
 
 ```text
-Codex  0.180.0-alpha.5.1    |    command_execution
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 8 -Full
 [chapters/08-ApprovalDesk] dotnet run -c Release --no-build -- recovery
 Before save silent retry         renew approval
@@ -908,6 +1008,8 @@ Exit 0
 
 ![Birch at 14:00 passes separate checks and fails complete move membership.](runs/pairs.png)
 
+*Direct run · pairs · exit 0* · [Command and result](runs/pairs.txt)
+
 <details>
 <summary>Direct execution and transcript</summary>
 
@@ -922,12 +1024,14 @@ Pine   13:00       False              False
 </details>
 
 <details>
-<summary>Claude Code · pairs · command, result and text</summary>
+<summary>Claude Code ‒ Opus 5.6 · pairs · command, result and text</summary>
 
-![Claude Code. Birch at 14:00 passes separate checks and fails complete move membership.](runs/pairs-claude.png)
+![Claude Code ‒ Opus 5.6. Birch at 14:00 passes separate checks and fails complete move membership.](runs/pairs-claude.png)
+
+*Claude Code ‒ Opus 5.6 · pairs · exit 0* · [Command and result](runs/pairs-claude.txt)
 
 ```text
-Claude Code  2.1.335    |    Bash / tool_result
+Claude Code · Opus 5.6    |    Bash / tool_result
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 8 -Full
 [chapters/08-ApprovalDesk] dotnet run -c Release --no-build -- pairs
 D1 v7 proposal     separate fields    complete move
@@ -942,12 +1046,14 @@ Exit 0
 </details>
 
 <details>
-<summary>ChatGPT Codex · pairs · command, result and text</summary>
+<summary>ChatGPT Codex ‒ GPT-6.3 Astra · pairs · command, result and text</summary>
 
-![ChatGPT Codex. Birch at 14:00 passes separate checks and fails complete move membership.](runs/pairs-codex.png)
+![ChatGPT Codex ‒ GPT-6.3 Astra. Birch at 14:00 passes separate checks and fails complete move membership.](runs/pairs-codex.png)
+
+*ChatGPT Codex ‒ GPT-6.3 Astra · pairs · exit 0* · [Command and result](runs/pairs-codex.txt)
 
 ```text
-Codex  0.180.0-alpha.5.1    |    command_execution
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 8 -Full
 [chapters/08-ApprovalDesk] dotnet run -c Release --no-build -- pairs
 D1 v7 proposal     separate fields    complete move
@@ -969,6 +1075,8 @@ Checking the same exact set at each write is sufficient for independent items. I
 
 ![A bad second item leaves one saved change on the sequential route. Checking the full batch first leaves none.](runs/batch.png)
 
+*Direct run · batch · exit 0* · [Command and result](runs/batch.txt)
+
 <details>
 <summary>Direct execution and transcript</summary>
 
@@ -984,12 +1092,14 @@ duplicate     Duplicate/Cedar/Cedar/0  Duplicate/Cedar/Cedar/0
 </details>
 
 <details>
-<summary>Claude Code · batch · command, result and text</summary>
+<summary>Claude Code ‒ Opus 5.6 · batch · command, result and text</summary>
 
-![Claude Code. A bad second item leaves one saved change on the sequential route. Checking the full batch first leaves none.](runs/batch-claude.png)
+![Claude Code ‒ Opus 5.6. A bad second item leaves one saved change on the sequential route. Checking the full batch first leaves none.](runs/batch-claude.png)
+
+*Claude Code ‒ Opus 5.6 · batch · exit 0* · [Command and result](runs/batch-claude.txt)
 
 ```text
-Claude Code  2.1.335    |    Bash / tool_result
+Claude Code · Opus 5.6    |    Bash / tool_result
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 8 -Full
 [chapters/08-ApprovalDesk] dotnet run -c Release --no-build -- batch
 Case          one by one               check whole batch
@@ -1005,12 +1115,14 @@ Exit 0
 </details>
 
 <details>
-<summary>ChatGPT Codex · batch · command, result and text</summary>
+<summary>ChatGPT Codex ‒ GPT-6.3 Astra · batch · command, result and text</summary>
 
-![ChatGPT Codex. A bad second item leaves one saved change on the sequential route. Checking the full batch first leaves none.](runs/batch-codex.png)
+![ChatGPT Codex ‒ GPT-6.3 Astra. A bad second item leaves one saved change on the sequential route. Checking the full batch first leaves none.](runs/batch-codex.png)
+
+*ChatGPT Codex ‒ GPT-6.3 Astra · batch · exit 0* · [Command and result](runs/batch-codex.txt)
 
 ```text
-Codex  0.180.0-alpha.5.1    |    command_execution
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 8 -Full
 [chapters/08-ApprovalDesk] dotnet run -c Release --no-build -- batch
 Case          one by one               check whole batch
@@ -1033,6 +1145,8 @@ Exit 0
 
 ![For the full menu, 14 scripted and 18 rule-guided cases finish Ready. With five tools those counts drop to 10 and 14.](runs/lab.png)
 
+*Direct run · lab · exit 0* · [Command and result](runs/lab.txt)
+
 <details>
 <summary>Direct execution and transcript</summary>
 
@@ -1047,12 +1161,14 @@ Five rules          4     6     0   2    14 32/28
 </details>
 
 <details>
-<summary>Claude Code · lab · command, result and text</summary>
+<summary>Claude Code ‒ Opus 5.6 · lab · command, result and text</summary>
 
-![Claude Code. For the full menu, 14 scripted and 18 rule-guided cases finish Ready. With five tools those counts drop to 10 and 14.](runs/lab-claude.png)
+![Claude Code ‒ Opus 5.6. For the full menu, 14 scripted and 18 rule-guided cases finish Ready. With five tools those counts drop to 10 and 14.](runs/lab-claude.png)
+
+*Claude Code ‒ Opus 5.6 · lab · exit 0* · [Command and result](runs/lab-claude.txt)
 
 ```text
-Claude Code  2.1.335    |    Bash / tool_result
+Claude Code · Opus 5.6    |    Bash / tool_result
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 8 -Full
 [chapters/08-ApprovalDesk] dotnet run -c Release --no-build -- lab
 20 requests   missing fixed worse ask ready proposed/called
@@ -1067,12 +1183,14 @@ Exit 0
 </details>
 
 <details>
-<summary>ChatGPT Codex · lab · command, result and text</summary>
+<summary>ChatGPT Codex ‒ GPT-6.3 Astra · lab · command, result and text</summary>
 
-![ChatGPT Codex. For the full menu, 14 scripted and 18 rule-guided cases finish Ready. With five tools those counts drop to 10 and 14.](runs/lab-codex.png)
+![ChatGPT Codex ‒ GPT-6.3 Astra. For the full menu, 14 scripted and 18 rule-guided cases finish Ready. With five tools those counts drop to 10 and 14.](runs/lab-codex.png)
+
+*ChatGPT Codex ‒ GPT-6.3 Astra · lab · exit 0* · [Command and result](runs/lab-codex.txt)
 
 ```text
-Codex  0.180.0-alpha.5.1    |    command_execution
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 8 -Full
 [chapters/08-ApprovalDesk] dotnet run -c Release --no-build -- lab
 20 requests   missing fixed worse ask ready proposed/called
@@ -1094,6 +1212,8 @@ A lift does not establish a step-free route. The rule can name the missing check
 
 ![Request 17 proposes two inspections but dispatches one with the short menu. The full menu allows the second and ends Ready.](runs/trace.png)
 
+*Direct run · trace · exit 0* · [Command and result](runs/trace.txt)
+
 <details>
 <summary>Direct execution and transcript</summary>
 
@@ -1110,12 +1230,14 @@ Case         route?   first       revision  end        req/run
 </details>
 
 <details>
-<summary>Claude Code · trace · command, result and text</summary>
+<summary>Claude Code ‒ Opus 5.6 · trace · command, result and text</summary>
 
-![Claude Code. Request 17 proposes two inspections but dispatches one with the short menu. The full menu allows the second and ends Ready.](runs/trace-claude.png)
+![Claude Code ‒ Opus 5.6. Request 17 proposes two inspections but dispatches one with the short menu. The full menu allows the second and ends Ready.](runs/trace-claude.png)
+
+*Claude Code ‒ Opus 5.6 · trace · exit 0* · [Command and result](runs/trace-claude.txt)
 
 ```text
-Claude Code  2.1.335    |    Bash / tool_result
+Claude Code · Opus 5.6    |    Bash / tool_result
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 8 -Full
 [chapters/08-ApprovalDesk] dotnet run -c Release --no-build -- trace
 Case         route?   first       revision  end        req/run
@@ -1132,12 +1254,14 @@ Exit 0
 </details>
 
 <details>
-<summary>ChatGPT Codex · trace · command, result and text</summary>
+<summary>ChatGPT Codex ‒ GPT-6.3 Astra · trace · command, result and text</summary>
 
-![ChatGPT Codex. Request 17 proposes two inspections but dispatches one with the short menu. The full menu allows the second and ends Ready.](runs/trace-codex.png)
+![ChatGPT Codex ‒ GPT-6.3 Astra. Request 17 proposes two inspections but dispatches one with the short menu. The full menu allows the second and ends Ready.](runs/trace-codex.png)
+
+*ChatGPT Codex ‒ GPT-6.3 Astra · trace · exit 0* · [Command and result](runs/trace-codex.txt)
 
 ```text
-Codex  0.180.0-alpha.5.1    |    command_execution
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 8 -Full
 [chapters/08-ApprovalDesk] dotnet run -c Release --no-build -- trace
 Case         route?   first       revision  end        req/run
@@ -1161,6 +1285,8 @@ The last inspection changes only the proposed destination relative to the approv
 
 ![Both routes confirm a clear path to Oak. Skipping the room check writes Oak. Keeping it returns Ask and preserves Cedar.](runs/switchroom.png)
 
+*Direct run · switchroom · exit 0* · [Command and result](runs/switchroom.txt)
+
 <details>
 <summary>Direct execution and transcript</summary>
 
@@ -1175,12 +1301,14 @@ Oak clear     Applied/Oak/1      Ask/Cedar/0
 </details>
 
 <details>
-<summary>Claude Code · switchroom · command, result and text</summary>
+<summary>Claude Code ‒ Opus 5.6 · switchroom · command, result and text</summary>
 
-![Claude Code. Both routes confirm a clear path to Oak. Skipping the room check writes Oak. Keeping it returns Ask and preserves Cedar.](runs/switchroom-claude.png)
+![Claude Code ‒ Opus 5.6. Both routes confirm a clear path to Oak. Skipping the room check writes Oak. Keeping it returns Ask and preserves Cedar.](runs/switchroom-claude.png)
+
+*Claude Code ‒ Opus 5.6 · switchroom · exit 0* · [Command and result](runs/switchroom-claude.txt)
 
 ```text
-Claude Code  2.1.335    |    Bash / tool_result
+Claude Code · Opus 5.6    |    Bash / tool_result
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 8 -Full
 [chapters/08-ApprovalDesk] dotnet run -c Release --no-build -- switchroom
 Move          skip room          bind room  reply/room/writes
@@ -1195,12 +1323,14 @@ Exit 0
 </details>
 
 <details>
-<summary>ChatGPT Codex · switchroom · command, result and text</summary>
+<summary>ChatGPT Codex ‒ GPT-6.3 Astra · switchroom · command, result and text</summary>
 
-![ChatGPT Codex. Both routes confirm a clear path to Oak. Skipping the room check writes Oak. Keeping it returns Ask and preserves Cedar.](runs/switchroom-codex.png)
+![ChatGPT Codex ‒ GPT-6.3 Astra. Both routes confirm a clear path to Oak. Skipping the room check writes Oak. Keeping it returns Ask and preserves Cedar.](runs/switchroom-codex.png)
+
+*ChatGPT Codex ‒ GPT-6.3 Astra · switchroom · exit 0* · [Command and result](runs/switchroom-codex.txt)
 
 ```text
-Codex  0.180.0-alpha.5.1    |    command_execution
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 8 -Full
 [chapters/08-ApprovalDesk] dotnet run -c Release --no-build -- switchroom
 Move          skip room          bind room  reply/room/writes

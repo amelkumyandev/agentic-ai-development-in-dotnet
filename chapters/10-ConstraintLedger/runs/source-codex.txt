@@ -1,0 +1,10 @@
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 10 -Full
+[chapters/10-ConstraintLedger] dotnet run -c Release --no-build -- source
+U1 15:00  found True   supported True
+U2 15:00  found True   supported False
+U1 16:00  found True   supported False
+U1 15:00  found False  supported False
+T6 15:00  found True   supported False
+Exit 0
+10/source PASS T6 found True | supports False

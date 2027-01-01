@@ -1,0 +1,9 @@
+[chapters/06-FrameworkRoute] dotnet run -c Release --no-build -- direct
+Case       route   answer   dec  tools reads chats   (N note, I inventory)
+explicit   direct  Digital  2    N     1     0
+explicit   agent   Digital  2    N     1     2
+unclear    direct  Ask      3    NI    2     0
+unclear    agent   Ask      3    NI    2     3
+extra      direct  Limit    3    NII   2     0
+extra      agent   Limit    3    NII   2     4
+Exit 0

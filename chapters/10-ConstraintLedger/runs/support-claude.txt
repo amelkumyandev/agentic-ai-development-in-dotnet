@@ -1,0 +1,9 @@
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 10 -Full
+[chapters/10-ConstraintLedger] dotnet run -c Release --no-build -- support
+Alias   board   whole set   per claim
+A1      I1      True        True
+I1      A1      True        False
+A1      X1      False       False
+Exit 0
+10/support PASS swapped set True | per claim False

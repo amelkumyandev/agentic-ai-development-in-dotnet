@@ -1,0 +1,7 @@
+[chapters/10-ConstraintLedger] dotnet run -c Release --no-build -- hops
+Key    plan    reads   IDs    tokens/53   result
+R7     single  1       A1,I1  53          yes A1+I1
+R7     follow  1       A1,I1  53          yes A1+I1
+Alder  single  1       A1     37          hold
+Alder  follow  2       A1,I1  53          yes A1+I1
+Exit 0

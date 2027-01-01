@@ -1,0 +1,9 @@
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 10 -Full
+[chapters/10-ConstraintLedger] dotnet run -c Release --no-build -- dispatch
+Last T4   use U1   once 1   recheck 1
+Last T5   use U1   once 1   recheck 1
+Last U4   use U4   once 1   recheck 0
+Last T4   use ask  once 1   recheck 0
+Exit 0
+10/dispatch PASS U4 once 1 | recheck 0

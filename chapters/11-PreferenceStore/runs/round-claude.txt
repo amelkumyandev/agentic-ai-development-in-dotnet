@@ -1,0 +1,7 @@
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 11 -Full
+[chapters/11-PreferenceStore] dotnet run -c Release --no-build -- round
+Known 7   day 7 True  count 7   days 2,3,4,5,6,7,8
+Known 8   day 7 False count 4   days 2,3,4,5
+Exit 0
+11/round PASS day 7 True | day 8 count 4

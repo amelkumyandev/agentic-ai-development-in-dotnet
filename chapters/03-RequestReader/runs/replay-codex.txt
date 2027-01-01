@@ -1,0 +1,11 @@
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 3 -Full
+[chapters/03-RequestReader] dotnet run -c Release --no-build -- replay
+Same | input=14:00 | versioned=14:00
+Prompt version | input=14:00 | versioned=Miss
+Schema name | input=14:00 | versioned=Miss
+Prompt body | input=14:00 | versioned=Miss
+Schema body | input=14:00 | versioned=Miss
+New input | input=Miss | versioned=Miss
+Exit 0
+03/replay PASS Prompt body | input=14:00 | versioned=Miss

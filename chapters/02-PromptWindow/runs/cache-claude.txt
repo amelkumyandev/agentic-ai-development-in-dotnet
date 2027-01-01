@@ -1,0 +1,10 @@
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 2 -Full
+[chapters/02-PromptWindow] dotnet run -c Release --no-build -- cache
+At room | full row=(4.1937, 1.1129) causal=(1.0000, 1.0000)
+At now | stale=(4.1937, 1.1129) fresh=(0.2258, 5.0808)
+Keep=2 | payload=64/128 bytes
+Full=(0.2258, 5.0808) repaired=(0.2258, 5.0808)
+Max error | original=0 corrected suffix=0
+Exit 0
+02/cache PASS At now | stale=(4.1937, 1.1129) fresh=(0.2258, 5.0808) | Keep=2

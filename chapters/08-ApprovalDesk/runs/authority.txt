@@ -1,0 +1,7 @@
+[chapters/08-ApprovalDesk] dotnet run -c Release --no-build -- authority
+Input            omit one guard        all guards
+                 outcome / room / version / writes
+Alex may edit    Applied/Birch/v8/1    Applied/Birch/v8/1
+revoked          Applied/Birch/v8/1    Denied/Cedar/v7/0
+caller Sam       Applied/Birch/v8/1    Denied/Cedar/v7/0
+Exit 0

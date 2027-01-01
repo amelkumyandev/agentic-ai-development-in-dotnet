@@ -1,0 +1,9 @@
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 9 -Full
+[chapters/09-PolicySearch] dotnet run -c Release --no-build -- cutoff
+Question   top score    always top   floor 0.9
+B17           0.970     P4           P4
+C12           0.857     P4           none
+catering     -0.707     P8           none
+Exit 0
+09/cutoff PASS catering -0.707 P8 none

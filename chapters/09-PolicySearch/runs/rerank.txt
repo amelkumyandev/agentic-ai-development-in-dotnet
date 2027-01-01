@@ -1,0 +1,6 @@
+[chapters/09-PolicySearch] dotnet run -c Release --no-build -- rerank
+Need       window    fused top    reranked   verified answer
+display    2         P4           P4         display
+pen        1         P4           P4         decline
+pen        2         P4           T1         tested
+Exit 0

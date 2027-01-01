@@ -1,0 +1,7 @@
+[chapters/03-RequestReader] dotnet run -c Release --no-build -- values
+present | nullable 14:00 | decision Search
+absent | nullable null | decision Missing end
+null | nullable null | decision Clarify end
+Copy | same reference False | record equal True
+Default union | No decision | no query
+Exit 0

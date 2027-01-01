@@ -1,0 +1,14 @@
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 16 -Full
+[chapters/16-HandoffDesk] dotnet run -c Release --no-build
+Solo  calls=1/2  Birch at 13:00
+Solo  calls=1/2  Review conflicting evidence
+Solo  calls=1/2  Review missing source
+Pair  calls=2/2  Birch at 13:00
+Pair  calls=2/2  Review conflicting evidence
+Pair  calls=2/2  Review missing source
+Pair  calls=1/1  Stop at the call limit
+Reply alone=Birch at 13:00 | originals=Review altered evidence
+Separate budgets=2 | shared=1
+Exit 0
+16/default PASS Reply alone=Birch at 13:00 | originals=Review altered evidence

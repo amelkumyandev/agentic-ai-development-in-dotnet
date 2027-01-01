@@ -1,0 +1,8 @@
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 3 -Full
+[chapters/03-RequestReader] dotnet run -c Release --no-build -- messages
+Plain | system labels=1 | system messages=1
+Quoted | system labels=2 | system messages=1
+JSON schema=False | named schema=window_v1 | same text=True
+Exit 0
+03/messages PASS Quoted | system labels=2 | system messages=1

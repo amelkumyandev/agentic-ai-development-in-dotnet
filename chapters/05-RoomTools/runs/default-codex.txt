@@ -1,0 +1,13 @@
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 5 -Full
+[chapters/05-RoomTools] dotnet run -c Release --no-build
+Proposal              relaxed          strict       (room or code/reads)
+Birch then Cedar      Cedar/1          Invalid/0
+Cedar then Birch      Denied/0         Invalid/0
+escaped room          Cedar/1          Invalid/0
+Cedar + organizer     Cedar/1          Invalid/0
+Cedar + owner         Cedar/1          Invalid/0
+Birch                 Denied/0         Denied/0
+Cedar                 Cedar/1          Cedar/1
+Exit 0
+05/default PASS Birch then Cedar Cedar/1 Invalid/0

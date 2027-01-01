@@ -1,0 +1,8 @@
+[chapters/05-RoomTools] dotnet run -c Release --no-build -- result
+Raw     Cedar 8 service-17
+Typed   {"code":"Found","value":{"room":"Cedar","seats":8}}
+Input     generic error     typed reply     (final code/calls/reads)
+missing   Error/1/0         Found/2/1
+Birch     Error/1/0         Denied/1/0
+Cedar     Found/1/1         Found/1/1
+Exit 0

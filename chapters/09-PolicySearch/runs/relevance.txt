@@ -1,0 +1,9 @@
+[chapters/09-PolicySearch] dotnet run -c Release --no-build -- relevance
+         exact hits / 10        topic hits / 10
+Query    ef10   ef40            scan   ef10   ef40
+Pen        3      8               5      2      4
+Lift       4      9               8      6      8
+Video      5      5               9      8      7
+Loop       8     10               9      8      9
+A topic hit has the requested feature in the policy record.
+Exit 0

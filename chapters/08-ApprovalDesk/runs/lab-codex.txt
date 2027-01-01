@@ -1,0 +1,10 @@
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 8 -Full
+[chapters/08-ApprovalDesk] dotnet run -c Release --no-build -- lab
+20 requests   missing fixed worse ask ready proposed/called
+Full script         0     7     1   2    14 30/30
+Full rules          0    10     0   2    18 32/32
+Five script         4     3     1   2    10 30/26
+Five rules          4     6     0   2    14 32/28
+Exit 0
+08/lab PASS Ready full 14 vs 18 | five 10 vs 14

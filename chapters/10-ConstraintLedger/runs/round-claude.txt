@@ -1,0 +1,7 @@
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 10 -Full
+[chapters/10-ConstraintLedger] dotnet run -c Release --no-build -- round
+start   5   13:45 14:00 14:15 14:30 14:45
+finish  3   13:45 14:00 14:15
+Exit 0
+10/round PASS start 5 | finish 3 last 14:15

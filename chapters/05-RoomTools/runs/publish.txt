@@ -1,0 +1,7 @@
+[chapters/05-RoomTools] dotnet run -c Release --no-build -- publish
+Reply only | Lookup missing | cannot bind
+With Lookup | Cedar | floor 2
+Regular reflection default | True
+Trimmed reflection default | False (asserted in child)
+11 cases + metadata match | all cuts, late tails and limits included
+Exit 0

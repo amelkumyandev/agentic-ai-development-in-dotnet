@@ -1,0 +1,14 @@
+[chapters/13-RunHost] dotnet run -c Release --no-build
+Two slots | second request 200 | 3 events
+Closing the slow reader.
+Read cancelled. Capacity released.
+454deabd474b4552bb62112ef944339d 1 Reading
+454deabd474b4552bb62112ef944339d 2 Found Birch
+454deabd474b4552bb62112ef944339d 3 Read complete
+One slot | second request 429 | 0 events
+Closing the slow reader.
+Read cancelled. Capacity released.
+22782ff03d374d10bc633bb343ae580b 1 Reading
+22782ff03d374d10bc633bb343ae580b 2 Found Birch
+22782ff03d374d10bc633bb343ae580b 3 Read complete
+Exit 0

@@ -1,0 +1,18 @@
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 1 -Full
+[chapters/01-RouteChoice] dotnet run -c Release --no-build -- routes
+Form | turns=1 reads=0 -> Birch at 13:00
+Fixed | turns=2 reads=1 -> Birch at 13:00
+Extract once | turns=2 reads=1 -> Birch at 13:00
+Choose per turn | turns=2 reads=1 -> Birch at 13:00
+Ambiguous | turns=2 reads=1 -> Which kind of board?
+No access | turns=1 reads=0 -> Refused
+Repeat read | turns=2 reads=1 -> Refused
+Early search | turns=1 reads=0 -> Which kind of board?
+Disputed label | turns=1 reads=0 -> Which kind of board?
+A board | turns=1 reads=0 -> Which kind of board?
+Optional | turns=1 reads=0 -> Cedar at 12:30
+Whiteboard note | turns=2 reads=1 -> Cedar at 12:30
+Move | turns=1 reads=0 -> Refused
+Exit 0
+01/routes PASS Form reads=0 | fixed reads=1 | per turn reads=1 | all Birch

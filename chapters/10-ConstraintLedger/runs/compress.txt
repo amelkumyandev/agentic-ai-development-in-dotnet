@@ -1,0 +1,5 @@
+[chapters/10-ConstraintLedger] dotnet run -c Release --no-build -- compress
+May  names  dated   names only    dated evidence
+ 5   33     53      yes           yes A1+I1
+ 8   33     53      yes           hold
+Exit 0

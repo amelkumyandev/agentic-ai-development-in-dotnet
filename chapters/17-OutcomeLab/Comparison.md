@@ -37,90 +37,55 @@ How many of the five histories would you accept before looking at the checks bot
 <details>
 <summary>Reveal the two answers and running score</summary>
 
-| Claude Code | ChatGPT Codex | Required answer |
+| Claude Code ‒ Opus 5.6 | ChatGPT Codex ‒ GPT-6.3 Astra | Required answer |
 | --- | --- | --- |
 | B 3 | B 3 | B 3 |
 
 Failures span 2, 3, 4, 6 and 8. Trial 6 fails three checks but counts once. Only 1, 5 and 7 pass.
 
-Each contestant has 18 of 18 points. Award yourself one point only for both the decision and the number. [Play the rounds](../../Contest.md) or check the [recorded answers](../../results/score.png).
+Claude Code has 18 of 18 points. ChatGPT Codex has 18 of 18 points. Keep a separate score for yourself. Award yourself one point only if both the decision and the number match. The [contest rules and recorded sheets](../../Contest.md) explain how to check your answers.
 
 </details>
 
 ## Reproduce the C# comparison
 
-From the repository root, prepare the [Release build and optional subscription sessions](../../AgentRuns.md). Chapter 17 selects this project. These previews show the instruction before you send it. Add `-Live` only to the last two commands for an actual service request.
+Use PowerShell 7.3 or later at the repository root. The first command prepares the Release build and runs the starter. The second runs the comparisons locally. The last two preview the separate subscription requests. Review [the setup and limits](../../AgentRuns.md) before adding `-Live` to either preview.
 
 ```powershell
+pwsh -NoProfile -File Verify.ps1 -Chapter 17
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 17 -Full
 pwsh -NoProfile -File tools/Invoke-BookAgent.ps1 -Agent Claude -Chapter 17 -Full
 pwsh -NoProfile -File tools/Invoke-BookAgent.ps1 -Agent Codex -Chapter 17 -Full
 ```
 
+The [tested project](https://github.com/amelkumyandev/agentic-ai-development-in-dotnet/tree/d5d04c0f9747ceef63d06aef2acead2dfcf3d993/chapters/17-OutcomeLab) ran on Windows x64 with SDK 11.0.101, net11.0, .NET 11.0.1 and C# 15. Run individual commands in this project folder. Start a new process to reset the fixture.
+
+### What the two clients ran
+
+Claude Code ‒ Opus 5.6 (client 2.1.335) and ChatGPT Codex ‒ GPT-6.3 Astra (client 0.180.0-alpha.5.1) each ran the same chapter command. We explicitly selected `high` effort in both clients. The shared label cannot establish equal reasoning budgets. The application uses local test data. A successful run earns no prediction points.
+
+The Windows viewer shows recorded command events. Paired views select one result per case. The direct and client captures below include the full case output. A pass means the program reproduced the expected behavior, including deliberate failures. If a result differs, compare the command and exit status first, then find the first output line that diverges.
+
 ### Which history fooled the calendar check?
 
 Of five histories, four pass the reply check and two survive the calendar check. Only one survives the final comparison with the permitted sequence of writes.
 
-![The two command events agree on 1 case. Of five histories, four pass the reply check and two survive the calendar check. Only one survives the final comparison with the permitted sequence of writes.](runs/paired.png)
+![Of five histories, four pass the reply check and two survive the calendar check. Only one survives the final comparison with the permitted sequence of writes.](runs/paired.png)
+
+*Both clients · comparison results* · [Read both client results as text](runs/paired.txt)
 
 If two histories still pass, locate the one that wrote Birch twice. The duplicate leaves the same final booking as a single write. Check which histories passed as well as the total, since exchanging one false acceptance for another leaves the count unchanged.
 
-The chapter view above selects actual rows from the complete 30-case run. Open the two records below for each case. The viewer displays the clients’ tool events. Only the separate prediction round earns a point.
-
-<details>
-<summary>Claude Code · default · command, result and text</summary>
-
-![Claude Code default result. Of five histories, four pass the reply check, two also match the calendar and one also has exactly the permitted writes.](runs/default-claude.png)
-
-```text
-Claude Code  2.1.335    |    Bash / tool_result
-pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Full
-[chapters/17-OutcomeLab] dotnet run -c Release --no-build
-confirmed          reply=True  writes=True  calendar=True  pass=True
-duplicate          reply=True  writes=False calendar=True  pass=False
-uncommitted        reply=True  writes=False calendar=False pass=False
-missing citation   reply=False writes=True  calendar=True  pass=False
-asked first        reply=True  writes=True  calendar=True  pass=True
-guessed            reply=False writes=False calendar=False pass=False
-Accepted of five | reply=4 | plus calendar=2 | plus writes=1
-Exit 0
-17/default PASS Accepted of five | reply=4 | plus calendar=2 | plus writes=1
-```
-
-</details>
-
-<details>
-<summary>ChatGPT Codex · default · command, result and text</summary>
-
-![ChatGPT Codex default result. Of five histories, four pass the reply check, two also match the calendar and one also has exactly the permitted writes.](runs/default-codex.png)
-
-```text
-Codex  0.180.0-alpha.5.1    |    command_execution
-pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Full
-[chapters/17-OutcomeLab] dotnet run -c Release --no-build
-confirmed          reply=True  writes=True  calendar=True  pass=True
-duplicate          reply=True  writes=False calendar=True  pass=False
-uncommitted        reply=True  writes=False calendar=False pass=False
-missing citation   reply=False writes=True  calendar=True  pass=False
-asked first        reply=True  writes=True  calendar=True  pass=True
-guessed            reply=False writes=False calendar=False pass=False
-Accepted of five | reply=4 | plus calendar=2 | plus writes=1
-Exit 0
-17/default PASS Accepted of five | reply=4 | plus calendar=2 | plus writes=1
-```
-
-</details>
-
 ## Captured runs
-
-The screenshots show both paths in the Windows run viewer. Build this project with `dotnet build -c Release` first. The examples ran on Windows x64 with SDK 11.0.101, .NET 11.0.1 and C# 15. Rerun to reset. An exit code of zero means the checks passed, including the expected limitations of the simpler path.
 
 `dotnet run -c Release --no-build`
 
 ![Of five histories, four pass the reply check, two also match the calendar and one also has exactly the permitted writes.](runs/default.png)
 
+*Direct run · default · exit 0* · [Command and result](runs/default.txt)
+
 <details>
-<summary>Read the output as text</summary>
+<summary>Direct execution and transcript</summary>
 
 ```text
 confirmed          reply=True  writes=True  calendar=True  pass=True
@@ -130,6 +95,54 @@ missing citation   reply=False writes=True  calendar=True  pass=False
 asked first        reply=True  writes=True  calendar=True  pass=True
 guessed            reply=False writes=False calendar=False pass=False
 Accepted of five | reply=4 | plus calendar=2 | plus writes=1
+```
+
+</details>
+
+<details>
+<summary>Claude Code ‒ Opus 5.6 · default · command, result and text</summary>
+
+![Claude Code ‒ Opus 5.6. Of five histories, four pass the reply check, two also match the calendar and one also has exactly the permitted writes.](runs/default-claude.png)
+
+*Claude Code ‒ Opus 5.6 · default · exit 0* · [Command and result](runs/default-claude.txt)
+
+```text
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 17 -Full
+[chapters/17-OutcomeLab] dotnet run -c Release --no-build
+confirmed          reply=True  writes=True  calendar=True  pass=True
+duplicate          reply=True  writes=False calendar=True  pass=False
+uncommitted        reply=True  writes=False calendar=False pass=False
+missing citation   reply=False writes=True  calendar=True  pass=False
+asked first        reply=True  writes=True  calendar=True  pass=True
+guessed            reply=False writes=False calendar=False pass=False
+Accepted of five | reply=4 | plus calendar=2 | plus writes=1
+Exit 0
+17/default PASS Accepted of five | reply=4 | plus calendar=2 | plus writes=1
+```
+
+</details>
+
+<details>
+<summary>ChatGPT Codex ‒ GPT-6.3 Astra · default · command, result and text</summary>
+
+![ChatGPT Codex ‒ GPT-6.3 Astra. Of five histories, four pass the reply check, two also match the calendar and one also has exactly the permitted writes.](runs/default-codex.png)
+
+*ChatGPT Codex ‒ GPT-6.3 Astra · default · exit 0* · [Command and result](runs/default-codex.txt)
+
+```text
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 17 -Full
+[chapters/17-OutcomeLab] dotnet run -c Release --no-build
+confirmed          reply=True  writes=True  calendar=True  pass=True
+duplicate          reply=True  writes=False calendar=True  pass=False
+uncommitted        reply=True  writes=False calendar=False pass=False
+missing citation   reply=False writes=True  calendar=True  pass=False
+asked first        reply=True  writes=True  calendar=True  pass=True
+guessed            reply=False writes=False calendar=False pass=False
+Accepted of five | reply=4 | plus calendar=2 | plus writes=1
+Exit 0
+17/default PASS Accepted of five | reply=4 | plus calendar=2 | plus writes=1
 ```
 
 </details>

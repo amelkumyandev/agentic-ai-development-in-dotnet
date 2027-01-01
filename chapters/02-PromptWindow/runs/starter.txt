@@ -1,0 +1,7 @@
+[chapters/02-PromptWindow] dotnet run -c Release --no-build -- starter
+Keep example | [3, 4, 5, 0, 1, 2, 6, 7]
+Input 8 + tool 2 + reply 3 <= 14
+Drop example | [3, 4, 5, 0, 1, 2]
+Input 6 + tool 2 + reply 3 <= 14
+Stop | 5 input slots for 6 required
+Exit 0

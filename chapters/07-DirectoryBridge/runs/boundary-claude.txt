@@ -1,0 +1,9 @@
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 7 -Full
+[chapters/07-DirectoryBridge] dotnet run -c Release --no-build -- boundary
+Route     children  listed  tool calls  reply
+direct    0         0       0           Cedar
+normal    1         2       1           Cedar
+purpose   1         2       0           Stop
+Exit 0
+07/boundary PASS direct calls 0 | child 1 | changed 0 / Stop

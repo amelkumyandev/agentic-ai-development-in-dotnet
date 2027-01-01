@@ -1,0 +1,7 @@
+[chapters/06-FrameworkRoute] dotnet run -c Release --no-build -- messages
+Second prompt   session  user messages at client   reply   chats
+Room?           same     Cedar + Room?             Cedar   2
+Room?           fresh    Room?                     Ask     2
+Cedar           same     Cedar + Cedar             Saved   2
+Cedar           fresh    Cedar                     Saved   2
+Exit 0

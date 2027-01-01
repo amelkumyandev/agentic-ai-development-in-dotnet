@@ -1,0 +1,6 @@
+[chapters/11-PreferenceStore] dotnet run -c Release --no-build -- payload
+Step      reuse                  reload
+Current   {"Board":"Digital"}    {"Board":"Digital"}
+Expiry    {"Board":"Digital"}    {}
+Deleted   {"Board":"Digital"}    {}
+Exit 0

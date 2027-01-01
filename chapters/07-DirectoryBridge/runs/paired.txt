@@ -1,0 +1,21 @@
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 7 -Full
+07/default PASS purpose 1/Cedar vs 0/Stop | schema 1/Error vs 0/Stop
+07/boundary PASS direct calls 0 | child 1 | changed 0 / Stop
+07/transport PASS stdio Cedar | HTTP Cedar | denied 403 reads 0
+07/streams PASS log before reply Invalid/0 vs id=7/1
+07/permit PASS Birch 1/Error vs 0/Stop
+07/result PASS stale calls 1 | Accept vs Reject
+07/timeout PASS paused Late/1 vs Late/0 (reply/reads)
+07/exercise PASS integer 1/Error vs 0/Stop | restored 1/Cedar
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 7 -Full
+07/default PASS purpose 1/Cedar vs 0/Stop | schema 1/Error vs 0/Stop
+07/boundary PASS direct calls 0 | child 1 | changed 0 / Stop
+07/transport PASS stdio Cedar | HTTP Cedar | denied 403 reads 0
+07/streams PASS log before reply Invalid/0 vs id=7/1
+07/permit PASS Birch 1/Error vs 0/Stop
+07/result PASS stale calls 1 | Accept vs Reject
+07/timeout PASS paused Late/1 vs Late/0 (reply/reads)
+07/exercise PASS integer 1/Error vs 0/Stop | restored 1/Cedar
+17/17 matched the published transcripts. All exits 0.

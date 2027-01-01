@@ -1,0 +1,6 @@
+[chapters/07-DirectoryBridge] dotnet run -c Release --no-build -- streams
+First output line    mixed/logs    split/logs
+quiet                id=7/0        id=7/0
+log before reply     Invalid/0     id=7/1
+Logs count diagnostics on the error stream only.
+Exit 0

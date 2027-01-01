@@ -1,0 +1,10 @@
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 7 -Full
+[chapters/07-DirectoryBridge] dotnet run -c Release --no-build -- recall
+Tools  k   hits   misses   missed questions in order
+128    1   4/5    1/5      whiteboard
+128    2   5/5    0/5
+129    1   3/5    2/5      board inventory, whiteboard
+129    2   4/5    1/5      whiteboard
+Exit 0
+07/recall PASS 129 tools hits | k=1 3/5 | k=2 4/5

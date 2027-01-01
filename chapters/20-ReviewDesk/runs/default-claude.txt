@@ -1,0 +1,11 @@
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 20 -Full
+[chapters/20-ReviewDesk] dotnet run -c Release --no-build
+Shadow selected Oak. Release blocked. No writes.
+Oak | fits=True | earliest=False
+M7 pending. Reply lost after commit.
+New queue=Idle | retained queue=Confirmed | writes=1
+M7 confirmed after rollback. Birch at 13:00. One receipt.
+M8 remains pending for review.
+Exit 0
+20/default PASS New queue=Idle | retained queue=Confirmed | writes=1

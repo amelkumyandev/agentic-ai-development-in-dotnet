@@ -1,0 +1,8 @@
+[chapters/04-BoardFinder] dotnet run -c Release --no-build -- lab
+2 Fixed | proposals 1 | needless 1 | wasted 2 | overruns 0 | reads 7
+2 Tree | proposals 1 | needless 0 | wasted 0 | overruns 0 | reads 7
+2 Script | proposals 1 | needless 0 | wasted 0 | overruns 0 | reads 7
+3 Fixed | proposals 2 | needless 0 | wasted 1 | overruns 0 | reads 9
+3 Tree | proposals 2 | needless 0 | wasted 0 | overruns 0 | reads 8
+3 Script | proposals 2 | needless 0 | wasted 0 | overruns 0 | reads 8
+Exit 0

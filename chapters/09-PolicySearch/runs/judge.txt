@@ -1,0 +1,7 @@
+[chapters/09-PolicySearch] dotnet run -c Release --no-build -- judge
+Evidence    proposed   hit P4   ID reply   quote reply   supported
+P4          display    True     accept     accept        True
+P4          pen        True     accept     decline       False
+P8          display    False    accept     decline       False
+none        display    False    decline    decline       False
+Exit 0

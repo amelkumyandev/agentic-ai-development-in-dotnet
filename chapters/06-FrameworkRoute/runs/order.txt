@@ -1,0 +1,7 @@
+[chapters/06-FrameworkRoute] dotnet run -c Release --no-build -- order
+Counter position | answer turns/charged/sends/tools/reads
+Case             outside retry           inside retry
+normal cap 1     Digital 1/1/1/1/1       Digital 1/1/1/1/1
+timeout cap 1    Digital 1/1/2/1/1       Limit 1/1/1/0/0
+timeout cap 2    Digital 1/1/2/1/1       Digital 1/2/2/1/1
+Exit 0

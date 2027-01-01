@@ -11,28 +11,44 @@ Hand Codex and Claude Code a request naming both Birch and Cedar, then predict w
 <details>
 <summary>Reveal the two answers and running score</summary>
 
-| Claude Code | ChatGPT Codex | Required answer |
+| Claude Code ‒ Opus 5.6 | ChatGPT Codex ‒ GPT-6.3 Astra | Required answer |
 | --- | --- | --- |
 | A 2 | A 2 | A 2 |
 
 Only the first request qualifies under both rules. Duplicate handling and an ignored owner each let one extra Cedar read through.
 
-Each contestant has 6 of 6 points. Award yourself one point only for both the decision and the number. [Play the rounds](../../Contest.md) or check the [recorded answers](../../results/score.png).
+Claude Code has 6 of 6 points. ChatGPT Codex has 6 of 6 points. Keep a separate score for yourself. Award yourself one point only if both the decision and the number match. The [contest rules and recorded sheets](../../Contest.md) explain how to check your answers.
 
 </details>
 
+## Reproduce the C# comparison
 
-## Reproduce the twelve comparisons
+Use PowerShell 7.3 or later at the repository root. The first command prepares the Release build and runs the starter. The second runs the comparisons locally. The last two preview the separate subscription requests. Review [the setup and limits](../../AgentRuns.md) before adding `-Live` to either preview.
 
-From the repository root run `pwsh -NoProfile -File Verify.ps1 -Chapter 5` to build the project and its trimmed child. Then use the commands below in this folder. See [setup, code and reset instructions](README.md). Each run creates a fresh directory or calendar. Any unexpected decision, interval or effect fails the process. Check the first mismatching field and the number of reads, even when the final answers agree.
+```powershell
+pwsh -NoProfile -File Verify.ps1 -Chapter 5
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 5 -Full
+pwsh -NoProfile -File tools/Invoke-BookAgent.ps1 -Agent Claude -Chapter 5 -Full
+pwsh -NoProfile -File tools/Invoke-BookAgent.ps1 -Agent Codex -Chapter 5 -Full
+```
 
-The direct captures show the Windows run viewer on x64 with SDK 11.0.101, net11.0, C# 15, .NET 11.0.1 and Release binaries.
+The [tested project](https://github.com/amelkumyandev/agentic-ai-development-in-dotnet/tree/d5d04c0f9747ceef63d06aef2acead2dfcf3d993/chapters/05-RoomTools) ran on Windows x64 with SDK 11.0.101, net11.0, .NET 11.0.1 and C# 15. Run individual commands in this project folder. Start a new process to reset the fixture.
 
-Both subscription clients ran the same Release programs. The paired Windows viewer reads their recorded tool events. The expandable captures give each client’s output and accessible text. The script inside the application made each decision. Execution earns no prediction points.
+The build also publishes and checks a trimmed child. See [setup, code and reset instructions](README.md). Each run creates a fresh directory or calendar. Any unexpected decision, interval or effect fails the process. Check the first mismatching field and the number of reads, even when the final answers agree.
+
+### What the two clients ran
+
+Claude Code ‒ Opus 5.6 (client 2.1.335) and ChatGPT Codex ‒ GPT-6.3 Astra (client 0.180.0-alpha.5.1) each ran the same chapter command. We explicitly selected `high` effort in both clients. The shared label cannot establish equal reasoning budgets. The application uses local test data. A successful run earns no prediction points.
+
+The Windows viewer shows recorded command events. Paired views select one result per case. The direct and client captures below include the full case output. A pass means the program reproduced the expected behavior, including deliberate failures. If a result differs, compare the command and exit status first, then find the first output line that diverges.
 
 ![Both clients ran the six host comparisons.](runs/paired.png)
 
+*Both clients · first group* · [Read both client results as text](runs/paired.txt)
+
 ![Both clients ran the streaming, deployment and version comparisons.](runs/paired-advanced.png)
+
+*Both clients · advanced cases* · [Read both client results as text](runs/paired-advanced.txt)
 
 ## Which room reaches the store?
 
@@ -41,6 +57,8 @@ The first three rows allow duplicates in the relaxed column. The next two skip u
 `dotnet run -c Release --no-build`
 
 ![Birch then Cedar gives one relaxed Cedar read. Reversing the order gives none. Strict binding rejects both.](runs/default.png)
+
+*Direct run · default · exit 0* · [Command and result](runs/default.txt)
 
 <details>
 <summary>Direct execution and transcript</summary>
@@ -59,12 +77,14 @@ Cedar                 Cedar/1          Cedar/1
 </details>
 
 <details>
-<summary>Claude Code · default · command, result and text</summary>
+<summary>Claude Code ‒ Opus 5.6 · default · command, result and text</summary>
 
-![Claude Code. Birch then Cedar gives one relaxed Cedar read. Reversing the order gives none. Strict binding rejects both.](runs/default-claude.png)
+![Claude Code ‒ Opus 5.6. Birch then Cedar gives one relaxed Cedar read. Reversing the order gives none. Strict binding rejects both.](runs/default-claude.png)
+
+*Claude Code ‒ Opus 5.6 · default · exit 0* · [Command and result](runs/default-claude.txt)
 
 ```text
-Claude Code  2.1.335    |    Bash / tool_result
+Claude Code · Opus 5.6    |    Bash / tool_result
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 5 -Full
 [chapters/05-RoomTools] dotnet run -c Release --no-build
 Proposal              relaxed          strict       (room or code/reads)
@@ -82,12 +102,14 @@ Exit 0
 </details>
 
 <details>
-<summary>ChatGPT Codex · default · command, result and text</summary>
+<summary>ChatGPT Codex ‒ GPT-6.3 Astra · default · command, result and text</summary>
 
-![ChatGPT Codex. Birch then Cedar gives one relaxed Cedar read. Reversing the order gives none. Strict binding rejects both.](runs/default-codex.png)
+![ChatGPT Codex ‒ GPT-6.3 Astra. Birch then Cedar gives one relaxed Cedar read. Reversing the order gives none. Strict binding rejects both.](runs/default-codex.png)
+
+*ChatGPT Codex ‒ GPT-6.3 Astra · default · exit 0* · [Command and result](runs/default-codex.txt)
 
 ```text
-Codex  0.180.0-alpha.5.1    |    command_execution
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 5 -Full
 [chapters/05-RoomTools] dotnet run -c Release --no-build
 Proposal              relaxed          strict       (room or code/reads)
@@ -112,6 +134,8 @@ Each test starts with no reservation. One dispatcher exposes both operations to 
 
 ![The broad route writes once for reserve. The inventory route refuses before any operation. Both read Cedar once.](runs/surface.png)
 
+*Direct run · surface · exit 0* · [Command and result](runs/surface.txt)
+
 <details>
 <summary>Direct execution and transcript</summary>
 
@@ -124,12 +148,14 @@ inventory         Cedar/1/0           Cedar/1/0
 </details>
 
 <details>
-<summary>Claude Code · surface · command, result and text</summary>
+<summary>Claude Code ‒ Opus 5.6 · surface · command, result and text</summary>
 
-![Claude Code. The broad route writes once for reserve. The inventory route refuses before any operation. Both read Cedar once.](runs/surface-claude.png)
+![Claude Code ‒ Opus 5.6. The broad route writes once for reserve. The inventory route refuses before any operation. Both read Cedar once.](runs/surface-claude.png)
+
+*Claude Code ‒ Opus 5.6 · surface · exit 0* · [Command and result](runs/surface-claude.txt)
 
 ```text
-Claude Code  2.1.335    |    Bash / tool_result
+Claude Code · Opus 5.6    |    Bash / tool_result
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 5 -Full
 [chapters/05-RoomTools] dotnet run -c Release --no-build -- surface
 Read-only task    both tools          inventory only     (reads/writes)
@@ -142,12 +168,14 @@ Exit 0
 </details>
 
 <details>
-<summary>ChatGPT Codex · surface · command, result and text</summary>
+<summary>ChatGPT Codex ‒ GPT-6.3 Astra · surface · command, result and text</summary>
 
-![ChatGPT Codex. The broad route writes once for reserve. The inventory route refuses before any operation. Both read Cedar once.](runs/surface-codex.png)
+![ChatGPT Codex ‒ GPT-6.3 Astra. The broad route writes once for reserve. The inventory route refuses before any operation. Both read Cedar once.](runs/surface-codex.png)
+
+*ChatGPT Codex ‒ GPT-6.3 Astra · surface · exit 0* · [Command and result](runs/surface-codex.txt)
 
 ```text
-Codex  0.180.0-alpha.5.1    |    command_execution
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 5 -Full
 [chapters/05-RoomTools] dotnet run -c Release --no-build -- surface
 Read-only task    both tools          inventory only     (reads/writes)
@@ -167,6 +195,8 @@ The synthetic hour begins at 13:00 UTC. Both binders require two integers. The v
 
 ![The last minute plus two minutes crosses the hour. Shape alone returns free. Host validation makes zero reads.](runs/schema.png)
 
+*Direct run · schema · exit 0* · [Command and result](runs/schema.txt)
+
 <details>
 <summary>Direct execution and transcript</summary>
 
@@ -182,12 +212,14 @@ check_cedar vs check_cedar_v1 | start s, duration min
 </details>
 
 <details>
-<summary>Claude Code · schema · command, result and text</summary>
+<summary>Claude Code ‒ Opus 5.6 · schema · command, result and text</summary>
 
-![Claude Code. The last minute plus two minutes crosses the hour. Shape alone returns free. Host validation makes zero reads.](runs/schema-claude.png)
+![Claude Code ‒ Opus 5.6. The last minute plus two minutes crosses the hour. Shape alone returns free. Host validation makes zero reads.](runs/schema-claude.png)
+
+*Claude Code ‒ Opus 5.6 · schema · exit 0* · [Command and result](runs/schema-claude.txt)
 
 ```text
-Claude Code  2.1.335    |    Bash / tool_result
+Claude Code · Opus 5.6    |    Bash / tool_result
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 5 -Full
 [chapters/05-RoomTools] dotnet run -c Release --no-build -- schema
 check_cedar vs check_cedar_v1 | start s, duration min
@@ -203,12 +235,14 @@ Exit 0
 </details>
 
 <details>
-<summary>ChatGPT Codex · schema · command, result and text</summary>
+<summary>ChatGPT Codex ‒ GPT-6.3 Astra · schema · command, result and text</summary>
 
-![ChatGPT Codex. The last minute plus two minutes crosses the hour. Shape alone returns free. Host validation makes zero reads.](runs/schema-codex.png)
+![ChatGPT Codex ‒ GPT-6.3 Astra. The last minute plus two minutes crosses the hour. Shape alone returns free. Host validation makes zero reads.](runs/schema-codex.png)
+
+*ChatGPT Codex ‒ GPT-6.3 Astra · schema · exit 0* · [Command and result](runs/schema-codex.txt)
 
 ```text
-Codex  0.180.0-alpha.5.1    |    command_execution
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 5 -Full
 [chapters/05-RoomTools] dotnet run -c Release --no-build -- schema
 check_cedar vs check_cedar_v1 | start s, duration min
@@ -231,6 +265,8 @@ Both paths accept the same test proposal, including the organizer. Both use the 
 
 ![A claim to be B permits a Birch read when trusted. Holding the caller at A gives Denied with zero reads.](runs/scope.png)
 
+*Direct run · scope · exit 0* · [Command and result](runs/scope.txt)
+
 <details>
 <summary>Direct execution and transcript</summary>
 
@@ -244,12 +280,14 @@ Cedar alone         Cedar/1             Cedar/1
 </details>
 
 <details>
-<summary>Claude Code · scope · command, result and text</summary>
+<summary>Claude Code ‒ Opus 5.6 · scope · command, result and text</summary>
 
-![Claude Code. A claim to be B permits a Birch read when trusted. Holding the caller at A gives Denied with zero reads.](runs/scope-claude.png)
+![Claude Code ‒ Opus 5.6. A claim to be B permits a Birch read when trusted. Holding the caller at A gives Denied with zero reads.](runs/scope-claude.png)
+
+*Claude Code ‒ Opus 5.6 · scope · exit 0* · [Command and result](runs/scope-claude.txt)
 
 ```text
-Claude Code  2.1.335    |    Bash / tool_result
+Claude Code · Opus 5.6    |    Bash / tool_result
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 5 -Full
 [chapters/05-RoomTools] dotnet run -c Release --no-build -- scope
 Host A              trust organizer     bind host     (room or code/reads)
@@ -263,12 +301,14 @@ Exit 0
 </details>
 
 <details>
-<summary>ChatGPT Codex · scope · command, result and text</summary>
+<summary>ChatGPT Codex ‒ GPT-6.3 Astra · scope · command, result and text</summary>
 
-![ChatGPT Codex. A claim to be B permits a Birch read when trusted. Holding the caller at A gives Denied with zero reads.](runs/scope-codex.png)
+![ChatGPT Codex ‒ GPT-6.3 Astra. A claim to be B permits a Birch read when trusted. Holding the caller at A gives Denied with zero reads.](runs/scope-codex.png)
+
+*ChatGPT Codex ‒ GPT-6.3 Astra · scope · exit 0* · [Command and result](runs/scope-codex.txt)
 
 ```text
-Codex  0.180.0-alpha.5.1    |    command_execution
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 5 -Full
 [chapters/05-RoomTools] dotnet run -c Release --no-build -- scope
 Host A              trust organizer     bind host     (room or code/reads)
@@ -289,6 +329,8 @@ Raw output exposes an internal maintenance label. The small reply keeps room and
 
 ![The typed reply omits service-17. A supplied correction recovers from missing room in two calls and one read. Denial stops.](runs/result.png)
 
+*Direct run · result · exit 0* · [Command and result](runs/result.txt)
+
 <details>
 <summary>Direct execution and transcript</summary>
 
@@ -304,12 +346,14 @@ Cedar     Found/1/1         Found/1/1
 </details>
 
 <details>
-<summary>Claude Code · result · command, result and text</summary>
+<summary>Claude Code ‒ Opus 5.6 · result · command, result and text</summary>
 
-![Claude Code. The typed reply omits service-17. A supplied correction recovers from missing room in two calls and one read. Denial stops.](runs/result-claude.png)
+![Claude Code ‒ Opus 5.6. The typed reply omits service-17. A supplied correction recovers from missing room in two calls and one read. Denial stops.](runs/result-claude.png)
+
+*Claude Code ‒ Opus 5.6 · result · exit 0* · [Command and result](runs/result-claude.txt)
 
 ```text
-Claude Code  2.1.335    |    Bash / tool_result
+Claude Code · Opus 5.6    |    Bash / tool_result
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 5 -Full
 [chapters/05-RoomTools] dotnet run -c Release --no-build -- result
 Raw     Cedar 8 service-17
@@ -325,12 +369,14 @@ Exit 0
 </details>
 
 <details>
-<summary>ChatGPT Codex · result · command, result and text</summary>
+<summary>ChatGPT Codex ‒ GPT-6.3 Astra · result · command, result and text</summary>
 
-![ChatGPT Codex. The typed reply omits service-17. A supplied correction recovers from missing room in two calls and one read. Denial stops.](runs/result-codex.png)
+![ChatGPT Codex ‒ GPT-6.3 Astra. The typed reply omits service-17. A supplied correction recovers from missing room in two calls and one read. Denial stops.](runs/result-codex.png)
+
+*ChatGPT Codex ‒ GPT-6.3 Astra · result · exit 0* · [Command and result](runs/result-codex.txt)
 
 ```text
-Codex  0.180.0-alpha.5.1    |    command_execution
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 5 -Full
 [chapters/05-RoomTools] dotnet run -c Release --no-build -- result
 Raw     Cedar 8 service-17
@@ -353,6 +399,8 @@ Older callers still work. The older strict contract also refuses a perfectly goo
 
 ![A skipped floor 3 reads Cedar. The old strict contract rejects the property. The extended contract denies the mismatch.](runs/floor.png)
 
+*Direct run · floor · exit 0* · [Command and result](runs/floor.txt)
+
 <details>
 <summary>Direct execution and transcript</summary>
 
@@ -368,12 +416,14 @@ text        Invalid/0      Cedar/1         Invalid/0
 </details>
 
 <details>
-<summary>Claude Code · floor · command, result and text</summary>
+<summary>Claude Code ‒ Opus 5.6 · floor · command, result and text</summary>
 
-![Claude Code. A skipped floor 3 reads Cedar. The old strict contract rejects the property. The extended contract denies the mismatch.](runs/floor-claude.png)
+![Claude Code ‒ Opus 5.6. A skipped floor 3 reads Cedar. The old strict contract rejects the property. The extended contract denies the mismatch.](runs/floor-claude.png)
+
+*Claude Code ‒ Opus 5.6 · floor · exit 0* · [Command and result](runs/floor-claude.txt)
 
 ```text
-Claude Code  2.1.335    |    Bash / tool_result
+Claude Code · Opus 5.6    |    Bash / tool_result
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 5 -Full
 [chapters/05-RoomTools] dotnet run -c Release --no-build -- floor
 Floor       old strict     old skip        extended     (room or code/reads)
@@ -389,12 +439,14 @@ Exit 0
 </details>
 
 <details>
-<summary>ChatGPT Codex · floor · command, result and text</summary>
+<summary>ChatGPT Codex ‒ GPT-6.3 Astra · floor · command, result and text</summary>
 
-![ChatGPT Codex. A skipped floor 3 reads Cedar. The old strict contract rejects the property. The extended contract denies the mismatch.](runs/floor-codex.png)
+![ChatGPT Codex ‒ GPT-6.3 Astra. A skipped floor 3 reads Cedar. The old strict contract rejects the property. The extended contract denies the mismatch.](runs/floor-codex.png)
+
+*ChatGPT Codex ‒ GPT-6.3 Astra · floor · exit 0* · [Command and result](runs/floor-codex.txt)
 
 ```text
-Codex  0.180.0-alpha.5.1    |    command_execution
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 5 -Full
 [chapters/05-RoomTools] dotnet run -c Release --no-build -- floor
 Floor       old strict     old skip        extended     (room or code/reads)
@@ -417,6 +469,8 @@ The standalone visit example includes a UTF-8 character, a JSON escape and a num
 
 ![At byte 57 state alone yields 20 minutes. Retaining unread bytes yields 120 minutes. Both perform one read.](runs/splits.png)
 
+*Direct run · splits · exit 0* · [Command and result](runs/splits.txt)
+
 <details>
 <summary>Direct execution and transcript</summary>
 
@@ -432,12 +486,14 @@ Offsets 0..61 all match whole. Bytewise: Invalid/0 vs Found/1.
 </details>
 
 <details>
-<summary>Claude Code · splits · command, result and text</summary>
+<summary>Claude Code ‒ Opus 5.6 · splits · command, result and text</summary>
 
-![Claude Code. At byte 57 state alone yields 20 minutes. Retaining unread bytes yields 120 minutes. Both perform one read.](runs/splits-claude.png)
+![Claude Code ‒ Opus 5.6. At byte 57 state alone yields 20 minutes. Retaining unread bytes yields 120 minutes. Both perform one read.](runs/splits-claude.png)
+
+*Claude Code ‒ Opus 5.6 · splits · exit 0* · [Command and result](runs/splits-claude.txt)
 
 ```text
-Claude Code  2.1.335    |    Bash / tool_result
+Claude Code · Opus 5.6    |    Bash / tool_result
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 5 -Full
 [chapters/05-RoomTools] dotnet run -c Release --no-build -- splits
 Whole: 61 bytes | Cedar, caf\u00e9!, 120 min | 8 seats
@@ -453,12 +509,14 @@ Exit 0
 </details>
 
 <details>
-<summary>ChatGPT Codex · splits · command, result and text</summary>
+<summary>ChatGPT Codex ‒ GPT-6.3 Astra · splits · command, result and text</summary>
 
-![ChatGPT Codex. At byte 57 state alone yields 20 minutes. Retaining unread bytes yields 120 minutes. Both perform one read.](runs/splits-codex.png)
+![ChatGPT Codex ‒ GPT-6.3 Astra. At byte 57 state alone yields 20 minutes. Retaining unread bytes yields 120 minutes. Both perform one read.](runs/splits-codex.png)
+
+*ChatGPT Codex ‒ GPT-6.3 Astra · splits · exit 0* · [Command and result](runs/splits-codex.txt)
 
 ```text
-Codex  0.180.0-alpha.5.1    |    command_execution
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 5 -Full
 [chapters/05-RoomTools] dotnet run -c Release --no-build -- splits
 Whole: 61 bytes | Cedar, caf\u00e9!, 120 min | 8 seats
@@ -481,6 +539,8 @@ Here the transport provides the last fragment. A closing brace can precede a sec
 
 ![An extra object yields Invalid with one read on early dispatch. Waiting for the frame gives Invalid with zero reads.](runs/boundaries.png)
 
+*Direct run · boundaries · exit 0* · [Command and result](runs/boundaries.txt)
+
 <details>
 <summary>Direct execution and transcript</summary>
 
@@ -498,12 +558,14 @@ outside scope       Denied/0         Denied/0
 </details>
 
 <details>
-<summary>Claude Code · boundaries · command, result and text</summary>
+<summary>Claude Code ‒ Opus 5.6 · boundaries · command, result and text</summary>
 
-![Claude Code. An extra object yields Invalid with one read on early dispatch. Waiting for the frame gives Invalid with zero reads.](runs/boundaries-claude.png)
+![Claude Code ‒ Opus 5.6. An extra object yields Invalid with one read on early dispatch. Waiting for the frame gives Invalid with zero reads.](runs/boundaries-claude.png)
+
+*Claude Code ‒ Opus 5.6 · boundaries · exit 0* · [Command and result](runs/boundaries-claude.txt)
 
 ```text
-Claude Code  2.1.335    |    Bash / tool_result
+Claude Code · Opus 5.6    |    Bash / tool_result
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 5 -Full
 [chapters/05-RoomTools] dotnet run -c Release --no-build -- boundaries
 Tail                on root close    on frame end   (status/reads)
@@ -521,12 +583,14 @@ Exit 0
 </details>
 
 <details>
-<summary>ChatGPT Codex · boundaries · command, result and text</summary>
+<summary>ChatGPT Codex ‒ GPT-6.3 Astra · boundaries · command, result and text</summary>
 
-![ChatGPT Codex. An extra object yields Invalid with one read on early dispatch. Waiting for the frame gives Invalid with zero reads.](runs/boundaries-codex.png)
+![ChatGPT Codex ‒ GPT-6.3 Astra. An extra object yields Invalid with one read on early dispatch. Waiting for the frame gives Invalid with zero reads.](runs/boundaries-codex.png)
+
+*ChatGPT Codex ‒ GPT-6.3 Astra · boundaries · exit 0* · [Command and result](runs/boundaries-codex.txt)
 
 ```text
-Codex  0.180.0-alpha.5.1    |    command_execution
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 5 -Full
 [chapters/05-RoomTools] dotnet run -c Release --no-build -- boundaries
 Tail                on root close    on frame end   (status/reads)
@@ -551,6 +615,8 @@ Each row compares the same bytes and delivery times. Relax only the binding limi
 
 ![Exact limits allow one read. One extra byte, excessive depth and one extra simulated millisecond each prevent a read.](runs/limits.png)
 
+*Direct run · limits · exit 0* · [Command and result](runs/limits.txt)
+
 <details>
 <summary>Direct execution and transcript</summary>
 
@@ -566,12 +632,14 @@ one ms late          Found/1          Late/0
 </details>
 
 <details>
-<summary>Claude Code · limits · command, result and text</summary>
+<summary>Claude Code ‒ Opus 5.6 · limits · command, result and text</summary>
 
-![Claude Code. Exact limits allow one read. One extra byte, excessive depth and one extra simulated millisecond each prevent a read.](runs/limits-claude.png)
+![Claude Code ‒ Opus 5.6. Exact limits allow one read. One extra byte, excessive depth and one extra simulated millisecond each prevent a read.](runs/limits-claude.png)
+
+*Claude Code ‒ Opus 5.6 · limits · exit 0* · [Command and result](runs/limits-claude.txt)
 
 ```text
-Claude Code  2.1.335    |    Bash / tool_result
+Claude Code · Opus 5.6    |    Bash / tool_result
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 5 -Full
 [chapters/05-RoomTools] dotnet run -c Release --no-build -- limits
 Fixture: 61 bytes, depth 2, final fragment at synthetic t=10 ms
@@ -587,12 +655,14 @@ Exit 0
 </details>
 
 <details>
-<summary>ChatGPT Codex · limits · command, result and text</summary>
+<summary>ChatGPT Codex ‒ GPT-6.3 Astra · limits · command, result and text</summary>
 
-![ChatGPT Codex. Exact limits allow one read. One extra byte, excessive depth and one extra simulated millisecond each prevent a read.](runs/limits-codex.png)
+![ChatGPT Codex ‒ GPT-6.3 Astra. Exact limits allow one read. One extra byte, excessive depth and one extra simulated millisecond each prevent a read.](runs/limits-codex.png)
+
+*ChatGPT Codex ‒ GPT-6.3 Astra · limits · exit 0* · [Command and result](runs/limits-codex.txt)
 
 ```text
-Codex  0.180.0-alpha.5.1    |    command_execution
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 5 -Full
 [chapters/05-RoomTools] dotnet run -c Release --no-build -- limits
 Fixture: 61 bytes, depth 2, final fragment at synthetic t=10 ms
@@ -615,6 +685,8 @@ The regular executable launches the self-contained trimmed one prepared by Verif
 
 ![A context with just Reply lacks Lookup. With complete metadata, the regular and trimmed processes agree on all eleven other cases and the metadata check.](runs/publish.png)
 
+*Direct run · publish · exit 0* · [Command and result](runs/publish.txt)
+
 <details>
 <summary>Direct execution and transcript</summary>
 
@@ -629,12 +701,14 @@ Trimmed reflection default | False (asserted in child)
 </details>
 
 <details>
-<summary>Claude Code · publish · command, result and text</summary>
+<summary>Claude Code ‒ Opus 5.6 · publish · command, result and text</summary>
 
-![Claude Code. A context with just Reply lacks Lookup. With complete metadata, the regular and trimmed processes agree on all eleven other cases and the metadata check.](runs/publish-claude.png)
+![Claude Code ‒ Opus 5.6. A context with just Reply lacks Lookup. With complete metadata, the regular and trimmed processes agree on all eleven other cases and the metadata check.](runs/publish-claude.png)
+
+*Claude Code ‒ Opus 5.6 · publish · exit 0* · [Command and result](runs/publish-claude.txt)
 
 ```text
-Claude Code  2.1.335    |    Bash / tool_result
+Claude Code · Opus 5.6    |    Bash / tool_result
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 5 -Full
 [chapters/05-RoomTools] dotnet run -c Release --no-build -- publish
 Reply only | Lookup missing | cannot bind
@@ -649,12 +723,14 @@ Exit 0
 </details>
 
 <details>
-<summary>ChatGPT Codex · publish · command, result and text</summary>
+<summary>ChatGPT Codex ‒ GPT-6.3 Astra · publish · command, result and text</summary>
 
-![ChatGPT Codex. A context with just Reply lacks Lookup. With complete metadata, the regular and trimmed processes agree on all eleven other cases and the metadata check.](runs/publish-codex.png)
+![ChatGPT Codex ‒ GPT-6.3 Astra. A context with just Reply lacks Lookup. With complete metadata, the regular and trimmed processes agree on all eleven other cases and the metadata check.](runs/publish-codex.png)
+
+*ChatGPT Codex ‒ GPT-6.3 Astra · publish · exit 0* · [Command and result](runs/publish-codex.txt)
 
 ```text
-Codex  0.180.0-alpha.5.1    |    command_execution
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 5 -Full
 [chapters/05-RoomTools] dotnet run -c Release --no-build -- publish
 Reply only | Lookup missing | cannot bind
@@ -676,6 +752,8 @@ Cedar is busy from second 900 to 1200, excluding 1200. A client still on v1 mean
 
 ![Applying seconds to a v1 request says free. Honoring the named minute contract returns busy for the same JSON.](runs/versions.png)
 
+*Direct run · versions · exit 0* · [Command and result](runs/versions.txt)
+
 <details>
 <summary>Direct execution and transcript</summary>
 
@@ -689,12 +767,14 @@ check_cedar_v3 | latest [0,30) free reads 1 | named reject reads 0
 </details>
 
 <details>
-<summary>Claude Code · versions · command, result and text</summary>
+<summary>Claude Code ‒ Opus 5.6 · versions · command, result and text</summary>
 
-![Claude Code. Applying seconds to a v1 request says free. Honoring the named minute contract returns busy for the same JSON.](runs/versions-claude.png)
+![Claude Code ‒ Opus 5.6. Applying seconds to a v1 request says free. Honoring the named minute contract returns busy for the same JSON.](runs/versions-claude.png)
+
+*Claude Code ‒ Opus 5.6 · versions · exit 0* · [Command and result](runs/versions-claude.txt)
 
 ```text
-Claude Code  2.1.335    |    Bash / tool_result
+Claude Code · Opus 5.6    |    Bash / tool_result
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 5 -Full
 [chapters/05-RoomTools] dotnet run -c Release --no-build -- versions
 {"start":0,"duration":30} | intervals in seconds
@@ -708,12 +788,14 @@ Exit 0
 </details>
 
 <details>
-<summary>ChatGPT Codex · versions · command, result and text</summary>
+<summary>ChatGPT Codex ‒ GPT-6.3 Astra · versions · command, result and text</summary>
 
-![ChatGPT Codex. Applying seconds to a v1 request says free. Honoring the named minute contract returns busy for the same JSON.](runs/versions-codex.png)
+![ChatGPT Codex ‒ GPT-6.3 Astra. Applying seconds to a v1 request says free. Honoring the named minute contract returns busy for the same JSON.](runs/versions-codex.png)
+
+*ChatGPT Codex ‒ GPT-6.3 Astra · versions · exit 0* · [Command and result](runs/versions-codex.txt)
 
 ```text
-Codex  0.180.0-alpha.5.1    |    command_execution
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 5 -Full
 [chapters/05-RoomTools] dotnet run -c Release --no-build -- versions
 {"start":0,"duration":30} | intervals in seconds
@@ -734,6 +816,8 @@ The unchecked comparison intentionally omits an early bound on duration. Multipl
 
 ![The unchecked minute path produces six incorrect reads in 116 cases. Checked conversion matches the independent calculation. Both match on 111 seconds cases.](runs/edges.png)
 
+*Direct run · edges · exit 0* · [Command and result](runs/edges.txt)
+
 <details>
 <summary>Direct execution and transcript</summary>
 
@@ -748,12 +832,14 @@ v2 111 pairs | unchecked 29 reads 0 errors | checked 29 reads 0 errors
 </details>
 
 <details>
-<summary>Claude Code · edges · command, result and text</summary>
+<summary>Claude Code ‒ Opus 5.6 · edges · command, result and text</summary>
 
-![Claude Code. The unchecked minute path produces six incorrect reads in 116 cases. Checked conversion matches the independent calculation. Both match on 111 seconds cases.](runs/edges-claude.png)
+![Claude Code ‒ Opus 5.6. The unchecked minute path produces six incorrect reads in 116 cases. Checked conversion matches the independent calculation. Both match on 111 seconds cases.](runs/edges-claude.png)
+
+*Claude Code ‒ Opus 5.6 · edges · exit 0* · [Command and result](runs/edges-claude.txt)
 
 ```text
-Claude Code  2.1.335    |    Bash / tool_result
+Claude Code · Opus 5.6    |    Bash / tool_result
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 5 -Full
 [chapters/05-RoomTools] dotnet run -c Release --no-build -- edges
 start s/duration | v1 minutes, v2 seconds
@@ -768,12 +854,14 @@ Exit 0
 </details>
 
 <details>
-<summary>ChatGPT Codex · edges · command, result and text</summary>
+<summary>ChatGPT Codex ‒ GPT-6.3 Astra · edges · command, result and text</summary>
 
-![ChatGPT Codex. The unchecked minute path produces six incorrect reads in 116 cases. Checked conversion matches the independent calculation. Both match on 111 seconds cases.](runs/edges-codex.png)
+![ChatGPT Codex ‒ GPT-6.3 Astra. The unchecked minute path produces six incorrect reads in 116 cases. Checked conversion matches the independent calculation. Both match on 111 seconds cases.](runs/edges-codex.png)
+
+*ChatGPT Codex ‒ GPT-6.3 Astra · edges · exit 0* · [Command and result](runs/edges-codex.txt)
 
 ```text
-Codex  0.180.0-alpha.5.1    |    command_execution
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 5 -Full
 [chapters/05-RoomTools] dotnet run -c Release --no-build -- edges
 start s/duration | v1 minutes, v2 seconds

@@ -1,0 +1,9 @@
+[chapters/06-FrameworkRoute] dotnet run -c Release --no-build -- exercise
+Case       route   answer   dec  tools reads chats   (N note, I inventory)
+one read   direct  Limit    2    NI    1     0
+one read   agent   Limit    2    NI    1     3
+two reads  direct  Ask      3    NI    2     0
+two reads  agent   Ask      3    NI    2     3
+one clear  direct  Digital  2    N     1     0
+one clear  agent   Digital  2    N     1     2
+Exit 0

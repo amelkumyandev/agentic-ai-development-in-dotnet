@@ -1,0 +1,5 @@
+[chapters/20-ReviewDesk] dotnet run -c Release --no-build -- finish
+Final bookings alone | accepted 5040
+Also check order | accepted 192
+Exactly one late receipt among legal histories | 70
+Exit 0

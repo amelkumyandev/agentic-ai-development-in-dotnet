@@ -1,0 +1,7 @@
+[chapters/08-ApprovalDesk] dotnet run -c Release --no-build -- race
+Before save key only             key + version
+none        Saved/Birch7         Saved/Birch7
+edit        Saved/Birch8         Zero/Oak7
+delete      Zero/Missing         Zero/Missing
+Reply/stored room and version. Zero = 0 rows updated.
+Exit 0

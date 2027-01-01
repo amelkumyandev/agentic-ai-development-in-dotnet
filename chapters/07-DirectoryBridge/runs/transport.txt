@@ -1,0 +1,7 @@
+[chapters/07-DirectoryBridge] dotnet run -c Release --no-build -- transport
+inventory(Cedar)             calls   result
+stdio child                    1     Cedar
+HTTP allow                     1     Cedar  reads 1
+HTTP deny                      1     403  reads 0
+HTTP endpoint simulated. No sockets.
+Exit 0

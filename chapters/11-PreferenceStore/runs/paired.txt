@@ -1,0 +1,25 @@
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 11 -Full
+11/default PASS M7 Whiteboard | next Whiteboard/Digital
+11/consent PASS no grant 1/0 | grant 1/1
+11/scope PASS M8 Whiteboard | Digital
+11/precedence PASS note Screen/Digital | edit Paper
+11/restart PASS child none | Digital
+11/isolate PASS Sam bytes Whiteboard | none
+11/expiry PASS end Digital | none offset none
+11/exercise PASS delete Digital | none Sam Whiteboard
+11/payload PASS deleted {"Board":"Digital"} | {}
+11/round PASS day 7 True | day 8 count 4
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 11 -Full
+11/default PASS M7 Whiteboard | next Whiteboard/Digital
+11/consent PASS no grant 1/0 | grant 1/1
+11/scope PASS M8 Whiteboard | Digital
+11/precedence PASS note Screen/Digital | edit Paper
+11/restart PASS child none | Digital
+11/isolate PASS Sam bytes Whiteboard | none
+11/expiry PASS end Digital | none offset none
+11/exercise PASS delete Digital | none Sam Whiteboard
+11/payload PASS deleted {"Board":"Digital"} | {}
+11/round PASS day 7 True | day 8 count 4
+20/20 matched the published transcripts. All exits 0.

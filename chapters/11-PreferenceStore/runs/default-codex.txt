@@ -1,0 +1,8 @@
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 11 -Full
+[chapters/11-PreferenceStore] dotnet run -c Release --no-build
+Today        last choice tomorrow   saved tomorrow
+Digital      Digital                Digital
+Whiteboard   Whiteboard             Digital
+Exit 0
+11/default PASS M7 Whiteboard | next Whiteboard/Digital

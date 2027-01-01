@@ -1,0 +1,12 @@
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 2 -Full
+[chapters/02-PromptWindow] dotnet run -c Release --no-build -- bounds
+Same request? counts=True ordered=False
+Shared words | ID first=0 rule first=3
+Slots   Strict fit   Inclusive fit
+   10   Stop         Stop
+   11   Drop         Drop
+   12   Drop         Drop
+   13   Drop         Keep
+Exit 0
+02/bounds PASS 13 slots | strict Drop | inclusive Keep

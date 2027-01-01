@@ -1,0 +1,12 @@
+[chapters/01-RouteChoice] dotnet run -c Release --no-build -- compare
+Case             Without            With
+Digital          Birch              Birch
+Unknown as any   Cedar              Ask
+Photo as proof   Birch              Ask
+Disjoint         Accept             Reject
+Exact fit        Reject             Accept
+Allowed          Suggest / reads=1  Suggest / reads=1
+Denied           Refuse / reads=1   Refuse / reads=0
+Add distance     Birch              Pine
+Add room ID      Pine               Oak
+Exit 0

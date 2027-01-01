@@ -1,0 +1,8 @@
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 4 -Full
+[chapters/04-BoardFinder] dotnet run -c Release --no-build -- revise
+Matches | keep Cedar | revise Cedar | still need Digital
+Changed | keep Cedar | revise Find digital elsewhere | still need Digital
+Missing | keep Cedar | revise Verify directory | still need Digital
+Exit 0
+04/revise PASS Changed | keep Cedar | revise Find digital elsewhere | still need Digital

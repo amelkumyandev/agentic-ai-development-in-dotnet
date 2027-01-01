@@ -1,0 +1,17 @@
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 4 -Full
+04/default PASS Repeat | without Read limit/3/2/1 | with Repeated read/2/1/1
+04/trace PASS T2 first mention Digital | checked use Whiteboard | loop reads 1
+04/scope PASS S8 | without Repeated read/2/1/1 | with Denied/1/0/0
+04/revise PASS Changed | keep Cedar | revise Find digital elsewhere | still need Digital
+04/cancel PASS At dispatch | without Digital/2/1/1 | with Cancelled/1/0/0
+04/routes PASS Corridor | both Whiteboard/2 | branch Whiteboard/1 | loop Whiteboard/1
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 4 -Full
+04/default PASS Repeat | without Read limit/3/2/1 | with Repeated read/2/1/1
+04/trace PASS T2 first mention Digital | checked use Whiteboard | loop reads 1
+04/scope PASS S8 | without Repeated read/2/1/1 | with Denied/1/0/0
+04/revise PASS Changed | keep Cedar | revise Find digital elsewhere | still need Digital
+04/cancel PASS At dispatch | without Digital/2/1/1 | with Cancelled/1/0/0
+04/routes PASS Corridor | both Whiteboard/2 | branch Whiteboard/1 | loop Whiteboard/1
+12/12 matched the published transcripts. All exits 0.

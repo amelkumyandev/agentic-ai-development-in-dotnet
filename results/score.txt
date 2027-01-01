@@ -1,0 +1,25 @@
+Prediction sheets    |    Round   Answer   Count
+    Claude Code · Opus 5.6           ChatGPT Codex · GPT-6.3 Astra
+    00 B 1                           00 B 1
+    01 A 2                           01 A 2
+    02 A 53                          02 A 53
+    03 B 2                           03 B 2
+    04 A 2                           04 A 2
+    05 A 2                           05 A 2
+    06 B 3                           06 B 3
+    07 B 3                           07 B 3
+    08 B 1                           08 B 1
+    09 A 5                           09 A 5
+    10 B 3                           10 B 3
+    11 A 4                           11 A 4
+    12 A 2                           12 A 2
+    13 B 3                           13 B 3
+    14 A 2                           14 A 2
+    15 B 3                           15 B 3
+    16 B 1                           16 B 1
+    17 B 3                           17 B 3
+    18 B 29                          18 B 29
+    19 B 11                          19 B 11
+    20 B 1                           20 B 1
+Release lab    |    Final state    Legal    One late receipt
+    5040 192 70                      5040 192 70

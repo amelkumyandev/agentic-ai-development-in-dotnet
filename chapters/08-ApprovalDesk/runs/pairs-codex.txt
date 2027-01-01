@@ -1,0 +1,10 @@
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 8 -Full
+[chapters/08-ApprovalDesk] dotnet run -c Release --no-build -- pairs
+D1 v7 proposal     separate fields    complete move
+Birch  13:00       True               True
+Birch  14:00       True               False
+Oak    13:00       True               False
+Pine   13:00       False              False
+Exit 0
+08/pairs PASS Birch 14:00 True False

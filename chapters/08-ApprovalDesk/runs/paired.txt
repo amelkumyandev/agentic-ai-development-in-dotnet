@@ -1,0 +1,23 @@
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 8 -Full
+08/default PASS Oak Applied/Oak/v8/1 vs Changed/Cedar/v7/0
+08/preview PASS Both show Birch 13:00 | guest Kim vs Lee
+08/authority PASS revoked Applied/Birch/v8/1 Denied/Cedar/v7/0
+08/window PASS 09:10 Applied/Birch/v8/1 Expired/Cedar/v7/0
+08/outcomes PASS False | Pending / Rejected / Canceled | writes 0
+08/replay PASS attempt 2 Applied/Birch/v9/2 vs Stale/Birch/v8/1
+08/audit PASS kept full/lean yes/no | writes 1 vs 0
+08/exercise PASS owner Sam Applied/Birch/v8/1 Denied/Cedar/v7/0
+08/round PASS 13:04 v8 Applied/Birch/v9/2 Changed/Birch/v8/1
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 8 -Full
+08/default PASS Oak Applied/Oak/v8/1 vs Changed/Cedar/v7/0
+08/preview PASS Both show Birch 13:00 | guest Kim vs Lee
+08/authority PASS revoked Applied/Birch/v8/1 Denied/Cedar/v7/0
+08/window PASS 09:10 Applied/Birch/v8/1 Expired/Cedar/v7/0
+08/outcomes PASS False | Pending / Rejected / Canceled | writes 0
+08/replay PASS attempt 2 Applied/Birch/v9/2 vs Stale/Birch/v8/1
+08/audit PASS kept full/lean yes/no | writes 1 vs 0
+08/exercise PASS owner Sam Applied/Birch/v8/1 Denied/Cedar/v7/0
+08/round PASS 13:04 v8 Applied/Birch/v9/2 Changed/Birch/v8/1
+19/19 matched the published transcripts. All exits 0.

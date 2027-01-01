@@ -1,0 +1,11 @@
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 8 -Full
+[chapters/08-ApprovalDesk] dotnet run -c Release --no-build
+Input            omit one guard        all guards
+                 outcome / room / version / writes
+unchanged        Applied/Birch/v8/1    Applied/Birch/v8/1
+room Oak         Applied/Oak/v8/1      Changed/Cedar/v7/0
+start 14:00      Applied/Birch/v8/1    Changed/Cedar/v7/0
+guest Lee        Applied/Birch/v8/1    Changed/Cedar/v7/0
+Exit 0
+08/default PASS Oak Applied/Oak/v8/1 vs Changed/Cedar/v7/0

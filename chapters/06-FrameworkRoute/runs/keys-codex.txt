@@ -1,0 +1,11 @@
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 6 -Full
+[chapters/06-FrameworkRoute] dotnet run -c Release --no-build -- keys
+Next session      task only    full key    (proposal, no dispatch)
+same inputs       Cedar        Cedar
+caller B          Cedar        miss
+tool v2           Cedar        miss
+scope East        Cedar        miss
+new task          miss         miss
+Exit 0
+06/keys PASS caller B Cedar miss

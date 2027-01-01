@@ -1,0 +1,7 @@
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 16 -Full
+16/default PASS Reply alone=Birch at 13:00 | originals=Review altered evidence
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 16 -Full
+16/default PASS Reply alone=Birch at 13:00 | originals=Review altered evidence
+1/1 matched the published transcripts. All exits 0.

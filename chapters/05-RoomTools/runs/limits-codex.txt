@@ -1,0 +1,11 @@
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 5 -Full
+[chapters/05-RoomTools] dotnet run -c Release --no-build -- limits
+Fixture: 61 bytes, depth 2, final fragment at synthetic t=10 ms
+Case                 relaxed          bounded   (status/reads)
+exact limits         Found/1          Found/1
+one extra byte       Found/1          Size/0
+depth cap 1          Found/1          Invalid/0
+one ms late          Found/1          Late/0
+Exit 0
+05/limits PASS one ms late Found/1 Late/0

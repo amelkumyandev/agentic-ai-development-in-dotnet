@@ -1,0 +1,9 @@
+[chapters/02-PromptWindow] dotnet run -c Release --no-build -- bounds
+Same request? counts=True ordered=False
+Shared words | ID first=0 rule first=3
+Slots   Strict fit   Inclusive fit
+   10   Stop         Stop
+   11   Drop         Drop
+   12   Drop         Drop
+   13   Drop         Keep
+Exit 0

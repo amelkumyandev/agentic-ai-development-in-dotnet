@@ -1,0 +1,8 @@
+[chapters/11-PreferenceStore] dotnet run -c Release --no-build -- delayed
+Event   arrival       versioned    retained version
+Save    Digital       Digital      1
+Delete  -             -            2
+Replay  Digital       -            2
+Grant   Whiteboard    Whiteboard   3
+Late    -             Whiteboard   3
+Exit 0

@@ -1,0 +1,11 @@
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 5 -Full
+[chapters/05-RoomTools] dotnet run -c Release --no-build -- schema
+check_cedar vs check_cedar_v1 | start s, duration min
+0/15 | shape [0,900) free reads 1 | host [0,900) free reads 1
+0/missing | shape reject reads 0 | host reject reads 0
+0/0 | shape [0,0) free reads 1 | host reject reads 0
+0/61 | shape [0,3660) busy reads 1 | host reject reads 0
+3540/2 | shape [3540,3660) free reads 1 | host reject reads 0
+Exit 0
+05/schema PASS 3540/2 | shape [3540,3660) free reads 1 | host reject reads 0

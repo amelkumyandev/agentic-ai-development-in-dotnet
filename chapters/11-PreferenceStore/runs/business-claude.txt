@@ -1,0 +1,10 @@
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 11 -Full
+[chapters/11-PreferenceStore] dotnet run -c Release --no-build -- business
+Day   known by   version only   also check day
+3     3          none           none
+3     8          Digital        Digital
+4     5          Digital        Digital
+4     8          Digital        none
+Exit 0
+11/business PASS June 4 by 8 Digital | none

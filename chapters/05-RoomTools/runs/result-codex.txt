@@ -1,0 +1,11 @@
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 5 -Full
+[chapters/05-RoomTools] dotnet run -c Release --no-build -- result
+Raw     Cedar 8 service-17
+Typed   {"code":"Found","value":{"room":"Cedar","seats":8}}
+Input     generic error     typed reply     (final code/calls/reads)
+missing   Error/1/0         Found/2/1
+Birch     Error/1/0         Denied/1/0
+Cedar     Found/1/1         Found/1/1
+Exit 0
+05/result PASS missing Error/1/0 Found/2/1

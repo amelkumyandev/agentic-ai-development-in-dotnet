@@ -1,0 +1,8 @@
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 10 -Full
+[chapters/10-ConstraintLedger] dotnet run -c Release --no-build -- compress
+May  names  dated   names only    dated evidence
+ 5   33     53      yes           yes A1+I1
+ 8   33     53      yes           hold
+Exit 0
+10/compress PASS May 8 33t yes | 53t hold

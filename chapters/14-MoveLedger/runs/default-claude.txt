@@ -1,0 +1,11 @@
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 14 -Full
+[chapters/14-MoveLedger] dotnet run -c Release --no-build
+None -> initial Committed, lookup Committed, final Birch 13:00, writes 1
+BeforeDelivery -> initial Unknown, lookup Unknown, final Birch 13:00, writes 1
+AfterCommit -> initial Unknown, lookup Committed, final Birch 13:00, writes 1
+Receipts=0 | first Unknown | lookup Unknown | replay Stale | Birch v8 | writes=1
+Receipts=1 | first Unknown | lookup Committed | replay Committed | Birch v8 | writes=1
+Competing edit -> stale M7 rejected.
+Exit 0
+14/default PASS Lost reply | no receipt Unknown | receipt Committed | writes=1

@@ -1,0 +1,7 @@
+[chapters/06-FrameworkRoute] dotnet run -c Release --no-build -- middleware
+Rule    outer   observed   tool reads   trace              reply
+allow   audit   1          1            A+ G+ G- A-        Digital
+allow   gate    1          1            G+ A+ A- G-        Digital
+deny    audit   1          0            A+ stop A-         Limit
+deny    gate    0          0            stop               Limit
+Exit 0

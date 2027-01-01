@@ -1,0 +1,6 @@
+[chapters/11-PreferenceStore] dotnet run -c Release --no-build -- isolate
+Source     file only    checked
+Alex       Digital      Digital
+Sam        Whiteboard   none
+Restored   Digital      Digital
+Exit 0

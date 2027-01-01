@@ -1,0 +1,9 @@
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 7 -Full
+[chapters/07-DirectoryBridge] dotnet run -c Release --no-build -- restart
+New child   remembered   rediscover   (calls/outcome)
+normal      1/Cedar      1/Cedar
+purpose     1/Cedar      0/Stop
+schema      1/Error      0/Stop
+Exit 0
+07/restart PASS purpose 1/Cedar vs 0/Stop | schema 1/Error vs 0/Stop

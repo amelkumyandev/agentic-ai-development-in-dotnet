@@ -1,0 +1,10 @@
+[chapters/03-RequestReader] dotnet run -c Release --no-build -- completion
+Complete | text=14:00 | checked=14:00
+Refusal | text=14:00 | checked=Refused
+Length | text=14:00 | checked=Incomplete
+Cut JSON | text=Bad JSON | checked=Incomplete
+Filter | text=14:00 | checked=Filtered
+No reason | text=14:00 | checked=Incomplete
+Before | ignore=Reply calls=1 | pass=Cancelled calls=0
+During | ignore=Reply calls=1 | pass=Cancelled calls=1
+Exit 0

@@ -1,0 +1,9 @@
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 5 -Full
+[chapters/05-RoomTools] dotnet run -c Release --no-build -- versions
+{"start":0,"duration":30} | intervals in seconds
+check_cedar_v1 | latest [0,30) free reads 1 | named [0,1800) busy reads 1
+check_cedar_v2 | latest [0,30) free reads 1 | named [0,30) free reads 1
+check_cedar_v3 | latest [0,30) free reads 1 | named reject reads 0
+Exit 0
+05/versions PASS check_cedar_v1 | latest [0,30) free reads 1 | named [0,1800) busy reads 1

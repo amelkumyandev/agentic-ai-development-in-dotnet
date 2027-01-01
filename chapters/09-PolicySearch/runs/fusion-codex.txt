@@ -1,0 +1,10 @@
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 9 -Full
+[chapters/09-PolicySearch] dotnet run -c Release --no-build -- fusion
+Lists           lexical   vector   fused    winning score
+agree           P4        P4       P4       0.032787
+overlap         P8        T1       P4       0.032258
+disjoint        P8        P4       P4       0.016393
+lexical only    T1        -        T1       0.016393
+Exit 0
+09/fusion PASS overlap P8 + T1 -> P4 0.032258

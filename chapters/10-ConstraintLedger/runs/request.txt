@@ -1,0 +1,6 @@
+[chapters/10-ConstraintLedger] dotnet run -c Release --no-build -- request
+Draft 15:00 hits 1   rebuilt U1  hits 1   calls 1
+Draft none  hits 2   rebuilt U1  hits 1   calls 1
+Draft 15:00 hits 1   rebuilt U4  hits 0   calls 1
+Draft 15:00 hits 1   rebuilt ask hits 0   calls 0
+Exit 0

@@ -1,0 +1,12 @@
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 11 -Full
+[chapters/11-PreferenceStore] dotnet run -c Release --no-build -- copies
+Event       retained S/C/V   checked S/C/V
+Current     D/D/D            D/D/D
+Corrected   D/D/D            -/-/-
+Expired     D/D/D            -/-/-
+Deleted     D/D/D            -/-/-
+Rebuilt     W/W/W            W/W/W
+Sam         W/W/W            W/W/W
+Exit 0
+11/copies PASS D/D/D to -/-/- | rebuilt W/W/W

@@ -1,0 +1,8 @@
+[chapters/08-ApprovalDesk] dotnet run -c Release --no-build -- recovery
+Before save silent retry         renew approval
+none        Saved/Birch7         Saved/Birch7
+edit        Retried/Birch8       Review/Oak7
+revoke      Denied/Cedar7        Denied/Cedar7
+delete      Gone/Missing         Gone/Missing
+Reply/stored room and version. Zero = 0 rows updated.
+Exit 0

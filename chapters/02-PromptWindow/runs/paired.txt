@@ -1,0 +1,19 @@
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 2 -Full
+02/bounds PASS 13 slots | strict Drop | inclusive Keep
+02/cache PASS At now | stale=(4.1937, 1.1129) fresh=(0.2258, 5.0808) | Keep=2
+02/compare PASS A writes | parse only 1 | allowlist 0 | actual=13 protected=11
+02/paths PASS Best spelling Clarify 0.40 | combined search 0.54
+02/sample PASS Direct=NaN shifted=0.731059 | Other -> Ask -> Find
+02/starter PASS Input tokens | keep 8 | drop 6 | stop at 5 slots
+02/tokens PASS Six slots | words=True tokens=False | words=4 tokens=8
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 2 -Full
+02/bounds PASS 13 slots | strict Drop | inclusive Keep
+02/cache PASS At now | stale=(4.1937, 1.1129) fresh=(0.2258, 5.0808) | Keep=2
+02/compare PASS A writes | parse only 1 | allowlist 0 | actual=13 protected=11
+02/paths PASS Best spelling Clarify 0.40 | combined search 0.54
+02/sample PASS Direct=NaN shifted=0.731059 | Other -> Ask -> Find
+02/starter PASS Input tokens | keep 8 | drop 6 | stop at 5 slots
+02/tokens PASS Six slots | words=True tokens=False | words=4 tokens=8
+7/7 matched the published transcripts. All exits 0.

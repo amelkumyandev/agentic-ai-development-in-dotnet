@@ -1,0 +1,8 @@
+[chapters/08-ApprovalDesk] dotnet run -c Release --no-build
+Input            omit one guard        all guards
+                 outcome / room / version / writes
+unchanged        Applied/Birch/v8/1    Applied/Birch/v8/1
+room Oak         Applied/Oak/v8/1      Changed/Cedar/v7/0
+start 14:00      Applied/Birch/v8/1    Changed/Cedar/v7/0
+guest Lee        Applied/Birch/v8/1    Changed/Cedar/v7/0
+Exit 0

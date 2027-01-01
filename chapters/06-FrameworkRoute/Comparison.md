@@ -11,28 +11,44 @@ A fresh session gets one read on paper, but how many will the tool actually gran
 <details>
 <summary>Reveal the two answers and running score</summary>
 
-| Claude Code | ChatGPT Codex | Required answer |
+| Claude Code ‒ Opus 5.6 | ChatGPT Codex ‒ GPT-6.3 Astra | Required answer |
 | --- | --- | --- |
 | B 3 | B 3 | B 3 |
 
 The shared tool grants two reads and then one. Independent tools grant six, three more than the shared tool.
 
-Each contestant has 7 of 7 points. Award yourself one point only for both the decision and the number. [Play the rounds](../../Contest.md) or check the [recorded answers](../../results/score.png).
+Claude Code has 7 of 7 points. ChatGPT Codex has 7 of 7 points. Keep a separate score for yourself. Award yourself one point only if both the decision and the number match. The [contest rules and recorded sheets](../../Contest.md) explain how to check your answers.
 
 </details>
 
+## Reproduce the C# comparison
 
-## Reproduce the fourteen comparisons
+Use PowerShell 7.3 or later at the repository root. The first command prepares the Release build and runs the starter. The second runs the comparisons locally. The last two preview the separate subscription requests. Review [the setup and limits](../../AgentRuns.md) before adding `-Live` to either preview.
 
-From the repository root run `pwsh -NoProfile -File Verify.ps1 -Chapter 6` to build the project and run the starter. Then use the commands below in this folder. See [setup, code and reset instructions](README.md). Each run creates new local state. Each case checks the decisions and effects it claims. Check the first mismatching decision, call or read, even when the final answers agree.
+```powershell
+pwsh -NoProfile -File Verify.ps1 -Chapter 6
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 6 -Full
+pwsh -NoProfile -File tools/Invoke-BookAgent.ps1 -Agent Claude -Chapter 6 -Full
+pwsh -NoProfile -File tools/Invoke-BookAgent.ps1 -Agent Codex -Chapter 6 -Full
+```
 
-The direct captures show the Windows run viewer on x64 with SDK 11.0.101, net11.0, C# 15, .NET 11.0.1 and Release binaries.
+The [tested project](https://github.com/amelkumyandev/agentic-ai-development-in-dotnet/tree/d5d04c0f9747ceef63d06aef2acead2dfcf3d993/chapters/06-FrameworkRoute) ran on Windows x64 with SDK 11.0.101, net11.0, .NET 11.0.1 and C# 15. Run individual commands in this project folder. Start a new process to reset the fixture.
 
-Both subscription clients ran the same Release programs. The paired Windows viewer reads their recorded tool events. The expandable captures give each client’s output and accessible text. The script inside the application made each decision. Execution earns no prediction points.
+See [setup, code and reset instructions](README.md). Each run creates new local state. Each case checks the decisions and effects it claims. Check the first mismatching decision, call or read, even when the final answers agree.
+
+### What the two clients ran
+
+Claude Code ‒ Opus 5.6 (client 2.1.335) and ChatGPT Codex ‒ GPT-6.3 Astra (client 0.180.0-alpha.5.1) each ran the same chapter command. We explicitly selected `high` effort in both clients. The shared label cannot establish equal reasoning budgets. The application uses local test data. A successful run earns no prediction points.
+
+The Windows viewer shows recorded command events. Paired views select one result per case. The direct and client captures below include the full case output. A pass means the program reproduced the expected behavior, including deliberate failures. If a result differs, compare the command and exit status first, then find the first output line that diverges.
 
 ![Both clients ran the six board cases and the retry counter comparison.](runs/paired.png)
 
+*Both clients · first group* · [Read both client results as text](runs/paired.txt)
+
 ![Both clients ran the repeat, capacity, deadline, cache and repair comparisons.](runs/paired-advanced.png)
+
+*Both clients · advanced cases* · [Read both client results as text](runs/paired-advanced.txt)
 
 ## What did a new session inherit?
 
@@ -41,6 +57,8 @@ The note explicitly names a digital board. Both branches start a new agent, clie
 `dotnet run -c Release --no-build`
 
 ![In session two the shared tool returns Limit with no read. A fresh target reads once and returns Digital. Both take two chat calls.](runs/default.png)
+
+*Direct run · default · exit 0* · [Command and result](runs/default.txt)
 
 <details>
 <summary>Direct execution and transcript</summary>
@@ -56,12 +74,14 @@ fresh          2          Digital  1          1           2
 </details>
 
 <details>
-<summary>Claude Code · default · command, result and text</summary>
+<summary>Claude Code ‒ Opus 5.6 · default · command, result and text</summary>
 
-![Claude Code. In session two the shared tool returns Limit with no read. A fresh target reads once and returns Digital. Both take two chat calls.](runs/default-claude.png)
+![Claude Code ‒ Opus 5.6. In session two the shared tool returns Limit with no read. A fresh target reads once and returns Digital. Both take two chat calls.](runs/default-claude.png)
+
+*Claude Code ‒ Opus 5.6 · default · exit 0* · [Command and result](runs/default-claude.txt)
 
 ```text
-Claude Code  2.1.335    |    Bash / tool_result
+Claude Code · Opus 5.6    |    Bash / tool_result
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 6 -Full
 [chapters/06-FrameworkRoute] dotnet run -c Release --no-build
 Tool target    session    answer   attempts   new reads   chats
@@ -76,12 +96,14 @@ Exit 0
 </details>
 
 <details>
-<summary>ChatGPT Codex · default · command, result and text</summary>
+<summary>ChatGPT Codex ‒ GPT-6.3 Astra · default · command, result and text</summary>
 
-![ChatGPT Codex. In session two the shared tool returns Limit with no read. A fresh target reads once and returns Digital. Both take two chat calls.](runs/default-codex.png)
+![ChatGPT Codex ‒ GPT-6.3 Astra. In session two the shared tool returns Limit with no read. A fresh target reads once and returns Digital. Both take two chat calls.](runs/default-codex.png)
+
+*ChatGPT Codex ‒ GPT-6.3 Astra · default · exit 0* · [Command and result](runs/default-codex.txt)
 
 ```text
-Codex  0.180.0-alpha.5.1    |    command_execution
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 6 -Full
 [chapters/06-FrameworkRoute] dotnet run -c Release --no-build
 Tool target    session    answer   attempts   new reads   chats
@@ -103,6 +125,8 @@ N denotes the note and I the inventory. The tools column records every attempt i
 
 ![Both routes make three decisions and try NII, with two actual reads. Direct C# makes no client calls. The agent makes four.](runs/direct.png)
 
+*Direct run · direct · exit 0* · [Command and result](runs/direct.txt)
+
 <details>
 <summary>Direct execution and transcript</summary>
 
@@ -119,12 +143,14 @@ extra      agent   Limit    3    NII   2     4
 </details>
 
 <details>
-<summary>Claude Code · direct · command, result and text</summary>
+<summary>Claude Code ‒ Opus 5.6 · direct · command, result and text</summary>
 
-![Claude Code. Both routes make three decisions and try NII, with two actual reads. Direct C# makes no client calls. The agent makes four.](runs/direct-claude.png)
+![Claude Code ‒ Opus 5.6. Both routes make three decisions and try NII, with two actual reads. Direct C# makes no client calls. The agent makes four.](runs/direct-claude.png)
+
+*Claude Code ‒ Opus 5.6 · direct · exit 0* · [Command and result](runs/direct-claude.txt)
 
 ```text
-Claude Code  2.1.335    |    Bash / tool_result
+Claude Code · Opus 5.6    |    Bash / tool_result
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 6 -Full
 [chapters/06-FrameworkRoute] dotnet run -c Release --no-build -- direct
 Case       route   answer   dec  tools reads chats   (N note, I inventory)
@@ -141,12 +167,14 @@ Exit 0
 </details>
 
 <details>
-<summary>ChatGPT Codex · direct · command, result and text</summary>
+<summary>ChatGPT Codex ‒ GPT-6.3 Astra · direct · command, result and text</summary>
 
-![ChatGPT Codex. Both routes make three decisions and try NII, with two actual reads. Direct C# makes no client calls. The agent makes four.](runs/direct-codex.png)
+![ChatGPT Codex ‒ GPT-6.3 Astra. Both routes make three decisions and try NII, with two actual reads. Direct C# makes no client calls. The agent makes four.](runs/direct-codex.png)
+
+*ChatGPT Codex ‒ GPT-6.3 Astra · direct · exit 0* · [Command and result](runs/direct-codex.txt)
 
 ```text
-Codex  0.180.0-alpha.5.1    |    command_execution
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 6 -Full
 [chapters/06-FrameworkRoute] dotnet run -c Release --no-build -- direct
 Case       route   answer   dec  tools reads chats   (N note, I inventory)
@@ -170,6 +198,8 @@ Both variants use the same agent and client for two runs. The client projects on
 
 ![On the follow-up Room? the same session supplies Cedar and the new question. The fresh session supplies just Room? and the script asks for context.](runs/messages.png)
 
+*Direct run · messages · exit 0* · [Command and result](runs/messages.txt)
+
 <details>
 <summary>Direct execution and transcript</summary>
 
@@ -184,12 +214,14 @@ Cedar           fresh    Cedar                     Saved   2
 </details>
 
 <details>
-<summary>Claude Code · messages · command, result and text</summary>
+<summary>Claude Code ‒ Opus 5.6 · messages · command, result and text</summary>
 
-![Claude Code. On the follow-up Room? the same session supplies Cedar and the new question. The fresh session supplies just Room? and the script asks for context.](runs/messages-claude.png)
+![Claude Code ‒ Opus 5.6. On the follow-up Room? the same session supplies Cedar and the new question. The fresh session supplies just Room? and the script asks for context.](runs/messages-claude.png)
+
+*Claude Code ‒ Opus 5.6 · messages · exit 0* · [Command and result](runs/messages-claude.txt)
 
 ```text
-Claude Code  2.1.335    |    Bash / tool_result
+Claude Code · Opus 5.6    |    Bash / tool_result
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 6 -Full
 [chapters/06-FrameworkRoute] dotnet run -c Release --no-build -- messages
 Second prompt   session  user messages at client   reply   chats
@@ -204,12 +236,14 @@ Exit 0
 </details>
 
 <details>
-<summary>ChatGPT Codex · messages · command, result and text</summary>
+<summary>ChatGPT Codex ‒ GPT-6.3 Astra · messages · command, result and text</summary>
 
-![ChatGPT Codex. On the follow-up Room? the same session supplies Cedar and the new question. The fresh session supplies just Room? and the script asks for context.](runs/messages-codex.png)
+![ChatGPT Codex ‒ GPT-6.3 Astra. On the follow-up Room? the same session supplies Cedar and the new question. The fresh session supplies just Room? and the script asks for context.](runs/messages-codex.png)
+
+*ChatGPT Codex ‒ GPT-6.3 Astra · messages · exit 0* · [Command and result](runs/messages-codex.txt)
 
 ```text
-Codex  0.180.0-alpha.5.1    |    command_execution
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 6 -Full
 [chapters/06-FrameworkRoute] dotnet run -c Release --no-build -- messages
 Second prompt   session  user messages at client   reply   chats
@@ -231,6 +265,8 @@ A and G name the audit and permission callbacks. Plus is entry and minus is exit
 
 ![With audit outside the gate a denial is observed once. With the gate outside it is invisible to that audit. Both paths read nothing.](runs/middleware.png)
 
+*Direct run · middleware · exit 0* · [Command and result](runs/middleware.txt)
+
 <details>
 <summary>Direct execution and transcript</summary>
 
@@ -245,12 +281,14 @@ deny    gate    0          0            stop               Limit
 </details>
 
 <details>
-<summary>Claude Code · middleware · command, result and text</summary>
+<summary>Claude Code ‒ Opus 5.6 · middleware · command, result and text</summary>
 
-![Claude Code. With audit outside the gate a denial is observed once. With the gate outside it is invisible to that audit. Both paths read nothing.](runs/middleware-claude.png)
+![Claude Code ‒ Opus 5.6. With audit outside the gate a denial is observed once. With the gate outside it is invisible to that audit. Both paths read nothing.](runs/middleware-claude.png)
+
+*Claude Code ‒ Opus 5.6 · middleware · exit 0* · [Command and result](runs/middleware-claude.txt)
 
 ```text
-Claude Code  2.1.335    |    Bash / tool_result
+Claude Code · Opus 5.6    |    Bash / tool_result
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 6 -Full
 [chapters/06-FrameworkRoute] dotnet run -c Release --no-build -- middleware
 Rule    outer   observed   tool reads   trace              reply
@@ -265,12 +303,14 @@ Exit 0
 </details>
 
 <details>
-<summary>ChatGPT Codex · middleware · command, result and text</summary>
+<summary>ChatGPT Codex ‒ GPT-6.3 Astra · middleware · command, result and text</summary>
 
-![ChatGPT Codex. With audit outside the gate a denial is observed once. With the gate outside it is invisible to that audit. Both paths read nothing.](runs/middleware-codex.png)
+![ChatGPT Codex ‒ GPT-6.3 Astra. With audit outside the gate a denial is observed once. With the gate outside it is invisible to that audit. Both paths read nothing.](runs/middleware-codex.png)
+
+*ChatGPT Codex ‒ GPT-6.3 Astra · middleware · exit 0* · [Command and result](runs/middleware-codex.txt)
 
 ```text
-Codex  0.180.0-alpha.5.1    |    command_execution
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 6 -Full
 [chapters/06-FrameworkRoute] dotnet run -c Release --no-build -- middleware
 Rule    outer   observed   tool reads   trace              reply
@@ -292,6 +332,8 @@ The only change in the first two pairs is the read limit. Both attempt NI. A lim
 
 ![The unclear note with one read returns Limit instead of Ask. The agent still needs three client entries. A clear note fits in one read.](runs/exercise.png)
 
+*Direct run · exercise · exit 0* · [Command and result](runs/exercise.txt)
+
 <details>
 <summary>Direct execution and transcript</summary>
 
@@ -308,12 +350,14 @@ one clear  agent   Digital  2    N     1     2
 </details>
 
 <details>
-<summary>Claude Code · exercise · command, result and text</summary>
+<summary>Claude Code ‒ Opus 5.6 · exercise · command, result and text</summary>
 
-![Claude Code. The unclear note with one read returns Limit instead of Ask. The agent still needs three client entries. A clear note fits in one read.](runs/exercise-claude.png)
+![Claude Code ‒ Opus 5.6. The unclear note with one read returns Limit instead of Ask. The agent still needs three client entries. A clear note fits in one read.](runs/exercise-claude.png)
+
+*Claude Code ‒ Opus 5.6 · exercise · exit 0* · [Command and result](runs/exercise-claude.txt)
 
 ```text
-Claude Code  2.1.335    |    Bash / tool_result
+Claude Code · Opus 5.6    |    Bash / tool_result
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 6 -Full
 [chapters/06-FrameworkRoute] dotnet run -c Release --no-build -- exercise
 Case       route   answer   dec  tools reads chats   (N note, I inventory)
@@ -330,12 +374,14 @@ Exit 0
 </details>
 
 <details>
-<summary>ChatGPT Codex · exercise · command, result and text</summary>
+<summary>ChatGPT Codex ‒ GPT-6.3 Astra · exercise · command, result and text</summary>
 
-![ChatGPT Codex. The unclear note with one read returns Limit instead of Ask. The agent still needs three client entries. A clear note fits in one read.](runs/exercise-codex.png)
+![ChatGPT Codex ‒ GPT-6.3 Astra. The unclear note with one read returns Limit instead of Ask. The agent still needs three client entries. A clear note fits in one read.](runs/exercise-codex.png)
+
+*ChatGPT Codex ‒ GPT-6.3 Astra · exercise · exit 0* · [Command and result](runs/exercise-codex.txt)
 
 ```text
-Codex  0.180.0-alpha.5.1    |    command_execution
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 6 -Full
 [chapters/06-FrameworkRoute] dotnet run -c Release --no-build -- exercise
 Case       route   answer   dec  tools reads chats   (N note, I inventory)
@@ -353,11 +399,13 @@ Exit 0
 
 ## Round 06. Count successful reads over three sessions
 
-This is the separate prediction fixture. Every session makes exactly two attempts, even after a refusal. The allowance accepts at most three reads over its lifetime. There is no repeated-source rule. The first session ties. The third has exhausted the shared object before it begins. Done ends the script and says nothing about access. The recorded predictions were scored before this replay.
+This is the separate prediction fixture. Every session makes exactly two attempts, even after a refusal. The allowance accepts at most three reads over its lifetime. There is no repeated-source rule. The first session ties. The third has exhausted the shared object before it begins. Done ends the script and says nothing about access. Only your prediction counts toward your score.
 
 `dotnet run -c Release --no-build -- round`
 
 ![Shared allowance grants two, one and zero reads. Fresh targets grant two in each session. The difference is three.](runs/round.png)
+
+*Direct run · round · exit 0* · [Command and result](runs/round.txt)
 
 <details>
 <summary>Direct execution and transcript</summary>
@@ -373,12 +421,14 @@ Shared 3 | fresh 6 | extra 3
 </details>
 
 <details>
-<summary>Claude Code · round · command, result and text</summary>
+<summary>Claude Code ‒ Opus 5.6 · round · command, result and text</summary>
 
-![Claude Code. Shared allowance grants two, one and zero reads. Fresh targets grant two in each session. The difference is three.](runs/round-claude.png)
+![Claude Code ‒ Opus 5.6. Shared allowance grants two, one and zero reads. Fresh targets grant two in each session. The difference is three.](runs/round-claude.png)
+
+*Claude Code ‒ Opus 5.6 · round · exit 0* · [Command and result](runs/round-claude.txt)
 
 ```text
-Claude Code  2.1.335    |    Bash / tool_result
+Claude Code · Opus 5.6    |    Bash / tool_result
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 6 -Full
 [chapters/06-FrameworkRoute] dotnet run -c Release --no-build -- round
 Session     shared reads    fresh reads    attempts each
@@ -393,12 +443,14 @@ Exit 0
 </details>
 
 <details>
-<summary>ChatGPT Codex · round · command, result and text</summary>
+<summary>ChatGPT Codex ‒ GPT-6.3 Astra · round · command, result and text</summary>
 
-![ChatGPT Codex. Shared allowance grants two, one and zero reads. Fresh targets grant two in each session. The difference is three.](runs/round-codex.png)
+![ChatGPT Codex ‒ GPT-6.3 Astra. Shared allowance grants two, one and zero reads. Fresh targets grant two in each session. The difference is three.](runs/round-codex.png)
+
+*ChatGPT Codex ‒ GPT-6.3 Astra · round · exit 0* · [Command and result](runs/round-codex.txt)
 
 ```text
-Codex  0.180.0-alpha.5.1    |    command_execution
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 6 -Full
 [chapters/06-FrameworkRoute] dotnet run -c Release --no-build -- round
 Session     shared reads    fresh reads    attempts each
@@ -420,6 +472,8 @@ The five numbers are logical turns, charged units, endpoint sends, tool entries 
 
 ![One timeout and a cap of one give two sends and one tool read with an outer counter. Counting inside the retry gives one send and no tool read.](runs/order.png)
 
+*Direct run · order · exit 0* · [Command and result](runs/order.txt)
+
 <details>
 <summary>Direct execution and transcript</summary>
 
@@ -434,12 +488,14 @@ timeout cap 2    Digital 1/1/2/1/1       Digital 1/2/2/1/1
 </details>
 
 <details>
-<summary>Claude Code · order · command, result and text</summary>
+<summary>Claude Code ‒ Opus 5.6 · order · command, result and text</summary>
 
-![Claude Code. One timeout and a cap of one give two sends and one tool read with an outer counter. Counting inside the retry gives one send and no tool read.](runs/order-claude.png)
+![Claude Code ‒ Opus 5.6. One timeout and a cap of one give two sends and one tool read with an outer counter. Counting inside the retry gives one send and no tool read.](runs/order-claude.png)
+
+*Claude Code ‒ Opus 5.6 · order · exit 0* · [Command and result](runs/order-claude.txt)
 
 ```text
-Claude Code  2.1.335    |    Bash / tool_result
+Claude Code · Opus 5.6    |    Bash / tool_result
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 6 -Full
 [chapters/06-FrameworkRoute] dotnet run -c Release --no-build -- order
 Counter position | answer turns/charged/sends/tools/reads
@@ -454,12 +510,14 @@ Exit 0
 </details>
 
 <details>
-<summary>ChatGPT Codex · order · command, result and text</summary>
+<summary>ChatGPT Codex ‒ GPT-6.3 Astra · order · command, result and text</summary>
 
-![ChatGPT Codex. One timeout and a cap of one give two sends and one tool read with an outer counter. Counting inside the retry gives one send and no tool read.](runs/order-codex.png)
+![ChatGPT Codex ‒ GPT-6.3 Astra. One timeout and a cap of one give two sends and one tool read with an outer counter. Counting inside the retry gives one send and no tool read.](runs/order-codex.png)
+
+*ChatGPT Codex ‒ GPT-6.3 Astra · order · exit 0* · [Command and result](runs/order-codex.txt)
 
 ```text
-Codex  0.180.0-alpha.5.1    |    command_execution
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 6 -Full
 [chapters/06-FrameworkRoute] dotnet run -c Release --no-build -- order
 Counter position | answer turns/charged/sends/tools/reads
@@ -481,6 +539,8 @@ A timeout produces no tool request in this fixture. A second model decision can 
 
 ![A model retry still reads S7 once. A repeated tool request enters twice. The duplicate check reduces two reads to one.](runs/repeat.png)
 
+*Direct run · repeat · exit 0* · [Command and result](runs/repeat.txt)
+
 <details>
 <summary>Direct execution and transcript</summary>
 
@@ -495,12 +555,14 @@ both           2/3           Digital 2/2        Duplicate 2/1
 </details>
 
 <details>
-<summary>Claude Code · repeat · command, result and text</summary>
+<summary>Claude Code ‒ Opus 5.6 · repeat · command, result and text</summary>
 
-![Claude Code. A model retry still reads S7 once. A repeated tool request enters twice. The duplicate check reduces two reads to one.](runs/repeat-claude.png)
+![Claude Code ‒ Opus 5.6. A model retry still reads S7 once. A repeated tool request enters twice. The duplicate check reduces two reads to one.](runs/repeat-claude.png)
+
+*Claude Code ‒ Opus 5.6 · repeat · exit 0* · [Command and result](runs/repeat-claude.txt)
 
 ```text
-Claude Code  2.1.335    |    Bash / tool_result
+Claude Code · Opus 5.6    |    Bash / tool_result
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 6 -Full
 [chapters/06-FrameworkRoute] dotnet run -c Release --no-build -- repeat
 Same S7 note   turns/sends   allow repeat       guard    (tools/reads)
@@ -515,12 +577,14 @@ Exit 0
 </details>
 
 <details>
-<summary>ChatGPT Codex · repeat · command, result and text</summary>
+<summary>ChatGPT Codex ‒ GPT-6.3 Astra · repeat · command, result and text</summary>
 
-![ChatGPT Codex. A model retry still reads S7 once. A repeated tool request enters twice. The duplicate check reduces two reads to one.](runs/repeat-codex.png)
+![ChatGPT Codex ‒ GPT-6.3 Astra. A model retry still reads S7 once. A repeated tool request enters twice. The duplicate check reduces two reads to one.](runs/repeat-codex.png)
+
+*ChatGPT Codex ‒ GPT-6.3 Astra · repeat · exit 0* · [Command and result](runs/repeat-codex.txt)
 
 ```text
-Codex  0.180.0-alpha.5.1    |    command_execution
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 6 -Full
 [chapters/06-FrameworkRoute] dotnet run -c Release --no-build -- repeat
 Same S7 note   turns/sends   allow repeat       guard    (tools/reads)
@@ -542,6 +606,8 @@ The first send signals entry, then waits. Only then can the second try. A zero-w
 
 ![The ungated peak is two in each overlap. One permit holds it at one, returns Busy and admits the later probe after success, fault or cancellation.](runs/capacity.png)
 
+*Direct run · capacity · exit 0* · [Command and result](runs/capacity.txt)
+
 <details>
 <summary>Direct execution and transcript</summary>
 
@@ -556,12 +622,14 @@ cancel        Sent/2/Sent      Busy/1/Sent
 </details>
 
 <details>
-<summary>Claude Code · capacity · command, result and text</summary>
+<summary>Claude Code ‒ Opus 5.6 · capacity · command, result and text</summary>
 
-![Claude Code. The ungated peak is two in each overlap. One permit holds it at one, returns Busy and admits the later probe after success, fault or cancellation.](runs/capacity-claude.png)
+![Claude Code ‒ Opus 5.6. The ungated peak is two in each overlap. One permit holds it at one, returns Busy and admits the later probe after success, fault or cancellation.](runs/capacity-claude.png)
+
+*Claude Code ‒ Opus 5.6 · capacity · exit 0* · [Command and result](runs/capacity-claude.txt)
 
 ```text
-Claude Code  2.1.335    |    Bash / tool_result
+Claude Code · Opus 5.6    |    Bash / tool_result
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 6 -Full
 [chapters/06-FrameworkRoute] dotnet run -c Release --no-build -- capacity
 First exit    no gate          one permit       (second/peak/probe)
@@ -576,12 +644,14 @@ Exit 0
 </details>
 
 <details>
-<summary>ChatGPT Codex · capacity · command, result and text</summary>
+<summary>ChatGPT Codex ‒ GPT-6.3 Astra · capacity · command, result and text</summary>
 
-![ChatGPT Codex. The ungated peak is two in each overlap. One permit holds it at one, returns Busy and admits the later probe after success, fault or cancellation.](runs/capacity-codex.png)
+![ChatGPT Codex ‒ GPT-6.3 Astra. The ungated peak is two in each overlap. One permit holds it at one, returns Busy and admits the later probe after success, fault or cancellation.](runs/capacity-codex.png)
+
+*ChatGPT Codex ‒ GPT-6.3 Astra · capacity · exit 0* · [Command and result](runs/capacity-codex.txt)
 
 ```text
-Codex  0.180.0-alpha.5.1    |    command_execution
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 6 -Full
 [chapters/06-FrameworkRoute] dotnet run -c Release --no-build -- capacity
 First exit    no gate          one permit       (second/peak/probe)
@@ -603,6 +673,8 @@ All times are synthetic and count only endpoint work. A four-millisecond retry f
 
 ![After a six-millisecond timeout the five-millisecond retry succeeds at eleven with a reset timer. One shared deadline stops at ten with no read.](runs/deadline.png)
 
+*Direct run · deadline · exit 0* · [Command and result](runs/deadline.txt)
+
 <details>
 <summary>Direct execution and transcript</summary>
 
@@ -617,12 +689,14 @@ Synthetic ms    reset per send        one deadline    (ms/sends/reads)
 </details>
 
 <details>
-<summary>Claude Code · deadline · command, result and text</summary>
+<summary>Claude Code ‒ Opus 5.6 · deadline · command, result and text</summary>
 
-![Claude Code. After a six-millisecond timeout the five-millisecond retry succeeds at eleven with a reset timer. One shared deadline stops at ten with no read.](runs/deadline-claude.png)
+![Claude Code ‒ Opus 5.6. After a six-millisecond timeout the five-millisecond retry succeeds at eleven with a reset timer. One shared deadline stops at ten with no read.](runs/deadline-claude.png)
+
+*Claude Code ‒ Opus 5.6 · deadline · exit 0* · [Command and result](runs/deadline-claude.txt)
 
 ```text
-Claude Code  2.1.335    |    Bash / tool_result
+Claude Code · Opus 5.6    |    Bash / tool_result
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 6 -Full
 [chapters/06-FrameworkRoute] dotnet run -c Release --no-build -- deadline
 Synthetic ms    reset per send        one deadline    (ms/sends/reads)
@@ -637,12 +711,14 @@ Exit 0
 </details>
 
 <details>
-<summary>ChatGPT Codex · deadline · command, result and text</summary>
+<summary>ChatGPT Codex ‒ GPT-6.3 Astra · deadline · command, result and text</summary>
 
-![ChatGPT Codex. After a six-millisecond timeout the five-millisecond retry succeeds at eleven with a reset timer. One shared deadline stops at ten with no read.](runs/deadline-codex.png)
+![ChatGPT Codex ‒ GPT-6.3 Astra. After a six-millisecond timeout the five-millisecond retry succeeds at eleven with a reset timer. One shared deadline stops at ten with no read.](runs/deadline-codex.png)
+
+*ChatGPT Codex ‒ GPT-6.3 Astra · deadline · exit 0* · [Command and result](runs/deadline-codex.txt)
 
 ```text
-Codex  0.180.0-alpha.5.1    |    command_execution
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 6 -Full
 [chapters/06-FrameworkRoute] dotnet run -c Release --no-build -- deadline
 Synthetic ms    reset per send        one deadline    (ms/sends/reads)
@@ -664,6 +740,8 @@ The host caches a proposed inspection under an immutable key. Equal values hit e
 
 ![A task-only key returns Cedar across a caller, tool version or scope change. The four-field key misses in every changed dimension.](runs/keys.png)
 
+*Direct run · keys · exit 0* · [Command and result](runs/keys.txt)
+
 <details>
 <summary>Direct execution and transcript</summary>
 
@@ -679,12 +757,14 @@ new task          miss         miss
 </details>
 
 <details>
-<summary>Claude Code · keys · command, result and text</summary>
+<summary>Claude Code ‒ Opus 5.6 · keys · command, result and text</summary>
 
-![Claude Code. A task-only key returns Cedar across a caller, tool version or scope change. The four-field key misses in every changed dimension.](runs/keys-claude.png)
+![Claude Code ‒ Opus 5.6. A task-only key returns Cedar across a caller, tool version or scope change. The four-field key misses in every changed dimension.](runs/keys-claude.png)
+
+*Claude Code ‒ Opus 5.6 · keys · exit 0* · [Command and result](runs/keys-claude.txt)
 
 ```text
-Claude Code  2.1.335    |    Bash / tool_result
+Claude Code · Opus 5.6    |    Bash / tool_result
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 6 -Full
 [chapters/06-FrameworkRoute] dotnet run -c Release --no-build -- keys
 Next session      task only    full key    (proposal, no dispatch)
@@ -700,12 +780,14 @@ Exit 0
 </details>
 
 <details>
-<summary>ChatGPT Codex · keys · command, result and text</summary>
+<summary>ChatGPT Codex ‒ GPT-6.3 Astra · keys · command, result and text</summary>
 
-![ChatGPT Codex. A task-only key returns Cedar across a caller, tool version or scope change. The four-field key misses in every changed dimension.](runs/keys-codex.png)
+![ChatGPT Codex ‒ GPT-6.3 Astra. A task-only key returns Cedar across a caller, tool version or scope change. The four-field key misses in every changed dimension.](runs/keys-codex.png)
+
+*ChatGPT Codex ‒ GPT-6.3 Astra · keys · exit 0* · [Command and result](runs/keys-codex.txt)
 
 ```text
-Codex  0.180.0-alpha.5.1    |    command_execution
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 6 -Full
 [chapters/06-FrameworkRoute] dotnet run -c Release --no-build -- keys
 Next session      task only    full key    (proposal, no dispatch)
@@ -728,6 +810,8 @@ Both paths see a proposal that was valid at insertion. Neither caller nor tool v
 
 ![On an exact cache hit the trusting path reads after revocation. Checking current authority stops at Revoked with no read.](runs/recheck.png)
 
+*Direct run · recheck · exit 0* · [Command and result](runs/recheck.txt)
+
 <details>
 <summary>Direct execution and transcript</summary>
 
@@ -742,12 +826,14 @@ lost both          ZeroSteps/1   Revoked, Spent/0
 </details>
 
 <details>
-<summary>Claude Code · recheck · command, result and text</summary>
+<summary>Claude Code ‒ Opus 5.6 · recheck · command, result and text</summary>
 
-![Claude Code. On an exact cache hit the trusting path reads after revocation. Checking current authority stops at Revoked with no read.](runs/recheck-claude.png)
+![Claude Code ‒ Opus 5.6. On an exact cache hit the trusting path reads after revocation. Checking current authority stops at Revoked with no read.](runs/recheck-claude.png)
+
+*Claude Code ‒ Opus 5.6 · recheck · exit 0* · [Command and result](runs/recheck-claude.txt)
 
 ```text
-Claude Code  2.1.335    |    Bash / tool_result
+Claude Code · Opus 5.6    |    Bash / tool_result
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 6 -Full
 [chapters/06-FrameworkRoute] dotnet run -c Release --no-build -- recheck
 Same key hit       trust hit     verify now    (reply/reads)
@@ -762,12 +848,14 @@ Exit 0
 </details>
 
 <details>
-<summary>ChatGPT Codex · recheck · command, result and text</summary>
+<summary>ChatGPT Codex ‒ GPT-6.3 Astra · recheck · command, result and text</summary>
 
-![ChatGPT Codex. On an exact cache hit the trusting path reads after revocation. Checking current authority stops at Revoked with no read.](runs/recheck-codex.png)
+![ChatGPT Codex ‒ GPT-6.3 Astra. On an exact cache hit the trusting path reads after revocation. Checking current authority stops at Revoked with no read.](runs/recheck-codex.png)
+
+*ChatGPT Codex ‒ GPT-6.3 Astra · recheck · exit 0* · [Command and result](runs/recheck-codex.txt)
 
 ```text
-Codex  0.180.0-alpha.5.1    |    command_execution
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 6 -Full
 [chapters/06-FrameworkRoute] dotnet run -c Release --no-build -- recheck
 Same key hit       trust hit     verify now    (reply/reads)
@@ -789,6 +877,8 @@ The task asks about a step-free route to Cedar. A lift listing is insufficient. 
 
 ![Self-review repeats the lift proposal. After the C# verifier names NeedRoute the same script requests the route and reads once.](runs/critique.png)
 
+*Direct run · critique · exit 0* · [Command and result](runs/critique.txt)
+
 <details>
 <summary>Direct execution and transcript</summary>
 
@@ -802,12 +892,14 @@ Birch Route   WrongRoom/0/0   WrongRoom/0/0
 </details>
 
 <details>
-<summary>Claude Code · critique · command, result and text</summary>
+<summary>Claude Code ‒ Opus 5.6 · critique · command, result and text</summary>
 
-![Claude Code. Self-review repeats the lift proposal. After the C# verifier names NeedRoute the same script requests the route and reads once.](runs/critique-claude.png)
+![Claude Code ‒ Opus 5.6. Self-review repeats the lift proposal. After the C# verifier names NeedRoute the same script requests the route and reads once.](runs/critique-claude.png)
+
+*Claude Code ‒ Opus 5.6 · critique · exit 0* · [Command and result](runs/critique-claude.txt)
 
 ```text
-Claude Code  2.1.335    |    Bash / tool_result
+Claude Code · Opus 5.6    |    Bash / tool_result
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 6 -Full
 [chapters/06-FrameworkRoute] dotnet run -c Release --no-build -- critique
 Proposal      self-review     C# feedback     (reply/revisions/reads)
@@ -821,12 +913,14 @@ Exit 0
 </details>
 
 <details>
-<summary>ChatGPT Codex · critique · command, result and text</summary>
+<summary>ChatGPT Codex ‒ GPT-6.3 Astra · critique · command, result and text</summary>
 
-![ChatGPT Codex. Self-review repeats the lift proposal. After the C# verifier names NeedRoute the same script requests the route and reads once.](runs/critique-codex.png)
+![ChatGPT Codex ‒ GPT-6.3 Astra. Self-review repeats the lift proposal. After the C# verifier names NeedRoute the same script requests the route and reads once.](runs/critique-codex.png)
+
+*ChatGPT Codex ‒ GPT-6.3 Astra · critique · exit 0* · [Command and result](runs/critique-codex.txt)
 
 ```text
-Codex  0.180.0-alpha.5.1    |    command_execution
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 6 -Full
 [chapters/06-FrameworkRoute] dotnet run -c Release --no-build -- critique
 Proposal      self-review     C# feedback     (reply/revisions/reads)
@@ -847,6 +941,8 @@ A revision replaces Lift with Route. One variant also changes the room. Two keep
 
 ![Changing to Birch Route passes the original rule alone. The full check rejects WrongRoom. The host performs zero reads.](runs/repair.png)
 
+*Direct run · repair · exit 0* · [Command and result](runs/repair.txt)
+
 <details>
 <summary>Direct execution and transcript</summary>
 
@@ -862,12 +958,14 @@ spent read     Pass              Spent         Spent/0
 </details>
 
 <details>
-<summary>Claude Code · repair · command, result and text</summary>
+<summary>Claude Code ‒ Opus 5.6 · repair · command, result and text</summary>
 
-![Claude Code. Changing to Birch Route passes the original rule alone. The full check rejects WrongRoom. The host performs zero reads.](runs/repair-claude.png)
+![Claude Code ‒ Opus 5.6. Changing to Birch Route passes the original rule alone. The full check rejects WrongRoom. The host performs zero reads.](runs/repair-claude.png)
+
+*Claude Code ‒ Opus 5.6 · repair · exit 0* · [Command and result](runs/repair-claude.txt)
 
 ```text
-Claude Code  2.1.335    |    Bash / tool_result
+Claude Code · Opus 5.6    |    Bash / tool_result
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 6 -Full
 [chapters/06-FrameworkRoute] dotnet run -c Release --no-build -- repair
 Cedar Lift + one revision. Check the failed rule or every rule.
@@ -883,12 +981,14 @@ Exit 0
 </details>
 
 <details>
-<summary>ChatGPT Codex · repair · command, result and text</summary>
+<summary>ChatGPT Codex ‒ GPT-6.3 Astra · repair · command, result and text</summary>
 
-![ChatGPT Codex. Changing to Birch Route passes the original rule alone. The full check rejects WrongRoom. The host performs zero reads.](runs/repair-codex.png)
+![ChatGPT Codex ‒ GPT-6.3 Astra. Changing to Birch Route passes the original rule alone. The full check rejects WrongRoom. The host performs zero reads.](runs/repair-codex.png)
+
+*ChatGPT Codex ‒ GPT-6.3 Astra · repair · exit 0* · [Command and result](runs/repair-codex.txt)
 
 ```text
-Codex  0.180.0-alpha.5.1    |    command_execution
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 6 -Full
 [chapters/06-FrameworkRoute] dotnet run -c Release --no-build -- repair
 Cedar Lift + one revision. Check the failed rule or every rule.

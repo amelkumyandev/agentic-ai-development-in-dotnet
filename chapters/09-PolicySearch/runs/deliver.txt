@@ -1,0 +1,7 @@
+[chapters/09-PolicySearch] dotnet run -c Release --no-build -- deliver
+Ranked     send then check    check then send
+           received / reply   received / reply
+P4         P4/P4              P4/P4
+P4,X       P4,X/P4            P4/P4
+X,P4       X,P4/none          P4/P4
+Exit 0

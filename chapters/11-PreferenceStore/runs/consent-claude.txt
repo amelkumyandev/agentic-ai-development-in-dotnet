@@ -1,0 +1,9 @@
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 11 -Full
+[chapters/11-PreferenceStore] dotnet run -c Release --no-build -- consent
+Saved     opt in   auto-save   explicit   writes
+none      False    Whiteboard  none       1/0
+Digital   False    Whiteboard  Digital    1/0
+Digital   True     Whiteboard  Whiteboard 1/1
+Exit 0
+11/consent PASS no grant 1/0 | grant 1/1

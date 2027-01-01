@@ -1,0 +1,10 @@
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 10 -Full
+[chapters/10-ConstraintLedger] dotnet run -c Release --no-build -- drift
+Change    proposed      test     restored
+same      14:30         ok       14:30
+omitted   14:30,15:00   missing  14:30
+replaced  14:30,15:00   time     14:30
+softened  14:30,15:00   force    14:30
+Exit 0
+10/drift PASS missing time force | 14:30

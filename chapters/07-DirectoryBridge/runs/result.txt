@@ -1,0 +1,7 @@
+[chapters/07-DirectoryBridge] dotnet run -c Release --no-build -- result
+Reply    calls  text only   room/date/boards
+normal   1      Accept      Accept
+other    1      Accept      Reject
+stale    1      Accept      Reject
+empty    1      Accept      Reject
+Exit 0

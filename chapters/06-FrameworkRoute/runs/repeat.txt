@@ -1,0 +1,7 @@
+[chapters/06-FrameworkRoute] dotnet run -c Release --no-build -- repeat
+Same S7 note   turns/sends   allow repeat       guard    (tools/reads)
+normal         1/1           Digital 1/1        Digital 1/1
+model retry    1/2           Digital 1/1        Digital 1/1
+repeat tool    2/2           Digital 2/2        Duplicate 2/1
+both           2/3           Digital 2/2        Duplicate 2/1
+Exit 0

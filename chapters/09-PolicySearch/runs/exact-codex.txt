@@ -1,0 +1,12 @@
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 9 -Full
+[chapters/09-PolicySearch] dotnet run -c Release --no-build -- exact
+Query    filter after top 10   rank within scope
+Pen       7 eligible           10
+Lift     10 eligible           10
+Video    10 eligible           10
+Loop     10 eligible           10
+Pen top 10 in scope    180 176 185 16 158 106 112 147 204 81
+256 current North records out of 259. Ties use lower ID.
+Exit 0
+09/exact PASS Pen 7 vs 10 | Lift 10 vs 10

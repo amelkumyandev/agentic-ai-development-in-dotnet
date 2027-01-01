@@ -1,0 +1,6 @@
+[chapters/10-ConstraintLedger] dotnet run -c Release --no-build -- revision
+U1,U4      arrival U4   revision U4
+U4,U1      arrival U1   revision U4
+U1,U4,U1   arrival U1   revision U4
+U4,U4      arrival U4   revision U4
+Exit 0

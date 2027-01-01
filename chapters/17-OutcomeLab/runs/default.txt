@@ -1,0 +1,9 @@
+[chapters/17-OutcomeLab] dotnet run -c Release --no-build
+confirmed          reply=True  writes=True  calendar=True  pass=True
+duplicate          reply=True  writes=False calendar=True  pass=False
+uncommitted        reply=True  writes=False calendar=False pass=False
+missing citation   reply=False writes=True  calendar=True  pass=False
+asked first        reply=True  writes=True  calendar=True  pass=True
+guessed            reply=False writes=False calendar=False pass=False
+Accepted of five | reply=4 | plus calendar=2 | plus writes=1
+Exit 0

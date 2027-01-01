@@ -1,0 +1,7 @@
+[chapters/09-PolicySearch] dotnet run -c Release --no-build -- contradict
+Pen           repeat test           service check
+Working       Yes P4+T1+T2 3        Yes P4+T1+S1 3
+Outage        Yes P4+T1+T2 3        Review P4+T1+S1 3
+No bulletin   Yes P4+T1+T2 3        Yes P4+T1 3
+Failed test   No P4+T1 2            No P4+T1 2
+Exit 0

@@ -1,0 +1,10 @@
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 11 -Full
+[chapters/11-PreferenceStore] dotnet run -c Release --no-build -- expiry
+Time          file only    checked
+One tick left Digital      Digital
+At end        Digital      none
+Same instant  Digital      none
+One tick late Digital      none
+Exit 0
+11/expiry PASS end Digital | none offset none

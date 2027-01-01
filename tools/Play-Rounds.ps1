@@ -28,9 +28,10 @@ if ($Live) {
             $auth = claude auth status | ConvertFrom-Json
             if ($LASTEXITCODE -or !$auth.loggedIn -or $auth.authMethod -ne 'claude.ai' -or
                 $auth.apiProvider -ne 'firstParty' -or !$auth.subscriptionType) { throw 'Subscription required.' }
-            $raw = & claude -p $task --no-session-persistence --strict-mcp-config --tools '' --permission-mode dontAsk --max-turns 1 --max-budget-usd 1 --output-format json
+            $raw = & claude -p $task --model claude-opus-5-6 --effort high --no-session-persistence --strict-mcp-config --tools '' --permission-mode dontAsk --max-turns 1 --max-budget-usd 1 --verbose --output-format stream-json
             if ($LASTEXITCODE) { throw 'Claude Code did not complete the round.' }
-            $event = $raw | ConvertFrom-Json
+            & "$PSScriptRoot/Confirm-BookModel.ps1" -Agent Claude -Lines $raw
+            $event = @($raw)[-1] | ConvertFrom-Json
             if ($event.is_error -or $event.subtype -ne 'success' -or $event.num_turns -ne 1) { throw 'Check the Claude Code response.' }
             $response = $event.result
         } else {
@@ -38,8 +39,9 @@ if ($Live) {
                 ((& codex login status 2>&1 | Out-String).Trim() -ne 'Logged in using ChatGPT')) {
                 throw 'Use a ChatGPT session without API or gateway overrides.'
             }
-            $raw = & codex exec --ignore-user-config --no-read-memories --no-subagents --skip-git-repo-check --sandbox read-only --ephemeral --json $task
+            $raw = & codex exec --model gpt-6.3-astra -c 'model_reasoning_effort="high"' --ignore-user-config --no-read-memories --no-subagents --skip-git-repo-check --sandbox read-only --json $task
             if ($LASTEXITCODE) { throw 'Codex did not complete the round.' }
+            & "$PSScriptRoot/Confirm-BookModel.ps1" -Agent Codex -Lines $raw
             $events = @($raw | ForEach-Object { $_ | ConvertFrom-Json })
             $other = @($events | Where-Object { $_.item -and $_.item.type -notin 'agent_message','reasoning' })
             $messages = @($events | Where-Object { $_.type -eq 'item.completed' -and $_.item.type -eq 'agent_message' })

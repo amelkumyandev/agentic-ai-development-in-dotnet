@@ -1,0 +1,9 @@
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 6 -Full
+[chapters/06-FrameworkRoute] dotnet run -c Release --no-build -- critique
+Proposal      self-review     C# feedback     (reply/revisions/reads)
+Cedar Route   ZeroSteps/0/1   ZeroSteps/0/1
+Cedar Lift    NeedRoute/1/0   ZeroSteps/1/1
+Birch Route   WrongRoom/0/0   WrongRoom/0/0
+Exit 0
+06/critique PASS Cedar Lift NeedRoute/1/0 ZeroSteps/1/1

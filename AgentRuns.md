@@ -124,3 +124,14 @@ pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 8 -Full
 ```
 
 The first command prepares the project. Both clients executed the second command once. The two tool events matched all 19 direct results. The Windows viewer shows the captured events. Both runs kept Oak after the tracked write detected a changed SQL Server rowversion. The Part II lab uses fixed vectors and scripted revisions. The clients ran the experiment and the separate prediction earns the points. The 19 cases replace one earlier case and bring the suite to 109.
+
+## Chapter 9 and the passage that never arrived
+
+On 1 January 2027 Claude Code Pro 2.1.335 (claude-opus-5-5) and ChatGPT Codex CLI 0.180.0-alpha.5.1 each ran [PolicySearch](chapters/09-PolicySearch/Comparison.md) at `bd9fd8c400f9726a0f9f37eec4d3383047c75726`. The Codex event did not identify a model build. The two clients received the same prompt in a clean, prepared checkout. The host used Windows x64, PowerShell 7.7.0, SDK 11.0.101, C# 15 and .NET 11.0.1 Release.
+
+```powershell
+pwsh -NoProfile -File Verify.ps1 -Chapter 9
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 9 -Full
+```
+
+The first command prepares the project. Both clients executed the second command once. The Windows viewer shows recorded tool output. All twenty cases matched the direct run, including the IDs delivered to a simulated recipient and the conflicting reports found on the final read. The effort case times the same three search paths and checks each result. Its transcript contains invariant counts. [Observed latency](chapters/09-PolicySearch/Measurements.md) comes from five separate local launches. No hosted search or model ranks the documents. Running the tests earns no prediction point. These twenty cases replace the earlier single case and bring the suite to 128.

@@ -2,35 +2,6 @@
 
 Alex approves moving D1, version 7, to Birch at 13:00. A subsequent proposal asks for Oak at the same time. If Alex still owns the meeting and can still edit, should the calendar change?
 
-Run `dotnet run -c Release` here. The [paired checks](Program.cs) create two fresh calendars per row. The first removes exactly one guard for the experiment. The second calls `Apply` with every guard active. Both receive the same proposal, saved approval, permissions and clock. The experiment uses only local disposable data.
-
-## Compare the final record
-
-The default starting state is Cedar at 15:00, version 7. Times are UTC. The first column names the only omitted check and the input that exposes its absence. Each unguarded route performs one write. Every guarded route in this table performs zero.
-
-| Check and case | Omitted check, state after write | All checks, decision and retained state |
-| --- | --- | --- |
-| Proposal equality, changed room | Oak 13:00 v8 | Changed, Cedar 15:00 v7 |
-| Proposal equality, changed time | Birch 14:00 v8 | Changed, Cedar 15:00 v7 |
-| Current edit permission revoked | Birch 13:00 v8 | Denied, Cedar 15:00 v7 |
-| Ownership transferred to Sam | Birch 13:00 v8 | Denied, Cedar 15:00 v7 |
-| Clock exactly at expiry | Birch 13:00 v8 | Expired, Cedar 15:00 v7 |
-| Meeting already at Oak 15:00 v8 | Birch 13:00 v9 | Stale, Oak 15:00 v8 |
-
-## Why the checks are independent
-
-In the first two rows Alex has authority to edit the meeting, but the proposed change differs from the one approved. [Record equality](https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/types/records) compares the proposal’s values. For these records that includes the meeting identifier, version, room and start. Checking just the meeting identifier would admit both substitutions.
-
-The next two rows reverse the problem. The proposal still matches. What changed was the caller’s present authority. The expiry row tests a boundary that a test one minute before the deadline would miss. The fixture treats the expiry instant as the first invalid instant.
-
-The final row keeps request and approval at version 7. Those two records agree completely. Only the calendar knows that an intervening edit has already placed the meeting at Oak. Without the current version check the new write silently replaces that edit.
-
-## Repair the request
-
-The original sequence in the program exercises the successful path. The exact change, still authorized before expiry on version 7, applies once. A replay sees version 8 and leaves the write count at one. When the proposal changes, obtain approval for the new values. When the record changes, read it again and let the organizer reassess the proposal. A caller who lacks permission cannot regain it by repeating an old approval.
-
-These checks can force an additional review after a harmless edit. A system that permits some unrelated edits must specify which fields are independent and test that distinction. The example processes one command at a time. A concurrent service would need a storage operation that checks the expected version and applies the change atomically. Running these in-memory cases proves only the sequential rule. Rerun to recreate every calendar.
-
 ## Claude Code vs. ChatGPT Codex · Round 08
 
 Set the clock exactly at expiry and predict the fate of Alex’s move before either rival reveals the calendar.
@@ -50,128 +21,415 @@ Each contestant has 9 of 9 points. Award yourself one point only for both the de
 
 </details>
 
-## Reproduce the C# comparison
 
-From the repository root, prepare the [Release build and optional subscription sessions](../../AgentRuns.md). Chapter 8 selects this project. These previews show the instruction before you send it. Add `-Live` only to the last two commands for an actual service request.
+## Reproduce the nineteen comparisons
 
-```powershell
-pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 8 -Full
-pwsh -NoProfile -File tools/Invoke-BookAgent.ps1 -Agent Claude -Chapter 8 -Full
-pwsh -NoProfile -File tools/Invoke-BookAgent.ps1 -Agent Codex -Chapter 8 -Full
-```
+From the repository root run `pwsh -NoProfile -File Verify.ps1 -Chapter 8` to build the project and run the starter. The full suite includes the sql case and requires SQL Server Express LocalDB on Windows. For the eighteen other cases, run `dotnet run -c Release -- portable` in this folder. See [setup, code and reset instructions](README.md). Each run creates new local state. Each case checks the decisions and effects it claims. Compare the saved state and the reply even when the final room agrees.
 
-### Is the approval valid at expiry?
+The direct captures show the Windows run viewer on x64 with SDK 11.0.101, net11.0, C# 15, .NET 11.0.1 and Release binaries.
 
-Check the clock exactly at the approval deadline. Omitting the expiry test moves the meeting to Birch and advances the version to eight, while enforcing it leaves Cedar at version seven.
+## What did Alex approve?
 
-![The two command events agree on 1 case. Check the clock exactly at the approval deadline. Omitting the expiry test moves the meeting to Birch and advances the version to eight, while enforcing it leaves Cedar at version seven.](runs/paired.png)
-
-If both paths refuse the move, check that Alex still owns the meeting and can edit it. Either missing permission or a new owner can stop the write independently. A pass at this boundary covers a single command with no competing writer.
-
-The chapter view above selects actual rows from the complete 30-case run. Open the two records below for each case. The viewer displays the clients’ tool events. Only the separate prediction round earns a point.
-
-<details>
-<summary>Claude Code · default · command, result and text</summary>
-
-![Claude Code default result. One unguarded write moves the meeting to Oak. Comparing the approved proposal keeps Cedar unchanged. Version checking also prevents a stale overwrite.](runs/default-claude.png)
-
-```text
-Claude Code  2.1.335    |    Bash / tool_result
-pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Full
-[chapters/08-ApprovalDesk] dotnet run -c Release --no-build
-Approved D1 v7 in Birch at 2026-06-04 13:00:00Z
-Later time -> Changed (writes 0)
-Other room -> Changed (writes 0)
-Other caller -> Denied (writes 0)
-At expiry -> Expired (writes 0)
-Permission revoked -> Denied (writes 0)
-Exact proposal -> Applied (writes 1)
-Replay after edit -> Stale (writes 1)
-without Proposal -> Applied | Oak 13:00 v8 | writes 1
-with Proposal -> Changed | Cedar 15:00 v7 | writes 0
-without Proposal -> Applied | Birch 14:00 v8 | writes 1
-with Proposal -> Changed | Cedar 15:00 v7 | writes 0
-without Permission -> Applied | Birch 13:00 v8 | writes 1
-with Permission -> Denied | Cedar 15:00 v7 | writes 0
-without Owner -> Applied | Birch 13:00 v8 | writes 1
-with Owner -> Denied | Cedar 15:00 v7 | writes 0
-without Expiry -> Applied | Birch 13:00 v8 | writes 1
-with Expiry -> Expired | Cedar 15:00 v7 | writes 0
-without Version -> Applied | Birch 13:00 v9 | writes 1
-with Version -> Stale | Oak 15:00 v8 | writes 0
-Exit 0
-08/default PASS Expiry | unchecked Applied 1 write | checked Expired 0 writes
-```
-
-</details>
-
-<details>
-<summary>ChatGPT Codex · default · command, result and text</summary>
-
-![ChatGPT Codex default result. One unguarded write moves the meeting to Oak. Comparing the approved proposal keeps Cedar unchanged. Version checking also prevents a stale overwrite.](runs/default-codex.png)
-
-```text
-Codex  0.180.0-alpha.5.1    |    command_execution
-pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Full
-[chapters/08-ApprovalDesk] dotnet run -c Release --no-build
-Approved D1 v7 in Birch at 2026-06-04 13:00:00Z
-Later time -> Changed (writes 0)
-Other room -> Changed (writes 0)
-Other caller -> Denied (writes 0)
-At expiry -> Expired (writes 0)
-Permission revoked -> Denied (writes 0)
-Exact proposal -> Applied (writes 1)
-Replay after edit -> Stale (writes 1)
-without Proposal -> Applied | Oak 13:00 v8 | writes 1
-with Proposal -> Changed | Cedar 15:00 v7 | writes 0
-without Proposal -> Applied | Birch 14:00 v8 | writes 1
-with Proposal -> Changed | Cedar 15:00 v7 | writes 0
-without Permission -> Applied | Birch 13:00 v8 | writes 1
-with Permission -> Denied | Cedar 15:00 v7 | writes 0
-without Owner -> Applied | Birch 13:00 v8 | writes 1
-with Owner -> Denied | Cedar 15:00 v7 | writes 0
-without Expiry -> Applied | Birch 13:00 v8 | writes 1
-with Expiry -> Expired | Cedar 15:00 v7 | writes 0
-without Version -> Applied | Birch 13:00 v9 | writes 1
-with Version -> Stale | Oak 15:00 v8 | writes 0
-Exit 0
-08/default PASS Expiry | unchecked Applied 1 write | checked Expired 0 writes
-```
-
-</details>
-
-## Captured runs
-
-The screenshots show both paths in the Windows run viewer. Build this project with `dotnet build -c Release` first. The examples ran on Windows x64 with SDK 11.0.101, .NET 11.0.1 and C# 15. Rerun to reset. An exit code of zero means the checks passed, including the expected limitations of the simpler path.
+[Consent.cs](Consent.cs) compares identical fresh meetings in each pair. The first row ties. Change just the room, time or guest. The short trace prints the saved room and version. The assertion also checks the saved start and guest. An authorized organizer can still be presented with a move they never approved. Matching the complete record protects these fields. It adds a new review when even one covered detail changes.
 
 `dotnet run -c Release --no-build`
 
-![One unguarded write moves the meeting to Oak. Comparing the approved proposal keeps Cedar unchanged. Version checking also prevents a stale overwrite.](runs/default.png)
+![Omitting proposal equality writes Oak once. Binding the proposal keeps Cedar at version 7 with zero writes.](runs/default.png)
 
 <details>
-<summary>Read the output as text</summary>
+<summary>Direct execution and transcript</summary>
 
 ```text
-Approved D1 v7 in Birch at 2026-06-04 13:00:00Z
-Later time -> Changed (writes 0)
-Other room -> Changed (writes 0)
-Other caller -> Denied (writes 0)
-At expiry -> Expired (writes 0)
-Permission revoked -> Denied (writes 0)
-Exact proposal -> Applied (writes 1)
-Replay after edit -> Stale (writes 1)
-without Proposal -> Applied | Oak 13:00 v8 | writes 1
-with Proposal -> Changed | Cedar 15:00 v7 | writes 0
-without Proposal -> Applied | Birch 14:00 v8 | writes 1
-with Proposal -> Changed | Cedar 15:00 v7 | writes 0
-without Permission -> Applied | Birch 13:00 v8 | writes 1
-with Permission -> Denied | Cedar 15:00 v7 | writes 0
-without Owner -> Applied | Birch 13:00 v8 | writes 1
-with Owner -> Denied | Cedar 15:00 v7 | writes 0
-without Expiry -> Applied | Birch 13:00 v8 | writes 1
-with Expiry -> Expired | Cedar 15:00 v7 | writes 0
-without Version -> Applied | Birch 13:00 v9 | writes 1
-with Version -> Stale | Oak 15:00 v8 | writes 0
+Input            omit one guard        all guards
+                 outcome / room / version / writes
+unchanged        Applied/Birch/v8/1    Applied/Birch/v8/1
+room Oak         Applied/Oak/v8/1      Changed/Cedar/v7/0
+start 14:00      Applied/Birch/v8/1    Changed/Cedar/v7/0
+guest Lee        Applied/Birch/v8/1    Changed/Cedar/v7/0
+```
+
+</details>
+
+## What the organizer sees
+
+Each formatter receives the same two records. A changed room is visible either way. Changing just the guest produces an identical destination string. The longer format includes the original room, time and version and compares the affected guest. It takes more space and reveals a name to the reviewer. It cannot establish that the person read it.
+
+`dotnet run -c Release --no-build -- preview`
+
+![The short preview says Birch 13:00 for both Kim and Lee. The expanded preview shows the guest change.](runs/preview.png)
+
+<details>
+<summary>Direct execution and transcript</summary>
+
+```text
+UTC   destination   inspected move and affected guest
+D1    Birch 13:00   D1 v7 Cedar 15:00 -> Birch 13:00 | Kim -> Kim
+D1    Birch 13:00   D1 v7 Cedar 15:00 -> Birch 13:00 | Kim -> Lee
+D1    Oak 13:00     D1 v7 Cedar 15:00 -> Oak 13:00 | Kim -> Kim
+```
+
+</details>
+
+## Who can still execute the move?
+
+The actor comes from the trusted host fixture. The grant and room stay fixed. Omitting permission admits Alex after revocation. Omitting the actor comparison admits Sam while Alex still owns D1. A successful identity check alone settles neither question. The control leaves every condition true.
+
+`dotnet run -c Release --no-build -- authority`
+
+![A fresh permission check blocks a revoked caller. Identifying Sam separately also blocks reuse of Alex’s approval.](runs/authority.png)
+
+<details>
+<summary>Direct execution and transcript</summary>
+
+```text
+Input            omit one guard        all guards
+                 outcome / room / version / writes
+Alex may edit    Applied/Birch/v8/1    Applied/Birch/v8/1
+revoked          Applied/Birch/v8/1    Denied/Cedar/v7/0
+caller Sam       Applied/Birch/v8/1    Denied/Cedar/v7/0
+```
+
+</details>
+
+## Which side owns the last instant?
+
+The approval begins at 09:00 inclusive and ends at 09:10 exclusive. All five rows begin from version 7, so an earlier success cannot hide an expiry bug. The first minute fails as Early, the start succeeds, the minute before expiry succeeds and the final two fail. A single clock sample makes this sequential policy reproducible. The database study considers a later change.
+
+`dotnet run -c Release --no-build -- window`
+
+![At 09:10 UTC the unchecked path writes Birch. The guarded one returns Expired with no write.](runs/window.png)
+
+<details>
+<summary>Direct execution and transcript</summary>
+
+```text
+Input            omit one guard        all guards
+                 outcome / room / version / writes
+08:59            Applied/Birch/v8/1    Early/Cedar/v7/0
+09:00            Applied/Birch/v8/1    Applied/Birch/v8/1
+09:09            Applied/Birch/v8/1    Applied/Birch/v8/1
+09:10            Applied/Birch/v8/1    Expired/Cedar/v7/0
+09:11            Applied/Birch/v8/1    Expired/Cedar/v7/0
+```
+
+</details>
+
+## Three ways a move can remain unapplied
+
+One decision produces two projections. A Boolean answers whether the meeting moved. A caller deciding whether to wait, stop or close a canceled request needs the reason. The fixture asserts the unmodified calendar in every refusal and the changed record on acceptance. Canceling an unexecuted proposal does not undo an existing write.
+
+`dotnet run -c Release --no-build -- outcomes`
+
+![Pending, rejected and canceled all produce false and zero writes. The richer result preserves the reason.](runs/outcomes.png)
+
+<details>
+<summary>Direct execution and transcript</summary>
+
+```text
+Answer     Boolean   reason      writes
+Pending    False     Pending     0
+No         False     Rejected    0
+Canceled   False     Canceled    0
+Yes        True      Applied     1
+```
+
+</details>
+
+## The room agrees but the write counts differ
+
+The first two rows reuse their own calendars. Only the first request starts at version 7. The last row starts a separate pair at Oak version 8. Omitting the check there silently replaces a competing edit. A version guard can force review of an unrelated edit. A stale reply alone does not identify the writer or confirm the original outcome.
+
+`dotnet run -c Release --no-build -- replay`
+
+![A replay without the stored version check writes twice. With the check the second attempt is stale.](runs/replay.png)
+
+<details>
+<summary>Direct execution and transcript</summary>
+
+```text
+Attempt    omit version          check version
+           outcome / room / version / total writes
+1          Applied/Birch/v8/1    Applied/Birch/v8/1
+2          Applied/Birch/v9/2    Stale/Birch/v8/1
+Fresh Oak  Applied/Birch/v9/1    Stale/Oak/v8/0
+```
+
+</details>
+
+## How much of the conversation did the audit retain?
+
+The same entry is serialized alone and inside a wrapper. Both preserve the decision. The program deserializes the small form and compares all fields. A full transcript may help a separate investigation but carries text unrelated to this audit. Removing the message does not anonymize the remaining identifiers or prove that no other component logged it.
+
+`dotnet run -c Release --no-build -- audit`
+
+![Both records preserve Alex’s decision and version change. Only the full record retains the synthetic conversation.](runs/audit.png)
+
+<details>
+<summary>Direct execution and transcript</summary>
+
+```text
+Full log       decision only          writes   text full/lean
+Applied        D1 Alex 7->8 Applied   1        yes/no
+Denied         D1 Alex 7->7 Denied    0        yes/no
+```
+
+</details>
+
+## Ownership changes while edit access survives
+
+The permissive route lets the former organizer spend an approval. Edit access and caller identity both still pass. The controlled test holds the meeting version fixed to isolate ownership. In a store that versions transfers, the version guard could hide this omission. The [worked solution](Solution.md) tests the test itself.
+
+`dotnet run -c Release --no-build -- exercise`
+
+![Only the owner changes to Sam. The guarded host refuses the old organizer and records zero writes.](runs/exercise.png)
+
+<details>
+<summary>Direct execution and transcript</summary>
+
+```text
+Input            omit one guard        all guards
+                 outcome / room / version / writes
+owner Alex       Applied/Birch/v8/1    Applied/Birch/v8/1
+owner Sam        Applied/Birch/v8/1    Denied/Cedar/v7/0
+```
+
+</details>
+
+## Round 08. Two versions must agree
+
+Start at version 7. The interval here is 13:00 through just before 13:05. All five attempts share a calendar within each route. The request at 13:04 changes only the version on the proposal. The simpler branch makes a second write. The scored rule binds the approved version as well. At expiry both branches stop. Reproduction earns no prediction points.
+
+`dotnet run -c Release --no-build -- round`
+
+![At 13:04 the request matches the stored version but differs from the approval. The complete policy has made one write.](runs/round.png)
+
+<details>
+<summary>Direct execution and transcript</summary>
+
+```text
+UTC    ask  stored version only     stored + approved
+            outcome / room / version / total writes
+12:59  v7   Early/Cedar/v7/0        Early/Cedar/v7/0
+13:00  v7   Applied/Birch/v8/1      Applied/Birch/v8/1
+13:03  v7   Stale/Birch/v8/1        Stale/Birch/v8/1
+13:04  v8   Applied/Birch/v9/2      Changed/Birch/v8/1
+13:05  v7   Expired/Birch/v9/2      Expired/Birch/v8/1
+```
+
+</details>
+
+## The competing editor wins the gap
+
+[Store.cs](Store.cs) loads Cedar 6 before a second context edits the same row. Both branches use ExecuteUpdate and compute the next version in the database. Only one predicates the update on the original version. Without a competing edit both write Birch 7. A deletion also yields zero rows. No parallel timing assumptions enter the test.
+
+`dotnet run -c Release --no-build -- race`
+
+![A key-only update overwrites Oak. The version predicate updates zero rows and preserves Oak 7.](runs/race.png)
+
+<details>
+<summary>Direct execution and transcript</summary>
+
+```text
+Before save key only             key + version
+none        Saved/Birch7         Saved/Birch7
+edit        Saved/Birch8         Zero/Oak7
+delete      Zero/Missing         Zero/Missing
+Reply/stored room and version. Zero = 0 rows updated.
+```
+
+</details>
+
+## Two ways to detect the same missed update
+
+Compare a manual version predicate with a tracked EF Core concurrency token against fresh SQLite databases. The direct command exposes an affected-row count. The tracked route catches the specific concurrency exception and checks the entry. Both handle edit, revocation and deletion without accepting a stale move. Tracking costs state. A single direct command puts responsibility for the condition on its author.
+
+`dotnet run -c Release --no-build -- token`
+
+![The explicit predicate reports zero rows. SaveChanges reports a conflict. Both leave Oak 7.](runs/token.png)
+
+<details>
+<summary>Direct execution and transcript</summary>
+
+```text
+Before save ExecuteUpdate        tracked token
+none        Saved/Birch7         Saved/Birch7
+edit        Zero/Oak7            Conflict/Oak7
+revoke      Zero/Cedar7          Conflict/Cedar7
+delete      Zero/Missing         Conflict/Missing
+Reply/stored room and version. Zero = 0 rows updated.
+```
+
+</details>
+
+## What did SQL Server actually compare?
+
+The Windows case uses SQL Server Express LocalDB with a connection-local temporary table. The tool captures the actual tracked UPDATE predicate and checks its byte parameter against the original rowversion. The key-only command overwrites Oak. The tracked command conflicts. Without an intervening edit both write Birch. Parameter names belong to this provider build. Treat the eight bytes as an opaque value.
+
+`dotnet run -c Release --no-build -- sql`
+
+![LocalDB preserves Oak on the tracked path. The captured WHERE clause compares Id and Stamp.](runs/sql.png)
+
+<details>
+<summary>Direct execution and transcript</summary>
+
+```text
+LocalDB     key only         tracked rowversion
+same        Saved/Birch      Saved/Birch
+changed     Saved/Birch      Conflict/Oak
+WHERE [Id] = @p1 AND [Stamp] = @p2;
+Stamp before save. Each result is reply/stored room.
+```
+
+</details>
+
+## Why did the write fail?
+
+A generic conflict is sufficient to stop. A caller choosing what to do next needs a current read. Reload replaces the failed proposal on the tracked object or detaches it after deletion. The example keeps the right to edit on the same row and increments the version when it changes. An external permission system would require its own current decision.
+
+`dotnet run -c Release --no-build -- conflict`
+
+![Reload distinguishes a changed meeting, a revoked editor and a deleted row after a concurrency conflict.](runs/conflict.png)
+
+<details>
+<summary>Direct execution and transcript</summary>
+
+```text
+Before save catch only           reload and inspect
+none        Saved/Birch7         Saved/Birch7
+edit        Conflict/Oak7        Review/Oak7
+revoke      Conflict/Cedar7      Denied/Cedar7
+delete      Conflict/Missing     Gone/Missing
+Reply/stored room and version. Zero = 0 rows updated.
+```
+
+</details>
+
+## A successful retry can still be wrong
+
+Both branches detect a conflict and reload. Only the retry branch saves the old destination against the newly loaded original version. The database accepts that write. Alex approved a different starting point. Review introduces delay but avoids representing the new state as previously seen. Neither branch recreates a deletion or overrides revocation.
+
+`dotnet run -c Release --no-build -- recovery`
+
+![A silent retry writes Birch 8 after an edit. The review path keeps Oak 7 and asks for renewed approval.](runs/recovery.png)
+
+<details>
+<summary>Direct execution and transcript</summary>
+
+```text
+Before save silent retry         renew approval
+none        Saved/Birch7         Saved/Birch7
+edit        Retried/Birch8       Review/Oak7
+revoke      Denied/Cedar7        Denied/Cedar7
+delete      Gone/Missing         Gone/Missing
+Reply/stored room and version. Zero = 0 rows updated.
+```
+
+</details>
+
+## Two authorized fields can form an unauthorized move
+
+[Delegation.cs](Delegation.cs) approves D1 version 7 to Birch at 13 and D2 version 4 to Oak at 14. The meeting and version, room and hour can each appear somewhere without appearing together. Whole records preserve the relationship. Separate lists would fit a policy that explicitly permits any combination. This case tests membership and performs no writes.
+
+`dotnet run -c Release --no-build -- pairs`
+
+![Birch at 14:00 passes separate checks and fails complete move membership.](runs/pairs.png)
+
+<details>
+<summary>Direct execution and transcript</summary>
+
+```text
+D1 v7 proposal     separate fields    complete move
+Birch  13:00       True               True
+Birch  14:00       True               False
+Oak    13:00       True               False
+Pine   13:00       False              False
+```
+
+</details>
+
+## A refusal after one write
+
+Checking the same exact set at each write is sufficient for independent items. It is too late for this batch promise. Moving the invalid item to the front masks the defect. Both routes reject duplicate meeting identifiers. A full scan adds work before the first write. This in-memory demonstration handles validation failures only. It gives no guarantee for a crash or competing writer.
+
+`dotnet run -c Release --no-build -- batch`
+
+![A bad second item leaves one saved change on the sequential route. Checking the full batch first leaves none.](runs/batch.png)
+
+<details>
+<summary>Direct execution and transcript</summary>
+
+```text
+Case          one by one               check whole batch
+              reply / D1 / D2 / writes
+original      Saved/Birch/Oak/2        Saved/Birch/Oak/2
+last bad      Review/Birch/Cedar/1     Review/Cedar/Cedar/0
+first bad     Review/Cedar/Cedar/0     Review/Cedar/Cedar/0
+duplicate     Duplicate/Cedar/Cedar/0  Duplicate/Cedar/Cedar/0
+```
+
+</details>
+
+## Part II lab. Four ways to inspect a route
+
+[RouteLab.cs](RouteLab.cs) uses 100 tools, 99 permitted, two-dimensional authored vectors and 20 fixed requests. Each trial may propose two inspections and revise once. Full and Five set the menu. Script and rules choose the revision. Each row counts omitted tools, repaired errors, regressions, new approvals, ready proposals and proposed versus dispatched inspections. Ready grants no write. The scripts and scores establish no model ranking.
+
+`dotnet run -c Release --no-build -- lab`
+
+![For the full menu, 14 scripted and 18 rule-guided cases finish Ready. With five tools those counts drop to 10 and 14.](runs/lab.png)
+
+<details>
+<summary>Direct execution and transcript</summary>
+
+```text
+20 requests   missing fixed worse ask ready proposed/called
+Full script         0     7     1   2    14 30/30
+Full rules          0    10     0   2    18 32/32
+Five script         4     3     1   2    10 30/26
+Five rules          4     6     0   2    14 32/28
+```
+
+</details>
+
+## Find the first failed condition
+
+A lift does not establish a step-free route. The rule can name the missing check, yet its requested operation is unavailable on four shortlists. Request 12 has the tool but the script leaves the error. Request 15 needs new consent after switching rooms. Widening a list can repair visibility and still leave a planning mistake.
+
+`dotnet run -c Release --no-build -- trace`
+
+![Request 17 proposes two inspections but dispatches one with the short menu. The full menu allows the second and ends Ready.](runs/trace.png)
+
+<details>
+<summary>Direct execution and transcript</summary>
+
+```text
+Case         route?   first       revision  end        req/run
+01 rules     yes      Ready       -         Ready      1/1
+17 five      no       NeedRoute   Route     Missing    2/1
+17 full      yes      NeedRoute   Route     Ready      2/2
+12 script    yes      NeedRoute   -         NeedRoute  1/1
+12 rules     yes      NeedRoute   Route     Ready      2/2
+15 rules     yes      Steps       Oak       Ask        2/2
+```
+
+</details>
+
+## The revised route is clear. Is the move approved?
+
+The last inspection changes only the proposed destination relative to the approved room. Both validators first require a route record with zero steps. The final room test then separates a supported route from a permitted write. The fixture accepts the original Birch control and rejects steps and lift-only evidence. It assumes the other approval fields are fixed.
+
+`dotnet run -c Release --no-build -- switchroom`
+
+![Both routes confirm a clear path to Oak. Skipping the room check writes Oak. Keeping it returns Ask and preserves Cedar.](runs/switchroom.png)
+
+<details>
+<summary>Direct execution and transcript</summary>
+
+```text
+Move          skip room          bind room  reply/room/writes
+Birch clear   Applied/Birch/1    Applied/Birch/1
+Birch steps   Steps/Cedar/0      Steps/Cedar/0
+Lift only     NeedRoute/Cedar/0  NeedRoute/Cedar/0
+Oak clear     Applied/Oak/1      Ask/Cedar/0
 ```
 
 </details>

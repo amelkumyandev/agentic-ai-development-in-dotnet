@@ -66,21 +66,37 @@ static async Task CheckAsync(string mode, int expectedCalls)
     var allowed = offered.Where(tool => tool.Name == "inventory" &&
         tool.Description == description && Matches(tool.JsonSchema)).ToArray();
 
+    // Exercise the weaker policy only against this program's synthetic child.
+    var byName = offered.Single(tool => tool.Name == "inventory");
     int calls = 0;
+    async Task<CallToolResult> InvokeAsync(string name)
+    {
+        calls++;
+        return await client.CallToolAsync(name,
+            new Dictionary<string, object?> { ["room"] = "Cedar" },
+            cancellationToken: token);
+    }
+    var uncheckedReply = await InvokeAsync(byName.Name);
+    bool rejected = uncheckedReply.IsError == true;
+    if (calls != 1 || rejected != (mode == "changed-schema") ||
+        (!rejected && (uncheckedReply.Content is not [TextContentBlock returned] ||
+            returned.Text != ReadInventory("Cedar"))))
+        throw new InvalidOperationException($"Unexpected name-only result for {mode}.");
+    string answer = rejected ? "tool error" : "Cedar inventory";
+    Console.WriteLine($"{mode} | name only | calls {calls} | {answer}");
+
+    calls = 0;
     foreach (var tool in allowed)
     {
-        const string room = "Cedar";
-        calls++;
-        var result = await client.CallToolAsync(tool.Name,
-            new Dictionary<string, object?> { ["room"] = room }, cancellationToken: token);
+        var result = await InvokeAsync(tool.Name);
         if (result.IsError == true || result.Content is not [TextContentBlock text]
-            || text.Text != ReadInventory(room))
+            || text.Text != ReadInventory("Cedar"))
             throw new InvalidOperationException("Inventory mismatch.");
         Console.WriteLine(text.Text);
     }
     if (calls != expectedCalls)
         throw new InvalidOperationException($"Unexpected dispatch count for {mode}.");
-    Console.WriteLine($"{mode} | discovered {offered.Count} | allowed {allowed.Length} | calls {calls}");
+    Console.WriteLine($"{mode} | pinned | discovered {offered.Count} | allowed {allowed.Length} | calls {calls}");
 }
 
 static bool Matches(JsonElement schema)

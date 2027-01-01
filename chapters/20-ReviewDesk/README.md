@@ -13,6 +13,6 @@ A single process owns these synthetic fixtures. The booking service and pending 
 
 **Exercise** Retry the corrected plan while M7 is pending. Assert that the host returns `Paused` and the service still has one write.
 
-[Check your solution](Solution.md)
+[Compare the two approaches](Comparison.md)    [Check your solution](Solution.md)
 
 [All chapter projects](../../README.md)

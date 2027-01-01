@@ -4,6 +4,8 @@
 
 Use [IChatClient](https://learn.microsoft.com/en-us/dotnet/ai/ichatclient) with hand-authored JSON replies. The local client checks the request shape and returns a fixture. This exercise tests validation of complete replies without a live model.
 
+[Compare the two approaches in code](Comparison.md)    Trace a legal but unconfirmed board through three checks.
+
 ## Run
 
 From this directory, run
@@ -12,7 +14,7 @@ From this directory, run
 dotnet run -c Release
 ```
 
-Only the valid digital-board interval reaches the synthetic search. An absent end field reports `Missing end`. An explicit null produces `Clarify end`.
+In the guarded route only the confirmed digital-board interval reaches the synthetic search. The comparison also counts calls from two weaker routes. An absent end field reports `Missing end`. An explicit null produces `Clarify end`.
 
 ## Failure check and reset
 

@@ -1,6 +1,6 @@
 # Worked change
 
-Keep the slow reader connected in one run. In the other, disconnect it. The caller and host share a test process so the caller can trigger a deadline deterministically after observing HTTP 429.
+Keep the slow reader connected in one run. In the other, disconnect it. The caller and host share a test process so the caller can trigger a deadline deterministically after observing the competing response. Repeat for both slot limits.
 
 Add these lines immediately before `app.MapGet`.
 
@@ -34,7 +34,7 @@ catch (OperationCanceledException) when (mode == "slow" && toolDeadline.IsCancel
 Replace the caller's line that prints “Closing the slow reader” with the following inside the response scope.
 
 ```csharp
-Console.WriteLine("Reading -> second request refused (429).");
+Console.WriteLine("Competing request checked.");
 if (testDeadline)
 {
     toolDeadline.CancelAfter(TimeSpan.Zero);
@@ -50,4 +50,4 @@ dotnet run -c Release
 dotnet run -c Release -- --deadline
 ```
 
-Expect “Reader disconnected” first and “Tool deadline elapsed” in the second run. The next read completes in both. The test triggers the timer after the competing request to avoid relying on machine speed. If both signals are already set when the filters run, the first matching filter wins. This ordering cannot tell you which signal arrived first.
+Expect “Reader disconnected” twice in the first run and “Tool deadline elapsed” twice in the second. The next read completes in both configurations. The test triggers the timer after the competing request to avoid relying on machine speed. If both signals are already set when the filters run, the first matching filter wins. This ordering cannot tell you which signal arrived first.

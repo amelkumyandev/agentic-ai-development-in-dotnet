@@ -8,6 +8,6 @@ Both routes suggest Birch at 13:00 when the required and available equipment agr
 
 Every run starts fresh. **Exercise** Replace the room specialist with a deterministic lookup keyed by room and date. Keep the same checks and compare the number of model turns you would need.
 
-[Check your solution](Solution.md)
+[Compare the two approaches](Comparison.md)    [Check your solution](Solution.md)
 
 [All chapter projects](../../README.md)    [Next chapter. Evaluate the whole task](../17-OutcomeLab/)

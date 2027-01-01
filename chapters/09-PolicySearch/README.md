@@ -2,6 +2,8 @@
 
 [Open PolicySearch source](Program.cs)    [Project file](PolicySearch.csproj)
 
+[Compare the two approaches](Comparison.md)    [Comparison checks](Comparison.cs)
+
 Look for equipment in a dated, organization-specific set of synthetic room policies. Rank the same eligible passages by literal match and by cosine similarity, a comparison of vector directions.
 
 Run from this folder with the .NET 11 SDK.

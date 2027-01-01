@@ -10,6 +10,29 @@ Check("inventory", """{"room":"Cedar","room":"Birch"}""", "Invalid arguments", 0
 Check("inventory", """{"room":"Annex"}""", "Outside scope", 0);
 Check("reserve", """{"room":"Cedar"}""", "Unknown tool", 0);
 
+// Each comparison changes one binding rule. Identity always comes from the host.
+Compare("""{"room":"Birch","room":"Cedar"}""", Relax.Duplicates);
+Compare("""{"room":"Cedar","organizer":"organizer-B"}""", Relax.UnknownFields);
+Compare("""{"room":"Cedar"}""", Relax.Duplicates, valid: true);
+Compare("""{"room":"Cedar"}""", Relax.UnknownFields, valid: true);
+
+static void Compare(string json, Relax rule, bool valid = false)
+{
+    Trace(rule, true);
+    Trace(Relax.Nothing, valid);
+
+    void Trace(Relax relaxed, bool shouldRead)
+    {
+        var local = new RoomStore();
+        var (status, result) = Dispatch("inventory", json, account, local, relaxed);
+        var expected = shouldRead ? new Observation("Cedar", 8) : null;
+        if (status != (shouldRead ? "Found" : "Invalid arguments") ||
+            result != expected || local.Reads != (shouldRead ? 1 : 0))
+            throw new InvalidOperationException($"Wrong dispatch for {json}.");
+        Console.WriteLine($"{json} | relax {relaxed} -> {status} | reads {local.Reads}");
+    }
+}
+
 void Check(string tool, string json, string expected, int calls)
 {
     int before = store.Reads;
@@ -21,7 +44,7 @@ void Check(string tool, string json, string expected, int calls)
 }
 
 static (string Status, Observation? Value) Dispatch(string tool, string json,
-    string organizer, RoomStore store)
+    string organizer, RoomStore store, Relax relaxInTest = Relax.Nothing)
 {
     if (tool != "inventory")
         return ("Unknown tool", null);
@@ -29,8 +52,9 @@ static (string Status, Observation? Value) Dispatch(string tool, string json,
     {
         var input = JsonSerializer.Deserialize<Lookup>(json, new JsonSerializerOptions
         {
-            AllowDuplicateProperties = false,
-            UnmappedMemberHandling = JsonUnmappedMemberHandling.Disallow
+            AllowDuplicateProperties = relaxInTest == Relax.Duplicates,
+            UnmappedMemberHandling = relaxInTest == Relax.UnknownFields
+                ? JsonUnmappedMemberHandling.Skip : JsonUnmappedMemberHandling.Disallow
         });
         if (input is null || string.IsNullOrWhiteSpace(input.Room))
             return ("Invalid arguments", null);
@@ -44,6 +68,7 @@ static (string Status, Observation? Value) Dispatch(string tool, string json,
     }
 }
 
+enum Relax { Nothing, Duplicates, UnknownFields }
 record Lookup([property: JsonPropertyName("room")] string Room);
 record Observation(string Room, int Seats);
 

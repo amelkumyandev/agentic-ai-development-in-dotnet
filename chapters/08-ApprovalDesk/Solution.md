@@ -1,6 +1,6 @@
 # Worked change
 
-The “Permission revoked” check fails if you remove `!canEdit ||`. Restore it. Then add this before the first `Check` call.
+Compare the `without Permission` and `with Permission` lines. Both receive the same revoked permission. Only the first calendar changes. Now isolate the ownership case by adding this before the first `Check` call.
 
 ```csharp
 var transferred = new Calendar(meeting with { Owner = "Sam" });

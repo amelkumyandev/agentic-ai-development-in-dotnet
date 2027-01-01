@@ -1,0 +1,27 @@
+# Compare the alternatives
+
+Each project runs both paths with local data. Open its guide for the commands, differences and recovery steps. The screenshots show actual process output, including intentional failures of a policy. A zero exit code means that the project observed the expected behavior on both paths.
+
+| Chapter | Inspect the decision |
+| --- | --- |
+| Introduction | [What a lost reply establishes](samples/MoveReceipt/Comparison.md) |
+| 1 | [Whether to open the note](chapters/01-RouteChoice/Comparison.md) |
+| 2 | [What fits in the model input](chapters/02-PromptWindow/Comparison.md) |
+| 3 | [Why an empty search can mislead](chapters/03-RequestReader/Comparison.md) |
+| 4 | [When the second read repeats the first](chapters/04-BoardFinder/Comparison.md) |
+| 5 | [Which room reaches the store?](chapters/05-RoomTools/Comparison.md) |
+| 6 | [A fresh session with a spent allowance](chapters/06-FrameworkRoute/Comparison.md) |
+| 7 | [The name stayed the same](chapters/07-DirectoryBridge/Comparison.md) |
+| 8 | [What did Alex approve?](chapters/08-ApprovalDesk/Comparison.md) |
+| 9 | [What the first result displaced](chapters/09-PolicySearch/Comparison.md) |
+| 10 | [Who set the deadline?](chapters/10-ConstraintLedger/Comparison.md) |
+| 11 | [When a saved preference expires](chapters/11-PreferenceStore/Comparison.md) |
+| 12 | [The extra call behind a correct answer](chapters/12-EvidenceBoundary/Comparison.md) |
+| 13 | [While the first reader waits](chapters/13-RunHost/Comparison.md) |
+| 14 | [Why the replay looks stale](chapters/14-MoveLedger/Comparison.md) |
+| 15 | [Should the worker submit M7 again?](chapters/15-ResumeReview/Comparison.md) |
+| 16 | [Who supplied the evidence for Birch?](chapters/16-HandoffDesk/Comparison.md) |
+| 17 | [How many writes did Birch take?](chapters/17-OutcomeLab/Comparison.md) |
+| 18 | [Which lookup confirmed M7?](chapters/18-RunTrace/Comparison.md) |
+| 19 | [Who pays for the failed attempts?](chapters/19-AgentLoad/Comparison.md) |
+| 20 | [What survives the rollback?](chapters/20-ReviewDesk/Comparison.md) |

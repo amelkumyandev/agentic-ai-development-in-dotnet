@@ -1,29 +1,39 @@
 # Chapter 2. What a language model sees
 
-[Open PromptWindow source](Program.cs)    [Project file](PromptWindow.csproj)
+Will the model receive the word “Ask” if only nine input positions remain? Follow one request through tokenization, packing and a simulated host. Then check a tiny attention head against a full recomputation.
 
-Budget a prompt with a deliberately small vocabulary. Each space-separated word has its array index as its token ID. This arithmetic exercise uses synthetic IDs and omits message framing. A real provider needs its own tokenizer and overhead rules.
+## Run on .NET 11
 
-## Run
+Open this folder. The [project](PromptWindow.csproj) uses C# 15, the Microsoft.ML.Tokenizers 2.0.0 library and its matching Cl100kBase data package. The [lock file](packages.lock.json) records all dependencies. Restore once with NuGet access. No model key, inference service or calendar is needed.
 
-From this directory, run
-
-```shell
+```sh
+dotnet restore --locked-mode
+dotnet run -c Release -- starter
+dotnet run -c Release -- tokens
+dotnet run -c Release -- sample
+dotnet run -c Release -- compare
+dotnet run -c Release -- cache
+dotnet run -c Release -- paths
 dotnet run -c Release
 ```
 
-The first request spends eight input slots. Two slots for tool output and three for a reply bring the total to 13 of 14. The longer example is removed as a unit. The six required words remain.
+Omit the mode to run all checks. The [entry point](Program.cs) selects a stage and sets invariant culture. Every stage starts with new data. An unexpected result fails the run. An unknown mode returns exit code 2.
 
-## Failure check and reset
+## What to inspect
 
-The last case reserves five of ten slots and stops because the required text alone needs six. Dropping the example still leaves too little space. Raise the allowance to eleven and the mandatory text fits. A failed assertion exits with a nonzero status.
+- [Prompt.cs](Prompt.cs) assigns eight classroom IDs. Six positions hold the two required messages. The example is optional and indivisible. Allocate two slots for a result and three for a reply.
+- [Tokens.cs](Tokens.cs) uses a real local tokenizer. The leading space changes the encoding of Birch. Counting four words as four tokens admits a request that takes eight positions.
+- [Sampling.cs](Sampling.cs) uses constructed scores, a fixed draw and a check for overflow. Change one setting at a time.
+- [Comparison.cs](Comparison.cs) tests the newest tokens against a protected prefix. Two scripted candidates then separate parseability, task correctness and simulated writes.
+- [Decoder.cs](Decoder.cs) compares fresh projections against cached ones at each position. An edited room reverses the top choice if a stale entry survives.
+- [Paths.cs](Paths.cs) adds probabilities for two spellings of a search and accounts for the incomplete path.
 
-Run the same command again. Every run rebuilds the in-memory examples.
+## Reproduce a failure and repair it
+
+In a working copy of Decoder.cs, replace the call to `cache.RetainPrefix(edit);` with `cache.RetainPrefix(first);`. Run the cache stage. The original and edited strings have equal length, but the assertion rejects a reuse boundary of four. Restore the edited input and run twice. Both runs retain two positions and rebuild the other two. The maximum absolute error must stay within 1e-12 for every compared score.
 
 ## Exercise
 
-Find the smallest window that accepts the mandatory text. Add checks for that size and one slot less. Predict when the optional two-word example returns.
+Find the smallest window that can preserve all required text and both reserves. Check one slot less. Find the first size that can also keep the two-word example. See the [worked solution](Solution.md) and [paired results](Comparison.md).
 
-[Check your solution](Solution.md)
-
-[All chapter projects](../../README.md)    [Next chapter. From a chat response to a C# value](../03-RequestReader/)
+[All projects](../../README.md) · [Chapter 3](../03-RequestReader/)

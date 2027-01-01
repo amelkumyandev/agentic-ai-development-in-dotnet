@@ -1,11 +1,38 @@
 using Microsoft.Agents.AI;
 using Microsoft.Extensions.AI;
 
-// A fresh session, client and budget for every run. Both runners see the same records.
+// The normal routes have a fresh session, client and budget for every run.
 await Compare("explicit note", "We used the digital board in Cedar.", 2, false, new("Digital", 2, 1, 1));
 await Compare("unclear note", "We used the board in Cedar.", 2, false, new("Ask", 3, 2, 2));
 await Compare("extra read", "We used the board in Cedar.", 2, true, new("Limit", 3, 3, 2));
 await Compare("one read", "We used the board in Cedar.", 1, false, new("Limit", 2, 2, 1));
+
+await CompareScope(reuse: true);
+await CompareScope(reuse: false);
+
+static async Task CompareScope(bool reuse)
+{
+    const string note = "We used the digital board in Cedar.";
+    var first = new DirectoryScope(note, limit: 1);
+    var (a, firstCalls) = await RunAgentAsync(first, extra: false);
+    var expectedFirst = new Outcome("Digital", 2, 1, 1);
+    if (a != expectedFirst || firstCalls != 2)
+        throw new InvalidOperationException("The first session must read the note.");
+
+    // The second session always has a fresh client. Only the tool target changes.
+    var second = reuse ? first : new DirectoryScope(note, limit: 1);
+    var (b, secondCalls) = await RunAgentAsync(second, extra: false);
+    var expectedSecond = reuse ? new Outcome("Limit", 1, 2, 1) : expectedFirst;
+    if (b != expectedSecond || secondCalls != 2)
+        throw new InvalidOperationException("The tool scope crossed the wrong boundary.");
+
+    int priorReads = reuse ? a.Reads : 0;
+    int priorAttempts = reuse ? a.Attempts : 0;
+    string policy = reuse ? "shared tool" : "fresh tool";
+    Console.WriteLine($"{policy} | session 2 -> {b.Answer} | " +
+        $"attempts {b.Attempts - priorAttempts} | reads {b.Reads - priorReads} | " +
+        $"chat calls {secondCalls}");
+}
 
 static async Task Compare(string label, string note, int limit, bool extra, Outcome expected)
 {
@@ -16,7 +43,8 @@ static async Task Compare(string label, string note, int limit, bool extra, Outc
     int expectedCalls = expected.Turns + (expected.Answer == "Limit" ? 1 : 0);
     if (plain != expected || framework != expected || calls != expectedCalls)
         throw new InvalidOperationException($"{label} | direct {plain} | agent {framework} | chat calls {calls}");
-    Console.WriteLine($"{label} | both routes | {plain} | agent chat calls {calls}");
+    Console.WriteLine($"{label} | direct {plain} | chat calls 0");
+    Console.WriteLine($"{label} | agent {framework} | chat calls {calls}");
 }
 
 static Outcome RunDirect(DirectoryScope scope, bool extra)

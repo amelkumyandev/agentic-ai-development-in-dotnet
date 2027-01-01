@@ -8,6 +8,6 @@ Expect independent traces for M7 and M8, each with a lost reply and a confirmed 
 
 The service results are scripted. The listener collects spans in memory and exports nothing. Run again to reset. **Exercise** Pass the lookup span to the classifier after the partial trace and check that the outcome changes only when the observation arrives.
 
-[Check your solution](Solution.md)
+[Compare the two approaches](Comparison.md)    [Check your solution](Solution.md)
 
 [All chapter projects](../../README.md)    [Next chapter. What a correct outcome costs](../19-AgentLoad/)

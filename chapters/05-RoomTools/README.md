@@ -4,6 +4,8 @@
 
 Dispatch one read-only tool named `inventory`. The host supplies the organizer identity. The JSON argument object can supply only `room`. The store exposes room name and capacity.
 
+[Compare the two approaches in code](Comparison.md)    Follow duplicate and unexpected fields into the store.
+
 ## Run
 
 From this directory, run

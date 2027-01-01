@@ -37,6 +37,8 @@ foreach (var draft in drafts)
         throw new InvalidOperationException("Unexpected search window.");
 }
 
+Comparison.Run(history, available, Recover);
+
 var firstLoss = drafts.First(draft => draft.Before != ledger.Before);
 Console.WriteLine($"First mismatch at {firstLoss.Id}. Restored {ledger.Source}.");
 if (firstLoss.Id != "S2")

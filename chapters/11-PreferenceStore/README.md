@@ -2,6 +2,8 @@
 
 [Open PreferenceStore source](Program.cs)    [Project file](PreferenceStore.csproj)
 
+[Compare the two approaches](Comparison.md)    [Comparison checks](Comparison.cs)
+
 Distinguish a saved room preference from an instruction for one meeting. The two profiles, permissions and dates are synthetic.
 
 Run from this folder with the .NET 11 SDK.

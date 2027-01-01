@@ -2,6 +2,8 @@
 
 [Open ConstraintLedger source](Program.cs)    [Project file](ConstraintLedger.csproj)
 
+[Compare the two approaches](Comparison.md)    [Comparison checks](Comparison.cs)
+
 Trace the first missing time constraint. The conversation, parsed deadlines and two summaries are scripted. No model parses the text.
 
 Run from this folder with the .NET 11 SDK.

@@ -8,6 +8,6 @@ Each fixed-route call costs (100 × 1 + 10 × 2) / 1,000 = 0.12 fictional credit
 
 Every run starts from the same schedule. **Exercise** Add another retry to request C on the fixed route. Predict the new total, then update the expected checks for both the fixed and no-success fixtures.
 
-[Check your solution](Solution.md)
+[Compare the two approaches](Comparison.md)    [Check your solution](Solution.md)
 
 [All chapter projects](../../README.md)    [Next chapter. Release the scheduling assistant](../20-ReviewDesk/)

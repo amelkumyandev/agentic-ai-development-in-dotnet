@@ -1,6 +1,6 @@
 # FrameworkRoute exercise solution
 
-The final comparison is the one-read variant.
+The comparison labeled `one read` changes the allowance.
 
 ```csharp
 await Compare("one read", "We used the board in Cedar.", 1, false, new("Limit", 2, 2, 1));

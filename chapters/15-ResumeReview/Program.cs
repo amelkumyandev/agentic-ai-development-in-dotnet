@@ -9,6 +9,8 @@ string ledger = Path.Combine(folder.FullName, "bookings.json");
 
 try
 {
+    CompareRecovery();
+
     // A crash here leaves the local checkpoint behind the booking service.
     Write(progress, checkpoint);
     Write(ledger, new[] { move });
@@ -37,6 +39,52 @@ finally
     folder.Delete();
 }
 
+void CompareRecovery()
+{
+    // Each side starts from an independent copy of the same crash image.
+    foreach (var clock in new[] { now, checkpoint.ApprovedUntil })
+    {
+        ResetAfterCommit();
+        var blind = ReplayFromCheckpoint();
+        var replayed = Read<Move[]>(ledger);
+        bool expired = clock >= checkpoint.ApprovedUntil;
+        if (blind != (expired ? Outcome.Expired : Outcome.Submitted) ||
+            replayed.Length != (expired ? 1 : 2) ||
+            replayed.Any(receipt => receipt != move))
+            throw new InvalidOperationException("Unexpected replay.");
+
+        ResetAfterCommit();
+        var checkedResult = Resume(progress, ledger, clock);
+        var reconciled = Read<Move[]>(ledger);
+        if (checkedResult != Outcome.Confirmed ||
+            !reconciled.SequenceEqual(new[] { move }) ||
+            !Read<Checkpoint>(progress).Completed)
+            throw new InvalidOperationException("Receipt check failed.");
+
+        string phase = expired ? "at expiry" : "before expiry";
+        Console.WriteLine($"{phase} | checkpoint={blind}/{replayed.Length}" +
+            $" | receipt check={checkedResult}/{reconciled.Length}");
+
+        // This deliberately incomplete policy uses only local progress.
+        Outcome ReplayFromCheckpoint()
+        {
+            var state = Read<Checkpoint>(progress);
+            if (state.Version != 1) return Outcome.Incompatible;
+            if (state.Completed) return Outcome.AlreadyComplete;
+            if (clock >= state.ApprovedUntil) return Outcome.Expired;
+            AppendReceipt(ledger, state.Request);
+            Write(progress, state with { Completed = true });
+            return Outcome.Submitted;
+        }
+    }
+
+    void ResetAfterCommit()
+    {
+        Write(progress, checkpoint);
+        Write(ledger, new[] { move });
+    }
+}
+
 void Check(DateTimeOffset clock, Outcome expected, int count)
 {
     var actual = Resume(progress, ledger, clock);
@@ -60,11 +108,15 @@ static Outcome Resume(string progress, string ledger, DateTimeOffset clock)
     {
         // Only this single-writer fixture provides a definitive absence of pending actions.
         if (clock >= state.ApprovedUntil) return Outcome.Expired;
-        Write(ledger, receipts.Append(state.Request).ToArray());
+        AppendReceipt(ledger, state.Request);
     }
     Write(progress, state with { Completed = true });
     return found is null ? Outcome.Submitted : Outcome.Confirmed;
 }
+
+// An append in this fixture records every submission, even a duplicate.
+static void AppendReceipt(string path, Move request) =>
+    Write(path, Read<Move[]>(path).Append(request).ToArray());
 
 static void Write<T>(string path, T value) =>
     File.WriteAllText(path, JsonSerializer.Serialize(value));

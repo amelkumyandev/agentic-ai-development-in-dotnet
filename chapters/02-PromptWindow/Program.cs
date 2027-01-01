@@ -1,39 +1,19 @@
-// A tiny reversible vocabulary for this exercise only. Whitespace separates tokens.
-string[] vocabulary = ["Find", "a", "room", "Ask", "before", "booking", "Example", "Birch"];
-const string rule = "Ask before booking";
-const string request = "Find a room";
-const int reply = 3, toolResult = 2;
+using System.Globalization;
 
-Check(14, "Example Birch", "Keep example");
-Check(14, "Example Find a room", "Drop example");
-Check(10, "Example Birch", "Stop");
-
-void Check(int window, string example, string expected)
+CultureInfo.CurrentCulture = CultureInfo.InvariantCulture;
+string mode = args.Length == 0 ? "all" : args[0];
+if (args.Length > 1 || mode is not ("all" or "starter" or "tokens"
+    or "sample" or "compare" or "cache" or "paths"))
 {
-    var required = Encode($"{rule} {request}");
-    var optional = Encode(example);
-    int space = window - reply - toolResult;
-    if (required.Length > space)
-    {
-        if (expected != "Stop")
-            throw new InvalidOperationException("Incorrect refusal.");
-        Console.WriteLine($"Stop | {space} input slots for {required.Length} required tokens");
-        return;
-    }
-
-    bool fits = required.Length + optional.Length <= space;
-    int[] sent = fits ? [.. required, .. optional] : required;
-    string choice = fits ? "Keep example" : "Drop example";
-    string decoded = string.Join(' ', sent.Select(id => vocabulary[id]));
-    if (expected != choice || sent.Length > space ||
-        !decoded.StartsWith($"{rule} {request}", StringComparison.Ordinal))
-        throw new InvalidOperationException("Prompt contract failed.");
-
-    Console.WriteLine($"{choice} | [{string.Join(", ", sent)}] | {decoded}");
-    Console.WriteLine($"Input {sent.Length} + tool {toolResult} + reply {reply} <= {window}");
+    Console.Error.WriteLine(
+        "Choose starter, tokens, sample, compare, cache, paths or all.");
+    return 2;
 }
 
-int[] Encode(string text) => text.Split(' ', StringSplitOptions.RemoveEmptyEntries)
-    .Select(word => Array.IndexOf(vocabulary, word) is >= 0 and var id
-        ? id : throw new ArgumentException($"Unknown word {word}."))
-    .ToArray();
+if (mode is "starter" or "all") Prompt.Run();
+if (mode is "tokens" or "all") Tokens.Run();
+if (mode is "sample" or "all") Sampling.Run();
+if (mode is "compare" or "all") Comparison.Run();
+if (mode is "cache" or "all") Decoder.Run();
+if (mode is "paths" or "all") Paths.Run();
+return 0;

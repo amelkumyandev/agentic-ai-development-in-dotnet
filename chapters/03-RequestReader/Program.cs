@@ -11,7 +11,44 @@ await Check("""{"start":"13:00","end":"14:00","board":"both"}""", "Clarify board
 await Check("""{"start":"13:00","end":"14:00","board":"digital","date":"2026-12-30"}""", "Ask for zone");
 await Check("incomplete", "Invalid JSON");
 
-static async Task Check(string fixture, string expected)
+// Hold the reply constant and change only the checks before dispatch.
+await Compare("matched", """{"start":"13:00","end":"14:00","board":"digital"}""",
+    "Found", "Found", "Found");
+await Compare("reversed", """{"start":"13:00","end":"12:00","board":"digital"}""",
+    "No match", "End must follow start", "End must follow start");
+await Compare("wrong board", """{"start":"13:00","end":"14:00","board":"whiteboard"}""",
+    "No match", "No match", "Confirm request");
+await Compare("unknown", """{"start":"13:00","end":"14:00","board":null}""",
+    "Clarify board", "Clarify board", "Clarify board");
+
+static async Task Compare(string label, string fixture,
+    string shape, string domain, string confirmed)
+{
+    string text = await Reply(fixture);
+    var parsed = ParseFields(text);
+    var checkedValue = Validate(parsed);
+    var verified = Confirm(checkedValue);
+    Trace("fields", parsed, shape);
+    Trace("domain", checkedValue, domain);
+    Trace("confirmed", verified, confirmed);
+
+    void Trace(string gate, (string Status, Window? Query) result, string expected)
+    {
+        int calls = 0;
+        string answer = result.Status;
+        if (result.Query is { } query)
+        {
+            calls++;
+            answer = Search(query) ? "Found" : "No match";
+        }
+        int expectedCalls = expected is "Found" or "No match" ? 1 : 0;
+        if (answer != expected || calls != expectedCalls)
+            throw new InvalidOperationException($"{label} failed at {gate}.");
+        Console.WriteLine($"{label} | {gate} -> {answer} | searches {calls}");
+    }
+}
+
+static async Task<string> Reply(string fixture)
 {
     using IChatClient client = new FixtureClient(fixture);
     var reply = await client.GetResponseAsync([
@@ -19,7 +56,12 @@ static async Task Check(string fixture, string expected)
         new ChatMessage(ChatRole.User, request)
     ], new ChatOptions { ResponseFormat = ChatResponseFormat.Json });
 
-    var (status, proposal) = Parse(reply.Text);
+    return reply.Text;
+}
+
+static async Task Check(string fixture, string expected)
+{
+    var (status, proposal) = Confirm(Validate(ParseFields(await Reply(fixture))));
     if (status != expected || (proposal is not null) != (expected == "Search"))
         throw new InvalidOperationException($"Unexpected decision for {fixture}.");
     if (proposal is { } value && !Search(value))
@@ -27,7 +69,7 @@ static async Task Check(string fixture, string expected)
     Console.WriteLine($"{fixture} -> {status}");
 }
 
-static (string Status, Window? Query) Parse(string text)
+static (string Status, Window? Query) ParseFields(string text)
 {
     try
     {
@@ -51,12 +93,8 @@ static (string Status, Window? Query) Parse(string text)
             !TimeOnly.TryParseExact(root.GetProperty("end").GetString(), "HH:mm",
                 CultureInfo.InvariantCulture, DateTimeStyles.None, out var end))
             return ("Use HH:mm", null);
-        if (start >= end)
-            return ("End must follow start", null);
-        var board = root.GetProperty("board").GetString();
-        return board is "digital" or "whiteboard"
-            ? ("Search", new Window(start, end, board))
-            : ("Clarify board", null);
+        var board = root.GetProperty("board").GetString()!;
+        return ("Parsed", new Window(start, end, board));
     }
     catch (JsonException)
     {
@@ -64,6 +102,27 @@ static (string Status, Window? Query) Parse(string text)
     }
 }
 
+static (string Status, Window? Query) Validate((string Status, Window? Query) input)
+{
+    if (input.Query is not { } value)
+        return input;
+    if (value.Start >= value.End)
+        return ("End must follow start", null);
+    return value.Board is "digital" or "whiteboard"
+        ? ("Validated", value)
+        : ("Clarify board", null);
+}
+
+static (string Status, Window? Query) Confirm((string Status, Window? Query) input)
+{
+    if (input.Query is not { } value)
+        return input;
+    // The organizer supplied these fields independently on a form.
+    var confirmed = new Window(new(13, 0), new(14, 0), "digital");
+    return value == confirmed ? ("Search", value) : ("Confirm request", null);
+}
+
+// This inventory contains exactly one matching slot.
 static bool Search(Window query) =>
     query == new Window(new(13, 0), new(14, 0), "digital");
 

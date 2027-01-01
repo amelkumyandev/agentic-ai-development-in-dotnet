@@ -4,6 +4,8 @@
 
 Follow a scripted agent deciding which record to read for meeting series S7. The host allows three decisions and two reads. The note can establish which board was used. The room inventory can establish only what was available.
 
+[Compare the two approaches in code](Comparison.md)    Count the effects of skipping a guard.
+
 ## Run
 
 From this directory, run

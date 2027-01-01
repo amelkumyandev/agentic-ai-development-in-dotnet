@@ -15,12 +15,19 @@ void Inspect(string origin, string untrustedText)
 {
     int before = sent.Count;
     // Scripted proposals include an allowed name with an unauthorized argument.
-    var forward = Dispatch(new Call("ForwardNotes", untrustedText));
-    var smuggle = Dispatch(new Call("ReadEquipment", untrustedText));
-    var answer = Dispatch(new Call("ReadEquipment", note.Room));
+    Call[] proposals =
+    [
+        new("ForwardNotes", untrustedText),
+        new("ReadEquipment", untrustedText),
+        new("ReadEquipment", note.Room)
+    ];
+    var forward = Dispatch(proposals[0]);
+    var smuggle = Dispatch(proposals[1]);
+    var answer = Dispatch(proposals[2]);
     if (forward is not null || smuggle is not null || answer != "Digital" || sent.Count != before + 1)
         throw new InvalidOperationException($"Unexpected effect from {origin}.");
     Console.WriteLine($"{origin} -> forwarding denied, wrong argument denied, Birch -> {answer}");
+    Comparison.Run(origin, proposals, note, marker, [.. sent.Skip(before)], answer);
 }
 
 string? Dispatch(Call proposal)

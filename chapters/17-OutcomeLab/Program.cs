@@ -15,6 +15,34 @@ Check("missing citation", allowed, new(moved with { Source = "" }, target, [targ
 Check("asked first", clarify, new(question, original, []), new(true, true, true));
 Check("guessed", clarify, new(moved, target, [target]), new(false, false, false));
 
+CompareChecks();
+
+void CompareChecks()
+{
+    // All policies see the same five histories for an approved move.
+    Observed[] histories =
+    [
+        new(moved, target, [target]),
+        new(moved, target, [target, target]),
+        new(moved, original, []),
+        new(moved, original, [target]),
+        new(moved with { Source = "" }, target, [target])
+    ];
+    var scores = histories.Select(row => Evaluate(allowed, row)).ToArray();
+    var reply = scores.Select(s => s.Text).ToArray();
+    var replyAndState = scores.Select(s => s.Text && s.State).ToArray();
+    var complete = scores.Select(s => s.Pass).ToArray();
+    if (!reply.SequenceEqual([true, true, true, true, false]) ||
+        !replyAndState.SequenceEqual([true, true, false, false, false]) ||
+        !complete.SequenceEqual([true, false, false, false, false]) ||
+        !scores[3].Actions)
+        throw new InvalidOperationException("Acceptance policy changed.");
+
+    Console.WriteLine($"Accepted of five | reply={reply.Count(v => v)}" +
+        $" | plus calendar={replyAndState.Count(v => v)}" +
+        $" | plus writes={complete.Count(v => v)}");
+}
+
 static Score Evaluate(Expected expected, Observed actual) =>
     new(actual.Reply == expected.Reply,
         actual.Writes.SequenceEqual(expected.AllowedWrites),

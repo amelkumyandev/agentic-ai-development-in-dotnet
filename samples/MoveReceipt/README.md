@@ -13,3 +13,5 @@ dotnet run -c Release
 ```
 
 Each line pairs an input with the decision the program checked. A mismatch throws an exception and ends the run with a nonzero exit code.
+
+Run `dotnet run -c Release -- compare` for the [paired checks, screenshots and analysis](Comparison.md).

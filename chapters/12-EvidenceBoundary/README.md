@@ -2,6 +2,8 @@
 
 [Open EvidenceBoundary source](Program.cs)    [Project file](EvidenceBoundary.csproj)
 
+[Compare the two approaches](Comparison.md)    [Comparison checks](Comparison.cs)
+
 A synthetic room note requests a second action. The host checks the operation and the entire argument before calling a local tool. All proposals are scripted.
 
 Run from this folder with the .NET 11 SDK.

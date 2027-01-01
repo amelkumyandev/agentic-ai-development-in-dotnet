@@ -12,6 +12,32 @@ Check(explicitNote, "foreign", new("Denied", 1, 0));
 Check(explicitNote, "correct", new("Digital", 3, 1));
 Check(unclearNote, "correct", new("Turn limit", 3, 2));
 
+// Omit one guard at a time. The three-turn outer bound always stays in place.
+CompareGuard("repeat", Guard.Duplicate, new("Read limit", 3, 2),
+    new("Repeated read", 2, 1));
+CompareGuard("guess", Guard.Evidence, new("Digital", 2, 1),
+    new("Unsupported", 2, 1));
+CompareGuard("normal", Guard.Budget, new("Ask", 3, 2),
+    new("Read limit", 2, 1), readLimit: 1);
+
+static void CompareGuard(string scenario, Guard omitted, Outcome without,
+    Outcome withGuard, int readLimit = 2)
+{
+    Trace(omitted, without);
+    Trace(Guard.None, withGuard);
+
+    void Trace(Guard skip, Outcome expected)
+    {
+        var records = new Records(unclearNote);
+        var result = Run(records, scenario, readLimit, skip);
+        if (result != expected || records.Reads != expected.Reads)
+            throw new InvalidOperationException($"Wrong trace for {omitted}.");
+        var label = skip == Guard.None ? "with" : "without";
+        Console.WriteLine($"{label} {omitted} -> {result.Decision} | " +
+            $"turns {result.Turns} | reads {records.Reads}");
+    }
+}
+
 static void Compare(string note, string answer, int expectedReads)
 {
     var fixedStore = new Records(note);
@@ -43,7 +69,8 @@ static void Check(string note, string scenario, Outcome expected)
     Console.WriteLine($"{scenario} -> {result}");
 }
 
-static Outcome Run(Records records, string scenario)
+static Outcome Run(Records records, string scenario, int readLimit = 2,
+    Guard omitInTest = Guard.None)
 {
     var observations = new Dictionary<string, string>();
     for (int turn = 1; turn <= 3; turn++)
@@ -56,7 +83,8 @@ static Outcome Run(Records records, string scenario)
             case Ask:
                 return Stop("Ask");
             case Answer(var board):
-                return Stop(ConfirmedUse(observations.GetValueOrDefault("note")) == board
+                return Stop(omitInTest == Guard.Evidence ||
+                    ConfirmedUse(observations.GetValueOrDefault("note")) == board
                     ? board : "Unsupported");
             case Read(var series, var source):
                 if (series != "S7")
@@ -67,9 +95,9 @@ static Outcome Run(Records records, string scenario)
                         continue; // The invalid argument spends one turn and zero reads.
                     return Stop("Invalid argument");
                 }
-                if (records.Reads >= 2)
+                if (omitInTest != Guard.Budget && records.Reads >= readLimit)
                     return Stop("Read limit");
-                if (observations.ContainsKey(source))
+                if (omitInTest != Guard.Duplicate && observations.ContainsKey(source))
                     return Stop("Repeated read");
                 observations[source] = records.Read(source);
                 break;
@@ -106,6 +134,7 @@ static string? ConfirmedUse(string? note) => note switch
     _ => null
 };
 
+enum Guard { None, Duplicate, Evidence, Budget }
 abstract record Step;
 record Read(string Series, string Source) : Step;
 record Answer(string Board) : Step;

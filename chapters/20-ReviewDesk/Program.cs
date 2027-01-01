@@ -14,6 +14,7 @@ var baseline = Plan(request, directory);
 var candidate = Plan(request, directory, preferLatest: true);
 Require(baseline == expected && candidate != expected && calendar.Writes == 0);
 Console.WriteLine($"Shadow selected {candidate?.Room}. Release blocked. No writes.");
+CompareSelection();
 
 var corrected = Plan(request, directory, preferLatest: false);
 Require(corrected == expected);
@@ -27,9 +28,18 @@ Require(reply == Result.Unknown && queue.Current == approval && calendar.Writes 
 Console.WriteLine("M7 pending. Reply lost after commit.");
 
 // Roll back the host while leaving the service and pending work intact.
+var emptyQueue = new PendingWork();
+var reset = new Host(calendar, emptyQueue) { WritesEnabled = false };
+var lost = reset.Reconcile();
+Require(lost == Result.Idle && calendar.Receipt(approval.Id) == expected);
+Require(calendar.Writes == 1 && queue.Current == approval);
+
 var previous = new Host(calendar, queue) { WritesEnabled = false };
 Require(previous.Submit(corrected, approval) == Result.Paused);
-Require(previous.Reconcile() == Result.Confirmed);
+var retained = previous.Reconcile();
+Require(retained == Result.Confirmed);
+Console.WriteLine($"New queue={lost} | retained queue={retained}" +
+    $" | writes={calendar.Writes}");
 Require(previous.Reconcile() == Result.Idle);
 Require(queue.Current is null && calendar.Writes == 1 && calendar.Current == expected);
 Console.WriteLine("M7 confirmed after rollback. Birch at 13:00. One receipt.");
@@ -39,6 +49,19 @@ queue.Current = new Approval("M8", expected);
 Require(previous.Reconcile() == Result.Unknown && queue.Current?.Id == "M8");
 Require(calendar.Writes == 1);
 Console.WriteLine("M8 remains pending for review.");
+
+void CompareSelection()
+{
+    bool feasible = candidate is not null &&
+        candidate.Meeting == request.Meeting &&
+        directory.Any(slot => slot.Room == candidate.Room &&
+            slot.Start == candidate.Start &&
+            slot.Start > request.After && slot.Start < request.Before &&
+            slot.Equipment.Contains(request.Board));
+    bool earliest = candidate == expected;
+    Require(feasible && !earliest && calendar.Writes == 0);
+    Console.WriteLine($"Oak | fits={feasible} | earliest={earliest}");
+}
 
 static Move? Plan(Request request, IEnumerable<Slot> directory, bool preferLatest = false)
 {

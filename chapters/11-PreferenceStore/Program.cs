@@ -32,6 +32,7 @@ try
     if (child.ExitCode != 0)
         throw new InvalidOperationException("The restarted reader failed.");
 
+    Comparison.Run(store, work.FullName, now);
     store.Delete("Alex");
     Check("After deletion", store.Load("Alex", now), null);
     Check("Sam unaffected", store.Load("Sam", now), "Whiteboard");

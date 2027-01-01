@@ -8,6 +8,6 @@ The duplicate case passes the reply and calendar checks but fails the action che
 
 The replies are fixed templates. Exact equality here tests those templates and cannot grade arbitrary prose. All inputs are in memory. Run again to reset. **Exercise** Add a second accepted phrasing of the clarification and verify it still requires an unchanged calendar and no writes.
 
-[Check your solution](Solution.md)
+[Compare the two approaches](Comparison.md)    [Check your solution](Solution.md)
 
 [All chapter projects](../../README.md)    [Next chapter. Investigate a failed run](../18-RunTrace/)

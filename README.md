@@ -16,9 +16,13 @@ dotnet run --project chapters/01-RouteChoice -c Release
 
 To try another chapter, replace `chapters/01-RouteChoice` with its folder below. You can also open [AgenticAI.slnx](AgenticAI.slnx) in your editor and select one project. Each folder contains a short guide, an executable example and a change to try. You do not need to finish any other chapter first.
 
+## Compare both paths
+
+Each project includes a comparison guide with the decision, runnable alternatives, captured output and conditions that change the choice. Start with the [directory of comparisons](Comparisons.md). Run a Release build first if you use a command with `--no-build` from a screenshot. Each image shows the Windows run viewer executing the displayed command and reporting its exit code. The text underneath preserves the output. The same commands also run in a terminal.
+
 ## What runs locally
 
-The programs use synthetic data. Scripted replies make tool choices reproducible and let you inspect the host’s response to a bad request. They do not measure model quality. No model key, booking account or paid service is required. The initial restore needs NuGet access for Chapters 3, 6 and 7. Their package versions are recorded in project and lock files.
+The programs use synthetic data. Scripted replies make tool choices reproducible and let you inspect the host’s response to a bad request. They do not measure model quality. No model key, booking account or paid service is required. The initial restore needs NuGet access for Chapters 2, 3, 6 and 7. Their package versions are recorded in project and lock files.
 
 Chapter 6 runs Microsoft Agent Framework with a scripted chat client. Chapter 7 starts its own local Model Context Protocol server. Chapter 11 starts a second process to read saved preferences. Chapter 13 opens a temporary loopback port for its local ASP.NET Core service and client. Chapter 19 uses invented prices and times for an accounting exercise.
 

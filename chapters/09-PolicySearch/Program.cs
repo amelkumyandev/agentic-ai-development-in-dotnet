@@ -9,14 +9,16 @@ Passage[] index =
 ];
 
 // Both rankers get exactly the same authorized, current snapshot.
-var eligible = index.Where(p => p.Organization == "North" && p.From <= today
-    && (p.Until is null || today < p.Until)).ToArray();
+bool Visible(Passage p) => p.Organization == "North" && p.From <= today
+    && (p.Until is null || today < p.Until);
+var eligible = index.Where(Visible).ToArray();
 if (!eligible.Select(p => p.Id).SequenceEqual(["P4", "P8"]))
     throw new InvalidOperationException("Unexpected evidence reached the rankers.");
 
 Compare("B17", new(1, 0), "P4", "P4");
 Compare("digital board", new(1, 0), null, "P4");
 Compare("catering", new(-1, -1), null, null);
+Comparison.Run(index, Visible, Best);
 
 void Compare(string query, Vector vector, string? literalId, string? vectorId)
 {
@@ -27,12 +29,7 @@ void Compare(string query, Vector vector, string? literalId, string? vectorId)
 
 void Rank(string label, Func<Passage, double> score, string? expected)
 {
-    var result = eligible.Select(p => (Item: p, Score: score(p)))
-        .Where(hit => hit.Score >= 0.9)
-        .OrderByDescending(hit => hit.Score)
-        .ThenBy(hit => hit.Item.Id, StringComparer.Ordinal)
-        .Select(hit => hit.Item)
-        .FirstOrDefault();
+    var result = Best(eligible, score);
 
     if (result?.Id != expected)
         throw new InvalidOperationException($"Unexpected {label} result.");
@@ -40,6 +37,14 @@ void Rank(string label, Func<Passage, double> score, string? expected)
         ? $"  {label} -> abstain"
         : $"  {label} -> [{result.Id}] {result.Text}");
 }
+
+static Passage? Best(IEnumerable<Passage> candidates, Func<Passage, double> score) =>
+    candidates.Select(p => (Item: p, Score: score(p)))
+        .Where(hit => hit.Score >= 0.9)
+        .OrderByDescending(hit => hit.Score)
+        .ThenBy(hit => hit.Item.Id, StringComparer.Ordinal)
+        .Select(hit => hit.Item)
+        .FirstOrDefault();
 
 record Passage(string Id, string Organization, DateOnly From, DateOnly? Until, string Text, Vector Feature);
 readonly record struct Vector(double X, double Y)

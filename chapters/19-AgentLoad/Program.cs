@@ -31,6 +31,27 @@ void Check(string route, Trial[] trials, Summary expected)
     string unit = result.PerCorrect?.ToString("0.00") ?? "undefined";
     Console.WriteLine($"{route,-13} correct={result.Correct}/{result.Submitted} " +
         $"calls={result.Calls} max={result.MaxElapsedMs}ms total={result.Total:0.00} per correct={unit}");
+    CompareAccounting(route, trials, result);
+}
+
+void CompareAccounting(string route, Trial[] trials, Summary all)
+{
+    // Keep every arrival and end time. Omit only charges on failed trials.
+    Trial[] successesOnly = trials.Select(t => t.Result == Outcome.Correct
+        ? t : t with { Calls = [] }).ToArray();
+    Summary selective = Summarize(offered, successesOnly, price);
+    decimal? expected = all.Correct == 0 ? null : 0.12m;
+    if (selective.Correct != all.Correct ||
+        selective.Submitted != all.Submitted ||
+        selective.MaxElapsedMs != all.MaxElapsedMs ||
+        selective.PerCorrect != expected ||
+        selective.Total != 0.12m * all.Correct ||
+        selective.Total >= all.Total)
+        throw new InvalidOperationException("Incorrect charge comparison.");
+
+    string Unit(Summary s) => s.PerCorrect?.ToString("0.00") ?? "undefined";
+    Console.WriteLine($"{route} | success charges only={Unit(selective)}" +
+        $" | all charges={Unit(all)} | omitted={all.Total - selective.Total:0.00}");
 }
 
 static Summary Summarize(Arrival[] offered, Trial[] trials, Price price)

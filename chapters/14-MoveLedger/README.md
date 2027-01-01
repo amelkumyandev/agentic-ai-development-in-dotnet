@@ -2,6 +2,8 @@
 
 [Open MoveLedger source](Program.cs)    [Project file](MoveLedger.csproj)
 
+[Compare the two approaches](Comparison.md)    [Comparison checks](Comparison.cs)
+
 Follow one approved operation, M7, through three synthetic delivery schedules. Predict what a missing reply tells the host.
 
 Run from this folder with the .NET 11 SDK.

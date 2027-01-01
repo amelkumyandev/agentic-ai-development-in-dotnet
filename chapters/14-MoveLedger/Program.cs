@@ -31,6 +31,8 @@ foreach (var fault in new[] { Fault.None, Fault.BeforeDelivery, Fault.AfterCommi
     Console.WriteLine($"{fault} -> initial {first}, lookup {observed}, final Birch 13:00, writes {service.Writes}");
 }
 
+Comparison.Run(approved);
+
 var edited = new BookingService();
 if (edited.Apply(different) != Status.Committed || edited.Apply(approved) != Status.Stale
     || edited.Current.Room != "Oak" || edited.Writes != 1)
@@ -70,7 +72,7 @@ sealed class Host(BookingService service)
     }
 }
 
-sealed class BookingService
+sealed class BookingService(bool retainReceipts = true)
 {
     private readonly Dictionary<string, (Move Command, Status Result)> receipts = [];
     public Meeting Current { get; private set; } = new("D1", 7, "Cedar", new(15, 0));
@@ -97,7 +99,8 @@ sealed class BookingService
             Writes++;
             result = Status.Committed;
         }
-        receipts.Add(move.Id, (move, result));
+        if (retainReceipts)
+            receipts.Add(move.Id, (move, result));
         return result;
     }
 }

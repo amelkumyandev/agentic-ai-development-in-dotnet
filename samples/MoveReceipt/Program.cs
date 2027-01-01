@@ -1,6 +1,6 @@
 using System;
 using System.Runtime.InteropServices;
-
+if (args is ["compare"]) { Compare(); return; }
 Console.WriteLine("Policy check only. Supplied lookup results for M7 (15:00 -> 13:00).");
 Check(MoveStatus.Committed, NextStep.ReportMoved);
 Check(MoveStatus.SlotTaken, NextStep.RecheckAvailability);
@@ -22,6 +22,20 @@ static void Check(MoveStatus status, NextStep expected)
         throw new InvalidOperationException($"{status} produced {actual}, expected {expected}.");
 
     Console.WriteLine($"{status} -> {actual}");
+}
+
+static void Compare()
+{
+    foreach (MoveStatus supplied in Enum.GetValues<MoveStatus>())
+    {
+        NextStep assumed = NextStep.ReportMoved;
+        NextStep checkedStep = Decide(supplied);
+        bool confirmed = supplied == MoveStatus.Committed;
+        if ((checkedStep == NextStep.ReportMoved) != confirmed)
+            throw new InvalidOperationException("Incorrect claim.");
+        Console.WriteLine($"{supplied,-11} assume={assumed} " +
+            $"lookup={checkedStep}");
+    }
 }
 
 enum MoveStatus { Unknown, Committed, SlotTaken }

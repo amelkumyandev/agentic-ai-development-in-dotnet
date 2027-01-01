@@ -51,3 +51,5 @@ Repeat read | turns=2 reads=1 -> Refused
 ## Exercise
 
 Two more eight-seat digital rooms, Pine and Oak, open at 13:00. Each is a 20-metre walk. Keep the earliest start as the primary rule. Break ties by distance and then by room ID using ordinal comparison. Check that Oak wins in both input orders and that the closer but later Elm still loses. Try the [worked solution](Solution.md) after writing your checks.
+
+Run `dotnet run -c Release -- compare` for the [paired checks, screenshots and analysis](Comparison.md).

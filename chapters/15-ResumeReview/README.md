@@ -10,6 +10,6 @@ This example assumes one writer and complete file writes. Its crash occurs betwe
 
 The program cleans up the files on exit. Run again to reset. **Exercise** Add a supported version 2 checkpoint with a policy revision and verify that a mismatched revision cannot submit a move.
 
-[Check your solution](Solution.md)
+[Compare the two approaches](Comparison.md)    [Check your solution](Solution.md)
 
 [All chapter projects](../../README.md)    [Next chapter. When a second agent helps](../16-HandoffDesk/)

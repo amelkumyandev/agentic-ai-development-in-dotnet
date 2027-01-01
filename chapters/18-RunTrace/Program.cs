@@ -62,6 +62,35 @@ catch (InvalidDataException)
     Console.WriteLine("Synthetic private marker rejected.");
 }
 
+CompareEvidence(snapshot);
+
+static void CompareEvidence(SpanRecord[] captured)
+{
+    // Deliver the other request's lookup first, regardless of task order.
+    var root = captured.Single(s => s.Name == "run" && s.Operation == "M7");
+    var move = captured.Single(s => s.Name == "move" && s.Operation == "M7");
+    var other = captured.Single(s => s.Name == "lookup" && s.Operation == "M8");
+    var own = captured.Single(s => s.Name == "lookup" && s.Operation == "M7");
+
+    string ForThisRun(IEnumerable<SpanRecord> rows) =>
+        Classify(rows.Where(s => s.Operation == root.Operation &&
+            s.Trace == root.Trace && s.Parent == root.Id));
+
+    SpanRecord[] partial = [move, other];
+    string unscoped = Classify(partial);
+    string scoped = ForThisRun(partial);
+    string settled = ForThisRun([.. partial, own]);
+    if (unscoped != "confirmed" || scoped != "unknown" ||
+        settled != "confirmed" ||
+        ForThisRun([move, own with { Operation = "M8" }]) != "unknown" ||
+        ForThisRun([move, own with { Trace = other.Trace }]) != "unknown" ||
+        ForThisRun([move, own with { Parent = default }]) != "unknown")
+        throw new InvalidOperationException("Wrong evidence attributed to M7.");
+
+    Console.WriteLine($"M7 | any lookup={unscoped} | matching={scoped}" +
+        $" | after M7 lookup={settled}");
+}
+
 async Task RunAsync(Request request, Task resume)
 {
     using var run = Begin("run", request.Id, "finished");

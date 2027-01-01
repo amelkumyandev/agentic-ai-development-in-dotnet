@@ -1,15 +1,26 @@
-# Worked change
+# Exercise 9. When does P9 win?
 
-Insert this passage before P4.
+Work inside this directory. Read [the two orderings and the six checks](Comparison.cs). The question has direction (1, 0). P4 is effective from 1 June. P9 becomes effective on 4 June. Both normally have coordinates (4, 1). A separate organization rule prefers the latest effective policy **only on an equal score**.
 
-```csharp
-new("P9", "North", today, null, "B17 has a digital board.", new(4, 1)),
+```sh
+dotnet run -c Release -- exercise
 ```
 
-Expect eligible IDs `["P9", "P4", "P8"]`. Change the first two comparisons to expect `"P9", "P9"` each. Run once to observe the old ID tie-breaker fail. After `.OrderByDescending(hit => hit.Score)` insert
+| Input | Score, then ID | Score, then latest start, then ID |
+| --- | --- | --- |
+| P4 alone | P4 | P4 |
+| P9 first | P4 | P9 |
+| P4 first | P4 | P9 |
+| Equal dates | P4 | P4 |
+| P9 starts tomorrow | P4 | P4 |
+| P9 has coordinates (3, 1) | P4 | P4 |
+
+The two calls to Best receive the same filtered rows. Both order by score. The second inserts this line before the final ordering by ID.
 
 ```csharp
-.ThenByDescending(hit => hit.Item.From)
+if (recent) ranked = ranked.ThenByDescending(h => h.Item.From);
 ```
 
-The room code now selects P9 by effective date. Keep the ID ordering as the final tie-breaker. A policy conflict without a recognized precedence rule should go to review.
+A second OrderByDescending would restart the ordering. The weaker P9 is the counterexample. Its cosine is 3/√10, about 0.949, which clears the floor but loses to 4/√17, about 0.970. A tie policy cannot override that difference. Neither ordering can revive a future record because neither sees it.
+
+In a disposable copy, omit the line and rebuild. The first row should pass and the second should fail. Restore it and try the run twice. Reversing the input order should have no effect. If the policy owner has never authorized a recency rule, a disagreement over the same fact may still need review.

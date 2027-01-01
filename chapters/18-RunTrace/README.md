@@ -1,13 +1,59 @@
 # Chapter 18. Investigate a failed run
 
-[Open RunTrace source](Program.cs)    [Project file](RunTrace.csproj)
+M7 and M8 lose their replies. A lookup confirms a change. Can you tell which organizer to notify?
 
-Run `dotnet run -c Release` here. The exercise creates two overlapping requests using [ActivitySource and ActivityListener](https://learn.microsoft.com/en-us/dotnet/core/diagnostics/distributed-tracing-instrumentation-walkthroughs). Each span records a named operation. Parent identifiers connect each move and lookup to its own request.
+[Starter](Investigation.cs) · [Project](RunTrace.csproj) · [Twenty comparisons](Comparison.md) · [Worked exercise](Solution.md)
 
-Expect independent traces for M7 and M8, each with a lost reply and a confirmed status. Removing the lookup from the view leaves the outcome unknown. The program checks for a synthetic private marker in the labels and string tags it records and deliberately tests rejection. This regression check detects only that marker. Other sensitive values could pass undetected.
+From this directory use the .NET 11 SDK. The first restore needs the locked packages in the cache or a reachable package source. The project uses C# 15 and OpenTelemetry 1.22.0. No calendar, model account or telemetry backend is needed.
 
-The service results are scripted. The listener collects spans in memory and exports nothing. Run again to reset. **Exercise** Pass the lookup span to the classifier after the partial trace and check that the outcome changes only when the observation arrives.
+```powershell
+dotnet restore --locked-mode
+dotnet run -c Release
+```
 
-[Compare the two approaches](Comparison.md)    [Check your solution](Solution.md)
+The starter holds both asynchronous lookups until both moves have ended. It records two real traces in process. It then constructs a particular delivery order from their spans. Identify M7's earliest defensible confirmation. Change only the parent in the matching lookup and try again.
 
-[All chapter projects](../../README.md)    [Next chapter. What a correct outcome costs](../19-AgentLoad/)
+## Follow the investigation
+
+Each case has a fresh set of synthetic inputs and throws on a failed assertion. Use the starter for `default`. After building, run the full suite twice to reset the in-memory collectors and check that the results repeat.
+
+```powershell
+dotnet run -c Release --no-build -- all
+```
+
+Select any one comparison below. The last ten investigate a different room decision and overlap between required reads. The durations are inputs in milliseconds, independent of machine speed.
+
+```powershell
+dotnet run -c Release -- identity
+dotnet run -c Release -- listener
+dotnet run -c Release -- telemetry
+dotnet run -c Release -- privacy
+dotnet run -c Release -- metrics
+dotnet run -c Release -- retries
+dotnet run -c Release -- rerun
+dotnet run -c Release -- diagnosis
+dotnet run -c Release -- exercise
+dotnet run -c Release -- capture
+dotnet run -c Release -- gaps
+dotnet run -c Release -- fidelity
+dotnet run -c Release -- recompute
+dotnet run -c Release -- intervene
+dotnet run -c Release -- causes
+dotnet run -c Release -- links
+dotnet run -c Release -- waits
+dotnet run -c Release -- overlap
+dotnet run -c Release -- round
+```
+
+| File | What to compare |
+| --- | --- |
+| [Investigation.cs](Investigation.cs) | Narrow the evidence by operation, trace and parent. Remove a listener, change a provider subscription, test private titles and reconcile attempts with writes. |
+| [Replay.cs](Replay.cs) | Reproduce the wrong booking under the original rule before changing the note, the rule or both. Check what happens when a form field disappears. |
+| [Timing.cs](Timing.cs) | Identify the required waits, account for overlapping intervals and challenge both coding tools in Round 18. |
+| [Program.cs](Program.cs) | Select one case or run all twenty. The harness checks each full transcript independently. |
+
+The booking calls, inputs, history and calendar are local fixtures. The listener, meter, activities and OpenTelemetry processor run for real. This experiment assumes a standalone console process with no extra instrumentation. It deliberately omits private titles from output. A diagnostic trace cannot authorize a new move.
+
+**Exercise.** Deliver M7's missing lookup one observation at a time. Include an observation from M8, an identical copy of M7's receipt and then a contradiction. Predict all five answers before reading [the solution](Solution.md).
+
+[All chapters](../../README.md) · [Next chapter](../19-AgentLoad/)

@@ -1,7 +1,25 @@
 ChatGPT Codex · GPT-6.3 Astra    |    command_execution
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 15 -Full
-15/default PASS at expiry | checkpoint=Expired/1 | receipt check=Confirmed/1
+15/default PASS Blind (Submitted, 2) | read (Confirmed, 1)
+15/state PASS Flag 1 | phase 0
+15/checkpoint PASS Before (Submitted, 1) | after (Confirmed, 1)
+15/receipts PASS Assume final (Submitted, 1) | weak (Unknown, 0)
+15/conflict PASS ID Confirmed | full Conflict
+15/wait PASS Local False | checkpoint True
+15/consent PASS Unchecked True | correlated False
+15/schema PASS Ignore (Submitted, 1) | check (Incompatible, 0)
+15/exercise PASS Skip (Submitted, 1) | enforce (Review, 0)
+15/choice PASS Blind Retry/Retry/Retry | Retry/Review/Compensate
 Claude Code · Opus 5.6    |    Bash / tool_result
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 15 -Full
-15/default PASS at expiry | checkpoint=Expired/1 | receipt check=Confirmed/1
-1/1 matched the published transcripts. All exits 0.
+15/default PASS Blind (Submitted, 2) | read (Confirmed, 1)
+15/state PASS Flag 1 | phase 0
+15/checkpoint PASS Before (Submitted, 1) | after (Confirmed, 1)
+15/receipts PASS Assume final (Submitted, 1) | weak (Unknown, 0)
+15/conflict PASS ID Confirmed | full Conflict
+15/wait PASS Local False | checkpoint True
+15/consent PASS Unchecked True | correlated False
+15/schema PASS Ignore (Submitted, 1) | check (Incompatible, 0)
+15/exercise PASS Skip (Submitted, 1) | enforce (Review, 0)
+15/choice PASS Blind Retry/Retry/Retry | Retry/Review/Compensate
+20/20 matched the published transcripts. All exits 0.

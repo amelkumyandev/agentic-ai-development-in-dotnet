@@ -1,0 +1,5 @@
+[chapters/15-ResumeReview] dotnet run -c Release --no-build -- schema
+Future format with the same readable fields
+Ignore (Submitted, 1) | check (Incompatible, 0)
+Schema 2 | one write either way
+Exit 0

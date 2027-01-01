@@ -1,0 +1,8 @@
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 15 -Full
+[chapters/15-ResumeReview] dotnet run -c Release --no-build -- schema
+Future format with the same readable fields
+Ignore (Submitted, 1) | check (Incompatible, 0)
+Schema 2 | one write either way
+Exit 0
+15/schema PASS Ignore (Submitted, 1) | check (Incompatible, 0)

@@ -1,0 +1,10 @@
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 15 -Full
+[chapters/15-ResumeReview] dotnet run -c Release --no-build -- clock
+Durable Task | M7 decision at 12:00 UTC
+clock | wall Mismatch | recorded Birch
+Before 12:10 | both replay Inspect and return Birch
+At 12:10 | wall picks Escalate | history says Inspect
+New move at 12:10 | approval expired
+Exit 0
+15/clock PASS clock | wall Mismatch | recorded Birch

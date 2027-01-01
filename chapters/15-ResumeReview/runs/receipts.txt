@@ -1,0 +1,5 @@
+[chapters/15-ResumeReview] dotnet run -c Release --no-build -- receipts
+Same empty read | decision and receipt count
+Assume final (Submitted, 1) | weak (Unknown, 0)
+Matching receipt (Confirmed, 1)
+Exit 0

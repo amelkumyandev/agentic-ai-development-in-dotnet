@@ -1,0 +1,5 @@
+[chapters/15-ResumeReview] dotnet run -c Release --no-build -- exercise
+Saved policy 6 | current policy 7
+Skip (Submitted, 1) | enforce (Review, 0)
+Missing Review | current Submitted | past Confirmed
+Exit 0

@@ -1,0 +1,8 @@
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 15 -Full
+[chapters/15-ResumeReview] dotnet run -c Release --no-build -- round
+Round 15 | 2 1 4 4 3 5 2 | initial high 0
+round | >= 2445 | > 245 | B 3
+Remove the second 4 | both accept 245
+Exit 0
+15/round PASS round | >= 2445 | > 245 | B 3

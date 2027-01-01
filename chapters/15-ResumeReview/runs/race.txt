@@ -1,0 +1,7 @@
+[chapters/15-ResumeReview] dotnet run -c Release --no-build -- race
+W withdraw, A approve, T timeout | order WAT
+All saw Pending | prior WAT | conditional W
+Reopen | T | W
+Prior won won won | gate won late late
+Read in turn | both W, one change
+Exit 0

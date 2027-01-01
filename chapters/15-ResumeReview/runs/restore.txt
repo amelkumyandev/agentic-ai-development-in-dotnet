@@ -1,0 +1,7 @@
+[chapters/15-ResumeReview] dotnet run -c Release --no-build -- restore
+Cedar 15:00 after equipment failure
+D2 booked | cached claims 2 | current 1 Review
+D1 now    | Cedar v9 M7+C7 | Birch v8 M7
+Free      | both Cedar v9 M7+C7, one claim
+No failure | both Birch v8 M7
+Exit 0

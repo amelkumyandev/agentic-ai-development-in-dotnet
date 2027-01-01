@@ -1,0 +1,7 @@
+[chapters/15-ResumeReview] dotnet run -c Release --no-build -- compensate
+Birch notice already delivered, Cedar free
+Room only Cedar | notice Birch Review
+Receipts  M7+C7 | M7
+Birch notices 1/1 | reviews 0/1
+No notice | both restore Cedar v9 M7+C7
+Exit 0

@@ -1,0 +1,10 @@
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 15 -Full
+[chapters/15-ResumeReview] dotnet run -c Release --no-build -- activity
+Durable Task | Which room did D1 start in?
+activity | direct Birch | saved Cedar
+Reads including replay | 2 vs 1
+No change | both report Cedar
+After M7 | current Birch v8 | original Cedar v7
+Exit 0
+15/activity PASS activity | direct Birch | saved Cedar

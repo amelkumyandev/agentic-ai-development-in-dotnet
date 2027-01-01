@@ -1,0 +1,6 @@
+[chapters/15-ResumeReview] dotnet run -c Release --no-build -- consent
+Revision 2 answers revision 3
+Unchecked True | correlated False
+Withdrawn | cached (Submitted, 1) | live (Denied, 0)
+Existing receipt Confirmed with read permission
+Exit 0

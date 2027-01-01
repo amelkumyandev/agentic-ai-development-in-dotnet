@@ -1,0 +1,8 @@
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 15 -Full
+[chapters/15-ResumeReview] dotnet run -c Release --no-build -- state
+Waiting for approval | submissions
+Flag 1 | phase 0
+Complete | both skip | Review holds
+Exit 0
+15/state PASS Flag 1 | phase 0

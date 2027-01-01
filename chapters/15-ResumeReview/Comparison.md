@@ -35,6 +35,22 @@ pwsh -NoProfile -File tools/Invoke-BookAgent.ps1 -Agent Codex -Chapter 15 -Full
 
 The [project guide](README.md) describes the starter, reset and full suite. Every scheduled action is local. The restart tests interrupt local processes with file-backed state. The replay experiment uses the Durable Task executor with a small synthetic history. The decision tests use SQLite. All people, bookings and notices are fictional. Each case tests both the useful result and the effect under examination. The application makes no model calls.
 
+The [tested project](https://github.com/amelkumyandev/agentic-ai-development-in-dotnet/tree/59d16d35da59099a10739324980c0e124e92bb98/chapters/15-ResumeReview) ran on Windows x64 with SDK 11.0.101, C# 15, net11.0, .NET 11.0.1 and PowerShell 7.7.0. We used the Release build throughout.
+
+### Read the paired results
+
+Claude Code ‒ Opus 5.6 (client 2.1.335) and ChatGPT Codex ‒ GPT-6.3 Astra (client 0.180.0-alpha.5.1) each ran the same chapter command. Both requested high effort. Claude Code warned about the model name. Its initialization, assistant messages and usage record reported `claude-opus-5-6`. The Codex session and turn context reported `gpt-6.3-astra` with high effort. Codex flagged its older effort option and later warned that it could not flush the rollout. We verified the saved turn context and the complete command event against the direct run. These labels do not establish equal computing budgets. [How to verify a run](../../AgentRuns.md).
+
+The Windows viewer displays each client’s recorded command result. Each panel shows ten rows from one twenty-case command. Open a case for both complete extracts and the independent direct result. A pass includes reproducing the deliberate failures. It earns no prediction points. Round 15 uses the original blind answers. Check the recorded outcome and the number of effects separately. If a summary disagrees, check the command and exit status, then locate the first different line in the full result.
+
+![Both clients show the ten checks from the interrupted move through the choice of recovery strategy.](runs/paired.png)
+
+[Read the first ten paired checks](runs/paired.txt)
+
+![Both clients show the ten checks on replay, stale workers, compensation and competing decisions.](runs/paired-advanced.png)
+
+[Read the advanced checks](runs/paired-advanced.txt)
+
 ## Did M7 already happen?
 
 A child exits after recording the move. Before reading the ledger, predict the answer at 12:00 and again at 12:10.
@@ -43,12 +59,58 @@ A child exits after recording the move. Before reading the ledger, predict the a
 
 `dotnet run -c Release --no-build`
 
+![Blind recovery gives two receipts before expiry and reports Expired at the boundary. Checking the receipt confirms one booking at either time.](runs/default.png)
+
+[Direct run as text](runs/default.txt)
+
 ```text
 After commit | decision and receipt count
 Blind (Submitted, 2) | read (Confirmed, 1)
 Expiry | blind (Expired, 1) | read (Confirmed, 1)
 Each completed case resumed again without a write
 ```
+
+<details>
+<summary>Claude Code · Opus 5.6 · default · command and result</summary>
+
+![Claude Code · Opus 5.6. Blind recovery gives two receipts before expiry and reports Expired at the boundary. Checking the receipt confirms one booking at either time.](runs/default-claude.png)
+
+[Read this capture as text](runs/default-claude.txt)
+
+```text
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 15 -Full
+[chapters/15-ResumeReview] dotnet run -c Release --no-build
+After commit | decision and receipt count
+Blind (Submitted, 2) | read (Confirmed, 1)
+Expiry | blind (Expired, 1) | read (Confirmed, 1)
+Each completed case resumed again without a write
+Exit 0
+15/default PASS Blind (Submitted, 2) | read (Confirmed, 1)
+```
+
+</details>
+
+<details>
+<summary>ChatGPT Codex · GPT-6.3 Astra · default · command and result</summary>
+
+![ChatGPT Codex · GPT-6.3 Astra. Blind recovery gives two receipts before expiry and reports Expired at the boundary. Checking the receipt confirms one booking at either time.](runs/default-codex.png)
+
+[Read this capture as text](runs/default-codex.txt)
+
+```text
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 15 -Full
+[chapters/15-ResumeReview] dotnet run -c Release --no-build
+After commit | decision and receipt count
+Blind (Submitted, 2) | read (Confirmed, 1)
+Expiry | blind (Expired, 1) | read (Confirmed, 1)
+Each completed case resumed again without a write
+Exit 0
+15/default PASS Blind (Submitted, 2) | read (Confirmed, 1)
+```
+
+</details>
 
 ## What does unfinished mean?
 
@@ -58,11 +120,55 @@ Waiting and Pending both look unfinished. Which may submit a move?
 
 `dotnet run -c Release --no-build -- state`
 
+![The flag allows one write while approval is pending. The phase check allows zero. Both skip an already complete run.](runs/state.png)
+
+[Direct run as text](runs/state.txt)
+
 ```text
 Waiting for approval | submissions
 Flag 1 | phase 0
 Complete | both skip | Review holds
 ```
+
+<details>
+<summary>Claude Code · Opus 5.6 · state · command and result</summary>
+
+![Claude Code · Opus 5.6. The flag allows one write while approval is pending. The phase check allows zero. Both skip an already complete run.](runs/state-claude.png)
+
+[Read this capture as text](runs/state-claude.txt)
+
+```text
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 15 -Full
+[chapters/15-ResumeReview] dotnet run -c Release --no-build -- state
+Waiting for approval | submissions
+Flag 1 | phase 0
+Complete | both skip | Review holds
+Exit 0
+15/state PASS Flag 1 | phase 0
+```
+
+</details>
+
+<details>
+<summary>ChatGPT Codex · GPT-6.3 Astra · state · command and result</summary>
+
+![ChatGPT Codex · GPT-6.3 Astra. The flag allows one write while approval is pending. The phase check allows zero. Both skip an already complete run.](runs/state-codex.png)
+
+[Read this capture as text](runs/state-codex.txt)
+
+```text
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 15 -Full
+[chapters/15-ResumeReview] dotnet run -c Release --no-build -- state
+Waiting for approval | submissions
+Flag 1 | phase 0
+Complete | both skip | Review holds
+Exit 0
+15/state PASS Flag 1 | phase 0
+```
+
+</details>
 
 ## Stop one line earlier
 
@@ -72,11 +178,55 @@ Move the interruption from after the booking to just before it. Which fact survi
 
 `dotnet run -c Release --no-build -- checkpoint`
 
+![A stop before booking leads to one submission. After commit the worker confirms the existing move. Before delivery at expiry there are zero receipts.](runs/checkpoint.png)
+
+[Direct run as text](runs/checkpoint.txt)
+
 ```text
 Receipt first | worker stopped on either side
 Before (Submitted, 1) | after (Confirmed, 1)
 Before at expiry (Expired, 0) | clean (Complete, 1)
 ```
+
+<details>
+<summary>Claude Code · Opus 5.6 · checkpoint · command and result</summary>
+
+![Claude Code · Opus 5.6. A stop before booking leads to one submission. After commit the worker confirms the existing move. Before delivery at expiry there are zero receipts.](runs/checkpoint-claude.png)
+
+[Read this capture as text](runs/checkpoint-claude.txt)
+
+```text
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 15 -Full
+[chapters/15-ResumeReview] dotnet run -c Release --no-build -- checkpoint
+Receipt first | worker stopped on either side
+Before (Submitted, 1) | after (Confirmed, 1)
+Before at expiry (Expired, 0) | clean (Complete, 1)
+Exit 0
+15/checkpoint PASS Before (Submitted, 1) | after (Confirmed, 1)
+```
+
+</details>
+
+<details>
+<summary>ChatGPT Codex · GPT-6.3 Astra · checkpoint · command and result</summary>
+
+![ChatGPT Codex · GPT-6.3 Astra. A stop before booking leads to one submission. After commit the worker confirms the existing move. Before delivery at expiry there are zero receipts.](runs/checkpoint-codex.png)
+
+[Read this capture as text](runs/checkpoint-codex.txt)
+
+```text
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 15 -Full
+[chapters/15-ResumeReview] dotnet run -c Release --no-build -- checkpoint
+Receipt first | worker stopped on either side
+Before (Submitted, 1) | after (Confirmed, 1)
+Before at expiry (Expired, 0) | clean (Complete, 1)
+Exit 0
+15/checkpoint PASS Before (Submitted, 1) | after (Confirmed, 1)
+```
+
+</details>
 
 ## How strong is an empty read?
 
@@ -86,11 +236,55 @@ What if the read could miss an earlier booking?
 
 `dotnet run -c Release --no-build -- receipts`
 
+![Treating the empty read as final produces one send. Weak evidence gives Unknown and zero writes. A matching receipt confirms the past change.](runs/receipts.png)
+
+[Direct run as text](runs/receipts.txt)
+
 ```text
 Same empty read | decision and receipt count
 Assume final (Submitted, 1) | weak (Unknown, 0)
 Matching receipt (Confirmed, 1)
 ```
+
+<details>
+<summary>Claude Code · Opus 5.6 · receipts · command and result</summary>
+
+![Claude Code · Opus 5.6. Treating the empty read as final produces one send. Weak evidence gives Unknown and zero writes. A matching receipt confirms the past change.](runs/receipts-claude.png)
+
+[Read this capture as text](runs/receipts-claude.txt)
+
+```text
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 15 -Full
+[chapters/15-ResumeReview] dotnet run -c Release --no-build -- receipts
+Same empty read | decision and receipt count
+Assume final (Submitted, 1) | weak (Unknown, 0)
+Matching receipt (Confirmed, 1)
+Exit 0
+15/receipts PASS Assume final (Submitted, 1) | weak (Unknown, 0)
+```
+
+</details>
+
+<details>
+<summary>ChatGPT Codex · GPT-6.3 Astra · receipts · command and result</summary>
+
+![ChatGPT Codex · GPT-6.3 Astra. Treating the empty read as final produces one send. Weak evidence gives Unknown and zero writes. A matching receipt confirms the past change.](runs/receipts-codex.png)
+
+[Read this capture as text](runs/receipts-codex.txt)
+
+```text
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 15 -Full
+[chapters/15-ResumeReview] dotnet run -c Release --no-build -- receipts
+Same empty read | decision and receipt count
+Assume final (Submitted, 1) | weak (Unknown, 0)
+Matching receipt (Confirmed, 1)
+Exit 0
+15/receipts PASS Assume final (Submitted, 1) | weak (Unknown, 0)
+```
+
+</details>
 
 ## M7 for another room
 
@@ -100,11 +294,55 @@ A saved M7 says Birch and the receipt says Oak. Is the operation complete?
 
 `dotnet run -c Release --no-build -- conflict`
 
+![Matching only M7 reports Confirmed for Oak. Exact binding reports Conflict. Duplicate records also stop recovery.](runs/conflict.png)
+
+[Direct run as text](runs/conflict.txt)
+
 ```text
 M7 names Oak | checkpoint asks for Birch
 ID Confirmed | full Conflict
 Two M7 rows Conflict | one exact row Confirmed
 ```
+
+<details>
+<summary>Claude Code · Opus 5.6 · conflict · command and result</summary>
+
+![Claude Code · Opus 5.6. Matching only M7 reports Confirmed for Oak. Exact binding reports Conflict. Duplicate records also stop recovery.](runs/conflict-claude.png)
+
+[Read this capture as text](runs/conflict-claude.txt)
+
+```text
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 15 -Full
+[chapters/15-ResumeReview] dotnet run -c Release --no-build -- conflict
+M7 names Oak | checkpoint asks for Birch
+ID Confirmed | full Conflict
+Two M7 rows Conflict | one exact row Confirmed
+Exit 0
+15/conflict PASS ID Confirmed | full Conflict
+```
+
+</details>
+
+<details>
+<summary>ChatGPT Codex · GPT-6.3 Astra · conflict · command and result</summary>
+
+![ChatGPT Codex · GPT-6.3 Astra. Matching only M7 reports Confirmed for Oak. Exact binding reports Conflict. Duplicate records also stop recovery.](runs/conflict-codex.png)
+
+[Read this capture as text](runs/conflict-codex.txt)
+
+```text
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 15 -Full
+[chapters/15-ResumeReview] dotnet run -c Release --no-build -- conflict
+M7 names Oak | checkpoint asks for Birch
+ID Confirmed | full Conflict
+Two M7 rows Conflict | one exact row Confirmed
+Exit 0
+15/conflict PASS ID Confirmed | full Conflict
+```
+
+</details>
 
 ## The organizer replies tomorrow
 
@@ -114,11 +352,55 @@ If the waiting object disappears, what can the next handler load?
 
 `dotnet run -c Release --no-build -- wait`
 
+![The local wait is lost. A saved wait reaches Ready. A repeated approval cannot advance it again.](runs/wait.png)
+
+[Direct run as text](runs/wait.txt)
+
 ```text
 Reached Ready after losing the waiting object
 Local False | checkpoint True
 Object retained | both Ready | no calendar write
 ```
+
+<details>
+<summary>Claude Code · Opus 5.6 · wait · command and result</summary>
+
+![Claude Code · Opus 5.6. The local wait is lost. A saved wait reaches Ready. A repeated approval cannot advance it again.](runs/wait-claude.png)
+
+[Read this capture as text](runs/wait-claude.txt)
+
+```text
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 15 -Full
+[chapters/15-ResumeReview] dotnet run -c Release --no-build -- wait
+Reached Ready after losing the waiting object
+Local False | checkpoint True
+Object retained | both Ready | no calendar write
+Exit 0
+15/wait PASS Local False | checkpoint True
+```
+
+</details>
+
+<details>
+<summary>ChatGPT Codex · GPT-6.3 Astra · wait · command and result</summary>
+
+![ChatGPT Codex · GPT-6.3 Astra. The local wait is lost. A saved wait reaches Ready. A repeated approval cannot advance it again.](runs/wait-codex.png)
+
+[Read this capture as text](runs/wait-codex.txt)
+
+```text
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 15 -Full
+[chapters/15-ResumeReview] dotnet run -c Release --no-build -- wait
+Reached Ready after losing the waiting object
+Local False | checkpoint True
+Object retained | both Ready | no calendar write
+Exit 0
+15/wait PASS Local False | checkpoint True
+```
+
+</details>
 
 ## Can yesterday’s answer release today’s request?
 
@@ -128,12 +410,58 @@ Revision two approves the same operation as revision three. What does the handle
 
 `dotnet run -c Release --no-build -- consent`
 
+![A stale reply is accepted without correlation and rejected with it. Rechecking permission after withdrawal gives Denied and no write.](runs/consent.png)
+
+[Direct run as text](runs/consent.txt)
+
 ```text
 Revision 2 answers revision 3
 Unchecked True | correlated False
 Withdrawn | cached (Submitted, 1) | live (Denied, 0)
 Existing receipt Confirmed with read permission
 ```
+
+<details>
+<summary>Claude Code · Opus 5.6 · consent · command and result</summary>
+
+![Claude Code · Opus 5.6. A stale reply is accepted without correlation and rejected with it. Rechecking permission after withdrawal gives Denied and no write.](runs/consent-claude.png)
+
+[Read this capture as text](runs/consent-claude.txt)
+
+```text
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 15 -Full
+[chapters/15-ResumeReview] dotnet run -c Release --no-build -- consent
+Revision 2 answers revision 3
+Unchecked True | correlated False
+Withdrawn | cached (Submitted, 1) | live (Denied, 0)
+Existing receipt Confirmed with read permission
+Exit 0
+15/consent PASS Unchecked True | correlated False
+```
+
+</details>
+
+<details>
+<summary>ChatGPT Codex · GPT-6.3 Astra · consent · command and result</summary>
+
+![ChatGPT Codex · GPT-6.3 Astra. A stale reply is accepted without correlation and rejected with it. Rechecking permission after withdrawal gives Denied and no write.](runs/consent-codex.png)
+
+[Read this capture as text](runs/consent-codex.txt)
+
+```text
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 15 -Full
+[chapters/15-ResumeReview] dotnet run -c Release --no-build -- consent
+Revision 2 answers revision 3
+Unchecked True | correlated False
+Withdrawn | cached (Submitted, 1) | live (Denied, 0)
+Existing receipt Confirmed with read permission
+Exit 0
+15/consent PASS Unchecked True | correlated False
+```
+
+</details>
 
 ## Readable data from a future worker
 
@@ -143,11 +471,55 @@ The JSON still has familiar fields. Can this version interpret them?
 
 `dotnet run -c Release --no-build -- schema`
 
+![Ignoring schema three submits once. Checking it stops with Incompatible. Schema two works on either path.](runs/schema.png)
+
+[Direct run as text](runs/schema.txt)
+
 ```text
 Future format with the same readable fields
 Ignore (Submitted, 1) | check (Incompatible, 0)
 Schema 2 | one write either way
 ```
+
+<details>
+<summary>Claude Code · Opus 5.6 · schema · command and result</summary>
+
+![Claude Code · Opus 5.6. Ignoring schema three submits once. Checking it stops with Incompatible. Schema two works on either path.](runs/schema-claude.png)
+
+[Read this capture as text](runs/schema-claude.txt)
+
+```text
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 15 -Full
+[chapters/15-ResumeReview] dotnet run -c Release --no-build -- schema
+Future format with the same readable fields
+Ignore (Submitted, 1) | check (Incompatible, 0)
+Schema 2 | one write either way
+Exit 0
+15/schema PASS Ignore (Submitted, 1) | check (Incompatible, 0)
+```
+
+</details>
+
+<details>
+<summary>ChatGPT Codex · GPT-6.3 Astra · schema · command and result</summary>
+
+![ChatGPT Codex · GPT-6.3 Astra. Ignoring schema three submits once. Checking it stops with Incompatible. Schema two works on either path.](runs/schema-codex.png)
+
+[Read this capture as text](runs/schema-codex.txt)
+
+```text
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 15 -Full
+[chapters/15-ResumeReview] dotnet run -c Release --no-build -- schema
+Future format with the same readable fields
+Ignore (Submitted, 1) | check (Incompatible, 0)
+Schema 2 | one write either way
+Exit 0
+15/schema PASS Ignore (Submitted, 1) | check (Incompatible, 0)
+```
+
+</details>
 
 ## Exercise. The rules changed overnight
 
@@ -157,11 +529,55 @@ A checkpoint has the right format but cites policy six. Can a worker running pol
 
 `dotnet run -c Release --no-build -- exercise`
 
+![Ignoring the revision submits once. Policy six and a missing policy require review. Seven can submit. An existing receipt is confirmed.](runs/exercise.png)
+
+[Direct run as text](runs/exercise.txt)
+
 ```text
 Saved policy 6 | current policy 7
 Skip (Submitted, 1) | enforce (Review, 0)
 Missing Review | current Submitted | past Confirmed
 ```
+
+<details>
+<summary>Claude Code · Opus 5.6 · exercise · command and result</summary>
+
+![Claude Code · Opus 5.6. Ignoring the revision submits once. Policy six and a missing policy require review. Seven can submit. An existing receipt is confirmed.](runs/exercise-claude.png)
+
+[Read this capture as text](runs/exercise-claude.txt)
+
+```text
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 15 -Full
+[chapters/15-ResumeReview] dotnet run -c Release --no-build -- exercise
+Saved policy 6 | current policy 7
+Skip (Submitted, 1) | enforce (Review, 0)
+Missing Review | current Submitted | past Confirmed
+Exit 0
+15/exercise PASS Skip (Submitted, 1) | enforce (Review, 0)
+```
+
+</details>
+
+<details>
+<summary>ChatGPT Codex · GPT-6.3 Astra · exercise · command and result</summary>
+
+![ChatGPT Codex · GPT-6.3 Astra. Ignoring the revision submits once. Policy six and a missing policy require review. Seven can submit. An existing receipt is confirmed.](runs/exercise-codex.png)
+
+[Read this capture as text](runs/exercise-codex.txt)
+
+```text
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 15 -Full
+[chapters/15-ResumeReview] dotnet run -c Release --no-build -- exercise
+Saved policy 6 | current policy 7
+Skip (Submitted, 1) | enforce (Review, 0)
+Missing Review | current Submitted | past Confirmed
+Exit 0
+15/exercise PASS Skip (Submitted, 1) | enforce (Review, 0)
+```
+
+</details>
 
 ## What kind of recovery does this failure need?
 
@@ -171,11 +587,55 @@ If equipment is essential and cannot be supplied, should a retry repeat the room
 
 `dotnet run -c Release --no-build -- choice`
 
+![The simple rule retries every failure. The evidence rule selects retry, review or compensation. Both finish on success.](runs/choice.png)
+
+[Direct run as text](runs/choice.txt)
+
 ```text
 No move / uncertain / moved but equipment required
 Blind Retry/Retry/Retry | Retry/Review/Compensate
 Success | both Done | no plan executes a write
 ```
+
+<details>
+<summary>Claude Code · Opus 5.6 · choice · command and result</summary>
+
+![Claude Code · Opus 5.6. The simple rule retries every failure. The evidence rule selects retry, review or compensation. Both finish on success.](runs/choice-claude.png)
+
+[Read this capture as text](runs/choice-claude.txt)
+
+```text
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 15 -Full
+[chapters/15-ResumeReview] dotnet run -c Release --no-build -- choice
+No move / uncertain / moved but equipment required
+Blind Retry/Retry/Retry | Retry/Review/Compensate
+Success | both Done | no plan executes a write
+Exit 0
+15/choice PASS Blind Retry/Retry/Retry | Retry/Review/Compensate
+```
+
+</details>
+
+<details>
+<summary>ChatGPT Codex · GPT-6.3 Astra · choice · command and result</summary>
+
+![ChatGPT Codex · GPT-6.3 Astra. The simple rule retries every failure. The evidence rule selects retry, review or compensation. Both finish on success.](runs/choice-codex.png)
+
+[Read this capture as text](runs/choice-codex.txt)
+
+```text
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 15 -Full
+[chapters/15-ResumeReview] dotnet run -c Release --no-build -- choice
+No move / uncertain / moved but equipment required
+Blind Retry/Retry/Retry | Retry/Review/Compensate
+Success | both Done | no plan executes a write
+Exit 0
+15/choice PASS Blind Retry/Retry/Retry | Retry/Review/Compensate
+```
+
+</details>
 
 ## Which clock should replay use?
 
@@ -185,6 +645,10 @@ At noon the workflow chose Inspect for M7. The result arrives exactly when appro
 
 `dotnet run -c Release --no-build -- clock`
 
+![Before 12:10 both paths return Birch. At 12:10 the wall clock gives a replay mismatch. The recorded clock returns Birch. New approval is required to move.](runs/clock.png)
+
+[Direct run as text](runs/clock.txt)
+
 ```text
 Durable Task | M7 decision at 12:00 UTC
 clock | wall Mismatch | recorded Birch
@@ -192,6 +656,50 @@ Before 12:10 | both replay Inspect and return Birch
 At 12:10 | wall picks Escalate | history says Inspect
 New move at 12:10 | approval expired
 ```
+
+<details>
+<summary>Claude Code · Opus 5.6 · clock · command and result</summary>
+
+![Claude Code · Opus 5.6. Before 12:10 both paths return Birch. At 12:10 the wall clock gives a replay mismatch. The recorded clock returns Birch. New approval is required to move.](runs/clock-claude.png)
+
+[Read this capture as text](runs/clock-claude.txt)
+
+```text
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 15 -Full
+[chapters/15-ResumeReview] dotnet run -c Release --no-build -- clock
+Durable Task | M7 decision at 12:00 UTC
+clock | wall Mismatch | recorded Birch
+Before 12:10 | both replay Inspect and return Birch
+At 12:10 | wall picks Escalate | history says Inspect
+New move at 12:10 | approval expired
+Exit 0
+15/clock PASS clock | wall Mismatch | recorded Birch
+```
+
+</details>
+
+<details>
+<summary>ChatGPT Codex · GPT-6.3 Astra · clock · command and result</summary>
+
+![ChatGPT Codex · GPT-6.3 Astra. Before 12:10 both paths return Birch. At 12:10 the wall clock gives a replay mismatch. The recorded clock returns Birch. New approval is required to move.](runs/clock-codex.png)
+
+[Read this capture as text](runs/clock-codex.txt)
+
+```text
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 15 -Full
+[chapters/15-ResumeReview] dotnet run -c Release --no-build -- clock
+Durable Task | M7 decision at 12:00 UTC
+clock | wall Mismatch | recorded Birch
+Before 12:10 | both replay Inspect and return Birch
+At 12:10 | wall picks Escalate | history says Inspect
+New move at 12:10 | approval expired
+Exit 0
+15/clock PASS clock | wall Mismatch | recorded Birch
+```
+
+</details>
 
 ## Can replay succeed with the wrong room?
 
@@ -201,6 +709,10 @@ D1 began in Cedar. M7 changes the room before replay. Will a completed orchestra
 
 `dotnet run -c Release --no-build -- activity`
 
+![Direct reading reports Birch after two reads. The recorded activity preserves Cedar after one. Both give Cedar without the move.](runs/activity.png)
+
+[Direct run as text](runs/activity.txt)
+
 ```text
 Durable Task | Which room did D1 start in?
 activity | direct Birch | saved Cedar
@@ -208,6 +720,50 @@ Reads including replay | 2 vs 1
 No change | both report Cedar
 After M7 | current Birch v8 | original Cedar v7
 ```
+
+<details>
+<summary>Claude Code · Opus 5.6 · activity · command and result</summary>
+
+![Claude Code · Opus 5.6. Direct reading reports Birch after two reads. The recorded activity preserves Cedar after one. Both give Cedar without the move.](runs/activity-claude.png)
+
+[Read this capture as text](runs/activity-claude.txt)
+
+```text
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 15 -Full
+[chapters/15-ResumeReview] dotnet run -c Release --no-build -- activity
+Durable Task | Which room did D1 start in?
+activity | direct Birch | saved Cedar
+Reads including replay | 2 vs 1
+No change | both report Cedar
+After M7 | current Birch v8 | original Cedar v7
+Exit 0
+15/activity PASS activity | direct Birch | saved Cedar
+```
+
+</details>
+
+<details>
+<summary>ChatGPT Codex · GPT-6.3 Astra · activity · command and result</summary>
+
+![ChatGPT Codex · GPT-6.3 Astra. Direct reading reports Birch after two reads. The recorded activity preserves Cedar after one. Both give Cedar without the move.](runs/activity-codex.png)
+
+[Read this capture as text](runs/activity-codex.txt)
+
+```text
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 15 -Full
+[chapters/15-ResumeReview] dotnet run -c Release --no-build -- activity
+Durable Task | Which room did D1 start in?
+activity | direct Birch | saved Cedar
+Reads including replay | 2 vs 1
+No change | both report Cedar
+After M7 | current Birch v8 | original Cedar v7
+Exit 0
+15/activity PASS activity | direct Birch | saved Cedar
+```
+
+</details>
 
 ## Who was authorized when the write arrived?
 
@@ -217,12 +773,58 @@ A checks a valid lease and pauses. B replaces A and finishes. What will the two 
 
 `dotnet run -c Release --no-build -- lease`
 
+![After B finishes, local checks leave Pending and two bookings. Checks at both services preserve Complete and one. A alone leaves Pending and one either way.](runs/lease.png)
+
+[Direct run as text](runs/lease.txt)
+
 ```text
 A checks 1 | B registers 2 and finishes | A resumes
 lease | local (Pending, 2) | both (Complete, 1)
 Pair | last checkpoint, M7 bookings
 A alone | both Pending and one booking
 ```
+
+<details>
+<summary>Claude Code · Opus 5.6 · lease · command and result</summary>
+
+![Claude Code · Opus 5.6. After B finishes, local checks leave Pending and two bookings. Checks at both services preserve Complete and one. A alone leaves Pending and one either way.](runs/lease-claude.png)
+
+[Read this capture as text](runs/lease-claude.txt)
+
+```text
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 15 -Full
+[chapters/15-ResumeReview] dotnet run -c Release --no-build -- lease
+A checks 1 | B registers 2 and finishes | A resumes
+lease | local (Pending, 2) | both (Complete, 1)
+Pair | last checkpoint, M7 bookings
+A alone | both Pending and one booking
+Exit 0
+15/lease PASS lease | local (Pending, 2) | both (Complete, 1)
+```
+
+</details>
+
+<details>
+<summary>ChatGPT Codex · GPT-6.3 Astra · lease · command and result</summary>
+
+![ChatGPT Codex · GPT-6.3 Astra. After B finishes, local checks leave Pending and two bookings. Checks at both services preserve Complete and one. A alone leaves Pending and one either way.](runs/lease-codex.png)
+
+[Read this capture as text](runs/lease-codex.txt)
+
+```text
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 15 -Full
+[chapters/15-ResumeReview] dotnet run -c Release --no-build -- lease
+A checks 1 | B registers 2 and finishes | A resumes
+lease | local (Pending, 2) | both (Complete, 1)
+Pair | last checkpoint, M7 bookings
+A alone | both Pending and one booking
+Exit 0
+15/lease PASS lease | local (Pending, 2) | both (Complete, 1)
+```
+
+</details>
 
 ## Can one service protect the other?
 
@@ -232,12 +834,58 @@ You can add a write check to just one target. Which evidence still looks correct
 
 `dotnet run -c Release --no-build -- targets`
 
+![Neither check leaves Pending and two bookings. State only gives Complete and two. Service only gives Pending and one. Both give Complete and one.](runs/targets.png)
+
+[Direct run as text](runs/targets.txt)
+
 ```text
 Fence checks | last checkpoint, M7 bookings
 targets | neither (Pending, 2) | both (Complete, 1)
 State only   | (Complete, 2)
 Service only | (Pending, 1)
 ```
+
+<details>
+<summary>Claude Code · Opus 5.6 · targets · command and result</summary>
+
+![Claude Code · Opus 5.6. Neither check leaves Pending and two bookings. State only gives Complete and two. Service only gives Pending and one. Both give Complete and one.](runs/targets-claude.png)
+
+[Read this capture as text](runs/targets-claude.txt)
+
+```text
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 15 -Full
+[chapters/15-ResumeReview] dotnet run -c Release --no-build -- targets
+Fence checks | last checkpoint, M7 bookings
+targets | neither (Pending, 2) | both (Complete, 1)
+State only   | (Complete, 2)
+Service only | (Pending, 1)
+Exit 0
+15/targets PASS targets | neither (Pending, 2) | both (Complete, 1)
+```
+
+</details>
+
+<details>
+<summary>ChatGPT Codex · GPT-6.3 Astra · targets · command and result</summary>
+
+![ChatGPT Codex · GPT-6.3 Astra. Neither check leaves Pending and two bookings. State only gives Complete and two. Service only gives Pending and one. Both give Complete and one.](runs/targets-codex.png)
+
+[Read this capture as text](runs/targets-codex.txt)
+
+```text
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 15 -Full
+[chapters/15-ResumeReview] dotnet run -c Release --no-build -- targets
+Fence checks | last checkpoint, M7 bookings
+targets | neither (Pending, 2) | both (Complete, 1)
+State only   | (Complete, 2)
+Service only | (Pending, 1)
+Exit 0
+15/targets PASS targets | neither (Pending, 2) | both (Complete, 1)
+```
+
+</details>
 
 ## What happens to the second 4?
 
@@ -247,11 +895,55 @@ Use the frozen Round 15 rule. Does the second 4 commit, and how many commands pa
 
 `dotnet run -c Release --no-build -- round`
 
+![Allowing equality accepts 2445. Strict increases accept 245 and give B 3. Removing the second 4 makes the two policies agree.](runs/round.png)
+
+[Direct run as text](runs/round.txt)
+
 ```text
 Round 15 | 2 1 4 4 3 5 2 | initial high 0
 round | >= 2445 | > 245 | B 3
 Remove the second 4 | both accept 245
 ```
+
+<details>
+<summary>Claude Code · Opus 5.6 · round · command and result</summary>
+
+![Claude Code · Opus 5.6. Allowing equality accepts 2445. Strict increases accept 245 and give B 3. Removing the second 4 makes the two policies agree.](runs/round-claude.png)
+
+[Read this capture as text](runs/round-claude.txt)
+
+```text
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 15 -Full
+[chapters/15-ResumeReview] dotnet run -c Release --no-build -- round
+Round 15 | 2 1 4 4 3 5 2 | initial high 0
+round | >= 2445 | > 245 | B 3
+Remove the second 4 | both accept 245
+Exit 0
+15/round PASS round | >= 2445 | > 245 | B 3
+```
+
+</details>
+
+<details>
+<summary>ChatGPT Codex · GPT-6.3 Astra · round · command and result</summary>
+
+![ChatGPT Codex · GPT-6.3 Astra. Allowing equality accepts 2445. Strict increases accept 245 and give B 3. Removing the second 4 makes the two policies agree.](runs/round-codex.png)
+
+[Read this capture as text](runs/round-codex.txt)
+
+```text
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 15 -Full
+[chapters/15-ResumeReview] dotnet run -c Release --no-build -- round
+Round 15 | 2 1 4 4 3 5 2 | initial high 0
+round | >= 2445 | > 245 | B 3
+Remove the second 4 | both accept 245
+Exit 0
+15/round PASS round | >= 2445 | > 245 | B 3
+```
+
+</details>
 
 ## Whose meeting would collide with the correction?
 
@@ -261,6 +953,10 @@ M7 released Cedar at 15:00. The equipment request for Birch failed. Is the free 
 
 `dotnet run -c Release --no-build -- restore`
 
+![After D2 books Cedar the cached check allows two claims. The current check leaves one claim, D1 in Birch at version 8 and a review. Both return to Cedar at version 9 if it stays free. Both keep Birch when equipment succeeds.](runs/restore.png)
+
+[Direct run as text](runs/restore.txt)
+
 ```text
 Cedar 15:00 after equipment failure
 D2 booked | cached claims 2 | current 1 Review
@@ -268,6 +964,50 @@ D1 now    | Cedar v9 M7+C7 | Birch v8 M7
 Free      | both Cedar v9 M7+C7, one claim
 No failure | both Birch v8 M7
 ```
+
+<details>
+<summary>Claude Code · Opus 5.6 · restore · command and result</summary>
+
+![Claude Code · Opus 5.6. After D2 books Cedar the cached check allows two claims. The current check leaves one claim, D1 in Birch at version 8 and a review. Both return to Cedar at version 9 if it stays free. Both keep Birch when equipment succeeds.](runs/restore-claude.png)
+
+[Read this capture as text](runs/restore-claude.txt)
+
+```text
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 15 -Full
+[chapters/15-ResumeReview] dotnet run -c Release --no-build -- restore
+Cedar 15:00 after equipment failure
+D2 booked | cached claims 2 | current 1 Review
+D1 now    | Cedar v9 M7+C7 | Birch v8 M7
+Free      | both Cedar v9 M7+C7, one claim
+No failure | both Birch v8 M7
+Exit 0
+15/restore PASS D2 booked | cached claims 2 | current 1 Review
+```
+
+</details>
+
+<details>
+<summary>ChatGPT Codex · GPT-6.3 Astra · restore · command and result</summary>
+
+![ChatGPT Codex · GPT-6.3 Astra. After D2 books Cedar the cached check allows two claims. The current check leaves one claim, D1 in Birch at version 8 and a review. Both return to Cedar at version 9 if it stays free. Both keep Birch when equipment succeeds.](runs/restore-codex.png)
+
+[Read this capture as text](runs/restore-codex.txt)
+
+```text
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 15 -Full
+[chapters/15-ResumeReview] dotnet run -c Release --no-build -- restore
+Cedar 15:00 after equipment failure
+D2 booked | cached claims 2 | current 1 Review
+D1 now    | Cedar v9 M7+C7 | Birch v8 M7
+Free      | both Cedar v9 M7+C7, one claim
+No failure | both Birch v8 M7
+Exit 0
+15/restore PASS D2 booked | cached claims 2 | current 1 Review
+```
+
+</details>
 
 ## Can the calendar undo a delivered notice?
 
@@ -277,6 +1017,10 @@ The original slot is free but attendees already have directions to Birch. What s
 
 `dotnet run -c Release --no-build -- compensate`
 
+![With one Birch notice delivered, the room check alone changes D1 to Cedar and records no review. Checking delivery leaves D1 in Birch with one review. Both retain the notice. Without it both restore Cedar and retain both receipts.](runs/compensate.png)
+
+[Direct run as text](runs/compensate.txt)
+
 ```text
 Birch notice already delivered, Cedar free
 Room only Cedar | notice Birch Review
@@ -284,6 +1028,50 @@ Receipts  M7+C7 | M7
 Birch notices 1/1 | reviews 0/1
 No notice | both restore Cedar v9 M7+C7
 ```
+
+<details>
+<summary>Claude Code · Opus 5.6 · compensate · command and result</summary>
+
+![Claude Code · Opus 5.6. With one Birch notice delivered, the room check alone changes D1 to Cedar and records no review. Checking delivery leaves D1 in Birch with one review. Both retain the notice. Without it both restore Cedar and retain both receipts.](runs/compensate-claude.png)
+
+[Read this capture as text](runs/compensate-claude.txt)
+
+```text
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 15 -Full
+[chapters/15-ResumeReview] dotnet run -c Release --no-build -- compensate
+Birch notice already delivered, Cedar free
+Room only Cedar | notice Birch Review
+Receipts  M7+C7 | M7
+Birch notices 1/1 | reviews 0/1
+No notice | both restore Cedar v9 M7+C7
+Exit 0
+15/compensate PASS Room only Cedar | notice Birch Review
+```
+
+</details>
+
+<details>
+<summary>ChatGPT Codex · GPT-6.3 Astra · compensate · command and result</summary>
+
+![ChatGPT Codex · GPT-6.3 Astra. With one Birch notice delivered, the room check alone changes D1 to Cedar and records no review. Checking delivery leaves D1 in Birch with one review. Both retain the notice. Without it both restore Cedar and retain both receipts.](runs/compensate-codex.png)
+
+[Read this capture as text](runs/compensate-codex.txt)
+
+```text
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 15 -Full
+[chapters/15-ResumeReview] dotnet run -c Release --no-build -- compensate
+Birch notice already delivered, Cedar free
+Room only Cedar | notice Birch Review
+Receipts  M7+C7 | M7
+Birch notices 1/1 | reviews 0/1
+No notice | both restore Cedar v9 M7+C7
+Exit 0
+15/compensate PASS Room only Cedar | notice Birch Review
+```
+
+</details>
 
 ## Which callback actually won?
 
@@ -293,6 +1081,10 @@ Withdrawal, approval and timeout each see Pending before any write. What survive
 
 `dotnet run -c Release --no-build -- race`
 
+![All three callbacks initially read Pending. The prior check records withdrawal, approval and timeout and reopens at timeout. The conditional update records only withdrawal. When callbacks read in turn both paths keep withdrawal.](runs/race.png)
+
+[Direct run as text](runs/race.txt)
+
 ```text
 W withdraw, A approve, T timeout | order WAT
 All saw Pending | prior WAT | conditional W
@@ -300,6 +1092,50 @@ Reopen | T | W
 Prior won won won | gate won late late
 Read in turn | both W, one change
 ```
+
+<details>
+<summary>Claude Code · Opus 5.6 · race · command and result</summary>
+
+![Claude Code · Opus 5.6. All three callbacks initially read Pending. The prior check records withdrawal, approval and timeout and reopens at timeout. The conditional update records only withdrawal. When callbacks read in turn both paths keep withdrawal.](runs/race-claude.png)
+
+[Read this capture as text](runs/race-claude.txt)
+
+```text
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 15 -Full
+[chapters/15-ResumeReview] dotnet run -c Release --no-build -- race
+W withdraw, A approve, T timeout | order WAT
+All saw Pending | prior WAT | conditional W
+Reopen | T | W
+Prior won won won | gate won late late
+Read in turn | both W, one change
+Exit 0
+15/race PASS All saw Pending | prior WAT | conditional W
+```
+
+</details>
+
+<details>
+<summary>ChatGPT Codex · GPT-6.3 Astra · race · command and result</summary>
+
+![ChatGPT Codex · GPT-6.3 Astra. All three callbacks initially read Pending. The prior check records withdrawal, approval and timeout and reopens at timeout. The conditional update records only withdrawal. When callbacks read in turn both paths keep withdrawal.](runs/race-codex.png)
+
+[Read this capture as text](runs/race-codex.txt)
+
+```text
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 15 -Full
+[chapters/15-ResumeReview] dotnet run -c Release --no-build -- race
+W withdraw, A approve, T timeout | order WAT
+All saw Pending | prior WAT | conditional W
+Reopen | T | W
+Prior won won won | gate won late late
+Read in turn | both W, one change
+Exit 0
+15/race PASS All saw Pending | prior WAT | conditional W
+```
+
+</details>
 
 ## Can two identical refusals hide a conflict?
 
@@ -309,6 +1145,10 @@ The wait has timed out. Did a later signal repeat an earlier one, arrive for the
 
 `dotnet run -c Release --no-build -- duplicate`
 
+![Timeout wins on both paths. The state check calls the remaining four deliveries late. With saved IDs they are repeat, late, repeat and conflict. Both store only one decision change.](runs/duplicate.png)
+
+[Direct run as text](runs/duplicate.txt)
+
 ```text
 T twice, A twice, then W reusing a1
 With IDs won repeat late repeat conflict
@@ -316,6 +1156,50 @@ No IDs   won late late late late
 Changes T/T | saved IDs 0/2
 T then A | both won late, timeout stands
 ```
+
+<details>
+<summary>Claude Code · Opus 5.6 · duplicate · command and result</summary>
+
+![Claude Code · Opus 5.6. Timeout wins on both paths. The state check calls the remaining four deliveries late. With saved IDs they are repeat, late, repeat and conflict. Both store only one decision change.](runs/duplicate-claude.png)
+
+[Read this capture as text](runs/duplicate-claude.txt)
+
+```text
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 15 -Full
+[chapters/15-ResumeReview] dotnet run -c Release --no-build -- duplicate
+T twice, A twice, then W reusing a1
+With IDs won repeat late repeat conflict
+No IDs   won late late late late
+Changes T/T | saved IDs 0/2
+T then A | both won late, timeout stands
+Exit 0
+15/duplicate PASS With IDs won repeat late repeat conflict
+```
+
+</details>
+
+<details>
+<summary>ChatGPT Codex · GPT-6.3 Astra · duplicate · command and result</summary>
+
+![ChatGPT Codex · GPT-6.3 Astra. Timeout wins on both paths. The state check calls the remaining four deliveries late. With saved IDs they are repeat, late, repeat and conflict. Both store only one decision change.](runs/duplicate-codex.png)
+
+[Read this capture as text](runs/duplicate-codex.txt)
+
+```text
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 15 -Full
+[chapters/15-ResumeReview] dotnet run -c Release --no-build -- duplicate
+T twice, A twice, then W reusing a1
+With IDs won repeat late repeat conflict
+No IDs   won late late late late
+Changes T/T | saved IDs 0/2
+T then A | both won late, timeout stands
+Exit 0
+15/duplicate PASS With IDs won repeat late repeat conflict
+```
+
+</details>
 
 ## Does the rule survive every order of these three signals?
 
@@ -325,6 +1209,10 @@ Keep all initial reads before the writes. How many of the six possible write ord
 
 `dotnet run -c Release --no-build -- orders`
 
+![With overlapping reads the prior check meets the rule in zero of six orders and the conditional check in all six. Both pass all six serial controls. Repeating every identifier leaves one change in every tested order.](runs/orders.png)
+
+[Direct run as text](runs/orders.txt)
+
 ```text
 One change, first committed decision stands
 Overlap prior 0/6 | gate 6/6
@@ -332,5 +1220,49 @@ Orders  | AWT ATW WAT WTA TAW TWA
 Winners | AAWWTT | read in turn both 6/6
 Repeat each ID | six orders, one change each
 ```
+
+<details>
+<summary>Claude Code · Opus 5.6 · orders · command and result</summary>
+
+![Claude Code · Opus 5.6. With overlapping reads the prior check meets the rule in zero of six orders and the conditional check in all six. Both pass all six serial controls. Repeating every identifier leaves one change in every tested order.](runs/orders-claude.png)
+
+[Read this capture as text](runs/orders-claude.txt)
+
+```text
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 15 -Full
+[chapters/15-ResumeReview] dotnet run -c Release --no-build -- orders
+One change, first committed decision stands
+Overlap prior 0/6 | gate 6/6
+Orders  | AWT ATW WAT WTA TAW TWA
+Winners | AAWWTT | read in turn both 6/6
+Repeat each ID | six orders, one change each
+Exit 0
+15/orders PASS Overlap prior 0/6 | gate 6/6
+```
+
+</details>
+
+<details>
+<summary>ChatGPT Codex · GPT-6.3 Astra · orders · command and result</summary>
+
+![ChatGPT Codex · GPT-6.3 Astra. With overlapping reads the prior check meets the rule in zero of six orders and the conditional check in all six. Both pass all six serial controls. Repeating every identifier leaves one change in every tested order.](runs/orders-codex.png)
+
+[Read this capture as text](runs/orders-codex.txt)
+
+```text
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 15 -Full
+[chapters/15-ResumeReview] dotnet run -c Release --no-build -- orders
+One change, first committed decision stands
+Overlap prior 0/6 | gate 6/6
+Orders  | AWT ATW WAT WTA TAW TWA
+Winners | AAWWTT | read in turn both 6/6
+Repeat each ID | six orders, one change each
+Exit 0
+15/orders PASS Overlap prior 0/6 | gate 6/6
+```
+
+</details>
 
 [Worked exercise](Solution.md) · [Chapter index](../../Comparisons.md)

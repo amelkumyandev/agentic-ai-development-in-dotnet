@@ -1,0 +1,5 @@
+[chapters/15-ResumeReview] dotnet run -c Release --no-build -- choice
+No move / uncertain / moved but equipment required
+Blind Retry/Retry/Retry | Retry/Review/Compensate
+Success | both Done | no plan executes a write
+Exit 0

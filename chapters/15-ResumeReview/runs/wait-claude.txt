@@ -1,0 +1,8 @@
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 15 -Full
+[chapters/15-ResumeReview] dotnet run -c Release --no-build -- wait
+Reached Ready after losing the waiting object
+Local False | checkpoint True
+Object retained | both Ready | no calendar write
+Exit 0
+15/wait PASS Local False | checkpoint True

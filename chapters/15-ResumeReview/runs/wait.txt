@@ -1,0 +1,5 @@
+[chapters/15-ResumeReview] dotnet run -c Release --no-build -- wait
+Reached Ready after losing the waiting object
+Local False | checkpoint True
+Object retained | both Ready | no calendar write
+Exit 0

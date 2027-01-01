@@ -1,0 +1,5 @@
+[chapters/15-ResumeReview] dotnet run -c Release --no-build -- state
+Waiting for approval | submissions
+Flag 1 | phase 0
+Complete | both skip | Review holds
+Exit 0

@@ -1,0 +1,8 @@
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 15 -Full
+[chapters/15-ResumeReview] dotnet run -c Release --no-build -- checkpoint
+Receipt first | worker stopped on either side
+Before (Submitted, 1) | after (Confirmed, 1)
+Before at expiry (Expired, 0) | clean (Complete, 1)
+Exit 0
+15/checkpoint PASS Before (Submitted, 1) | after (Confirmed, 1)

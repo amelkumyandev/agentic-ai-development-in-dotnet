@@ -1,0 +1,10 @@
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 15 -Full
+[chapters/15-ResumeReview] dotnet run -c Release --no-build -- compensate
+Birch notice already delivered, Cedar free
+Room only Cedar | notice Birch Review
+Receipts  M7+C7 | M7
+Birch notices 1/1 | reviews 0/1
+No notice | both restore Cedar v9 M7+C7
+Exit 0
+15/compensate PASS Room only Cedar | notice Birch Review

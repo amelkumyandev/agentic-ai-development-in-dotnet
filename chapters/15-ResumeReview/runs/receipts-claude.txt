@@ -1,0 +1,8 @@
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 15 -Full
+[chapters/15-ResumeReview] dotnet run -c Release --no-build -- receipts
+Same empty read | decision and receipt count
+Assume final (Submitted, 1) | weak (Unknown, 0)
+Matching receipt (Confirmed, 1)
+Exit 0
+15/receipts PASS Assume final (Submitted, 1) | weak (Unknown, 0)

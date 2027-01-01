@@ -1,0 +1,9 @@
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 15 -Full
+[chapters/15-ResumeReview] dotnet run -c Release --no-build -- consent
+Revision 2 answers revision 3
+Unchecked True | correlated False
+Withdrawn | cached (Submitted, 1) | live (Denied, 0)
+Existing receipt Confirmed with read permission
+Exit 0
+15/consent PASS Unchecked True | correlated False

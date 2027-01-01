@@ -1,0 +1,10 @@
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 15 -Full
+[chapters/15-ResumeReview] dotnet run -c Release --no-build -- orders
+One change, first committed decision stands
+Overlap prior 0/6 | gate 6/6
+Orders  | AWT ATW WAT WTA TAW TWA
+Winners | AAWWTT | read in turn both 6/6
+Repeat each ID | six orders, one change each
+Exit 0
+15/orders PASS Overlap prior 0/6 | gate 6/6

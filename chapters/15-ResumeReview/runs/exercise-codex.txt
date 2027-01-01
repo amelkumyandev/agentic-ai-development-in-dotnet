@@ -1,0 +1,8 @@
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 15 -Full
+[chapters/15-ResumeReview] dotnet run -c Release --no-build -- exercise
+Saved policy 6 | current policy 7
+Skip (Submitted, 1) | enforce (Review, 0)
+Missing Review | current Submitted | past Confirmed
+Exit 0
+15/exercise PASS Skip (Submitted, 1) | enforce (Review, 0)

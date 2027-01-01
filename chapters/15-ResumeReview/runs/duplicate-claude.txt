@@ -1,0 +1,10 @@
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 15 -Full
+[chapters/15-ResumeReview] dotnet run -c Release --no-build -- duplicate
+T twice, A twice, then W reusing a1
+With IDs won repeat late repeat conflict
+No IDs   won late late late late
+Changes T/T | saved IDs 0/2
+T then A | both won late, timeout stands
+Exit 0
+15/duplicate PASS With IDs won repeat late repeat conflict

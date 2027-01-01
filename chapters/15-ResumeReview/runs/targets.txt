@@ -1,0 +1,6 @@
+[chapters/15-ResumeReview] dotnet run -c Release --no-build -- targets
+Fence checks | last checkpoint, M7 bookings
+targets | neither (Pending, 2) | both (Complete, 1)
+State only   | (Complete, 2)
+Service only | (Pending, 1)
+Exit 0

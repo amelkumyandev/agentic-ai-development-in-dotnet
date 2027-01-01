@@ -1,0 +1,5 @@
+[chapters/15-ResumeReview] dotnet run -c Release --no-build -- conflict
+M7 names Oak | checkpoint asks for Birch
+ID Confirmed | full Conflict
+Two M7 rows Conflict | one exact row Confirmed
+Exit 0

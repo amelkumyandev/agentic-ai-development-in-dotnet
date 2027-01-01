@@ -1,0 +1,10 @@
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 15 -Full
+[chapters/15-ResumeReview] dotnet run -c Release --no-build -- race
+W withdraw, A approve, T timeout | order WAT
+All saw Pending | prior WAT | conditional W
+Reopen | T | W
+Prior won won won | gate won late late
+Read in turn | both W, one change
+Exit 0
+15/race PASS All saw Pending | prior WAT | conditional W

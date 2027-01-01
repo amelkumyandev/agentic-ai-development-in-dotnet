@@ -1,0 +1,8 @@
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 15 -Full
+[chapters/15-ResumeReview] dotnet run -c Release --no-build -- conflict
+M7 names Oak | checkpoint asks for Birch
+ID Confirmed | full Conflict
+Two M7 rows Conflict | one exact row Confirmed
+Exit 0
+15/conflict PASS ID Confirmed | full Conflict

@@ -1,0 +1,25 @@
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 15 -Full
+15/clock PASS clock | wall Mismatch | recorded Birch
+15/activity PASS activity | direct Birch | saved Cedar
+15/lease PASS lease | local (Pending, 2) | both (Complete, 1)
+15/targets PASS targets | neither (Pending, 2) | both (Complete, 1)
+15/round PASS round | >= 2445 | > 245 | B 3
+15/restore PASS D2 booked | cached claims 2 | current 1 Review
+15/compensate PASS Room only Cedar | notice Birch Review
+15/race PASS All saw Pending | prior WAT | conditional W
+15/duplicate PASS With IDs won repeat late repeat conflict
+15/orders PASS Overlap prior 0/6 | gate 6/6
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 15 -Full
+15/clock PASS clock | wall Mismatch | recorded Birch
+15/activity PASS activity | direct Birch | saved Cedar
+15/lease PASS lease | local (Pending, 2) | both (Complete, 1)
+15/targets PASS targets | neither (Pending, 2) | both (Complete, 1)
+15/round PASS round | >= 2445 | > 245 | B 3
+15/restore PASS D2 booked | cached claims 2 | current 1 Review
+15/compensate PASS Room only Cedar | notice Birch Review
+15/race PASS All saw Pending | prior WAT | conditional W
+15/duplicate PASS With IDs won repeat late repeat conflict
+15/orders PASS Overlap prior 0/6 | gate 6/6
+20/20 matched the published transcripts. All exits 0.

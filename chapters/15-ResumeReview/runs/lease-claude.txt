@@ -1,0 +1,9 @@
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 15 -Full
+[chapters/15-ResumeReview] dotnet run -c Release --no-build -- lease
+A checks 1 | B registers 2 and finishes | A resumes
+lease | local (Pending, 2) | both (Complete, 1)
+Pair | last checkpoint, M7 bookings
+A alone | both Pending and one booking
+Exit 0
+15/lease PASS lease | local (Pending, 2) | both (Complete, 1)

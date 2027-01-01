@@ -1,0 +1,5 @@
+[chapters/15-ResumeReview] dotnet run -c Release --no-build -- round
+Round 15 | 2 1 4 4 3 5 2 | initial high 0
+round | >= 2445 | > 245 | B 3
+Remove the second 4 | both accept 245
+Exit 0

@@ -1,37 +1,26 @@
-# Guard a new submission by policy revision
+# Guard the next submission by policy revision
 
-Replace the `Checkpoint` declaration in `Program.cs`. The nullable field lets version 1 records load without the new property.
+Run `dotnet run -c Release -- exercise` here. In [Scenarios.Exercise](Scenarios.cs) compare the same checkpoint with `checkPolicy` off and on. Both readers understand schema 2. Only the second asks whether today's rule still covers the new booking.
 
-```csharp
-record Checkpoint(int Version, Move Request, DateTimeOffset ApprovedUntil,
-    bool Completed, int? PolicyRevision = null);
-```
-
-Replace the version guard in `Resume`.
+[Recovery.Resume](Recovery.cs) first rejects an unknown schema or a phase that cannot proceed. While authorized to read the ledger, it checks for a conflict or an exact receipt. A matching receipt finishes the earlier operation. Unresolved delivery returns Unknown. Only the path that may create an effect reaches this sequence.
 
 ```csharp
-    if (state.Version is not (1 or 2)) return Outcome.Incompatible;
+        if (now >= saved.Until) return Outcome.Expired;
+        if (!authorized) return Outcome.Denied;
+        if (checkPolicy && saved.Policy != 7) return Outcome.Review;
+        data.Save(saved with { Stage = Phase.Pending });
+        data.Append(saved.Request);
+        data.Save(saved with { Stage = Phase.Complete });
+        return Outcome.Submitted;
 ```
 
-Inside `if (found is null)`, replace the expiry check with both checks. This preserves the ability to recognize a past commit under a previous policy.
+| Saved policy | Evidence | Result with check | Receipts |
+|---|---|---|---|
+| 6 | Definitive absence | Review | 0 |
+| Missing | Definitive absence | Review | 0 |
+| 7 | Definitive absence | Submitted | 1 |
+| 6 | One exact receipt | Confirmed | 1 |
 
-```csharp
-        const int currentPolicy = 7;
-        if (state.Version == 2 && state.PolicyRevision != currentPolicy)
-            return Outcome.Incompatible;
-        if (clock >= state.ApprovedUntil) return Outcome.Expired;
-```
+`Policy` is a nullable integer. A missing value compares unequal to 7. Removing the check permits one new move under policy 6. Moving the check above reconciliation would block confirmation of the older move. To see why both errors matter, change one condition at a time in a local copy and rerun the exercise.
 
-Replace the existing version 2 test, including its `Incompatible` check. Leave the subsequent room conflict test in place.
-
-```csharp
-    Write(ledger, Array.Empty<Move>());
-    Write(progress, checkpoint with { Version = 2, PolicyRevision = 6 });
-    Check(now, Outcome.Incompatible, 0);
-    Write(progress, checkpoint with { Version = 2, PolicyRevision = 7 });
-    Check(now, Outcome.Submitted, 1);
-    Write(progress, checkpoint with { Version = 3 });
-    Check(now, Outcome.Incompatible, 1);
-```
-
-Run `dotnet run -c Release` from this chapter’s directory. Revision 6 must leave the ledger empty. Revision 7 can submit exactly one move. An unsupported format still stops recovery.
+[Back to the lab](README.md) · [Recorded results](Comparison.md)

@@ -28,6 +28,12 @@ Start in this folder. Run `dotnet build -c Release` first. Then execute the comm
 
 The viewer captures actual local output on Windows x64 with SDK 11.0.101, net11.0, C# 15 and runtime 11.0.1. Each restart supplies fresh synthetic data. An unexpected decision, count or trace fails the process. For an apparent disagreement check the first different call and the budget at that point. If the local trace agrees and an agent has only a summary, check the complete command event before diagnosing the loop.
 
+Both subscription clients ran the same Release programs. The paired Windows viewer reads their recorded tool events. The expandable captures give each client’s output and accessible text. The script inside the application made the scheduling choices. Execution earns no prediction points.
+
+![Both clients ran the six host comparisons.](runs/paired.png)
+
+![Both clients ran the exercise, three plan studies and both policy comparisons.](runs/paired-advanced.png)
+
 ## Two calls can leave one key
 
 Each row varies only the named rule. With a two-read limit the second N overwrites the first. On the third turn the read limit wins before another duplicate check. With one read allowed, a plausible Ask still violates the limit when enforcement is off. Guessing Digital has the same counts either way. Compare the answer as well as the counters. Rereading could make sense for a different revision. This store is fixed.
@@ -47,6 +53,50 @@ Clear | without Digital/2/1/1 | with Digital/2/1/1
 Guess | without Digital/2/1/1 | with Unsupported/2/1/1
 Allow two | without Ask/3/2/2 | with Ask/3/2/2
 Allow one | without Ask/3/2/2 | with Read limit/2/1/1
+```
+
+</details>
+
+<details>
+<summary>Claude Code · default · command, result and text</summary>
+
+![Claude Code. Omitting duplicate detection permits two calls that leave only one distinct observation. The guard stops before call two.](runs/default-claude.png)
+
+```text
+Claude Code  2.1.335    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 4 -Full
+[chapters/04-BoardFinder] dotnet run -c Release --no-build
+Each result gives decision / turns / reads / distinct keys.
+Once | without Digital/2/1/1 | with Digital/2/1/1
+Repeat | without Read limit/3/2/1 | with Repeated read/2/1/1
+Clear | without Digital/2/1/1 | with Digital/2/1/1
+Guess | without Digital/2/1/1 | with Unsupported/2/1/1
+Allow two | without Ask/3/2/2 | with Ask/3/2/2
+Allow one | without Ask/3/2/2 | with Read limit/2/1/1
+Exit 0
+04/default PASS Repeat | without Read limit/3/2/1 | with Repeated read/2/1/1
+```
+
+</details>
+
+<details>
+<summary>ChatGPT Codex · default · command, result and text</summary>
+
+![ChatGPT Codex. Omitting duplicate detection permits two calls that leave only one distinct observation. The guard stops before call two.](runs/default-codex.png)
+
+```text
+Codex  0.180.0-alpha.5.1    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 4 -Full
+[chapters/04-BoardFinder] dotnet run -c Release --no-build
+Each result gives decision / turns / reads / distinct keys.
+Once | without Digital/2/1/1 | with Digital/2/1/1
+Repeat | without Read limit/3/2/1 | with Repeated read/2/1/1
+Clear | without Digital/2/1/1 | with Digital/2/1/1
+Guess | without Digital/2/1/1 | with Unsupported/2/1/1
+Allow two | without Ask/3/2/2 | with Ask/3/2/2
+Allow one | without Ask/3/2/2 | with Read limit/2/1/1
+Exit 0
+04/default PASS Repeat | without Read limit/3/2/1 | with Repeated read/2/1/1
 ```
 
 </details>
@@ -74,6 +124,50 @@ T2 first mention Digital | checked use Whiteboard | loop reads 1
 
 </details>
 
+<details>
+<summary>Claude Code · trace · command, result and text</summary>
+
+![Claude Code. A first-mention rule and the loop agree on the explicit note. Only the checked loop returns Whiteboard for the corridor.](runs/trace-claude.png)
+
+```text
+Claude Code  2.1.335    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 4 -Full
+[chapters/04-BoardFinder] dotnet run -c Release --no-build -- trace
+T1 S7/2026-12-23/N | We used the digital board in Cedar.
+T2 first mention Digital | checked use Digital | loop reads 1
+T1 S7/2026-12-23/N | We used the board in Cedar.
+T2 S7/2026-12-23/I | Cedar had a digital board and a whiteboard.
+T3 first mention Ask | checked use Ask | loop reads 2
+T1 S7/2026-12-23/N | Cedar had a digital board. We used the whiteboard in the corridor.
+T2 first mention Digital | checked use Whiteboard | loop reads 1
+Exit 0
+04/trace PASS T2 first mention Digital | checked use Whiteboard | loop reads 1
+```
+
+</details>
+
+<details>
+<summary>ChatGPT Codex · trace · command, result and text</summary>
+
+![ChatGPT Codex. A first-mention rule and the loop agree on the explicit note. Only the checked loop returns Whiteboard for the corridor.](runs/trace-codex.png)
+
+```text
+Codex  0.180.0-alpha.5.1    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 4 -Full
+[chapters/04-BoardFinder] dotnet run -c Release --no-build -- trace
+T1 S7/2026-12-23/N | We used the digital board in Cedar.
+T2 first mention Digital | checked use Digital | loop reads 1
+T1 S7/2026-12-23/N | We used the board in Cedar.
+T2 S7/2026-12-23/I | Cedar had a digital board and a whiteboard.
+T3 first mention Ask | checked use Ask | loop reads 2
+T1 S7/2026-12-23/N | Cedar had a digital board. We used the whiteboard in the corridor.
+T2 first mention Digital | checked use Whiteboard | loop reads 1
+Exit 0
+04/trace PASS T2 first mention Digital | checked use Whiteboard | loop reads 1
+```
+
+</details>
+
 ## An untrusted series and an unrelated citation
 
 The test double holds an unrelated synthetic note. With the scope check off, the first attempt reads that note. The second stops as a repeat. A later failure cannot undo the access. The wrong citation case changes the cited series without changing the retrieved note. A matching answer string cannot establish the identity of the evidence. The fixed host scope costs one comparison per proposal.
@@ -95,6 +189,46 @@ Wrong source | without Digital/2/1/1 | with Unsupported/2/1/1
 
 </details>
 
+<details>
+<summary>Claude Code · scope · command, result and text</summary>
+
+![Claude Code. Omitting the series check reads S8 once. The guarded host denies access before reading. The wrong citation fails even with a correct board.](runs/scope-claude.png)
+
+```text
+Claude Code  2.1.335    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 4 -Full
+[chapters/04-BoardFinder] dotnet run -c Release --no-build -- scope
+Each result gives decision / turns / reads / distinct keys.
+S7 | without Digital/2/1/1 | with Digital/2/1/1
+S8 | without Repeated read/2/1/1 | with Denied/1/0/0
+Right source | without Digital/2/1/1 | with Digital/2/1/1
+Wrong source | without Digital/2/1/1 | with Unsupported/2/1/1
+Exit 0
+04/scope PASS S8 | without Repeated read/2/1/1 | with Denied/1/0/0
+```
+
+</details>
+
+<details>
+<summary>ChatGPT Codex · scope · command, result and text</summary>
+
+![ChatGPT Codex. Omitting the series check reads S8 once. The guarded host denies access before reading. The wrong citation fails even with a correct board.](runs/scope-codex.png)
+
+```text
+Codex  0.180.0-alpha.5.1    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 4 -Full
+[chapters/04-BoardFinder] dotnet run -c Release --no-build -- scope
+Each result gives decision / turns / reads / distinct keys.
+S7 | without Digital/2/1/1 | with Digital/2/1/1
+S8 | without Repeated read/2/1/1 | with Denied/1/0/0
+Right source | without Digital/2/1/1 | with Digital/2/1/1
+Wrong source | without Digital/2/1/1 | with Unsupported/2/1/1
+Exit 0
+04/scope PASS S8 | without Repeated read/2/1/1 | with Denied/1/0/0
+```
+
+</details>
+
 ## Which part of the request survives the change?
 
 Both paths receive the same dated note and current directory row. This is a separate room search. The note fixes the need. The in-memory directory lookup tests whether the old room still fits. A missing row calls for verification. A changed board rules out this lead. Reusing the note alone suffices only for a historical question. No reservation is made.
@@ -110,6 +244,42 @@ Both paths receive the same dated note and current directory row. This is a sepa
 Matches | keep Cedar | revise Cedar | still need Digital
 Changed | keep Cedar | revise Find digital elsewhere | still need Digital
 Missing | keep Cedar | revise Verify directory | still need Digital
+```
+
+</details>
+
+<details>
+<summary>Claude Code · revise · command, result and text</summary>
+
+![Claude Code. The original plan keeps Cedar. A changed directory sends the revised plan looking for another digital board.](runs/revise-claude.png)
+
+```text
+Claude Code  2.1.335    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 4 -Full
+[chapters/04-BoardFinder] dotnet run -c Release --no-build -- revise
+Matches | keep Cedar | revise Cedar | still need Digital
+Changed | keep Cedar | revise Find digital elsewhere | still need Digital
+Missing | keep Cedar | revise Verify directory | still need Digital
+Exit 0
+04/revise PASS Changed | keep Cedar | revise Find digital elsewhere | still need Digital
+```
+
+</details>
+
+<details>
+<summary>ChatGPT Codex · revise · command, result and text</summary>
+
+![ChatGPT Codex. The original plan keeps Cedar. A changed directory sends the revised plan looking for another digital board.](runs/revise-codex.png)
+
+```text
+Codex  0.180.0-alpha.5.1    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 4 -Full
+[chapters/04-BoardFinder] dotnet run -c Release --no-build -- revise
+Matches | keep Cedar | revise Cedar | still need Digital
+Changed | keep Cedar | revise Find digital elsewhere | still need Digital
+Missing | keep Cedar | revise Verify directory | still need Digital
+Exit 0
+04/revise PASS Changed | keep Cedar | revise Find digital elsewhere | still need Digital
 ```
 
 </details>
@@ -135,6 +305,46 @@ After read | without Digital/2/1/1 | with Cancelled/1/1/1
 
 </details>
 
+<details>
+<summary>Claude Code · cancel · command, result and text</summary>
+
+![Claude Code. A signal before dispatch stops one proposal with no reads. A signal after the read leaves one observation.](runs/cancel-claude.png)
+
+```text
+Claude Code  2.1.335    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 4 -Full
+[chapters/04-BoardFinder] dotnet run -c Release --no-build -- cancel
+Each result gives decision / turns / reads / distinct keys.
+None | without Digital/2/1/1 | with Digital/2/1/1
+Before | without Digital/2/1/1 | with Cancelled/0/0/0
+At dispatch | without Digital/2/1/1 | with Cancelled/1/0/0
+After read | without Digital/2/1/1 | with Cancelled/1/1/1
+Exit 0
+04/cancel PASS At dispatch | without Digital/2/1/1 | with Cancelled/1/0/0
+```
+
+</details>
+
+<details>
+<summary>ChatGPT Codex · cancel · command, result and text</summary>
+
+![ChatGPT Codex. A signal before dispatch stops one proposal with no reads. A signal after the read leaves one observation.](runs/cancel-codex.png)
+
+```text
+Codex  0.180.0-alpha.5.1    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 4 -Full
+[chapters/04-BoardFinder] dotnet run -c Release --no-build -- cancel
+Each result gives decision / turns / reads / distinct keys.
+None | without Digital/2/1/1 | with Digital/2/1/1
+Before | without Digital/2/1/1 | with Cancelled/0/0/0
+At dispatch | without Digital/2/1/1 | with Cancelled/1/0/0
+After read | without Digital/2/1/1 | with Cancelled/1/1/1
+Exit 0
+04/cancel PASS At dispatch | without Digital/2/1/1 | with Cancelled/1/0/0
+```
+
+</details>
+
 ## Which design actually saved a read?
 
 The eager route always obtains both records. The branch and loop avoid the inventory for the two unambiguous notes. None of the three turns historical availability into proof of use. If a generic question is acceptable, the host could also ask immediately on the vague note. This fixture has no per-turn latency model. No additional read saving justifies an adaptive chooser here.
@@ -150,6 +360,42 @@ The eager route always obtains both records. The branch and loop avoid the inven
 Explicit | both Digital/2 | branch Digital/1 | loop Digital/1 reads, 2 turns
 Ambiguous | both Ask/2 | branch Ask/2 | loop Ask/2 reads, 3 turns
 Corridor | both Whiteboard/2 | branch Whiteboard/1 | loop Whiteboard/1 reads, 2 turns
+```
+
+</details>
+
+<details>
+<summary>Claude Code · routes · command, result and text</summary>
+
+![Claude Code. Both the branch and the loop need one read on the corridor note. The eager route takes two.](runs/routes-claude.png)
+
+```text
+Claude Code  2.1.335    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 4 -Full
+[chapters/04-BoardFinder] dotnet run -c Release --no-build -- routes
+Explicit | both Digital/2 | branch Digital/1 | loop Digital/1 reads, 2 turns
+Ambiguous | both Ask/2 | branch Ask/2 | loop Ask/2 reads, 3 turns
+Corridor | both Whiteboard/2 | branch Whiteboard/1 | loop Whiteboard/1 reads, 2 turns
+Exit 0
+04/routes PASS Corridor | both Whiteboard/2 | branch Whiteboard/1 | loop Whiteboard/1
+```
+
+</details>
+
+<details>
+<summary>ChatGPT Codex · routes · command, result and text</summary>
+
+![ChatGPT Codex. Both the branch and the loop need one read on the corridor note. The eager route takes two.](runs/routes-codex.png)
+
+```text
+Codex  0.180.0-alpha.5.1    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 4 -Full
+[chapters/04-BoardFinder] dotnet run -c Release --no-build -- routes
+Explicit | both Digital/2 | branch Digital/1 | loop Digital/1 reads, 2 turns
+Ambiguous | both Ask/2 | branch Ask/2 | loop Ask/2 reads, 3 turns
+Corridor | both Whiteboard/2 | branch Whiteboard/1 | loop Whiteboard/1 reads, 2 turns
+Exit 0
+04/routes PASS Corridor | both Whiteboard/2 | branch Whiteboard/1 | loop Whiteboard/1
 ```
 
 </details>
@@ -176,6 +422,48 @@ Wrong series | reject Denied/1/0/0 | correct Denied/1/0/0
 
 </details>
 
+<details>
+<summary>Claude Code · correct · command, result and text</summary>
+
+![Claude Code. After a typo the clear note permits an answer on turn three. The ambiguous case uses that turn on a second read.](runs/correct-claude.png)
+
+```text
+Claude Code  2.1.335    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 4 -Full
+[chapters/04-BoardFinder] dotnet run -c Release --no-build -- correct
+Each result gives decision / turns / reads / distinct keys.
+Valid | reject Digital/2/1/1 | correct Digital/2/1/1
+Clear typo | reject Invalid argument/1/0/0 | correct Digital/3/1/1
+Vague typo | reject Invalid argument/1/0/0 | correct Turn limit/3/2/2
+Two typos | reject Invalid argument/1/0/0 | correct Invalid argument/2/0/0
+Wrong series | reject Denied/1/0/0 | correct Denied/1/0/0
+Exit 0
+04/correct PASS Vague typo | reject Invalid argument/1/0/0 | correct Turn limit/3/2/2
+```
+
+</details>
+
+<details>
+<summary>ChatGPT Codex · correct · command, result and text</summary>
+
+![ChatGPT Codex. After a typo the clear note permits an answer on turn three. The ambiguous case uses that turn on a second read.](runs/correct-codex.png)
+
+```text
+Codex  0.180.0-alpha.5.1    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 4 -Full
+[chapters/04-BoardFinder] dotnet run -c Release --no-build -- correct
+Each result gives decision / turns / reads / distinct keys.
+Valid | reject Digital/2/1/1 | correct Digital/2/1/1
+Clear typo | reject Invalid argument/1/0/0 | correct Digital/3/1/1
+Vague typo | reject Invalid argument/1/0/0 | correct Turn limit/3/2/2
+Two typos | reject Invalid argument/1/0/0 | correct Invalid argument/2/0/0
+Wrong series | reject Denied/1/0/0 | correct Denied/1/0/0
+Exit 0
+04/correct PASS Vague typo | reject Invalid argument/1/0/0 | correct Turn limit/3/2/2
+```
+
+</details>
+
 ## What if the join arrives first?
 
 N produces the note and C the calendar. J requires both outputs. Letters in one group are independent in this model. The greater-than sign separates groups. Neither path dispatches tools. An absent producer, a duplicate writer and a cycle require different fixes. For a trusted order known ahead of time the simpler walk avoids repeated scans.
@@ -193,6 +481,46 @@ Join first | listed Blocked | ready CN>J
 Missing | listed Missing C | ready Missing C
 Cycle | listed Blocked | ready Cycle
 Two writers | listed Conflict | ready Conflict
+```
+
+</details>
+
+<details>
+<summary>Claude Code · graph · command, result and text</summary>
+
+![Claude Code. A listed order stalls on J. The dependency scheduler finds calendar and note ready, then joins them.](runs/graph-claude.png)
+
+```text
+Claude Code  2.1.335    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 4 -Full
+[chapters/04-BoardFinder] dotnet run -c Release --no-build -- graph
+Ordered | listed N>C>J | ready NC>J
+Join first | listed Blocked | ready CN>J
+Missing | listed Missing C | ready Missing C
+Cycle | listed Blocked | ready Cycle
+Two writers | listed Conflict | ready Conflict
+Exit 0
+04/graph PASS Join first | listed Blocked | ready CN>J
+```
+
+</details>
+
+<details>
+<summary>ChatGPT Codex · graph · command, result and text</summary>
+
+![ChatGPT Codex. A listed order stalls on J. The dependency scheduler finds calendar and note ready, then joins them.](runs/graph-codex.png)
+
+```text
+Codex  0.180.0-alpha.5.1    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 4 -Full
+[chapters/04-BoardFinder] dotnet run -c Release --no-build -- graph
+Ordered | listed N>C>J | ready NC>J
+Join first | listed Blocked | ready CN>J
+Missing | listed Missing C | ready Missing C
+Cycle | listed Blocked | ready Cycle
+Two writers | listed Conflict | ready Conflict
+Exit 0
+04/graph PASS Join first | listed Blocked | ready CN>J
 ```
 
 </details>
@@ -217,6 +545,44 @@ Generated | width 1 6 | width 2 7 | exhaustive 8
 
 </details>
 
+<details>
+<summary>Claude Code · beam · command, result and text</summary>
+
+![Claude Code. After migration width one fails to find a solution within four forecast calls. Width two and exhaustive search find NDC.](runs/beam-claude.png)
+
+```text
+Claude Code  2.1.335    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 4 -Full
+[chapters/04-BoardFinder] dotnet run -c Release --no-build -- beam
+Current | width 1 HDC | width 2 HDC | exhaustive HDC
+Generated | width 1 5 | width 2 7 | exhaustive 7
+Migrated | width 1 None | width 2 NDC | exhaustive NDC
+Generated | width 1 6 | width 2 7 | exhaustive 8
+Exit 0
+04/beam PASS Migrated | width 1 None | width 2 NDC | exhaustive NDC
+```
+
+</details>
+
+<details>
+<summary>ChatGPT Codex · beam · command, result and text</summary>
+
+![ChatGPT Codex. After migration width one fails to find a solution within four forecast calls. Width two and exhaustive search find NDC.](runs/beam-codex.png)
+
+```text
+Codex  0.180.0-alpha.5.1    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 4 -Full
+[chapters/04-BoardFinder] dotnet run -c Release --no-build -- beam
+Current | width 1 HDC | width 2 HDC | exhaustive HDC
+Generated | width 1 5 | width 2 7 | exhaustive 7
+Migrated | width 1 None | width 2 NDC | exhaustive NDC
+Generated | width 1 6 | width 2 7 | exhaustive 8
+Exit 0
+04/beam PASS Migrated | width 1 None | width 2 NDC | exhaustive NDC
+```
+
+</details>
+
 ## A fourth call for the calendar or for Birch?
 
 E reads the old lead, C the calendar, D the current Cedar entry, B Birch and O Oak. R counts repeat calls. The exclamation mark flags an invalid proposal. All searches have already spent ECD before the contradiction. The fresh strategy restarts the availability search. Selective repair retains the calendar only when the trusted revision agrees. Rechecking consumes the last call on the changed calendar. A separate assertion grants five calls and finds Oak. Without reliable notices this reuse rule has no basis.
@@ -233,6 +599,44 @@ Each letter costs one call. R counts rereads. ! marks an invalid room.
 Match | fresh Cedar/ECD R0 | reuse Cedar/ECD R0 | selective Cedar/ECD R0
 Board | fresh Limit/ECDC R1 | reuse Birch/ECDB R0 | selective Birch/ECDB R0
 Both | fresh Limit/ECDC R1 | reuse Birch!/ECDB R0 | selective Limit/ECDC R1
+```
+
+</details>
+
+<details>
+<summary>Claude Code · repair · command, result and text</summary>
+
+![Claude Code. On a board change selective repair finds Birch. With a new calendar too, blind reuse proposes an unavailable room.](runs/repair-claude.png)
+
+```text
+Claude Code  2.1.335    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 4 -Full
+[chapters/04-BoardFinder] dotnet run -c Release --no-build -- repair
+Each letter costs one call. R counts rereads. ! marks an invalid room.
+Match | fresh Cedar/ECD R0 | reuse Cedar/ECD R0 | selective Cedar/ECD R0
+Board | fresh Limit/ECDC R1 | reuse Birch/ECDB R0 | selective Birch/ECDB R0
+Both | fresh Limit/ECDC R1 | reuse Birch!/ECDB R0 | selective Limit/ECDC R1
+Exit 0
+04/repair PASS Both | fresh Limit/ECDC R1 | reuse Birch!/ECDB R0 | selective Limit/ECDC R1
+```
+
+</details>
+
+<details>
+<summary>ChatGPT Codex · repair · command, result and text</summary>
+
+![ChatGPT Codex. On a board change selective repair finds Birch. With a new calendar too, blind reuse proposes an unavailable room.](runs/repair-codex.png)
+
+```text
+Codex  0.180.0-alpha.5.1    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 4 -Full
+[chapters/04-BoardFinder] dotnet run -c Release --no-build -- repair
+Each letter costs one call. R counts rereads. ! marks an invalid room.
+Match | fresh Cedar/ECD R0 | reuse Cedar/ECD R0 | selective Cedar/ECD R0
+Board | fresh Limit/ECDC R1 | reuse Birch/ECDB R0 | selective Birch/ECDB R0
+Both | fresh Limit/ECDC R1 | reuse Birch!/ECDB R0 | selective Limit/ECDC R1
+Exit 0
+04/repair PASS Both | fresh Limit/ECDC R1 | reuse Birch!/ECDB R0 | selective Limit/ECDC R1
 ```
 
 </details>
@@ -262,6 +666,54 @@ N note | H dated inventory | T current list
 
 </details>
 
+<details>
+<summary>Claude Code · tree · command, result and text</summary>
+
+![Claude Code. Two reads suffice to learn Whiteboard and defer a room. Three permit a current check and an Oak proposal.](runs/tree-claude.png)
+
+```text
+Claude Code  2.1.335    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 4 -Full
+[chapters/04-BoardFinder] dotnet run -c Release --no-build -- tree
+N note | H dated inventory | T current list
+2 clear | fixed NT/Birch | tree NT/Birch | script NT/Birch
+2 one | fixed NT/Ask | tree NH/Defer Whiteboard | script NH/Defer Whiteboard
+2 both | fixed NT/Ask | tree NH/Ask | script NH/Ask
+2 failed | fixed N/Ask | tree N/Ask | script N/Ask
+3 clear | fixed NT/Birch | tree NT/Birch | script NT/Birch
+3 one | fixed NTH/Oak | tree NHT/Oak | script NHT/Oak
+3 both | fixed NTH/Ask | tree NH/Ask | script NH/Ask
+3 failed | fixed N/Ask | tree N/Ask | script N/Ask
+Exit 0
+04/tree PASS 2 one | fixed NT/Ask | tree NH/Defer Whiteboard | script NH/Defer Whiteboard
+```
+
+</details>
+
+<details>
+<summary>ChatGPT Codex · tree · command, result and text</summary>
+
+![ChatGPT Codex. Two reads suffice to learn Whiteboard and defer a room. Three permit a current check and an Oak proposal.](runs/tree-codex.png)
+
+```text
+Codex  0.180.0-alpha.5.1    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 4 -Full
+[chapters/04-BoardFinder] dotnet run -c Release --no-build -- tree
+N note | H dated inventory | T current list
+2 clear | fixed NT/Birch | tree NT/Birch | script NT/Birch
+2 one | fixed NT/Ask | tree NH/Defer Whiteboard | script NH/Defer Whiteboard
+2 both | fixed NT/Ask | tree NH/Ask | script NH/Ask
+2 failed | fixed N/Ask | tree N/Ask | script N/Ask
+3 clear | fixed NT/Birch | tree NT/Birch | script NT/Birch
+3 one | fixed NTH/Oak | tree NHT/Oak | script NHT/Oak
+3 both | fixed NTH/Ask | tree NH/Ask | script NH/Ask
+3 failed | fixed N/Ask | tree N/Ask | script N/Ask
+Exit 0
+04/tree PASS 2 one | fixed NT/Ask | tree NH/Defer Whiteboard | script NH/Defer Whiteboard
+```
+
+</details>
+
 ## How equal totals can conceal a wasted question
 
 Each row aggregates four fresh cases at the stated per-request ceiling. A proposal needs both a supported type and a current match. Asking is needless if the type could have been established, even if the room had to wait. A wasted read lies outside the hand-labeled shortest useful evidence set at that allowance. Overruns count cases beyond the limit. At three reads all routes find both supported rooms. Fixed order still consults today’s list unnecessarily on the two-board case. The policy tree matches the scripted planner with fewer moving parts.
@@ -280,6 +732,48 @@ Each row aggregates four fresh cases at the stated per-request ceiling. A propos
 3 Fixed | proposals 2 | needless 0 | wasted 1 | overruns 0 | reads 9
 3 Tree | proposals 2 | needless 0 | wasted 0 | overruns 0 | reads 8
 3 Script | proposals 2 | needless 0 | wasted 0 | overruns 0 | reads 8
+```
+
+</details>
+
+<details>
+<summary>Claude Code · lab · command, result and text</summary>
+
+![Claude Code. At two reads all routes spend seven calls. Fixed order asks one avoidable question and spends two calls outside the required evidence.](runs/lab-claude.png)
+
+```text
+Claude Code  2.1.335    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 4 -Full
+[chapters/04-BoardFinder] dotnet run -c Release --no-build -- lab
+2 Fixed | proposals 1 | needless 1 | wasted 2 | overruns 0 | reads 7
+2 Tree | proposals 1 | needless 0 | wasted 0 | overruns 0 | reads 7
+2 Script | proposals 1 | needless 0 | wasted 0 | overruns 0 | reads 7
+3 Fixed | proposals 2 | needless 0 | wasted 1 | overruns 0 | reads 9
+3 Tree | proposals 2 | needless 0 | wasted 0 | overruns 0 | reads 8
+3 Script | proposals 2 | needless 0 | wasted 0 | overruns 0 | reads 8
+Exit 0
+04/lab PASS Two reads | fixed needless 1 wasted 2 | tree 0 and 0
+```
+
+</details>
+
+<details>
+<summary>ChatGPT Codex · lab · command, result and text</summary>
+
+![ChatGPT Codex. At two reads all routes spend seven calls. Fixed order asks one avoidable question and spends two calls outside the required evidence.](runs/lab-codex.png)
+
+```text
+Codex  0.180.0-alpha.5.1    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 4 -Full
+[chapters/04-BoardFinder] dotnet run -c Release --no-build -- lab
+2 Fixed | proposals 1 | needless 1 | wasted 2 | overruns 0 | reads 7
+2 Tree | proposals 1 | needless 0 | wasted 0 | overruns 0 | reads 7
+2 Script | proposals 1 | needless 0 | wasted 0 | overruns 0 | reads 7
+3 Fixed | proposals 2 | needless 0 | wasted 1 | overruns 0 | reads 9
+3 Tree | proposals 2 | needless 0 | wasted 0 | overruns 0 | reads 8
+3 Script | proposals 2 | needless 0 | wasted 0 | overruns 0 | reads 8
+Exit 0
+04/lab PASS Two reads | fixed needless 1 wasted 2 | tree 0 and 0
 ```
 
 </details>

@@ -69,3 +69,13 @@ pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 3 -Full
 ```
 
 On the first attempt Claude Code proposed piping the result to `tail -n 5`. The command was blocked. Five lines would have hidden most of the checks. We clarified for both tools that the command must run unmodified, with the complete output retained in the tool event. We repeated both runs. The Codex outer shell omitted its optional profile switch. The inner PowerShell command above was identical. The reader accepts either outer wrapper and still rejects a changed inner command. Both completed events matched the direct run on all 11 cases. The prediction score in Round 03 is a separate test.
+
+## Chapter 4 and the first design lab
+
+On 1 January 2027 we ran the 12 [BoardFinder comparisons](chapters/04-BoardFinder/Comparison.md) from revision `950bc75bd6911245fe1c8910d977599cf5d4123a` with the client versions and environment above. Both clients received the same prompt in the isolated checkout. Each completed the following command once.
+
+```powershell
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 4 -Full
+```
+
+Both complete events matched the direct transcript, including the failed search at beam width one and the unsupported proposal under blind calendar reuse. The controls are deliberately synthetic. Neither coding tool chose a room. The existing Round 04 prediction is scored separately. This chapter replaces one earlier case with twelve, bringing the current local suite to 51 comparisons. The recorded runs cover different batches.

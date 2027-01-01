@@ -59,3 +59,13 @@ On 1 January 2027 both clients ran `pwsh -NoProfile -File tools/Run-Comparisons.
 | Scope | Local C# execution with synthetic inputs. The two coding agents launched the program. Neither supplied the scheduling decisions. |
 
 Compare the same case down the page to test the effect of a recommendation. Compare it across clients to test reproducibility. If both clients reproduce a wrong expectation, the transcript check can still pass. Keep a separate requirement, such as the organizer’s confirmed deadline, against which to judge the outcome.
+
+## Chapter 3 after the expansion
+
+On 1 January 2027 we ran all 11 [RequestReader comparisons](chapters/03-RequestReader/Comparison.md) from revision `a3c1ca22cbdd4c56d02a44f2db8c63ce7bf4b74f` with the same environment and client versions as above. The complete local suite now has 40 cases. The expanded paired run covers Chapter 3 alone.
+
+```powershell
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 3 -Full
+```
+
+On the first attempt Claude Code proposed piping the result to `tail -n 5`. The command was blocked. Five lines would have hidden most of the checks. We clarified for both tools that the command must run unmodified, with the complete output retained in the tool event. We repeated both runs. The Codex outer shell omitted its optional profile switch. The inner PowerShell command above was identical. The reader accepts either outer wrapper and still rejects a changed inner command. Both completed events matched the direct run on all 11 cases. The prediction score in Round 03 is a separate test.

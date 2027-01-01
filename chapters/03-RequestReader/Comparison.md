@@ -61,6 +61,10 @@ Each local image comes from a Release process in the Windows viewer. For the pai
 
 Build first from this project folder with `dotnet build -c Release`. The captured environment used Windows x64, SDK 11.0.101, .NET 11.0.1, C# 15 and Microsoft.Extensions.AI.Abstractions 11.1.0. The [field and date checks](WindowReader.cs), [boundary cases](BoundaryCases.cs), [chat experiments](Exchange.cs), [grammar and evidence](Decoding.cs) and [threshold study](Calibration.cs) all reset on each run.
 
+![Both clients reproduce the boundary and dispatch checks.](runs/paired.png)
+
+![Both clients reproduce the advanced studies and final cases.](runs/paired-advanced.png)
+
 ## Three gates before inventory
 
 Check both the answer and the counter. A room shortage and a bad request have different repairs. Confirming every field adds a turn if the host has no independent form.
@@ -96,6 +100,74 @@ unknown | confirmed -> Clarify board | searches 0
 
 </details>
 
+<details>
+<summary>Claude Code · default · command, result and text</summary>
+
+![Claude Code. The reversed interval triggers a search under field checks alone. The time check saves that call. A substituted board survives until confirmation.](runs/default-claude.png)
+
+```text
+Claude Code  2.1.335    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 3 -Full
+[chapters/03-RequestReader] dotnet run -c Release --no-build
+{"start":"13:00","end":"14:00","board":"digital"} -> Search
+{"start":"13:00","end":"12:00","board":"digital"} -> End must follow start
+{"start":"13:00","board":"digital"} -> Missing end
+{"start":"13:00","end":null,"board":"digital"} -> Clarify end
+{"start":"13:00","end":"14:00","board":"both"} -> Clarify board
+{"start":"13:00","end":"14:00","board":"digital","date":"2026-12-30"} -> Ask for zone
+incomplete -> Invalid JSON
+matched | fields -> Found | searches 1
+matched | domain -> Found | searches 1
+matched | confirmed -> Found | searches 1
+reversed | fields -> No match | searches 1
+reversed | domain -> End must follow start | searches 0
+reversed | confirmed -> End must follow start | searches 0
+wrong board | fields -> No match | searches 1
+wrong board | domain -> No match | searches 1
+wrong board | confirmed -> Confirm request | searches 0
+unknown | fields -> Clarify board | searches 0
+unknown | domain -> Clarify board | searches 0
+unknown | confirmed -> Clarify board | searches 0
+Exit 0
+03/default PASS Reversed times | fields 1 search | domain 0 searches
+```
+
+</details>
+
+<details>
+<summary>ChatGPT Codex · default · command, result and text</summary>
+
+![ChatGPT Codex. The reversed interval triggers a search under field checks alone. The time check saves that call. A substituted board survives until confirmation.](runs/default-codex.png)
+
+```text
+Codex  0.180.0-alpha.5.1    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 3 -Full
+[chapters/03-RequestReader] dotnet run -c Release --no-build
+{"start":"13:00","end":"14:00","board":"digital"} -> Search
+{"start":"13:00","end":"12:00","board":"digital"} -> End must follow start
+{"start":"13:00","board":"digital"} -> Missing end
+{"start":"13:00","end":null,"board":"digital"} -> Clarify end
+{"start":"13:00","end":"14:00","board":"both"} -> Clarify board
+{"start":"13:00","end":"14:00","board":"digital","date":"2026-12-30"} -> Ask for zone
+incomplete -> Invalid JSON
+matched | fields -> Found | searches 1
+matched | domain -> Found | searches 1
+matched | confirmed -> Found | searches 1
+reversed | fields -> No match | searches 1
+reversed | domain -> End must follow start | searches 0
+reversed | confirmed -> End must follow start | searches 0
+wrong board | fields -> No match | searches 1
+wrong board | domain -> No match | searches 1
+wrong board | confirmed -> Confirm request | searches 0
+unknown | fields -> Clarify board | searches 0
+unknown | domain -> Clarify board | searches 0
+unknown | confirmed -> Clarify board | searches 0
+Exit 0
+03/default PASS Reversed times | fields 1 search | domain 0 searches
+```
+
+</details>
+
 ## What the client actually received
 
 The ordinary request has one label. A newline in a user message creates a second textual label. Role metadata survives without guessing at boundaries. Keeping the message objects costs some structure. A flat display is fine for a person reading a log. The same fixture also shows that requesting a schema changes the options while the supplied answer stays fixed.
@@ -111,6 +183,42 @@ The ordinary request has one label. A newline in a user message creates a second
 Plain | system labels=1 | system messages=1
 Quoted | system labels=2 | system messages=1
 JSON schema=False | named schema=window_v1 | same text=True
+```
+
+</details>
+
+<details>
+<summary>Claude Code · messages · command, result and text</summary>
+
+![Claude Code. A quoted label raises the text count to two. Exactly one message has the system role.](runs/messages-claude.png)
+
+```text
+Claude Code  2.1.335    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 3 -Full
+[chapters/03-RequestReader] dotnet run -c Release --no-build -- messages
+Plain | system labels=1 | system messages=1
+Quoted | system labels=2 | system messages=1
+JSON schema=False | named schema=window_v1 | same text=True
+Exit 0
+03/messages PASS Quoted | system labels=2 | system messages=1
+```
+
+</details>
+
+<details>
+<summary>ChatGPT Codex · messages · command, result and text</summary>
+
+![ChatGPT Codex. A quoted label raises the text count to two. Exactly one message has the system role.](runs/messages-codex.png)
+
+```text
+Codex  0.180.0-alpha.5.1    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 3 -Full
+[chapters/03-RequestReader] dotnet run -c Release --no-build -- messages
+Plain | system labels=1 | system messages=1
+Quoted | system labels=2 | system messages=1
+JSON schema=False | named schema=window_v1 | same text=True
+Exit 0
+03/messages PASS Quoted | system labels=2 | system messages=1
 ```
 
 </details>
@@ -139,6 +247,52 @@ canonical | LooseClock Search | strict Search
 
 </details>
 
+<details>
+<summary>Claude Code · fields · command, result and text</summary>
+
+![Claude Code. Last-wins parsing accepts a duplicate and permissive binding accepts an extra member. On .NET 11.0.1 the exact parser reads 24:00 as 00:00.](runs/fields-claude.png)
+
+```text
+Claude Code  2.1.335    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 3 -Full
+[chapters/03-RequestReader] dotnet run -c Release --no-build -- fields
+canonical | LastWins Search | strict Search
+duplicate | LastWins Search | strict Invalid JSON
+canonical | Extras Search | strict Search
+extra | Extras Search | strict Unknown field
+canonical | LooseClock Search | strict Search
+12-hour | LooseClock Search | strict Use HH:mm
+00:00 | exact 00:00 | canonical Parsed
+24:00 | exact 00:00 | canonical Use HH:mm
+Exit 0
+03/fields PASS 24:00 | exact 00:00 | canonical Use HH:mm
+```
+
+</details>
+
+<details>
+<summary>ChatGPT Codex · fields · command, result and text</summary>
+
+![ChatGPT Codex. Last-wins parsing accepts a duplicate and permissive binding accepts an extra member. On .NET 11.0.1 the exact parser reads 24:00 as 00:00.](runs/fields-codex.png)
+
+```text
+Codex  0.180.0-alpha.5.1    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 3 -Full
+[chapters/03-RequestReader] dotnet run -c Release --no-build -- fields
+canonical | LastWins Search | strict Search
+duplicate | LastWins Search | strict Invalid JSON
+canonical | Extras Search | strict Search
+extra | Extras Search | strict Unknown field
+canonical | LooseClock Search | strict Search
+12-hour | LooseClock Search | strict Use HH:mm
+00:00 | exact 00:00 | canonical Parsed
+24:00 | exact 00:00 | canonical Use HH:mm
+Exit 0
+03/fields PASS 24:00 | exact 00:00 | canonical Use HH:mm
+```
+
+</details>
+
 ## Two ways to lose an end time
 
 A nullable end is enough if the recovery action is identical. The document reader preserves why the value is missing. The copied record is equal by value. A default union has neither case payload, so the switch must give that state an explicit outcome.
@@ -156,6 +310,46 @@ absent | nullable null | decision Missing end
 null | nullable null | decision Clarify end
 Copy | same reference False | record equal True
 Default union | No decision | no query
+```
+
+</details>
+
+<details>
+<summary>Claude Code · values · command, result and text</summary>
+
+![Claude Code. A nullable projection collapses absent and null. The decision keeps separate reasons. A default union produces no query.](runs/values-claude.png)
+
+```text
+Claude Code  2.1.335    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 3 -Full
+[chapters/03-RequestReader] dotnet run -c Release --no-build -- values
+present | nullable 14:00 | decision Search
+absent | nullable null | decision Missing end
+null | nullable null | decision Clarify end
+Copy | same reference False | record equal True
+Default union | No decision | no query
+Exit 0
+03/values PASS Absent null / Missing end | null null / Clarify end
+```
+
+</details>
+
+<details>
+<summary>ChatGPT Codex · values · command, result and text</summary>
+
+![ChatGPT Codex. A nullable projection collapses absent and null. The decision keeps separate reasons. A default union produces no query.](runs/values-codex.png)
+
+```text
+Codex  0.180.0-alpha.5.1    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 3 -Full
+[chapters/03-RequestReader] dotnet run -c Release --no-build -- values
+present | nullable 14:00 | decision Search
+absent | nullable null | decision Missing end
+null | nullable null | decision Clarify end
+Copy | same reference False | record equal True
+Default union | No decision | no query
+Exit 0
+03/values PASS Absent null / Missing end | null null / Clarify end
 ```
 
 </details>
@@ -184,6 +378,52 @@ During | ignore=Reply calls=1 | pass=Cancelled calls=1
 
 </details>
 
+<details>
+<summary>Claude Code · completion · command, result and text</summary>
+
+![Claude Code. Refusal, length and filtering all accompany readable text. Passing cancellation before dispatch prevents the call.](runs/completion-claude.png)
+
+```text
+Claude Code  2.1.335    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 3 -Full
+[chapters/03-RequestReader] dotnet run -c Release --no-build -- completion
+Complete | text=14:00 | checked=14:00
+Refusal | text=14:00 | checked=Refused
+Length | text=14:00 | checked=Incomplete
+Cut JSON | text=Bad JSON | checked=Incomplete
+Filter | text=14:00 | checked=Filtered
+No reason | text=14:00 | checked=Incomplete
+Before | ignore=Reply calls=1 | pass=Cancelled calls=0
+During | ignore=Reply calls=1 | pass=Cancelled calls=1
+Exit 0
+03/completion PASS Refusal | text=14:00 | checked=Refused | before calls=1 vs calls=0
+```
+
+</details>
+
+<details>
+<summary>ChatGPT Codex · completion · command, result and text</summary>
+
+![ChatGPT Codex. Refusal, length and filtering all accompany readable text. Passing cancellation before dispatch prevents the call.](runs/completion-codex.png)
+
+```text
+Codex  0.180.0-alpha.5.1    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 3 -Full
+[chapters/03-RequestReader] dotnet run -c Release --no-build -- completion
+Complete | text=14:00 | checked=14:00
+Refusal | text=14:00 | checked=Refused
+Length | text=14:00 | checked=Incomplete
+Cut JSON | text=Bad JSON | checked=Incomplete
+Filter | text=14:00 | checked=Filtered
+No reason | text=14:00 | checked=Incomplete
+Before | ignore=Reply calls=1 | pass=Cancelled calls=0
+During | ignore=Reply calls=1 | pass=Cancelled calls=1
+Exit 0
+03/completion PASS Refusal | text=14:00 | checked=Refused | before calls=1 vs calls=0
+```
+
+</details>
+
 ## Can the recording answer this turn?
 
 A full key catches edits made without bumping a label. Raw schema text also makes harmless whitespace cost a miss. The shorter key is valid for a single frozen configuration. The saved response is in memory and this study issues only one client call.
@@ -202,6 +442,48 @@ Schema name | input=14:00 | versioned=Miss
 Prompt body | input=14:00 | versioned=Miss
 Schema body | input=14:00 | versioned=Miss
 New input | input=Miss | versioned=Miss
+```
+
+</details>
+
+<details>
+<summary>Claude Code · replay · command, result and text</summary>
+
+![Claude Code. An input-only key reuses an old reply after prompt or schema changes. The complete key misses.](runs/replay-claude.png)
+
+```text
+Claude Code  2.1.335    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 3 -Full
+[chapters/03-RequestReader] dotnet run -c Release --no-build -- replay
+Same | input=14:00 | versioned=14:00
+Prompt version | input=14:00 | versioned=Miss
+Schema name | input=14:00 | versioned=Miss
+Prompt body | input=14:00 | versioned=Miss
+Schema body | input=14:00 | versioned=Miss
+New input | input=Miss | versioned=Miss
+Exit 0
+03/replay PASS Prompt body | input=14:00 | versioned=Miss
+```
+
+</details>
+
+<details>
+<summary>ChatGPT Codex · replay · command, result and text</summary>
+
+![ChatGPT Codex. An input-only key reuses an old reply after prompt or schema changes. The complete key misses.](runs/replay-codex.png)
+
+```text
+Codex  0.180.0-alpha.5.1    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 3 -Full
+[chapters/03-RequestReader] dotnet run -c Release --no-build -- replay
+Same | input=14:00 | versioned=14:00
+Prompt version | input=14:00 | versioned=Miss
+Schema name | input=14:00 | versioned=Miss
+Prompt body | input=14:00 | versioned=Miss
+Schema body | input=14:00 | versioned=Miss
+New input | input=Miss | versioned=Miss
+Exit 0
+03/replay PASS Prompt body | input=14:00 | versioned=Miss
 ```
 
 </details>
@@ -229,6 +511,50 @@ The local language admits just three compact objects. It tests every split of ea
 
 </details>
 
+<details>
+<summary>Claude Code · grammar · command, result and text</summary>
+
+![Claude Code. The first character check accepts an extra exclamation mark. The complete-token check rejects it and premature termination.](runs/grammar-claude.png)
+
+```text
+Claude Code  2.1.335    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 3 -Full
+[chapters/03-RequestReader] dotnet run -c Release --no-build -- grammar
+{"room":" + B"} | first=True whole=True
+{"room":" + B"}! | first=True whole=False
+{"room":" + X | first=False whole=False
+{"room": + nu | first=True whole=True
+{"room":nu + ll} | first=True whole=True
+{"room":nu + <end> | first=True whole=False
+{"room":null} + <end> | first=True whole=True
+Exit 0
+03/grammar PASS {"room":" + B"}! | first=True whole=False
+```
+
+</details>
+
+<details>
+<summary>ChatGPT Codex · grammar · command, result and text</summary>
+
+![ChatGPT Codex. The first character check accepts an extra exclamation mark. The complete-token check rejects it and premature termination.](runs/grammar-codex.png)
+
+```text
+Codex  0.180.0-alpha.5.1    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 3 -Full
+[chapters/03-RequestReader] dotnet run -c Release --no-build -- grammar
+{"room":" + B"} | first=True whole=True
+{"room":" + B"}! | first=True whole=False
+{"room":" + X | first=False whole=False
+{"room": + nu | first=True whole=True
+{"room":nu + ll} | first=True whole=True
+{"room":nu + <end> | first=True whole=False
+{"room":null} + <end> | first=True whole=True
+Exit 0
+03/grammar PASS {"room":" + B"}! | first=True whole=False
+```
+
+</details>
+
 ## Can a perfect parse rate hide bad evidence?
 
 Only the choice set changes. The fixed scorer overvalues asking for N2. Removing both hidden codes makes even a lucky guess unsupported. For the second check the requested note stays N1. A C answer citing N2 is true of that other record and still wrong for N1.
@@ -246,6 +572,46 @@ Optional | parsed=4 malformed=0 unsupported=0 justified=2 needless=1
 Original | {"room":"B"} N1 | shape=Pass evidence=Supported
 Substitute | {"room":"C"} N1 | shape=Pass evidence=Unsupported
 Wrong citation | {"room":"C"} N2 | shape=Pass evidence=Unsupported
+```
+
+</details>
+
+<details>
+<summary>Claude Code · evidence · command, result and text</summary>
+
+![Claude Code. All four replies parse in each run. An unknown option prevents two unsupported codes but creates one needless question.](runs/evidence-claude.png)
+
+```text
+Claude Code  2.1.335    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 3 -Full
+[chapters/03-RequestReader] dotnet run -c Release --no-build -- evidence
+Required | parsed=4 malformed=0 unsupported=2 justified=0 needless=0
+Optional | parsed=4 malformed=0 unsupported=0 justified=2 needless=1
+Original | {"room":"B"} N1 | shape=Pass evidence=Supported
+Substitute | {"room":"C"} N1 | shape=Pass evidence=Unsupported
+Wrong citation | {"room":"C"} N2 | shape=Pass evidence=Unsupported
+Exit 0
+03/evidence PASS Required unsupported=2 | optional unsupported=0 needless=1
+```
+
+</details>
+
+<details>
+<summary>ChatGPT Codex · evidence · command, result and text</summary>
+
+![ChatGPT Codex. All four replies parse in each run. An unknown option prevents two unsupported codes but creates one needless question.](runs/evidence-codex.png)
+
+```text
+Codex  0.180.0-alpha.5.1    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 3 -Full
+[chapters/03-RequestReader] dotnet run -c Release --no-build -- evidence
+Required | parsed=4 malformed=0 unsupported=2 justified=0 needless=0
+Optional | parsed=4 malformed=0 unsupported=0 justified=2 needless=1
+Original | {"room":"B"} N1 | shape=Pass evidence=Supported
+Substitute | {"room":"C"} N1 | shape=Pass evidence=Unsupported
+Wrong citation | {"room":"C"} N2 | shape=Pass evidence=Unsupported
+Exit 0
+03/evidence PASS Required unsupported=2 | optional unsupported=0 needless=1
 ```
 
 </details>
@@ -276,6 +642,56 @@ Held | cut=101 coverage=0/8 errors=0 cost=8
 
 </details>
 
+<details>
+<summary>Claude Code · calibrate · command, result and text</summary>
+
+![Claude Code. A cutoff of 75 wins the development tie. On held-out cases it costs ten units, versus twelve for answering every time and eight for asking every time.](runs/calibrate-claude.png)
+
+```text
+Claude Code  2.1.335    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 3 -Full
+[chapters/03-RequestReader] dotnet run -c Release --no-build -- calibrate
+Dev | cut=0 coverage=8/8 errors=2 cost=8
+Dev | cut=75 coverage=6/8 errors=1 cost=6
+Dev | cut=90 coverage=2/8 errors=0 cost=6
+Dev | cut=101 coverage=0/8 errors=0 cost=8
+Held | score=60% expected error=40% observed=1/2
+Held | score=75% expected error=25% observed=2/4
+Held | score=90% expected error=10% observed=0/2
+Held | cut=0 coverage=8/8 errors=3 cost=12
+Held | cut=75 coverage=6/8 errors=2 cost=10
+Held | cut=101 coverage=0/8 errors=0 cost=8
+Exit 0
+03/calibrate PASS Held costs | all cost=12 | chosen cost=10 | ask cost=8
+```
+
+</details>
+
+<details>
+<summary>ChatGPT Codex · calibrate · command, result and text</summary>
+
+![ChatGPT Codex. A cutoff of 75 wins the development tie. On held-out cases it costs ten units, versus twelve for answering every time and eight for asking every time.](runs/calibrate-codex.png)
+
+```text
+Codex  0.180.0-alpha.5.1    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 3 -Full
+[chapters/03-RequestReader] dotnet run -c Release --no-build -- calibrate
+Dev | cut=0 coverage=8/8 errors=2 cost=8
+Dev | cut=75 coverage=6/8 errors=1 cost=6
+Dev | cut=90 coverage=2/8 errors=0 cost=6
+Dev | cut=101 coverage=0/8 errors=0 cost=8
+Held | score=60% expected error=40% observed=1/2
+Held | score=75% expected error=25% observed=2/4
+Held | score=90% expected error=10% observed=0/2
+Held | cut=0 coverage=8/8 errors=3 cost=12
+Held | cut=75 coverage=6/8 errors=2 cost=10
+Held | cut=101 coverage=0/8 errors=0 cost=8
+Exit 0
+03/calibrate PASS Held costs | all cost=12 | chosen cost=10 | ask cost=8
+```
+
+</details>
+
 ## The single-date exercise
 
 Neither a bare zone nor a bare date supplies both fields. The recovered value still represents only one inventory day. Compare the guard in WindowReader.cs with the original policy, then try a different confirmed day using the worked solution.
@@ -298,6 +714,48 @@ other zone | original Date unsupported | UTC Ask for zone
 
 </details>
 
+<details>
+<summary>Claude Code · dates · command, result and text</summary>
+
+![Claude Code. The extension admits the one matching date and zone. It rejects the following day.](runs/dates-claude.png)
+
+```text
+Claude Code  2.1.335    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 3 -Full
+[chapters/03-RequestReader] dotnet run -c Release --no-build -- dates
+today | original Search | UTC Search
+date only | original Ask for zone | UTC Ask for zone
+zone only | original Ask for date | UTC Ask for date
+matched | original Date unsupported | UTC Search
+next day | original Date unsupported | UTC Date outside inventory
+other zone | original Date unsupported | UTC Ask for zone
+Exit 0
+03/dates PASS matched | original Date unsupported | UTC Search
+```
+
+</details>
+
+<details>
+<summary>ChatGPT Codex · dates · command, result and text</summary>
+
+![ChatGPT Codex. The extension admits the one matching date and zone. It rejects the following day.](runs/dates-codex.png)
+
+```text
+Codex  0.180.0-alpha.5.1    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 3 -Full
+[chapters/03-RequestReader] dotnet run -c Release --no-build -- dates
+today | original Search | UTC Search
+date only | original Ask for zone | UTC Ask for zone
+zone only | original Ask for date | UTC Ask for date
+matched | original Date unsupported | UTC Search
+next day | original Date unsupported | UTC Date outside inventory
+other zone | original Date unsupported | UTC Ask for zone
+Exit 0
+03/dates PASS matched | original Date unsupported | UTC Search
+```
+
+</details>
+
 ## Which reply may actually reach inventory?
 
 Each row changes one property of the control. The fields path skips authorization on a synthetic inventory only. The other checks happen before dispatch. A slash separates the result from the call count. Zero calls can result from several different problems, so read the reason too.
@@ -315,6 +773,46 @@ length | fields Found/1 | guarded Incomplete/0
 reversed | fields No match/1 | guarded End must follow start/0
 changed | fields No match/1 | guarded Confirm request/0
 denied | fields Found/1 | guarded Denied/0
+```
+
+</details>
+
+<details>
+<summary>Claude Code · pipeline · command, result and text</summary>
+
+![Claude Code. A valid answer gives both routes one hit. An incomplete reply, a reversal, a substitution or missing permission prevents a guarded read.](runs/pipeline-claude.png)
+
+```text
+Claude Code  2.1.335    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 3 -Full
+[chapters/03-RequestReader] dotnet run -c Release --no-build -- pipeline
+matched | fields Found/1 | guarded Found/1
+length | fields Found/1 | guarded Incomplete/0
+reversed | fields No match/1 | guarded End must follow start/0
+changed | fields No match/1 | guarded Confirm request/0
+denied | fields Found/1 | guarded Denied/0
+Exit 0
+03/pipeline PASS denied | fields Found/1 | guarded Denied/0
+```
+
+</details>
+
+<details>
+<summary>ChatGPT Codex · pipeline · command, result and text</summary>
+
+![ChatGPT Codex. A valid answer gives both routes one hit. An incomplete reply, a reversal, a substitution or missing permission prevents a guarded read.](runs/pipeline-codex.png)
+
+```text
+Codex  0.180.0-alpha.5.1    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 3 -Full
+[chapters/03-RequestReader] dotnet run -c Release --no-build -- pipeline
+matched | fields Found/1 | guarded Found/1
+length | fields Found/1 | guarded Incomplete/0
+reversed | fields No match/1 | guarded End must follow start/0
+changed | fields No match/1 | guarded Confirm request/0
+denied | fields Found/1 | guarded Denied/0
+Exit 0
+03/pipeline PASS denied | fields Found/1 | guarded Denied/0
 ```
 
 </details>

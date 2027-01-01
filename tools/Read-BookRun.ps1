@@ -26,8 +26,8 @@ if ($Agent -eq 'Codex') {
     }
     $invocation = $calls[0].item.command
     $observed = $calls[0].item.aggregated_output
-    # Windows can wrap the requested command in a quoted pwsh invocation.
-    $wrapper = '^"[^"]*\\pwsh\.exe" -NoProfile -Command [''"]' + [regex]::Escape($Command) + '[''"]$'
+    # The outer pwsh may omit -NoProfile. Match the inner command exactly.
+    $wrapper = '^"[^"]*\\pwsh\.exe"(?: -NoProfile)? -Command [''"]' + [regex]::Escape($Command) + '[''"]$'
     if ($invocation -cne $Command -and $invocation -cnotmatch $wrapper) {
         throw 'Unexpected Codex command. Inspect the recorded invocation.'
     }

@@ -1,0 +1,9 @@
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 20 -Full
+[chapters/20-ReviewDesk] dotnet run -c Release --no-build -- router
+Mean | unchanged 3 | stop 2
+Review hard | observed 1 | guard unknown
+Shadow total 8 vs 20 | no writes
+Correct 2/4 vs 4/4
+Exit 0
+20/router PASS Review hard | observed 1 | guard unknown

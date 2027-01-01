@@ -1,0 +1,8 @@
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 20 -Full
+[chapters/20-ReviewDesk] dotnet run -c Release --no-build -- diagnose
+No projector needed | old list and flag Oak
+Words Oak | list Oak | both Birch
+Projector required | Oak on either list
+Exit 0
+20/diagnose PASS Words Oak | list Oak | both Birch

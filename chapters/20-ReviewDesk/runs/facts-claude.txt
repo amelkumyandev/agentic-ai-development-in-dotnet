@@ -1,0 +1,8 @@
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 20 -Full
+[chapters/20-ReviewDesk] dotnet run -c Release --no-build -- facts
+Same request | version 4 both Birch
+Closed | saved Birch | read Oak
+Old record at version 5 | Wait
+Exit 0
+20/facts PASS Closed | saved Birch | read Oak

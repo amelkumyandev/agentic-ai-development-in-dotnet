@@ -1,0 +1,8 @@
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 20 -Full
+[chapters/20-ReviewDesk] dotnet run -c Release --no-build -- mix
+Asks per 4 | old 1 | provider 2 | mix 2
+Probe flips | provider 1 | mix 0
+Brief | Lookup to Ask
+Exit 0
+20/mix PASS Probe flips | provider 1 | mix 0

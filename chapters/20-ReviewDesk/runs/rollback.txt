@@ -1,0 +1,5 @@
+[chapters/20-ReviewDesk] dotnet run -c Release --no-build -- rollback
+After host replacement | new writes disabled
+Empty Idle | retained Confirmed | writes 1
+Same ID but different target | unknown
+Exit 0

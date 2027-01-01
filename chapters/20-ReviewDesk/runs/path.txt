@@ -1,0 +1,5 @@
+[chapters/20-ReviewDesk] dotnet run -c Release --no-build -- path
+Normal | reply and receipt agree
+Lost reply Unknown both | writes 0 vs 1
+Read receipt | Unknown vs Confirmed
+Exit 0

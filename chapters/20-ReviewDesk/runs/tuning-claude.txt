@@ -1,0 +1,8 @@
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 20 -Full
+[chapters/20-ReviewDesk] dotnet run -c Release --no-build -- tuning
+Four held-out notes | scripted outputs only
+Plain 2 | prompt 3 | tuned 3
+Tuned vs prompt | gains E | loses F
+Exit 0
+20/tuning PASS Plain 2 | prompt 3 | tuned 3

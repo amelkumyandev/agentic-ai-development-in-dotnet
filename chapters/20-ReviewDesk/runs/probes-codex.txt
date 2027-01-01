@@ -1,0 +1,8 @@
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 20 -Full
+[chapters/20-ReviewDesk] dotnet run -c Release --no-build -- probes
+Live correct | new mix 1 | new script 1
+Fixed probes | old 3 | new 1
+Both scripts miss ambiguous requests
+Exit 0
+20/probes PASS Fixed probes | old 3 | new 1

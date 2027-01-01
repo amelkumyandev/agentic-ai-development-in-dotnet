@@ -1,0 +1,8 @@
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 20 -Full
+[chapters/20-ReviewDesk] dotnet run -c Release --no-build -- exposure
+Four arrivals | faulty recommendation | no writes
+All vs first only | errors 4 vs 1
+Incumbent only | errors 0
+Exit 0
+20/exposure PASS All vs first only | errors 4 vs 1

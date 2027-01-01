@@ -1,9 +1,25 @@
 ChatGPT Codex · GPT-6.3 Astra    |    command_execution
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 20 -Full
-20/default PASS New queue=Idle | retained queue=Confirmed | writes=1
-20/finish PASS Bookings 5040 | order 192 | one late 70
+20/default PASS Oak | fits True | earliest False
+20/versions PASS Accept | model True | full False
+20/build PASS Match | source True | deployment False
+20/path PASS Lost reply Unknown both | writes 0 vs 1
+20/expiry PASS At 10 | target only 1 write | time checked 0
+20/shadow PASS Ignore reply 1 write | no writer 0
+20/exposure PASS All vs first only | errors 4 vs 1
+20/rollback PASS Empty Idle | retained Confirmed | writes 1
+20/exercise PASS Dispatches | unguarded 2 | guarded 1
+20/round PASS Open | count 0 | match 1 | B 1
 Claude Code · Opus 5.6    |    Bash / tool_result
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 20 -Full
-20/default PASS New queue=Idle | retained queue=Confirmed | writes=1
-20/finish PASS Bookings 5040 | order 192 | one late 70
-2/2 matched the published transcripts. All exits 0.
+20/default PASS Oak | fits True | earliest False
+20/versions PASS Accept | model True | full False
+20/build PASS Match | source True | deployment False
+20/path PASS Lost reply Unknown both | writes 0 vs 1
+20/expiry PASS At 10 | target only 1 write | time checked 0
+20/shadow PASS Ignore reply 1 write | no writer 0
+20/exposure PASS All vs first only | errors 4 vs 1
+20/rollback PASS Empty Idle | retained Confirmed | writes 1
+20/exercise PASS Dispatches | unguarded 2 | guarded 1
+20/round PASS Open | count 0 | match 1 | B 1
+24/24 matched the published transcripts. All exits 0.

@@ -1,0 +1,8 @@
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 20 -Full
+[chapters/20-ReviewDesk] dotnet run -c Release --no-build -- bundle
+Unchanged release | both admit
+Changed | model admits 4 | full 0
+Vary data, prompt, tools or policy separately
+Exit 0
+20/bundle PASS Changed | model admits 4 | full 0

@@ -1,0 +1,8 @@
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 20 -Full
+[chapters/20-ReviewDesk] dotnet run -c Release --no-build -- canary
+A B A C | two pilot calls each
+People | first 2 | fixed 1
+A A B C | both reach one person
+Exit 0
+20/canary PASS People | first 2 | fixed 1

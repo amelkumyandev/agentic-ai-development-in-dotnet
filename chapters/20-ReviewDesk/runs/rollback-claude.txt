@@ -1,0 +1,8 @@
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 20 -Full
+[chapters/20-ReviewDesk] dotnet run -c Release --no-build -- rollback
+After host replacement | new writes disabled
+Empty Idle | retained Confirmed | writes 1
+Same ID but different target | unknown
+Exit 0
+20/rollback PASS Empty Idle | retained Confirmed | writes 1

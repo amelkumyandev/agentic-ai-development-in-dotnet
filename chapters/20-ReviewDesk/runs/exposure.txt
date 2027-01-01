@@ -1,0 +1,5 @@
+[chapters/20-ReviewDesk] dotnet run -c Release --no-build -- exposure
+Four arrivals | faulty recommendation | no writes
+All vs first only | errors 4 vs 1
+Incumbent only | errors 0
+Exit 0

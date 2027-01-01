@@ -1,0 +1,5 @@
+[chapters/20-ReviewDesk] dotnet run -c Release --no-build -- versions
+Same model m1 | prompt early to late
+Accept | model True | full False
+Proposal | Birch to Oak | writes 0
+Exit 0

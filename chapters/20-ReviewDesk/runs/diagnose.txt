@@ -1,0 +1,5 @@
+[chapters/20-ReviewDesk] dotnet run -c Release --no-build -- diagnose
+No projector needed | old list and flag Oak
+Words Oak | list Oak | both Birch
+Projector required | Oak on either list
+Exit 0

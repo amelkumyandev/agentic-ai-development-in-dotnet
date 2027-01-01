@@ -1,0 +1,6 @@
+[chapters/20-ReviewDesk] dotnet run -c Release --no-build -- router
+Mean | unchanged 3 | stop 2
+Review hard | observed 1 | guard unknown
+Shadow total 8 vs 20 | no writes
+Correct 2/4 vs 4/4
+Exit 0

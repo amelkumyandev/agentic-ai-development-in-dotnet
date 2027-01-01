@@ -1,0 +1,5 @@
+[chapters/20-ReviewDesk] dotnet run -c Release --no-build -- probes
+Live correct | new mix 1 | new script 1
+Fixed probes | old 3 | new 1
+Both scripts miss ambiguous requests
+Exit 0

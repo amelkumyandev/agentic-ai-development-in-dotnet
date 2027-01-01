@@ -1,0 +1,5 @@
+[chapters/20-ReviewDesk] dotnet run -c Release --no-build -- mix
+Asks per 4 | old 1 | provider 2 | mix 2
+Probe flips | provider 1 | mix 0
+Brief | Lookup to Ask
+Exit 0

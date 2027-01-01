@@ -1,0 +1,5 @@
+[chapters/20-ReviewDesk] dotnet run -c Release --no-build -- exercise
+Retry M7 | both calendars have one write
+Dispatches | unguarded 2 | guarded 1
+Reply | Confirmed vs Paused
+Exit 0

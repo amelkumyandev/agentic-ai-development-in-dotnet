@@ -1,0 +1,8 @@
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 20 -Full
+[chapters/20-ReviewDesk] dotnet run -c Release --no-build -- shadow
+Both propose Birch | both replies discarded
+Ignore reply 1 write | no writer 0
+Read alone | zero calls to calendar
+Exit 0
+20/shadow PASS Ignore reply 1 write | no writer 0

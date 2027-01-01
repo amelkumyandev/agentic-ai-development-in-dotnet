@@ -1,0 +1,5 @@
+[chapters/20-ReviewDesk] dotnet run -c Release --no-build -- shadow
+Both propose Birch | both replies discarded
+Ignore reply 1 write | no writer 0
+Read alone | zero calls to calendar
+Exit 0

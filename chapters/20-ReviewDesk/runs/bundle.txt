@@ -1,0 +1,5 @@
+[chapters/20-ReviewDesk] dotnet run -c Release --no-build -- bundle
+Unchanged release | both admit
+Changed | model admits 4 | full 0
+Vary data, prompt, tools or policy separately
+Exit 0

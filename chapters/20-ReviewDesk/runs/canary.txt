@@ -1,0 +1,5 @@
+[chapters/20-ReviewDesk] dotnet run -c Release --no-build -- canary
+A B A C | two pilot calls each
+People | first 2 | fixed 1
+A A B C | both reach one person
+Exit 0

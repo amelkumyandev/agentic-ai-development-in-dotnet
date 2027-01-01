@@ -1,0 +1,5 @@
+[chapters/20-ReviewDesk] dotnet run -c Release --no-build -- stop
+Correct 3/4 | quality alone admits all three
+Full | clean True | write False | open False
+Only the last outcome changes
+Exit 0

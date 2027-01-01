@@ -1,0 +1,5 @@
+[chapters/20-ReviewDesk] dotnet run -c Release --no-build -- build
+Same s7 and pkg3 | writes off to on
+Match | source True | deployment False
+Replaying the tested settings | both match
+Exit 0

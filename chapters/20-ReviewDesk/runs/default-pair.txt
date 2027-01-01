@@ -1,7 +1,0 @@
-ChatGPT Codex · GPT-6.3 Astra    |    command_execution
-pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 20 -Full
-20/default PASS New queue=Idle | retained queue=Confirmed | writes=1
-Claude Code · Opus 5.6    |    Bash / tool_result
-pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 20 -Full
-20/default PASS New queue=Idle | retained queue=Confirmed | writes=1
-2/2 matched the published transcripts. All exits 0.

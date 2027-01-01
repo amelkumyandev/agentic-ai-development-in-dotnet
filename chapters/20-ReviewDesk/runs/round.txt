@@ -1,0 +1,5 @@
+[chapters/20-ReviewDesk] dotnet run -c Release --no-build -- round
+M7 M8 M9 | receipts M9 M9 M7 M6
+Open | count 0 | match 1 | B 1
+M8 unresolved | no new writes
+Exit 0

@@ -1,0 +1,8 @@
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 20 -Full
+[chapters/20-ReviewDesk] dotnet run -c Release --no-build -- expiry
+Until 10 | at 9 both confirm Birch
+At 10 | target only 1 write | time checked 0
+Changed room at 9 | review | writes 0
+Exit 0
+20/expiry PASS At 10 | target only 1 write | time checked 0

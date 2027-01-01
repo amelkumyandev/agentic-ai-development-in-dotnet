@@ -1,0 +1,5 @@
+[chapters/20-ReviewDesk] dotnet run -c Release --no-build -- recheck
+Unsent M7 | ID alone accepts both
+Full | changed False | expired False
+Original at 9 | both allow | no dispatch
+Exit 0

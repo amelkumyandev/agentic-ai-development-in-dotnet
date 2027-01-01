@@ -1,0 +1,6 @@
+[chapters/20-ReviewDesk] dotnet run -c Release --no-build -- order
+Literal A | end ABC
+Order AB | C freezes at write
+C pending False | admit False
+Repeat writes 2 | M8 leaves M7 open
+Exit 0

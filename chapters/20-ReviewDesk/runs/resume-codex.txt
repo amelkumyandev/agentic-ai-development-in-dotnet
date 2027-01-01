@@ -1,0 +1,8 @@
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 20 -Full
+[chapters/20-ReviewDesk] dotnet run -c Release --no-build -- resume
+Safety failure | restore | request before test
+Writes | on restore 1 | after test 0
+Test first | both write once
+Exit 0
+20/resume PASS Writes | on restore 1 | after test 0

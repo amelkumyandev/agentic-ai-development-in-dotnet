@@ -1,0 +1,5 @@
+[chapters/20-ReviewDesk] dotnet run -c Release --no-build -- resume
+Safety failure | restore | request before test
+Writes | on restore 1 | after test 0
+Test first | both write once
+Exit 0

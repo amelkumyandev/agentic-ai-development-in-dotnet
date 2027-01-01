@@ -1,0 +1,8 @@
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 20 -Full
+[chapters/20-ReviewDesk] dotnet run -c Release --no-build -- exercise
+Retry M7 | both calendars have one write
+Dispatches | unguarded 2 | guarded 1
+Reply | Confirmed vs Paused
+Exit 0
+20/exercise PASS Dispatches | unguarded 2 | guarded 1

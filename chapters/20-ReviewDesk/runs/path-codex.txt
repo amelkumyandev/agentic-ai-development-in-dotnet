@@ -1,0 +1,8 @@
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 20 -Full
+[chapters/20-ReviewDesk] dotnet run -c Release --no-build -- path
+Normal | reply and receipt agree
+Lost reply Unknown both | writes 0 vs 1
+Read receipt | Unknown vs Confirmed
+Exit 0
+20/path PASS Lost reply Unknown both | writes 0 vs 1

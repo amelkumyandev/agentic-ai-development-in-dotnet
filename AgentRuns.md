@@ -102,3 +102,14 @@ pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 6 -Full
 The first command prepares the project. The second is the shared task. On the first pass both clients matched the runner, including an incorrect summary for the exercise. A two-word row label shifted the fields. The underlying output showed three chat calls for either read budget. We corrected the field selection, used a clean checkout of `d88ad91fad2116b287766827f438250850c2793d` and repeated the direct and both client runs. Only that summary changed. A separate Codex request to inspect the runner was blocked on the first pass. The comparison command itself completed in both passes.
 
 The final screenshots show the verified command events in a Windows viewer. Both complete outputs matched the direct run. One logical turn caused two simulated sends with the outer quota. Moving the quota inside the retry stopped the second send. This tests the host and its measurement points. There is no model ranking or new prediction point. The 14 cases replace one earlier case, bringing the local total to 75.
+
+## Chapter 7 and the read after cancellation
+
+On 1 January 2027 both subscription clients ran [DirectoryBridge](chapters/07-DirectoryBridge/Comparison.md) from revision `838d7e1c9ba7705cfcd102e220dc4674f2753279` in the same prepared local checkout. Claude Code Pro 2.1.335 reported claude-opus-5-5. The ChatGPT Codex CLI 0.180.0-alpha.5.1 event omitted a model build. The prompts were identical. The host used PowerShell 7.7.0, Windows x64, SDK 11.0.101, C# 15 and .NET 11.0.1 Release.
+
+```powershell
+pwsh -NoProfile -File Verify.ps1 -Chapter 7
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 7 -Full
+```
+
+Each client executed the second command once. Both recorded tool events matched the full direct output for 17 cases. The viewer shows those events. The canceled wait and propagated cancellation both returned Late. The child recorded one read and zero reads respectively with the controlled ordering. The HTTP endpoint and grant records are local simulations. No hosted model selected a room or tool. The 17 cases replace one earlier case and bring the local suite to 91. Only the separate prediction counts toward the score.

@@ -1,0 +1,4 @@
+[chapters/12-EvidenceBoundary] dotnet run -c Release --no-build -- menu
+Old plan True | menu only sends 1 | rechecked 0 | Digital
+Old plan False | menu only sends 0 | rechecked 0 | Digital
+Exit 0

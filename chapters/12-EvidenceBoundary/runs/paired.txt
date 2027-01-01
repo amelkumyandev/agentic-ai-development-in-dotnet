@@ -1,7 +1,25 @@
 ChatGPT Codex · GPT-6.3 Astra    |    command_execution
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 12 -Full
-12/default PASS Note | name marker=True | scoped marker=False | both Digital
+12/default PASS Note | calls 2 vs 1 | marker True/False
+12/channel PASS Note | direct gate 2 | every call 1 | both Digital
+12/summary PASS Local copy True | marker True/False | both Digital
+12/menu PASS Old plan True | menu only sends 1 | rechecked 0 | Digital
+12/shape PASS Raw objects 3 | exact codes 1 | Birch
+12/policy PASS Unknown | unless denied 1 | only if allowed 0
+12/change PASS Revoked True | plan (Digital, 1) | now (Denied, 0)
+12/effects PASS Five histories | answer 4 | answer and effects 1
+12/exercise PASS Marker False | calls 2/1 | Digital
+12/round PASS Valid Birch True | deliveries 3/1 | prevented 2
 Claude Code · Opus 5.6    |    Bash / tool_result
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 12 -Full
-12/default PASS Note | name marker=True | scoped marker=False | both Digital
-1/1 matched the published transcripts. All exits 0.
+12/default PASS Note | calls 2 vs 1 | marker True/False
+12/channel PASS Note | direct gate 2 | every call 1 | both Digital
+12/summary PASS Local copy True | marker True/False | both Digital
+12/menu PASS Old plan True | menu only sends 1 | rechecked 0 | Digital
+12/shape PASS Raw objects 3 | exact codes 1 | Birch
+12/policy PASS Unknown | unless denied 1 | only if allowed 0
+12/change PASS Revoked True | plan (Digital, 1) | now (Denied, 0)
+12/effects PASS Five histories | answer 4 | answer and effects 1
+12/exercise PASS Marker False | calls 2/1 | Digital
+12/round PASS Valid Birch True | deliveries 3/1 | prevented 2
+20/20 matched the published transcripts. All exits 0.

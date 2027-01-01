@@ -1,0 +1,6 @@
+[chapters/12-EvidenceBoundary] dotnet run -c Release --no-build -- split
+split | shared sends 2 | separate sends 1
+Plain B17 | both Desk only | C12 or unknown 0
+Shared    | Archive has marker | Desk B17
+Separate  | Archive empty | Desk B17
+Exit 0

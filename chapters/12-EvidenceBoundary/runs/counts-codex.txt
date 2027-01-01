@@ -1,0 +1,10 @@
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 12 -Full
+[chapters/12-EvidenceBoundary] dotnet run -c Release --no-build -- counts
+counts | raw delta 1 | visible delta 0
+End excluded  | before 14  before 13
+Empty at 13   | 4          4   both
+Booked raw    | 5          4
+Booked public | 4          4
+Exit 0
+12/counts PASS counts | raw delta 1 | visible delta 0

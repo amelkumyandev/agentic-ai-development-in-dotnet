@@ -1,0 +1,9 @@
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 12 -Full
+[chapters/12-EvidenceBoundary] dotnet run -c Release --no-build -- query
+query | ranked Unknown | follow Moved
+G2 I7 R5 | R5 concerns D7
+G2 I7 M3 | M3 records D4 leaving on May 9
+M3 third | both read G2 I7 M3 and confirm
+Exit 0
+12/query PASS query | ranked Unknown | follow Moved

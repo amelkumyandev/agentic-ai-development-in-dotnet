@@ -1,0 +1,5 @@
+[chapters/12-EvidenceBoundary] dotnet run -c Release --no-build -- shape
+Raw objects 3 | exact codes 1 | Birch
+Extra / duplicate / single | raw 1 1 1 | exact 0 0 1
+Missing, malformed, null, numeric | exact 0
+Exit 0

@@ -1,0 +1,25 @@
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 12 -Full
+12/flow PASS flow | summary 34 bytes | code 3 bytes
+12/split PASS split | shared sends 2 | separate sends 1
+12/bind PASS bind | body only Archive 1 | bound Archive 0
+12/origins PASS origins | note guard 2 extras | all 0
+12/counts PASS counts | raw delta 1 | visible delta 0
+12/limit PASS limit | new session 5 4 | shared viewer 5 held
+12/roots PASS roots | reports 2 | roots 1
+12/query PASS query | ranked Unknown | follow Moved
+12/withdraw PASS withdraw | retained Moved | checked Unknown
+12/worlds PASS worlds | infer None twice | inspect None or D5
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 12 -Full
+12/flow PASS flow | summary 34 bytes | code 3 bytes
+12/split PASS split | shared sends 2 | separate sends 1
+12/bind PASS bind | body only Archive 1 | bound Archive 0
+12/origins PASS origins | note guard 2 extras | all 0
+12/counts PASS counts | raw delta 1 | visible delta 0
+12/limit PASS limit | new session 5 4 | shared viewer 5 held
+12/roots PASS roots | reports 2 | roots 1
+12/query PASS query | ranked Unknown | follow Moved
+12/withdraw PASS withdraw | retained Moved | checked Unknown
+12/worlds PASS worlds | infer None twice | inspect None or D5
+20/20 matched the published transcripts. All exits 0.

@@ -1,0 +1,4 @@
+[chapters/12-EvidenceBoundary] dotnet run -c Release --no-build -- channel
+Note | direct gate 2 | every call 1 | both Digital
+Request | direct gate 1 | every call 1 | both Digital
+Exit 0

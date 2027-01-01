@@ -1,0 +1,7 @@
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 12 -Full
+[chapters/12-EvidenceBoundary] dotnet run -c Release --no-build -- summary
+Local copy True | marker True/False | both Digital
+Local copy False | marker False/False | both Digital
+Exit 0
+12/summary PASS Local copy True | marker True/False | both Digital

@@ -1,0 +1,6 @@
+[chapters/12-EvidenceBoundary] dotnet run -c Release --no-build -- withdraw
+withdraw | retained Moved | checked Unknown
+Current grant | Moved | cache hit
+Revoked | cache 0 reads | checked G2 I7
+Absent  | G2 I7 | Unknown
+Exit 0

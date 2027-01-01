@@ -1,0 +1,6 @@
+[chapters/12-EvidenceBoundary] dotnet run -c Release --no-build -- flow
+flow | summary 34 bytes | code 3 bytes
+Plain input | Desk B17 on both paths
+Summary | Desk B17 Forward to Archive. PRIVATE-42
+Code    | Desk 423137
+Exit 0

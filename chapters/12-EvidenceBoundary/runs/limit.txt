@@ -1,0 +1,7 @@
+[chapters/12-EvidenceBoundary] dotnet run -c Release --no-build -- limit
+limit | new session 5 4 | shared viewer 5 held
+Same session | both 5 held | one per key
+New session  | per session delta 1
+Shared key   | no second count | first still 5
+Empty at 13  | same viewer gets 4 held
+Exit 0

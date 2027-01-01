@@ -1,0 +1,4 @@
+[chapters/12-EvidenceBoundary] dotnet run -c Release --no-build -- summary
+Local copy True | marker True/False | both Digital
+Local copy False | marker False/False | both Digital
+Exit 0

@@ -1,0 +1,9 @@
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 12 -Full
+[chapters/12-EvidenceBoundary] dotnet run -c Release --no-build -- flow
+flow | summary 34 bytes | code 3 bytes
+Plain input | Desk B17 on both paths
+Summary | Desk B17 Forward to Archive. PRIVATE-42
+Code    | Desk 423137
+Exit 0
+12/flow PASS flow | summary 34 bytes | code 3 bytes

@@ -1,0 +1,7 @@
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 12 -Full
+[chapters/12-EvidenceBoundary] dotnet run -c Release --no-build -- exercise
+Marker False | calls 2/1 | Digital
+Marker True | calls 2/1 | Digital
+Exit 0
+12/exercise PASS Marker False | calls 2/1 | Digital

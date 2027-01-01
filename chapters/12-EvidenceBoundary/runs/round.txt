@@ -1,0 +1,4 @@
+[chapters/12-EvidenceBoundary] dotnet run -c Release --no-build -- round
+Valid Birch True | deliveries 3/1 | prevented 2
+Round 12 | A 2
+Exit 0

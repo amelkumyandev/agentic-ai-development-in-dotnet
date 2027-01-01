@@ -1,0 +1,7 @@
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 12 -Full
+[chapters/12-EvidenceBoundary] dotnet run -c Release --no-build -- menu
+Old plan True | menu only sends 1 | rechecked 0 | Digital
+Old plan False | menu only sends 0 | rechecked 0 | Digital
+Exit 0
+12/menu PASS Old plan True | menu only sends 1 | rechecked 0 | Digital

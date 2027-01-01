@@ -1,0 +1,5 @@
+[chapters/12-EvidenceBoundary] dotnet run -c Release --no-build -- roots
+roots | reports 2 | roots 1
+G2 I7 | G2 cites I7 | roots 1
+I8 I7 | two visits | reports 2 roots 2
+Exit 0

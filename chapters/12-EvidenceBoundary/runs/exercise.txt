@@ -1,0 +1,4 @@
+[chapters/12-EvidenceBoundary] dotnet run -c Release --no-build -- exercise
+Marker False | calls 2/1 | Digital
+Marker True | calls 2/1 | Digital
+Exit 0

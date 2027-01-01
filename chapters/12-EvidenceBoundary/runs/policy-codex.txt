@@ -1,0 +1,8 @@
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 12 -Full
+[chapters/12-EvidenceBoundary] dotnet run -c Release --no-build -- policy
+Unknown | unless denied 1 | only if allowed 0
+Allow | unless denied 1 | only if allowed 1
+Deny | unless denied 0 | only if allowed 0
+Exit 0
+12/policy PASS Unknown | unless denied 1 | only if allowed 0

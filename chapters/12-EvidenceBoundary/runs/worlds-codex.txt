@@ -1,0 +1,9 @@
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 12 -Full
+[chapters/12-EvidenceBoundary] dotnet run -c Release --no-build -- worlds
+worlds | infer None twice | inspect None or D5
+Truth None | G2 I7 M3 None | G2 I7 F2 None | D4 Moved
+Truth D5   | G2 I7 M3 None | G2 I7 F2 D5 | D4 Moved
+Before F2 | G2 I7 M3 | room Unknown in both
+Exit 0
+12/worlds PASS worlds | infer None twice | inspect None or D5

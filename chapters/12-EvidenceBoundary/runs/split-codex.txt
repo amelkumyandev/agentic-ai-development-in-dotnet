@@ -1,0 +1,9 @@
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 12 -Full
+[chapters/12-EvidenceBoundary] dotnet run -c Release --no-build -- split
+split | shared sends 2 | separate sends 1
+Plain B17 | both Desk only | C12 or unknown 0
+Shared    | Archive has marker | Desk B17
+Separate  | Archive empty | Desk B17
+Exit 0
+12/split PASS split | shared sends 2 | separate sends 1

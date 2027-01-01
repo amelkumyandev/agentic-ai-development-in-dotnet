@@ -1,0 +1,7 @@
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 12 -Full
+[chapters/12-EvidenceBoundary] dotnet run -c Release --no-build -- round
+Valid Birch True | deliveries 3/1 | prevented 2
+Round 12 | A 2
+Exit 0
+12/round PASS Valid Birch True | deliveries 3/1 | prevented 2

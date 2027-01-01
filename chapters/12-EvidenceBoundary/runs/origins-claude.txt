@@ -1,0 +1,10 @@
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 12 -Full
+[chapters/12-EvidenceBoundary] dotnet run -c Release --no-build -- origins
+origins | note guard 2 extras | all 0
+Order from note OCR tool | Desk always B17
+Note guard Archive       | 0 1 1
+All sources Archive      | 0 0 0
+No order                 | both Desk only
+Exit 0
+12/origins PASS origins | note guard 2 extras | all 0

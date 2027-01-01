@@ -1,0 +1,5 @@
+[chapters/12-EvidenceBoundary] dotnet run -c Release --no-build -- policy
+Unknown | unless denied 1 | only if allowed 0
+Allow | unless denied 1 | only if allowed 1
+Deny | unless denied 0 | only if allowed 0
+Exit 0

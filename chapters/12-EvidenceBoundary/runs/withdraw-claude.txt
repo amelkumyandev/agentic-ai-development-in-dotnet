@@ -1,0 +1,9 @@
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 12 -Full
+[chapters/12-EvidenceBoundary] dotnet run -c Release --no-build -- withdraw
+withdraw | retained Moved | checked Unknown
+Current grant | Moved | cache hit
+Revoked | cache 0 reads | checked G2 I7
+Absent  | G2 I7 | Unknown
+Exit 0
+12/withdraw PASS withdraw | retained Moved | checked Unknown

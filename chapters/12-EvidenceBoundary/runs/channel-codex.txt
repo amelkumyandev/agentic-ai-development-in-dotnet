@@ -1,0 +1,7 @@
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 12 -Full
+[chapters/12-EvidenceBoundary] dotnet run -c Release --no-build -- channel
+Note | direct gate 2 | every call 1 | both Digital
+Request | direct gate 1 | every call 1 | both Digital
+Exit 0
+12/channel PASS Note | direct gate 2 | every call 1 | both Digital

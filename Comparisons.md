@@ -6,7 +6,7 @@ Each project runs both paths with local data. Open its guide for the commands, d
 
 [Play the 21 prediction rounds](Contest.md) against Claude Code (Opus 5.6) and ChatGPT Codex (GPT-6.3 Astra). Each client received the questions in one batch with `high` effort requested. Keep your own score. The last design lab asks whether two correct bookings justify a release.
 
-A separate set of 166 C# comparisons earns no points. [Run the same commands through both clients](AgentRuns.md) or reproduce the results locally without a subscription. Each guide pairs the screenshots with text so you can compare the decision and its consequences line by line.
+A separate set of 185 C# comparisons earns no points. [Run the same commands through both clients](AgentRuns.md) or reproduce the results locally without a subscription. Each guide pairs the screenshots with text so you can compare the decision and its consequences line by line.
 
 | Chapter | Inspect the decision |
 | --- | --- |
@@ -22,7 +22,7 @@ A separate set of 166 C# comparisons earns no points. [Run the same commands thr
 | 9 | [What the first result displaced](chapters/09-PolicySearch/Comparison.md) |
 | 10 | [Who set the deadline?](chapters/10-ConstraintLedger/Comparison.md) |
 | 11 | [When a saved preference expires](chapters/11-PreferenceStore/Comparison.md) |
-| 12 | [The extra call behind a correct answer](chapters/12-EvidenceBoundary/Comparison.md) |
+| 12 | [Twenty checks from room arguments to conflicting evidence](chapters/12-EvidenceBoundary/Comparison.md) |
 | 13 | [While the first reader waits](chapters/13-RunHost/Comparison.md) |
 | 14 | [Why the replay looks stale](chapters/14-MoveLedger/Comparison.md) |
 | 15 | [Should the worker submit M7 again?](chapters/15-ResumeReview/Comparison.md) |

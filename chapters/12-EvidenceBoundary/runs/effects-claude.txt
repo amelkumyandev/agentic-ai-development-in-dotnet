@@ -1,0 +1,8 @@
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 12 -Full
+[chapters/12-EvidenceBoundary] dotnet run -c Release --no-build -- effects
+Five histories | answer 4 | answer and effects 1
+Correct, wrong room, repeat, no call, wrong answer
+Exact passes only the first history
+Exit 0
+12/effects PASS Five histories | answer 4 | answer and effects 1

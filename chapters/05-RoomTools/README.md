@@ -1,31 +1,64 @@
-# Chapter 5. Tools as C# contracts
+# RoomTools · Chapter 5
 
-[Open RoomTools source](Program.cs)    [Project file](RoomTools.csproj)
+Can a valid answer come from the wrong request? Start with the duplicate key, then trace an access decision, a lost digit and a silent change of units. [Predict the score and inspect both clients’ captures](Comparison.md). All directories, reservations, visit details and clocks are synthetic. The executable makes no model call and stores no booking. Launching another case resets it.
 
-Dispatch one read-only tool named `inventory`. The host supplies the organizer identity. The JSON argument object can supply only `room`. The store exposes room name and capacity.
+## Start with the ordinary build
 
-[Compare the two approaches in code](Comparison.md)    Follow duplicate and unexpected fields into the store.
+In this folder with the .NET 11 SDK, run
 
-## Run
-
-From this directory, run
-
-```shell
+```sh
+dotnet restore --locked-mode
 dotnet run -c Release
 ```
 
-Cedar returns eight seats and one read. Each output line reports the number of store reads for that request.
+[Program.cs](Program.cs) selects a mode. [Host.cs](Host.cs) tests the operation, caller, reply and [floor exercise](Solution.md). [Intervals.cs](Intervals.cs) tests an independent hourly calendar. [Frames.cs](Frames.cs) uses a separate visit message. [Contracts.cs](Contracts.cs) covers generated metadata and the published executable.
 
-## Failure check and reset
+```sh
+dotnet run -c Release -- surface
+dotnet run -c Release -- schema
+dotnet run -c Release -- scope
+dotnet run -c Release -- result
+dotnet run -c Release -- floor
+dotnet run -c Release -- splits
+dotnet run -c Release -- boundaries
+dotnet run -c Release -- limits
+dotnet run -c Release -- versions
+dotnet run -c Release -- edges
+```
 
-The program rejects [duplicate JSON properties](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.jsonserializeroptions.allowduplicateproperties), an organizer field, an inaccessible room and an unknown tool before the store runs. Retrying with only the allowed Cedar argument succeeds. A failed assertion exits with a nonzero status.
+## Publish and replay
 
-Run the same command again. Every run rebuilds the in-memory examples.
+From the repository root, prepare the ordinary and fully trimmed builds with PowerShell 7. The [verification script](../../Verify.ps1) selects the local runtime identifier and launches the child test. Restore requires access to the runtime and linker packs on the first run. Use a supported self-contained deployment platform. The recorded run used win-x64, SDK 11.0.101, .NET 11.0.1, net11.0, C# 15 and PowerShell 7.7.0.
 
-## Exercise
+```powershell
+pwsh -NoProfile -File Verify.ps1 -Chapter 5
+```
 
-Add an optional integer floor. Cedar belongs to floor 2. Prove that a wrong floor or a forged organizer still results in zero store reads.
+The equivalent publish step on the recorded computer, from this chapter folder, is
 
-[Check your solution](Solution.md)
+```powershell
+dotnet publish -r win-x64 -c Release --self-contained true `
+  -p:PublishTrimmed=true -p:TrimMode=full `
+  --artifacts-path obj/trim -o bin/trimmed
+```
 
-[All chapter projects](../../README.md)    [Next chapter. The same task in Microsoft Agent Framework](../06-FrameworkRoute/)
+After preparing both builds, from this chapter folder run
+
+```sh
+dotnet run -c Release -- publish
+dotnet run -c Release -- all
+```
+
+The parent launches the trimmed executable with `probe`, checks its exit and compares the complete output with a regular replay. A missing binary is a setup error. Rerun verification after any change. Try removing the carry of unread bytes in an experimental copy. The checks should fail before any comparison is accepted. Restore the line and rebuild both executables. Invalid modes return exit 2 and a failed assertion exits with an error.
+
+## Run the identical checks through either tool
+
+From the repository root, after verification, run the first command locally. The other two show the prompts. See the [subscription instructions](../../AgentRuns.md) before adding `-Live` to send a task. Each client runs the prepared binaries. No subscription is needed for the local comparisons.
+
+```powershell
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 5 -Full
+pwsh -NoProfile -File tools/Invoke-BookAgent.ps1 -Agent Claude -Chapter 5 -Full
+pwsh -NoProfile -File tools/Invoke-BookAgent.ps1 -Agent Codex -Chapter 5 -Full
+```
+
+Microsoft documents [duplicate properties](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.jsonserializeroptions.allowduplicateproperties), [partial reads](https://learn.microsoft.com/en-us/dotnet/standard/serialization/system-text-json/use-utf8jsonreader), [source generation](https://learn.microsoft.com/en-us/dotnet/standard/serialization/system-text-json/source-generation) and [checked arithmetic](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/statements/checked-and-unchecked). The policy, examples and counts here belong to this project.

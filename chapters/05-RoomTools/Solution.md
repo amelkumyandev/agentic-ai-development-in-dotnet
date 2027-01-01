@@ -1,26 +1,24 @@
-# RoomTools exercise solution
+# Which floor did the caller ask for?
 
-Extend the accepted input record.
-
-```csharp
-record Lookup(
-    [property: JsonPropertyName("room")] string Room,
-    [property: JsonPropertyName("floor")] int? Floor = null);
-```
-
-After the organizer and room check, before the store call, add
+Add a nullable floor to the request. For this inventory only, omission and explicit null mean no preference. In [Contracts.cs](Contracts.cs) the generated contract uses camel case.
 
 ```csharp
-if (input.Floor is not (null or 2))
-    return ("Outside scope", null);
+internal sealed record Lookup([property: JsonRequired] string Room, int? Floor = null);
 ```
 
-In this fixture, a missing or null floor means no preference. Keep the unknown-field and duplicate-property checks. Add
+Keep duplicate and unknown fields forbidden. In [Host.Execute](Host.cs), derive the eligible floor from the host’s account and the requested room before reading.
 
 ```csharp
-Check("inventory", """{"room":"Cedar","floor":2}""", "Found", 1);
-Check("inventory", """{"room":"Cedar","floor":3}""", "Outside scope", 0);
-Check("inventory", """{"room":"Cedar","floor":2,"organizer":"organizer-B"}""", "Invalid arguments", 0);
+int? floor = (caller, input.Room) switch
+{
+    ("A", "Cedar") => 2,
+    ("B", "Birch") => 1,
+    _ => null
+};
+if (floor is null || input.Floor is int f && f != floor)
+    return new("Denied");
 ```
 
-The floor narrows a request that the account may already make. It grants no additional access.
+Run `dotnet run -c Release -- floor`. A requests Cedar. Omitting the floor, passing null or asking for floor 2 reads Cedar once. Floor 3, a text digit, two floor entries or a supplied organizer must produce no read. Even the correct floor for Birch cannot put it in A’s scope.
+
+To see the difference, compare both older contracts with the extended column in [the actual runs](Comparison.md). Rejecting every new field loses a legitimate qualifier. Silently skipping it can answer the wrong question. If a later contract distinguishes “clear my preference” from “use the saved preference,” a nullable integer alone loses the distinction. Each run creates a fresh directory.

@@ -16,7 +16,7 @@ pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 2 -Case bounds -Full
 
 At 12 positions the strict and inclusive checks both drop the example. At 13 the strict check drops it and the inclusive check keeps it. If you end your test at 12, you have equal results and no evidence about the boundary.
 
-Omit `-Case bounds` for all seven Chapter 2 cases. Omit both selectors for the introduction and all 20 chapters. Chapter 0 selects the introduction. The [case list](tools/cases.json) maps each mode to a project. The [local runner](tools/Run-Comparisons.ps1) starts each C# program, reads its complete output and checks it against the transcript in that project. It stops at the first mismatch, unexpected error stream, nonzero exit or per-case timeout of 60 seconds. The compact rows select values from the observed output. Use `-Full` to inspect every line.
+Omit `-Case bounds` for all seven Chapter 2 cases. Before running Chapter 5 or the full suite, also run `pwsh -NoProfile -File Verify.ps1 -Chapter 5` once to prepare the trimmed child. Repeat after code changes. Omit both selectors for the introduction and all 20 chapters. Chapter 0 selects the introduction. The [case list](tools/cases.json) maps each mode to a project. The [local runner](tools/Run-Comparisons.ps1) starts each C# program, reads its complete output and checks it against the transcript in that project. It stops at the first mismatch, unexpected error stream, nonzero exit or per-case timeout of 60 seconds. The compact rows select values from the observed output. Use `-Full` to inspect every line.
 
 ## Preview the identical task
 
@@ -78,4 +78,4 @@ On 1 January 2027 we ran the 12 [BoardFinder comparisons](chapters/04-BoardFinde
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 4 -Full
 ```
 
-Both complete events matched the direct transcript, including the failed search at beam width one and the unsupported proposal under blind calendar reuse. The controls are deliberately synthetic. Neither coding tool chose a room. The existing Round 04 prediction is scored separately. This chapter replaces one earlier case with twelve, bringing the current local suite to 51 comparisons. The recorded runs cover different batches.
+Both complete events matched the direct transcript, including the failed search at beam width one and the unsupported proposal under blind calendar reuse. The controls are deliberately synthetic. Neither coding tool chose a room. The existing Round 04 prediction is scored separately. This chapter replaces one earlier case with twelve, bringing the local suite at that point to 51 comparisons. The recorded runs cover different batches.

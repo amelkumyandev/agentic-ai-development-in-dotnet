@@ -4,6 +4,10 @@ Companion examples for *Agentic AI Development in .NET*. Each of the 20 chapters
 
 Start with [RouteChoice](chapters/01-RouteChoice/) to decide when a workflow is enough. Try [BoardFinder](chapters/04-BoardFinder/) for an agent loop or [MoveLedger](chapters/14-MoveLedger/) for a lost reply. Every program checks its own results and exits with an error if a check fails.
 
+## Claude Code vs. ChatGPT Codex
+
+[Play the 21 prediction rounds](Contest.md) before revealing the answers. Then [run the same C# experiments through both coding tools](AgentRuns.md) or use the local runner without a subscription. Each project guide includes both clients’ command results, screenshots, text and a specific check to make when the results disagree. The last design lab asks whether two correct bookings justify a release.
+
 ## Run one chapter
 
 Install the [.NET 11 SDK](https://dotnet.microsoft.com/download/dotnet/11.0). The solution targets `net11.0` and C# 15. The root [global.json](global.json) selects SDK 11.0.101 or a later patch in the same feature band. The introductory project also preserves its exact SDK selection when run inside its own folder.

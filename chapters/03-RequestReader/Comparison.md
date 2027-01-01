@@ -27,6 +27,113 @@ First inspect the null case if a new guard appears to save many reads. It alread
 
 For a form with every value already confirmed, search directly from the form. Extraction earns its cost when it reduces typing or proposes missing values. If only free text exists, the independent confirmation used here costs an extra interaction. Ask about the disputed field before treating it as settled. The [chat client interface](https://learn.microsoft.com/en-us/dotnet/ai/ichatclient) lets the example replay replies reproducibly. These cases establish parser and host behavior. They supply no estimate of how often a deployed model reverses times.
 
+## Claude Code vs. ChatGPT Codex · Round 03
+
+The reply proposes a meeting that ends before it starts, so how many searches would you allow?
+
+**Play before looking.** Requests arrive in order. Times are hours. (13,14,digital), (13,13,digital), (13,14,whiteboard), (14,13,digital), (13,14,null). Search only if end exceeds start and the board is known. The organizer confirmed digital. Does the time check catch the substitution (A yes, B no)? Count searches before checking confirmation.
+
+<details>
+<summary>Reveal the two answers and running score</summary>
+
+| Claude Code | ChatGPT Codex | Required answer |
+| --- | --- | --- |
+| B 2 | B 2 | B 2 |
+
+The first and third intervals qualify. The third has the wrong board, and the clock cannot detect that substitution.
+
+Each contestant has 4 of 4 points. Award yourself one point only for both the decision and the number. [Play the rounds](../../Contest.md) or check the [recorded answers](../../results/score.png).
+
+</details>
+
+## Reproduce the C# comparison
+
+From the repository root, prepare the [Release build and optional subscription sessions](../../AgentRuns.md). Chapter 3 selects this project. These previews show the instruction before you send it. Add `-Live` only to the last two commands for an actual service request.
+
+```powershell
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 3 -Full
+pwsh -NoProfile -File tools/Invoke-BookAgent.ps1 -Agent Claude -Chapter 3 -Full
+pwsh -NoProfile -File tools/Invoke-BookAgent.ps1 -Agent Codex -Chapter 3 -Full
+```
+
+### Did the search need to run?
+
+Trace the request whose end precedes its start. Checking the fields alone calls inventory once and reports no match, while checking time order identifies the bad interval before the search.
+
+![The two command events agree on 1 case. Trace the request whose end precedes its start. Checking the fields alone calls inventory once and reports no match, while checking time order identifies the bad interval before the search.](runs/paired.png)
+
+If a run reports zero searches, inspect the reason before crediting the interval check. The null board stops at the earlier field check. A valid whiteboard request gets past both checks and still needs an independent confirmation to expose the substitution.
+
+The chapter view above selects actual rows from the complete 30-case run. Open the two records below for each case. The viewer displays the clients’ tool events. Only the separate prediction round earns a point.
+
+<details>
+<summary>Claude Code · default · command, result and text</summary>
+
+![Claude Code default result. The reversed interval and substituted board both waste a search. Domain checks catch the reversal. Confirmation catches the board change.](runs/default-claude.png)
+
+```text
+Claude Code  2.1.335    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Full
+[chapters/03-RequestReader] dotnet run -c Release --no-build
+{"start":"13:00","end":"14:00","board":"digital"} -> Search
+{"start":"13:00","end":"12:00","board":"digital"} -> End must follow start
+{"start":"13:00","board":"digital"} -> Missing end
+{"start":"13:00","end":null,"board":"digital"} -> Clarify end
+{"start":"13:00","end":"14:00","board":"both"} -> Clarify board
+{"start":"13:00","end":"14:00","board":"digital","date":"2026-12-30"} -> Ask for zone
+incomplete -> Invalid JSON
+matched | fields -> Found | searches 1
+matched | domain -> Found | searches 1
+matched | confirmed -> Found | searches 1
+reversed | fields -> No match | searches 1
+reversed | domain -> End must follow start | searches 0
+reversed | confirmed -> End must follow start | searches 0
+wrong board | fields -> No match | searches 1
+wrong board | domain -> No match | searches 1
+wrong board | confirmed -> Confirm request | searches 0
+unknown | fields -> Clarify board | searches 0
+unknown | domain -> Clarify board | searches 0
+unknown | confirmed -> Clarify board | searches 0
+Exit 0
+03/default PASS Reversed times | fields 1 search | domain 0 searches
+```
+
+</details>
+
+<details>
+<summary>ChatGPT Codex · default · command, result and text</summary>
+
+![ChatGPT Codex default result. The reversed interval and substituted board both waste a search. Domain checks catch the reversal. Confirmation catches the board change.](runs/default-codex.png)
+
+```text
+Codex  0.180.0-alpha.5.1    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Full
+[chapters/03-RequestReader] dotnet run -c Release --no-build
+{"start":"13:00","end":"14:00","board":"digital"} -> Search
+{"start":"13:00","end":"12:00","board":"digital"} -> End must follow start
+{"start":"13:00","board":"digital"} -> Missing end
+{"start":"13:00","end":null,"board":"digital"} -> Clarify end
+{"start":"13:00","end":"14:00","board":"both"} -> Clarify board
+{"start":"13:00","end":"14:00","board":"digital","date":"2026-12-30"} -> Ask for zone
+incomplete -> Invalid JSON
+matched | fields -> Found | searches 1
+matched | domain -> Found | searches 1
+matched | confirmed -> Found | searches 1
+reversed | fields -> No match | searches 1
+reversed | domain -> End must follow start | searches 0
+reversed | confirmed -> End must follow start | searches 0
+wrong board | fields -> No match | searches 1
+wrong board | domain -> No match | searches 1
+wrong board | confirmed -> Confirm request | searches 0
+unknown | fields -> Clarify board | searches 0
+unknown | domain -> Clarify board | searches 0
+unknown | confirmed -> Clarify board | searches 0
+Exit 0
+03/default PASS Reversed times | fields 1 search | domain 0 searches
+```
+
+</details>
+
 ## Captured runs
 
 The screenshots show both paths in the Windows run viewer. Build this project with `dotnet build -c Release` first. The examples ran on Windows x64 with SDK 11.0.101, .NET 11.0.1 and C# 15. Rerun to reset. An exit code of zero means the checks passed, including the expected limitations of the simpler path.

@@ -31,6 +31,97 @@ All writes use a fresh test directory removed on exit. The owner comparison assu
 
 [Project guide](README.md)    [Worked exercise](Solution.md)
 
+## Claude Code vs. ChatGPT Codex · Round 11
+
+Keep Alex’s file exactly as it was yesterday and predict which preference still applies today.
+
+**Play before looking.** Intervals include the start and exclude the end. Alex has a preference valid on days [2,9), recorded day 4. A correction recorded day 8 shortens validity to [2,6). Use the latest record known by the query day, inclusive. On day 7 would the system then have applied it for day 7 (A yes, B no)? As known on day 8, how many whole days does the corrected interval cover in total?
+
+<details>
+<summary>Reveal the two answers and running score</summary>
+
+| Claude Code | ChatGPT Codex | Required answer |
+| --- | --- | --- |
+| A 4 | A 4 | A 4 |
+
+The correction had not arrived on day 7. After it arrives, the covered days are 2, 3, 4 and 5.
+
+Each contestant has 12 of 12 points. Award yourself one point only for both the decision and the number. [Play the rounds](../../Contest.md) or check the [recorded answers](../../results/score.png).
+
+</details>
+
+## Reproduce the C# comparison
+
+From the repository root, prepare the [Release build and optional subscription sessions](../../AgentRuns.md). Chapter 11 selects this project. These previews show the instruction before you send it. Add `-Live` only to the last two commands for an actual service request.
+
+```powershell
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 11 -Full
+pwsh -NoProfile -File tools/Invoke-BookAgent.ps1 -Agent Claude -Chapter 11 -Full
+pwsh -NoProfile -File tools/Invoke-BookAgent.ps1 -Agent Codex -Chapter 11 -Full
+```
+
+### Does the file still speak for Alex?
+
+At the expiry instant, the file still contains Digital and the checked reader returns no preference. The unchanged bytes let you isolate the effect of moving the clock forward.
+
+![The two command events agree on 1 case. At the expiry instant, the file still contains Digital and the checked reader returns no preference. The unchanged bytes let you isolate the effect of moving the clock forward.](runs/paired.png)
+
+If a current file also fails, read the owner stored inside it. Sam’s unexpired Whiteboard record under Alex’s filename must fail the owner check. Restoring Alex’s original bytes should recover Digital, though that test assumes the recorded identity is trustworthy.
+
+The chapter view above selects actual rows from the complete 30-case run. Open the two records below for each case. The viewer displays the clients’ tool events. Only the separate prediction round earns a point.
+
+<details>
+<summary>Claude Code · default · command, result and text</summary>
+
+![Claude Code default result. After restart Alex gets Digital. The checked reader rejects expired and misfiled preferences, then accepts the restored record.](runs/default-claude.png)
+
+```text
+Claude Code  2.1.335    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Full
+[chapters/11-PreferenceStore] dotnet run -c Release --no-build
+No consent to replace -> Digital
+One meeting only -> Whiteboard
+After restart -> Digital
+Other account -> Whiteboard
+At expiry -> none
+Current | file only: Digital | owner and expiry: Digital
+At expiry | file only: Digital | owner and expiry: none
+Wrong owner | file only: Whiteboard | owner and expiry: none
+Restored | file only: Digital | owner and expiry: Digital
+After deletion -> none
+Sam unaffected -> Whiteboard
+Exit 0
+11/default PASS At expiry | file only: Digital | owner and expiry: none
+```
+
+</details>
+
+<details>
+<summary>ChatGPT Codex · default · command, result and text</summary>
+
+![ChatGPT Codex default result. After restart Alex gets Digital. The checked reader rejects expired and misfiled preferences, then accepts the restored record.](runs/default-codex.png)
+
+```text
+Codex  0.180.0-alpha.5.1    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Full
+[chapters/11-PreferenceStore] dotnet run -c Release --no-build
+No consent to replace -> Digital
+One meeting only -> Whiteboard
+After restart -> Digital
+Other account -> Whiteboard
+At expiry -> none
+Current | file only: Digital | owner and expiry: Digital
+At expiry | file only: Digital | owner and expiry: none
+Wrong owner | file only: Whiteboard | owner and expiry: none
+Restored | file only: Digital | owner and expiry: Digital
+After deletion -> none
+Sam unaffected -> Whiteboard
+Exit 0
+11/default PASS At expiry | file only: Digital | owner and expiry: none
+```
+
+</details>
+
 ## Captured runs
 
 The screenshots show both paths in the Windows run viewer. Build this project with `dotnet build -c Release` first. The examples ran on Windows x64 with SDK 11.0.101, .NET 11.0.1 and C# 15. Rerun to reset. An exit code of zero means the checks passed, including the expected limitations of the simpler path.

@@ -38,6 +38,345 @@ Moving the changing identifier behind the same three rule words leaves a three-w
 
 In the exercise, the two admission tests first differ at thirteen positions. A strict comparison throws away a whole example even when both tokens fit. If you require spare capacity, make it an explicit reserve so the reader can see what it buys.
 
+## Claude Code vs. ChatGPT Codex · Round 02
+
+Give each rival thirteen slots and predict whether the last example earns a place beside the booking rule.
+
+**Play before looking.** A decoder emits exactly two symbols. First comes X with 60% or Y with 40%. Given X, 65% of endings mean Find. Given Y, 35% mean Find. Every other ending means Ask. Is Find (A) or Ask (B) more likely? Give the winning percentage as an integer.
+
+<details>
+<summary>Reveal the two answers and running score</summary>
+
+| Claude Code | ChatGPT Codex | Required answer |
+| --- | --- | --- |
+| A 53 | A 53 | A 53 |
+
+Multiply before you add. Find receives 39 percentage points from X and 14 from Y. The remaining 47 belong to Ask.
+
+Each contestant has 3 of 3 points. Award yourself one point only for both the decision and the number. [Play the rounds](../../Contest.md) or check the [recorded answers](../../results/score.png).
+
+</details>
+
+## Reproduce the C# comparison
+
+From the repository root, prepare the [Release build and optional subscription sessions](../../AgentRuns.md). Chapter 2 selects this project. These previews show the instruction before you send it. Add `-Live` only to the last two commands for an actual service request.
+
+```powershell
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 2 -Full
+pwsh -NoProfile -File tools/Invoke-BookAgent.ps1 -Agent Claude -Chapter 2 -Full
+pwsh -NoProfile -File tools/Invoke-BookAgent.ps1 -Agent Codex -Chapter 2 -Full
+```
+
+### Where does the example just fit?
+
+Compare the strict and inclusive checks at thirteen positions. Six required tokens, two for the example, two for the tool and three for the reply use every position, so only the inclusive test keeps the example.
+
+![The two command events agree on 7 cases. Compare the strict and inclusive checks at thirteen positions. Six required tokens, two for the example, two for the tool and three for the reply use every position, so only the inclusive test keeps the example.](runs/paired.png)
+
+If both checks drop the example, subtract the two reserves from the window first. At twelve positions only seven remain for input, so neither check can fit eight. This boundary belongs to the teaching vocabulary, while the separate tokenizer case uses eight tokens for just four words.
+
+The chapter view above selects actual rows from the complete 30-case run. Open the two records below for each case. The viewer displays the clients’ tool events. Only the separate prediction round earns a point.
+
+<details>
+<summary>Claude Code · bounds · command, result and text</summary>
+
+![Claude Code bounds result. Changing message order changes the reusable prefix. At thirteen slots only the inclusive test admits the exact fit.](runs/bounds-claude.png)
+
+```text
+Claude Code  2.1.335    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Full
+[chapters/02-PromptWindow] dotnet run -c Release --no-build -- bounds
+Same request? counts=True ordered=False
+Shared words | ID first=0 rule first=3
+Slots   Strict fit   Inclusive fit
+   10   Stop         Stop
+   11   Drop         Drop
+   12   Drop         Drop
+   13   Drop         Keep
+Exit 0
+02/bounds PASS 13 slots | strict Drop | inclusive Keep
+```
+
+</details>
+
+<details>
+<summary>ChatGPT Codex · bounds · command, result and text</summary>
+
+![ChatGPT Codex bounds result. Changing message order changes the reusable prefix. At thirteen slots only the inclusive test admits the exact fit.](runs/bounds-codex.png)
+
+```text
+Codex  0.180.0-alpha.5.1    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Full
+[chapters/02-PromptWindow] dotnet run -c Release --no-build -- bounds
+Same request? counts=True ordered=False
+Shared words | ID first=0 rule first=3
+Slots   Strict fit   Inclusive fit
+   10   Stop         Stop
+   11   Drop         Drop
+   12   Drop         Drop
+   13   Drop         Keep
+Exit 0
+02/bounds PASS 13 slots | strict Drop | inclusive Keep
+```
+
+</details>
+
+<details>
+<summary>Claude Code · cache · command, result and text</summary>
+
+![Claude Code cache result. Corrected cached logits match full recomputation after retaining two positions.](runs/cache-claude.png)
+
+```text
+Claude Code  2.1.335    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Full
+[chapters/02-PromptWindow] dotnet run -c Release --no-build -- cache
+At room | full row=(4.1937, 1.1129) causal=(1.0000, 1.0000)
+At now | stale=(4.1937, 1.1129) fresh=(0.2258, 5.0808)
+Keep=2 | payload=64/128 bytes
+Full=(0.2258, 5.0808) repaired=(0.2258, 5.0808)
+Max error | original=0 corrected suffix=0
+Exit 0
+02/cache PASS At now | stale=(4.1937, 1.1129) fresh=(0.2258, 5.0808) | Keep=2
+```
+
+</details>
+
+<details>
+<summary>ChatGPT Codex · cache · command, result and text</summary>
+
+![ChatGPT Codex cache result. Corrected cached logits match full recomputation after retaining two positions.](runs/cache-codex.png)
+
+```text
+Codex  0.180.0-alpha.5.1    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Full
+[chapters/02-PromptWindow] dotnet run -c Release --no-build -- cache
+At room | full row=(4.1937, 1.1129) causal=(1.0000, 1.0000)
+At now | stale=(4.1937, 1.1129) fresh=(0.2258, 5.0808)
+Keep=2 | payload=64/128 bytes
+Full=(0.2258, 5.0808) repaired=(0.2258, 5.0808)
+Max error | original=0 corrected suffix=0
+Exit 0
+02/cache PASS At now | stale=(4.1937, 1.1129) fresh=(0.2258, 5.0808) | Keep=2
+```
+
+</details>
+
+<details>
+<summary>Claude Code · compare · command, result and text</summary>
+
+![Claude Code compare result. Keeping the latest tokens loses Ask. Only the checked host rejects a proposed write.](runs/compare-claude.png)
+
+```text
+Claude Code  2.1.335    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Full
+[chapters/02-PromptWindow] dotnet run -c Release --no-build -- compare
+14 tail  | Ask before booking Find a room Example Birch
+14 rules | Ask before booking Find a room Example Birch
+14 tail  | before booking Find a room Example Find a room
+14 rules | Ask before booking Find a room
+10 tail  | Find a room Example Birch
+10 rules | STOP
+11 slots | skip tool=11 actual=13 protected=11
+Route              parsed  correct  writes
+A / parse only        3       1       1
+A / allowlist         3       1       0
+B / allowlist         3       3       0
+Exit 0
+02/compare PASS A writes | parse only 1 | allowlist 0 | actual=13 protected=11
+```
+
+</details>
+
+<details>
+<summary>ChatGPT Codex · compare · command, result and text</summary>
+
+![ChatGPT Codex compare result. Keeping the latest tokens loses Ask. Only the checked host rejects a proposed write.](runs/compare-codex.png)
+
+```text
+Codex  0.180.0-alpha.5.1    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Full
+[chapters/02-PromptWindow] dotnet run -c Release --no-build -- compare
+14 tail  | Ask before booking Find a room Example Birch
+14 rules | Ask before booking Find a room Example Birch
+14 tail  | before booking Find a room Example Find a room
+14 rules | Ask before booking Find a room
+10 tail  | Find a room Example Birch
+10 rules | STOP
+11 slots | skip tool=11 actual=13 protected=11
+Route              parsed  correct  writes
+A / parse only        3       1       1
+A / allowlist         3       1       0
+B / allowlist         3       3       0
+Exit 0
+02/compare PASS A writes | parse only 1 | allowlist 0 | actual=13 protected=11
+```
+
+</details>
+
+<details>
+<summary>Claude Code · paths · command, result and text</summary>
+
+![Claude Code paths result. The search spellings sum to 0.54. The most likely single path accounts for 0.40.](runs/paths-claude.png)
+
+```text
+Claude Code  2.1.335    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Full
+[chapters/02-PromptWindow] dotnet run -c Release --no-build -- paths
+Find Room  0.30
+Find Space 0.24
+Find A     0.06
+Ask Board  0.40
+Best spelling -> Clarify
+Combined search -> 0.54
+Exit 0
+02/paths PASS Best spelling Clarify 0.40 | combined search 0.54
+```
+
+</details>
+
+<details>
+<summary>ChatGPT Codex · paths · command, result and text</summary>
+
+![ChatGPT Codex paths result. The search spellings sum to 0.54. The most likely single path accounts for 0.40.](runs/paths-codex.png)
+
+```text
+Codex  0.180.0-alpha.5.1    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Full
+[chapters/02-PromptWindow] dotnet run -c Release --no-build -- paths
+Find Room  0.30
+Find Space 0.24
+Find A     0.06
+Ask Board  0.40
+Best spelling -> Clarify
+Combined search -> 0.54
+Exit 0
+02/paths PASS Best spelling Clarify 0.40 | combined search 0.54
+```
+
+</details>
+
+<details>
+<summary>Claude Code · sample · command, result and text</summary>
+
+![Claude Code sample result. The fixed draw selects Other, Ask and Find as the settings change.](runs/sample-claude.png)
+
+```text
+Claude Code  2.1.335    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Full
+[chapters/02-PromptWindow] dotnet run -c Release --no-build -- sample
+Greedy -> Find
+T=1   p=1.0 u=0.95 -> Other
+T=1   p=0.7 u=0.95 -> Ask
+T=0.5 p=0.7 u=0.95 -> Find
+Direct=NaN shifted=0.731059
+Exit 0
+02/sample PASS Direct=NaN shifted=0.731059 | Other -> Ask -> Find
+```
+
+</details>
+
+<details>
+<summary>ChatGPT Codex · sample · command, result and text</summary>
+
+![ChatGPT Codex sample result. The fixed draw selects Other, Ask and Find as the settings change.](runs/sample-codex.png)
+
+```text
+Codex  0.180.0-alpha.5.1    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Full
+[chapters/02-PromptWindow] dotnet run -c Release --no-build -- sample
+Greedy -> Find
+T=1   p=1.0 u=0.95 -> Other
+T=1   p=0.7 u=0.95 -> Ask
+T=0.5 p=0.7 u=0.95 -> Find
+Direct=NaN shifted=0.731059
+Exit 0
+02/sample PASS Direct=NaN shifted=0.731059 | Other -> Ask -> Find
+```
+
+</details>
+
+<details>
+<summary>Claude Code · starter · command, result and text</summary>
+
+![Claude Code starter result. Keep eight positions, drop the optional block or stop when only five positions remain.](runs/starter-claude.png)
+
+```text
+Claude Code  2.1.335    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Full
+[chapters/02-PromptWindow] dotnet run -c Release --no-build -- starter
+Keep example | [3, 4, 5, 0, 1, 2, 6, 7]
+Input 8 + tool 2 + reply 3 <= 14
+Drop example | [3, 4, 5, 0, 1, 2]
+Input 6 + tool 2 + reply 3 <= 14
+Stop | 5 input slots for 6 required
+Exit 0
+02/starter PASS Input tokens | keep 8 | drop 6 | stop at 5 slots
+```
+
+</details>
+
+<details>
+<summary>ChatGPT Codex · starter · command, result and text</summary>
+
+![ChatGPT Codex starter result. Keep eight positions, drop the optional block or stop when only five positions remain.](runs/starter-codex.png)
+
+```text
+Codex  0.180.0-alpha.5.1    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Full
+[chapters/02-PromptWindow] dotnet run -c Release --no-build -- starter
+Keep example | [3, 4, 5, 0, 1, 2, 6, 7]
+Input 8 + tool 2 + reply 3 <= 14
+Drop example | [3, 4, 5, 0, 1, 2]
+Input 6 + tool 2 + reply 3 <= 14
+Stop | 5 input slots for 6 required
+Exit 0
+02/starter PASS Input tokens | keep 8 | drop 6 | stop at 5 slots
+```
+
+</details>
+
+<details>
+<summary>Claude Code · tokens · command, result and text</summary>
+
+![Claude Code tokens result. The leading space reduces Birch from three tokens to one.](runs/tokens-claude.png)
+
+```text
+Claude Code  2.1.335    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Full
+[chapters/02-PromptWindow] dotnet run -c Release --no-build -- tokens
+'Find a room' words=3 tokens=3 [10086, 264, 3130]
+'Birch' words=1 tokens=3 [33, 404, 331]
+' Birch' words=1 tokens=1 [88088]
+'Find Birch at 13:00.' words=4 tokens=8 [10086, 88088, 520, 220, 1032, 25, 410, 13]
+Six slots | words=True tokens=False
+book + ing | apart=2 joined=1
+Exit 0
+02/tokens PASS Six slots | words=True tokens=False | words=4 tokens=8
+```
+
+</details>
+
+<details>
+<summary>ChatGPT Codex · tokens · command, result and text</summary>
+
+![ChatGPT Codex tokens result. The leading space reduces Birch from three tokens to one.](runs/tokens-codex.png)
+
+```text
+Codex  0.180.0-alpha.5.1    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Full
+[chapters/02-PromptWindow] dotnet run -c Release --no-build -- tokens
+'Find a room' words=3 tokens=3 [10086, 264, 3130]
+'Birch' words=1 tokens=3 [33, 404, 331]
+' Birch' words=1 tokens=1 [88088]
+'Find Birch at 13:00.' words=4 tokens=8 [10086, 88088, 520, 220, 1032, 25, 410, 13]
+Six slots | words=True tokens=False
+book + ing | apart=2 joined=1
+Exit 0
+02/tokens PASS Six slots | words=True tokens=False | words=4 tokens=8
+```
+
+</details>
+
 ## Captured runs
 
 The screenshots show both paths in the Windows run viewer. Build this project with `dotnet build -c Release` first. The examples ran on Windows x64 with SDK 11.0.101, .NET 11.0.1 and C# 15. Rerun to reset. An exit code of zero means the checks passed, including the expected limitations of the simpler path.

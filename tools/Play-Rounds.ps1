@@ -42,9 +42,9 @@ if ($Live) {
             if ($LASTEXITCODE) { throw 'Codex did not complete the round.' }
             $events = @($raw | ForEach-Object { $_ | ConvertFrom-Json })
             $other = @($events | Where-Object { $_.item -and $_.item.type -notin 'agent_message','reasoning' })
-            $final = @($events | Where-Object { $_.type -eq 'item.completed' -and $_.item.type -eq 'agent_message' })
-            if ($other.Count -or $events[-1].type -ne 'turn.completed' -or $final.Count -ne 1) { throw 'Check Codex events for unexpected actions.' }
-            $response = $final[0].item.text
+            $messages = @($events | Where-Object { $_.type -eq 'item.completed' -and $_.item.type -eq 'agent_message' })
+            if ($other.Count -or $events[-1].type -ne 'turn.completed' -or $messages.Count -ne 1) { throw 'Check Codex events for unexpected actions.' }
+            $response = $messages[0].item.text
         }
     }
     finally {

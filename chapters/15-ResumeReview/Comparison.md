@@ -26,6 +26,95 @@ The receipt check adds a ledger read and requires a stable identifier across res
 
 Run again to rebuild the files. The [policy revision exercise](Solution.md) changes the rules for new work. Predict which old receipt the host can still recognize.
 
+## Claude Code vs. ChatGPT Codex · Round 15
+
+Give both contenders an unfinished checkpoint at the instant approval expires, then predict the number of receipts.
+
+**Play before looking.** A lease issues increasing fences. The store accepts a command only if its fence exceeds the largest previously accepted fence. Starting at zero, arrivals are 2, 1, 4, 4, 3, 5, 2. Does the second 4 commit (A yes, B no)? Count accepted commands.
+
+<details>
+<summary>Reveal the two answers and running score</summary>
+
+| Claude Code | ChatGPT Codex | Required answer |
+| --- | --- | --- |
+| B 3 | B 3 | B 3 |
+
+Only new highs 2, 4 and 5 pass. A duplicate fence four fails the strict comparison.
+
+Each contestant has 16 of 16 points. Award yourself one point only for both the decision and the number. [Play the rounds](../../Contest.md) or check the [recorded answers](../../results/score.png).
+
+</details>
+
+## Reproduce the C# comparison
+
+From the repository root, prepare the [Release build and optional subscription sessions](../../AgentRuns.md). Chapter 15 selects this project. These previews show the instruction before you send it. Add `-Live` only to the last two commands for an actual service request.
+
+```powershell
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 15 -Full
+pwsh -NoProfile -File tools/Invoke-BookAgent.ps1 -Agent Claude -Chapter 15 -Full
+pwsh -NoProfile -File tools/Invoke-BookAgent.ps1 -Agent Codex -Chapter 15 -Full
+```
+
+### Can an expired move be confirmed?
+
+At expiry, the checkpoint alone yields Expired and the receipt check yields Confirmed. Each recovery path leaves one receipt in the ledger because the service finished the move before the crash.
+
+![The two command events agree on 1 case. At expiry, the checkpoint alone yields Expired and the receipt check yields Confirmed. Each recovery path leaves one receipt in the ledger because the service finished the move before the crash.](runs/paired.png)
+
+If the receipt count rises to two, inspect the clock and the order of recovery steps. Before expiry, replaying the unfinished step submits M7 again. Even a successful lookup before submission would leave a race if two workers could both see an empty ledger.
+
+The chapter view above selects actual rows from the complete 30-case run. Open the two records below for each case. The viewer displays the clients’ tool events. Only the separate prediction round earns a point.
+
+<details>
+<summary>Claude Code · default · command, result and text</summary>
+
+![Claude Code default result. Replaying M7 before expiry produces two receipts. Checking the ledger confirms the original move with one receipt before and at expiry.](runs/default-claude.png)
+
+```text
+Claude Code  2.1.335    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Full
+[chapters/15-ResumeReview] dotnet run -c Release --no-build
+before expiry | checkpoint=Submitted/2 | receipt check=Confirmed/1
+at expiry | checkpoint=Expired/1 | receipt check=Confirmed/1
+Simulated crash after M7 committed, before the checkpoint advanced.
+Confirmed         receipts=1
+AlreadyComplete   receipts=1
+Expired           receipts=0
+Submitted         receipts=1
+AlreadyComplete   receipts=1
+Incompatible      receipts=1
+Conflict          receipts=1
+Exit 0
+15/default PASS at expiry | checkpoint=Expired/1 | receipt check=Confirmed/1
+```
+
+</details>
+
+<details>
+<summary>ChatGPT Codex · default · command, result and text</summary>
+
+![ChatGPT Codex default result. Replaying M7 before expiry produces two receipts. Checking the ledger confirms the original move with one receipt before and at expiry.](runs/default-codex.png)
+
+```text
+Codex  0.180.0-alpha.5.1    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Full
+[chapters/15-ResumeReview] dotnet run -c Release --no-build
+before expiry | checkpoint=Submitted/2 | receipt check=Confirmed/1
+at expiry | checkpoint=Expired/1 | receipt check=Confirmed/1
+Simulated crash after M7 committed, before the checkpoint advanced.
+Confirmed         receipts=1
+AlreadyComplete   receipts=1
+Expired           receipts=0
+Submitted         receipts=1
+AlreadyComplete   receipts=1
+Incompatible      receipts=1
+Conflict          receipts=1
+Exit 0
+15/default PASS at expiry | checkpoint=Expired/1 | receipt check=Confirmed/1
+```
+
+</details>
+
 ## Captured runs
 
 The screenshots show both paths in the Windows run viewer. Build this project with `dotnet build -c Release` first. The examples ran on Windows x64 with SDK 11.0.101, .NET 11.0.1 and C# 15. Rerun to reset. An exit code of zero means the checks passed, including the expected limitations of the simpler path.

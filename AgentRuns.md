@@ -1,0 +1,61 @@
+# Run one experiment with Codex and Claude Code
+
+A coding tool can tell you that every check passed even if its command never ran. We saw a quieter version of this failure in the first Codex attempt. The client exited with zero after reporting an approval failure. The C# process had produced no output. Counting that exit alone would have credited a run that never happened.
+
+We repeated the request with automatic review in an isolated checkout. The completed command produced the original 29 results. Claude Code independently ran the same command. The [comparison index](Comparisons.md) leads to the screenshots and text for each case, including both sides of every C# comparison.
+
+## Establish a local answer first
+
+Use a fresh copy of the public examples, the .NET 11 SDK and PowerShell 7.3 or later. Run these commands from the repository root. Only the restore needs package access. Rebuild after a source change. The comparison command deliberately uses the existing Release binaries.
+
+```powershell
+dotnet restore AgenticAI.slnx --locked-mode
+dotnet build AgenticAI.slnx -c Release --no-restore
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 2 -Case bounds -Full
+```
+
+At 12 positions the strict and inclusive checks both drop the example. At 13 the strict check drops it and the inclusive check keeps it. If you end your test at 12, you have equal results and no evidence about the boundary.
+
+Omit `-Case bounds` for all seven Chapter 2 cases. Omit both selectors for the introduction and all 20 chapters. Chapter 0 selects the introduction. The [case list](tools/cases.json) maps each mode to a project. The [local runner](tools/Run-Comparisons.ps1) starts each C# program, reads its complete output and checks it against the transcript in that project. It stops at the first mismatch, unexpected error stream, nonzero exit or per-case timeout of 60 seconds. The compact rows select values from the observed output. Use `-Full` to inspect every line.
+
+## Preview the identical task
+
+```powershell
+pwsh -NoProfile -File tools/Invoke-BookAgent.ps1 -Agent Codex -Chapter 2 -Case bounds -Full
+pwsh -NoProfile -File tools/Invoke-BookAgent.ps1 -Agent Claude -Chapter 2 -Case bounds -Full
+```
+
+Both commands print the request and stop. The last line is the exact command you can also give to either coding tool in a session rooted at this checkout.
+
+## Run through each subscription
+
+Use this optional route only in a clean checkout with synthetic data. Each live invocation runs the selected comparisons locally and asks one external service to run the same command. The request, workspace context and tool output can reach the service. Keep secrets, private files and account details out of the workspace. Check the selected account and allowance first. Stop before exceeding your allowance. No subscription is needed for the direct run.
+
+The tested Windows clients used ChatGPT sign-in for Codex and a Claude Pro sign-in for Claude Code. The [launcher](tools/Invoke-BookAgent.ps1) checks the sign-in and refuses common API key and gateway overrides. It requests automatic review for Codex in the workspace sandbox. This permits reviewed operations beyond a single command. The Claude Code invocation offers Bash, allows the requested command, rejects other permission prompts and sets three turns and a one-dollar CLI budget parameter. These controls differ. The two runs have the same synthetic application permissions. Neither wrapper is a security boundary. The budget parameter is not a subscription price or a guarantee about billing.
+
+```powershell
+pwsh -NoProfile -File tools/Invoke-BookAgent.ps1 -Agent Codex -Chapter 2 -Case bounds -Full -Live
+pwsh -NoProfile -File tools/Invoke-BookAgent.ps1 -Agent Claude -Chapter 2 -Case bounds -Full -Live
+```
+
+Interrupt a run with Ctrl+C. Check for a remaining task in the client before repeating it. The prompt requests a five-minute foreground timeout. It does not impose a deadline on the client or network. If a large response is truncated, select one case at a time. If the client cannot run the command, keep that failure visible and use the direct command to isolate the problem. Each program constructs fresh fixtures. Discard the temporary checkout after use. The launcher keeps command events in memory and prints checked program output.
+
+## Read the evidence
+
+The [event reader](tools/Read-BookRun.ps1) requires a completed Codex command or a matching Claude Code Bash request and successful tool result. An assistant’s final sentence cannot supply either. It compares actual tool output to a separate local execution. It accepts Windows or Unix line endings and final line terminators. Chapter 13 assigns new request identifiers. We map those identifiers in order of first appearance so changing which request owns an event still fails. All other data, including the order of the lines, must agree. An unfamiliar event format can require review even when the underlying program works.
+
+In each chapter guide the paired image shows the case summaries. Expand each tool’s capture for its full command output and text. The screenshots show the book’s Windows viewer reading actual command events from the two clients. The Codex event includes a process exit code. The Claude Code event supplies the tool result and error status. The C# exit lines inside both captures come from the runner. A batch can therefore pass even when a deliberately weak policy made the wrong decision.
+
+## Conditions of the recorded run
+
+On 1 January 2027 both clients ran `pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Full` from a checkout of revision `5e696f659f2e10295705d244528ea6d9822b4d99`. Each tool returned 30 matching comparisons across 21 projects. We checked every line against a direct execution, including both paths in the release lab. The earlier 29-case run and the separate Chapter 2 boundary check also passed through both clients. The question and answer scripts are separate from the evidence for the C# commands.
+
+| Setting | Observed value |
+| --- | --- |
+| Local environment | Windows x64, PowerShell 7.7.0, SDK 11.0.101, net11.0, C# 15, .NET 11.0.1, Release |
+| Codex | CLI 0.180.0-alpha.5.1, ephemeral run, automatic review. The command event did not identify the model build. |
+| Claude Code | CLI 2.1.335, reported model `claude-opus-5-5`, Pro session. The provider build and serving region were unavailable. |
+| Controls | Identical task text, fixture, program, case order and assertions. Different client shells and permission handling. |
+| Scope | Local C# execution with synthetic inputs. The two coding agents launched the program. Neither supplied the scheduling decisions. |
+
+Compare the same case down the page to test the effect of a recommendation. Compare it across clients to test reproducibility. If both clients reproduce a wrong expectation, the transcript check can still pass. Keep a separate requirement, such as the organizer’s confirmed deadline, against which to judge the outcome.

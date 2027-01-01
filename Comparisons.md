@@ -2,6 +2,10 @@
 
 Each project runs both paths with local data. Open its guide for the commands, differences and recovery steps. The screenshots show actual process output, including intentional failures of a policy. A zero exit code means that the project observed the expected behavior on both paths.
 
+## Claude Code vs. ChatGPT Codex
+
+[Play the 21 prediction rounds](Contest.md) before revealing the answers. Then [run the same C# experiments through both coding tools](AgentRuns.md) or use the local runner without a subscription. Each project guide includes both clients’ command results, screenshots, text and a specific check to make when the results disagree. The last design lab asks whether two correct bookings justify a release.
+
 | Chapter | Inspect the decision |
 | --- | --- |
 | Introduction | [What a lost reply establishes](samples/MoveReceipt/Comparison.md) |

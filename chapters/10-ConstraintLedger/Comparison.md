@@ -32,6 +32,91 @@ A short summary works for this decision while it preserves the verified constrai
 
 [Project guide](README.md)    [Worked exercise](Solution.md)
 
+## Claude Code vs. ChatGPT Codex · Round 10
+
+Which start would you defend to Claude Code and Codex when the organizer and the directory give different times?
+
+**Play before looking.** A user says start before 15:00. A summary drops the time. A tool suggests 15:30. The same user then says finish by 15:00 inclusive. Meetings last 45 minutes and may start every 15 minutes from 13:45 through 15:30. Is 14:30 allowed (A yes, B no)? Count eligible starts.
+
+<details>
+<summary>Reveal the two answers and running score</summary>
+
+| Claude Code | ChatGPT Codex | Required answer |
+| --- | --- | --- |
+| B 3 | B 3 | B 3 |
+
+The latest legal start is 14:15. The three choices are 13:45, 14:00 and 14:15. A proposed slot has no authority to extend the deadline.
+
+Each contestant has 11 of 11 points. Award yourself one point only for both the decision and the number. [Play the rounds](../../Contest.md) or check the [recorded answers](../../results/score.png).
+
+</details>
+
+## Reproduce the C# comparison
+
+From the repository root, prepare the [Release build and optional subscription sessions](../../AgentRuns.md). Chapter 10 selects this project. These previews show the instruction before you send it. Add `-Live` only to the last two commands for an actual service request.
+
+```powershell
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 10 -Full
+pwsh -NoProfile -File tools/Invoke-BookAgent.ps1 -Agent Claude -Chapter 10 -Full
+pwsh -NoProfile -File tools/Invoke-BookAgent.ps1 -Agent Codex -Chapter 10 -Full
+```
+
+### Who supplied the later deadline?
+
+The directory’s later time admits two starts, including three o’clock. The organizer’s instruction U1 admits just the earlier start because the meeting must begin before three.
+
+![The two command events agree on 1 case. The directory’s later time admits two starts, including three o’clock. The organizer’s instruction U1 admits just the earlier start because the meeting must begin before three.](runs/paired.png)
+
+If both searches admit three o’clock, examine the earlier summary S2 before the directory speaks. S2 omits the deadline altogether. The same extra start can follow from a missing value or a value supplied by the wrong speaker, so inspect the source as well as the time.
+
+The chapter view above selects actual rows from the complete 30-case run. Open the two records below for each case. The viewer displays the clients’ tool events. Only the separate prediction round earns a point.
+
+<details>
+<summary>Claude Code · default · command, result and text</summary>
+
+![Claude Code default result. S2 admits two starts. The organizer’s deadline selects one. The last three turns alone trigger a question.](runs/default-claude.png)
+
+```text
+Claude Code  2.1.335    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Full
+[chapters/10-ConstraintLedger] dotnet run -c Release --no-build
+Original deadline 15:00 from U1
+S1 Try Birch before three. Candidate times 14:30
+  Search with U1 -> 14:30
+S2 Try Birch. Candidate times 14:30, 15:00
+  Search with U1 -> 14:30
+Latest time T5 -> 2 slots | Organizer U1 -> 1 slot
+Only the last three turns -> ask the organizer
+First mismatch at S2. Restored U1.
+Exit 0
+10/default PASS Latest time T5 -> 2 slots | Organizer U1 -> 1 slot
+```
+
+</details>
+
+<details>
+<summary>ChatGPT Codex · default · command, result and text</summary>
+
+![ChatGPT Codex default result. S2 admits two starts. The organizer’s deadline selects one. The last three turns alone trigger a question.](runs/default-codex.png)
+
+```text
+Codex  0.180.0-alpha.5.1    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Full
+[chapters/10-ConstraintLedger] dotnet run -c Release --no-build
+Original deadline 15:00 from U1
+S1 Try Birch before three. Candidate times 14:30
+  Search with U1 -> 14:30
+S2 Try Birch. Candidate times 14:30, 15:00
+  Search with U1 -> 14:30
+Latest time T5 -> 2 slots | Organizer U1 -> 1 slot
+Only the last three turns -> ask the organizer
+First mismatch at S2. Restored U1.
+Exit 0
+10/default PASS Latest time T5 -> 2 slots | Organizer U1 -> 1 slot
+```
+
+</details>
+
 ## Captured runs
 
 The screenshots show both paths in the Windows run viewer. Build this project with `dotnet build -c Release` first. The examples ran on Windows x64 with SDK 11.0.101, .NET 11.0.1 and C# 15. Rerun to reset. An exit code of zero means the checks passed, including the expected limitations of the simpler path.

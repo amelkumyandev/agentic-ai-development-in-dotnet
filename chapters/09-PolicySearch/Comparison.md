@@ -33,6 +33,99 @@ Rerun to rebuild the index. Then try two eligible records with equal scores. The
 
 [Project guide](README.md)    [Worked exercise](Solution.md)
 
+## Claude Code vs. ChatGPT Codex · Round 09
+
+Three passages compete for one place, and you get to predict which one the employee will see.
+
+**Play before looking.** Ranked passages are P1 hidden, P2 expired, P3 eligible, P4 hidden, P5 eligible. Take the first two then filter, or filter then take two. Is the first method empty (A yes, B no)? How deep into the original ranking must you look to find two eligible passages?
+
+<details>
+<summary>Reveal the two answers and running score</summary>
+
+| Claude Code | ChatGPT Codex | Required answer |
+| --- | --- | --- |
+| A 5 | A 5 | A 5 |
+
+The first two candidates both disappear. P3 supplies one eligible hit and only rank five supplies the second.
+
+Each contestant has 10 of 10 points. Award yourself one point only for both the decision and the number. [Play the rounds](../../Contest.md) or check the [recorded answers](../../results/score.png).
+
+</details>
+
+## Reproduce the C# comparison
+
+From the repository root, prepare the [Release build and optional subscription sessions](../../AgentRuns.md). Chapter 9 selects this project. These previews show the instruction before you send it. Add `-Live` only to the last two commands for an actual service request.
+
+```powershell
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 9 -Full
+pwsh -NoProfile -File tools/Invoke-BookAgent.ps1 -Agent Claude -Chapter 9 -Full
+pwsh -NoProfile -File tools/Invoke-BookAgent.ps1 -Agent Codex -Chapter 9 -Full
+```
+
+### How did the search lose P4?
+
+In the X trial, three passages receive scores and the winner falls outside the caller’s scope. Checking scope first leaves two passages to score and returns P4.
+
+![The two command events agree on 1 case. In the X trial, three passages receive scores and the winner falls outside the caller’s scope. Checking scope first leaves two passages to score and returns P4.](runs/paired.png)
+
+If P4 disappears even after filtering, check the query and the score cutoff. The words “digital board” never occur in P4, so literal matching misses it. The assigned vector clears the cutoff, but a display might still lack the pen input the caller needs.
+
+The chapter view above selects actual rows from the complete 30-case run. Open the two records below for each case. The viewer displays the clients’ tool events. Only the separate prediction round earns a point.
+
+<details>
+<summary>Claude Code · default · command, result and text</summary>
+
+![Claude Code default result. Filtering after ranking scores three passages and abstains. Filtering first scores two and returns P4 in all three trials.](runs/default-claude.png)
+
+```text
+Claude Code  2.1.335    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Full
+[chapters/09-PolicySearch] dotnet run -c Release --no-build
+B17
+  Literal -> [P4] B17 has an electronic display.
+  Cosine -> [P4] B17 has an electronic display.
+digital board
+  Literal -> abstain
+  Cosine -> [P4] B17 has an electronic display.
+catering
+  Literal -> abstain
+  Cosine -> abstain
+X | filter after top 1: abstain (3 scored) | filter before: P4 (2 scored)
+Old | filter after top 1: abstain (3 scored) | filter before: P4 (2 scored)
+Future | filter after top 1: abstain (3 scored) | filter before: P4 (2 scored)
+Exit 0
+09/default PASS Scope X | filter after ranking abstain | before P4
+```
+
+</details>
+
+<details>
+<summary>ChatGPT Codex · default · command, result and text</summary>
+
+![ChatGPT Codex default result. Filtering after ranking scores three passages and abstains. Filtering first scores two and returns P4 in all three trials.](runs/default-codex.png)
+
+```text
+Codex  0.180.0-alpha.5.1    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Full
+[chapters/09-PolicySearch] dotnet run -c Release --no-build
+B17
+  Literal -> [P4] B17 has an electronic display.
+  Cosine -> [P4] B17 has an electronic display.
+digital board
+  Literal -> abstain
+  Cosine -> [P4] B17 has an electronic display.
+catering
+  Literal -> abstain
+  Cosine -> abstain
+X | filter after top 1: abstain (3 scored) | filter before: P4 (2 scored)
+Old | filter after top 1: abstain (3 scored) | filter before: P4 (2 scored)
+Future | filter after top 1: abstain (3 scored) | filter before: P4 (2 scored)
+Exit 0
+09/default PASS Scope X | filter after ranking abstain | before P4
+```
+
+</details>
+
 ## Captured runs
 
 The screenshots show both paths in the Windows run viewer. Build this project with `dotnet build -c Release` first. The examples ran on Windows x64 with SDK 11.0.101, .NET 11.0.1 and C# 15. Rerun to reset. An exit code of zero means the checks passed, including the expected limitations of the simpler path.

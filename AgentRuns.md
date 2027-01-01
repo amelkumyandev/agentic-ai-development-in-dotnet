@@ -135,3 +135,16 @@ pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 9 -Full
 ```
 
 The first command prepares the project. Both clients executed the second command once. The Windows viewer shows recorded tool output. All twenty cases matched the direct run, including the IDs delivered to a simulated recipient and the conflicting reports found on the final read. The effort case times the same three search paths and checks each result. Its transcript contains invariant counts. [Observed latency](chapters/09-PolicySearch/Measurements.md) comes from five separate local launches. No hosted search or model ranks the documents. Running the tests earns no prediction point. These twenty cases replace the earlier single case and bring the suite to 128.
+
+## Chapter 10 and the missing deadline
+
+On 1 January 2027 Claude Code Pro 2.1.335 (claude-opus-5-5) and ChatGPT Codex CLI 0.180.0-alpha.5.1 each ran [ConstraintLedger](chapters/10-ConstraintLedger/Comparison.md) from the same isolated checkout at `4dc93409ed28d3c26685dbdeeada8f7bfac55288`. The Codex event did not identify the model. Each client reproduced the twenty direct results, including the unchanged correction at three input positions and the broken chain after withdrawing I1.
+
+```powershell
+pwsh -NoProfile -File Verify.ps1 -Chapter 10
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 10 -Full
+```
+
+The host ran the first command to prepare the checkout. Both clients received identical instructions for the second command. Both clients completed the requested command exactly once. The Codex client also reported an unsupported PowerShell snapshot and a separate attempt to inspect the runner script that its sandbox rejected. That extra read did not run. The single completed comparison command exited 0 and its complete output matched the direct run.
+
+The Windows viewer shows recorded command events, with a full transcript for each case. The local tokenizer counts only the final question and evidence text. The C# readers and summaries are scripted. These checks cannot rank either client’s ability to summarize a conversation. Round 10 uses the earlier predictions and awards no points for executing code.

@@ -1,53 +1,22 @@
-# Worked change
+# A disconnected reader and an elapsed deadline
 
-Keep the slow reader connected in one run. In the other, disconnect it. The caller and host share a test process so the caller can trigger a deadline deterministically after observing the competing response. Repeat for both slot limits.
-
-Add these lines immediately before `app.MapGet`.
-
-```csharp
-bool testDeadline = args.Contains("--deadline", StringComparer.Ordinal);
-using var toolDeadline = new CancellationTokenSource();
-```
-
-Replace the line declaring `work`. The slow operation has its own deadline. Later requests must stay usable.
-
-```csharp
-using var work = CancellationTokenSource.CreateLinkedTokenSource(
-    aborted, stop.Token, mode == "slow" ? toolDeadline.Token : CancellationToken.None);
-```
-
-Replace the original cancellation catch with these handlers. The existing `released` check now requires the expected reason and exactly one event.
-
-```csharp
-catch (OperationCanceledException) when (aborted.IsCancellationRequested)
-{
-    Console.WriteLine("Reader disconnected.");
-    cancelled = !testDeadline;
-}
-catch (OperationCanceledException) when (mode == "slow" && toolDeadline.IsCancellationRequested)
-{
-    Console.WriteLine("Tool deadline elapsed.");
-    cancelled = testDeadline;
-}
-```
-
-Replace the caller's line that prints “Closing the slow reader” with the following inside the response scope.
-
-```csharp
-Console.WriteLine("Competing request checked.");
-if (testDeadline)
-{
-    toolDeadline.CancelAfter(TimeSpan.Zero);
-    if (!await released.Task.WaitAsync(stop.Token))
-        throw new InvalidOperationException("Expected the tool deadline.");
-}
-```
-
-Run both cases from the project folder.
+Keep the competing read, the slot count and the three-event contract unchanged. Change only the signal that stops the slow operation. Predict what the linked token can say, then decide where the host should obtain the reason.
 
 ```shell
-dotnet run -c Release
-dotnet run -c Release -- --deadline
+dotnet run -c Release -- exercise
+dotnet run -c Release -- signals
 ```
 
-Expect “Reader disconnected” twice in the first run and “Tool deadline elapsed” twice in the second. The next read completes in both configurations. The test triggers the timer after the competing request to avoid relying on machine speed. If both signals are already set when the filters run, the first matching filter wins. This ordering cannot tell you which signal arrived first.
+## Choose the owner of the clock
+
+[Exercise](Loopback.cs#L19-L29) calls the same host fixture twice per slot limit. The first caller closes after the competing response. The second keeps reading available and triggers the [slow deadline](Loopback.cs#L121-L128) after that same response. Waiting for the handler while the stream is still open prevents disposal from creating a competing cancellation.
+
+[The endpoint](Loopback.cs#L54-L93) links the request, a slow-only deadline and a 20-second guard. A cancelled linked token by itself means Stop in both schedules. The source checks give Disconnect and Deadline respectively. The guard is a test failure. It never earns either answer. The handler returns its permit before publishing the cancellation observation. Only one slow event can precede that observation. A fresh ordinary request must still return events 1, 2 and 3 under a new identifier.
+
+## Try to invalidate the solution
+
+In a disposable copy, assign Reason.Disconnect in the deadline handler. Rebuild and run the exercise. The connected case must fail with Wrong cancellation. Restore Reason.Deadline and run again. If the deadline were shared with normal requests, even a correct label could be followed by a failed recovery.
+
+[Signals](Ownership.cs#L180-L201) supplies all four pairs of flags. With both set, the first matching filter wins. Reporting Both preserves one more fact, but the two flags contain no timestamps. With exactly one set, both policies agree. With neither, the classifier has no cancellation to report.
+
+[Return to the results](Comparison.md)

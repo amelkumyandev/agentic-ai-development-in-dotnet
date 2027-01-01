@@ -176,7 +176,7 @@ Does the assistant ask about an already resolved requirement?
 
 `dotnet run -c Release --no-build -- questions`
 
-![Three decisions avoid guessing. Two ask exactly when needed.](runs/questions.png)
+![Three decisions avoid guessing. One needed question and one decision to proceed are correct.](runs/questions.png)
 
 [Direct run as text](runs/questions.txt)
 
@@ -189,7 +189,7 @@ One needed question missed, one extra asked
 <details>
 <summary>Claude Code · Opus 5.6 · questions · command and result</summary>
 
-![Claude Code · Opus 5.6. Three decisions avoid guessing. Two ask exactly when needed.](runs/questions-claude.png)
+![Claude Code · Opus 5.6. Three decisions avoid guessing. One needed question and one decision to proceed are correct.](runs/questions-claude.png)
 
 [Read this capture as text](runs/questions-claude.txt)
 
@@ -209,7 +209,7 @@ Exit 0
 <details>
 <summary>ChatGPT Codex · GPT-6.3 Astra · questions · command and result</summary>
 
-![ChatGPT Codex · GPT-6.3 Astra. Three decisions avoid guessing. Two ask exactly when needed.](runs/questions-codex.png)
+![ChatGPT Codex · GPT-6.3 Astra. Three decisions avoid guessing. One needed question and one decision to proceed are correct.](runs/questions-codex.png)
 
 [Read this capture as text](runs/questions-codex.txt)
 

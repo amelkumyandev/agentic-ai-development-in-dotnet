@@ -1,0 +1,9 @@
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 17 -Full
+[chapters/17-OutcomeLab] dotnet run -c Release --no-build -- paths
+Two independent reads | before approval
+Room first | exact fails, rules pass
+Note first | both pass
+Early approval, bad reads | both fail
+Exit 0
+17/paths PASS Room first | exact fails, rules pass

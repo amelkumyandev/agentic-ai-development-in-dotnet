@@ -1,0 +1,5 @@
+[chapters/17-OutcomeLab] dotnet run -c Release --no-build -- missing
+Question only | missing audit record
+Empty default vs require log Pass/Unknown
+Known zero Pass/Pass | write Fail/Fail
+Exit 0

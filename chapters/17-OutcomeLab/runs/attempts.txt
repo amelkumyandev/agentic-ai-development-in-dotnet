@@ -1,0 +1,5 @@
+[chapters/17-OutcomeLab] dotnet run -c Release --no-build -- attempts
+Passes out of five | Once vs Steady
+Any 5 vs 4 | every 0 vs 4 | first 1 vs 4
+D1 under Steady passes all three rules.
+Exit 0

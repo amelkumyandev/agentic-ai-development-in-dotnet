@@ -1,0 +1,25 @@
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 17 -Full
+17/attempts PASS Any 5 vs 4 | every 0 vs 4 | first 1 vs 4
+17/discarded PASS Kept answers 0 | all attempts 1
+17/pairing PASS By position D1 | by key D5
+17/bootstrap PASS Slots [60,60] | families [20,80]
+17/variants PASS Wording +46.7 | family +60
+17/audit PASS A wins 3/6 both | wrong pairs 2/6
+17/order PASS Flips 2/6 | wrong both 1/6 | errors 2/2
+17/zero PASS Independent 2.95% | copies 25.89%
+17/paths PASS Room first | exact fails, rules pass
+17/consent PASS Write first | state+count pass, order fail
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 17 -Full
+17/attempts PASS Any 5 vs 4 | every 0 vs 4 | first 1 vs 4
+17/discarded PASS Kept answers 0 | all attempts 1
+17/pairing PASS By position D1 | by key D5
+17/bootstrap PASS Slots [60,60] | families [20,80]
+17/variants PASS Wording +46.7 | family +60
+17/audit PASS A wins 3/6 both | wrong pairs 2/6
+17/order PASS Flips 2/6 | wrong both 1/6 | errors 2/2
+17/zero PASS Independent 2.95% | copies 25.89%
+17/paths PASS Room first | exact fails, rules pass
+17/consent PASS Write first | state+count pass, order fail
+20/20 matched the published transcripts. All exits 0.

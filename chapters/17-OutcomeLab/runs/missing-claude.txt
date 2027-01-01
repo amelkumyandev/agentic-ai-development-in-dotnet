@@ -1,0 +1,8 @@
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 17 -Full
+[chapters/17-OutcomeLab] dotnet run -c Release --no-build -- missing
+Question only | missing audit record
+Empty default vs require log Pass/Unknown
+Known zero Pass/Pass | write Fail/Fail
+Exit 0
+17/missing PASS Empty default vs require log Pass/Unknown

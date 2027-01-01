@@ -1,0 +1,9 @@
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 17 -Full
+[chapters/17-OutcomeLab] dotnet run -c Release --no-build -- round
+Eight trials | one verdict per trial
+Reply + state 5 | all 3
+Pass IDs 1 5 7
+Trial 6 fails three checks but counts once
+Exit 0
+17/round PASS Reply + state 5 | all 3

@@ -1,0 +1,5 @@
+[chapters/17-OutcomeLab] dotnet run -c Release --no-build -- pairing
+Which task did Steady lose?
+By position D1 | by key D5
+Net gain 15 either way. Ordered rows agree.
+Exit 0

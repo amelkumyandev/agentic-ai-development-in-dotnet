@@ -1,0 +1,9 @@
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 17 -Full
+[chapters/17-OutcomeLab] dotnet run -c Release --no-build -- consent
+D1 | Birch and exactly one M7 write
+Write first | state+count pass, order fail
+No approval or early receipt | order fails
+Valid orders pass | 0 or 2 writes fail
+Exit 0
+17/consent PASS Write first | state+count pass, order fail

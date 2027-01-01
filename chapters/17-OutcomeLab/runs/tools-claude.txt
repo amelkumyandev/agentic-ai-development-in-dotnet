@@ -1,0 +1,9 @@
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 17 -Full
+[chapters/17-OutcomeLab] dotnet run -c Release --no-build -- tools
+M7 Birch | proposed calls before dispatch
+Name 3 | with arguments 1
+Wrong meeting or slot passes name alone
+Observed writes 0 | no call was sent
+Exit 0
+17/tools PASS Name 3 | with arguments 1

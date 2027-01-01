@@ -1,0 +1,8 @@
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 17 -Full
+[chapters/17-OutcomeLab] dotnet run -c Release --no-build -- variants
+Reword D5 | percentage points
+Wording +46.7 | family +60
+Original five requests: +60 either way.
+Exit 0
+17/variants PASS Wording +46.7 | family +60

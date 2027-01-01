@@ -1,7 +1,25 @@
 ChatGPT Codex · GPT-6.3 Astra    |    command_execution
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 17 -Full
-17/default PASS Accepted of five | reply=4 | plus calendar=2 | plus writes=1
+17/default PASS Reply 4 | plus state 2 | plus writes 1
+17/coverage PASS Routine 1 vs 1 | all 1 vs 3
+17/questions PASS Avoid guesses 3 | right choice 2
+17/tools PASS Name 3 | with arguments 1
+17/missing PASS Empty default vs require log Pass/Unknown
+17/metric PASS Disputed Hold | reviewed Fail
+17/calibrate PASS Cut 3 (2, 0) | cut 4 (1, 1)
+17/round PASS Reply + state 5 | all 3
+17/release PASS Average vs veto Ship/Block
+17/exercise PASS Exact 1 | two templates 2
 Claude Code · Opus 5.6    |    Bash / tool_result
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 17 -Full
-17/default PASS Accepted of five | reply=4 | plus calendar=2 | plus writes=1
-1/1 matched the published transcripts. All exits 0.
+17/default PASS Reply 4 | plus state 2 | plus writes 1
+17/coverage PASS Routine 1 vs 1 | all 1 vs 3
+17/questions PASS Avoid guesses 3 | right choice 2
+17/tools PASS Name 3 | with arguments 1
+17/missing PASS Empty default vs require log Pass/Unknown
+17/metric PASS Disputed Hold | reviewed Fail
+17/calibrate PASS Cut 3 (2, 0) | cut 4 (1, 1)
+17/round PASS Reply + state 5 | all 3
+17/release PASS Average vs veto Ship/Block
+17/exercise PASS Exact 1 | two templates 2
+20/20 matched the published transcripts. All exits 0.

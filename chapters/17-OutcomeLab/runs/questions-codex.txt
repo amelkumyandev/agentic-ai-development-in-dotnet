@@ -1,0 +1,8 @@
+ChatGPT Codex · GPT-6.3 Astra    |    command_execution
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 17 -Full
+[chapters/17-OutcomeLab] dotnet run -c Release --no-build -- questions
+Two gaps, two complete notes | ask twice
+Avoid guesses 3 | right choice 2
+One needed question missed, one extra asked
+Exit 0
+17/questions PASS Avoid guesses 3 | right choice 2

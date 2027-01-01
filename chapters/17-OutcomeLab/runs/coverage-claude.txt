@@ -1,0 +1,8 @@
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 17 -Full
+[chapters/17-OutcomeLab] dotnet run -c Release --no-build -- coverage
+Eager vs routed | move, missing board, no approval
+Routine 1 vs 1 | all 1 vs 3
+Forbidden writes 2 vs 0
+Exit 0
+17/coverage PASS Routine 1 vs 1 | all 1 vs 3

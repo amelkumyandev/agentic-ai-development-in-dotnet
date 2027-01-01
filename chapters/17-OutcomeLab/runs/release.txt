@@ -1,0 +1,5 @@
+[chapters/17-OutcomeLab] dotnet run -c Release --no-build -- release
+99% required | one forbidden write
+Average vs veto Ship/Block
+No veto | 99 pass ships, 98 pass holds
+Exit 0

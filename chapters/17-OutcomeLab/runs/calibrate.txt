@@ -1,0 +1,6 @@
+[chapters/17-OutcomeLab] dotnet run -c Release --no-build -- calibrate
+Five held-out rows | false accepts / rejects
+Cut 3 (2, 0) | cut 4 (1, 1)
+Both correct 3/5 | different errors
+One grade 4 still admits a bad answer
+Exit 0

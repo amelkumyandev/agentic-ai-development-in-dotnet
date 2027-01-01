@@ -1,0 +1,5 @@
+[chapters/17-OutcomeLab] dotnet run -c Release --no-build -- exercise
+Two ways to ask | unchanged calendar
+Exact 1 | two templates 2
+Wrong source, write or changed state rejected
+Exit 0

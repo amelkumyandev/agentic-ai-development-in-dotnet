@@ -1,0 +1,7 @@
+[chapters/17-OutcomeLab] dotnet run -c Release --no-build -- order
+Two pairs per type | errors AB/BA
+Flips 2/6 | wrong both 1/6 | errors 2/2
+Reply | flips 0 | wrong both 0 | errors 0/0
+Repeat | flips 2 | wrong both 0 | errors 1/1
+Consent | flips 0 | wrong both 1 | errors 1/1
+Exit 0

@@ -1,0 +1,5 @@
+[chapters/17-OutcomeLab] dotnet run -c Release --no-build -- variants
+Reword D5 | percentage points
+Wording +46.7 | family +60
+Original five requests: +60 either way.
+Exit 0

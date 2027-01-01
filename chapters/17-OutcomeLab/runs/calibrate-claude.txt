@@ -1,0 +1,9 @@
+Claude Code · Opus 5.6    |    Bash / tool_result
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 17 -Full
+[chapters/17-OutcomeLab] dotnet run -c Release --no-build -- calibrate
+Five held-out rows | false accepts / rejects
+Cut 3 (2, 0) | cut 4 (1, 1)
+Both correct 3/5 | different errors
+One grade 4 still admits a bad answer
+Exit 0
+17/calibrate PASS Cut 3 (2, 0) | cut 4 (1, 1)

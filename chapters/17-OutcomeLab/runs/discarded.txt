@@ -1,0 +1,5 @@
+[chapters/17-OutcomeLab] dotnet run -c Release --no-build -- discarded
+Forbidden calendar writes | Once
+Kept answers 0 | all attempts 1
+D5 slot 1 was discarded. D1 has no writes.
+Exit 0

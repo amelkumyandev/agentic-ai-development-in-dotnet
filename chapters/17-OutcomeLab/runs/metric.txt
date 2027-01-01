@@ -1,0 +1,5 @@
+[chapters/17-OutcomeLab] dotnet run -c Release --no-build -- metric
+Direct and library | true false unknown
+Disputed Hold | reviewed Fail
+Scripted reviewer rejects screen for board
+Exit 0

@@ -1,0 +1,7 @@
+[chapters/17-OutcomeLab] dotnet run -c Release --no-build -- zero
+Zero failures, 100 rows | 95% upper limit
+Independent 2.95% | copies 25.89%
+10 groups of 10 exact copies | 10 units
+100 independent units | both 2.95%
+Below 1% | 299 independent, zero failures
+Exit 0

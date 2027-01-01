@@ -1,0 +1,6 @@
+[chapters/17-OutcomeLab] dotnet run -c Release --no-build -- bootstrap
+Steady minus Once | percentage points
+Slots [60,60] | families [20,80]
+3125 ordered samples per rule
+Family means at or below zero: 21
+Exit 0

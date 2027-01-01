@@ -1,31 +1,57 @@
 # Chapter 6. The same task in Microsoft Agent Framework
 
-[Open FrameworkRoute source](Program.cs)    [Project file](FrameworkRoute.csproj)
+A second conversation starts with a new client, a new session and a read allowance of one. Why can its first request still fail? [Play Round 06 and compare the runs](Comparison.md).
 
-Compare direct C# with a [Microsoft Agent Framework function tool](https://learn.microsoft.com/en-us/agent-framework/agents/tools/function-tools). Both routes use the same synthetic notes, scripted decisions and per-run read policy. The framework creates a real session and invokes a local tool through a scripted chat client.
+## Start here
 
-[Compare the two approaches in code](Comparison.md)    Find the state that survives a fresh session.
+Open this folder with the .NET 11 SDK. The first restore needs the locked dependencies from NuGet or a local cache. There is no remote model or live room service. The code constructs real framework agents with scripted chat clients.
 
-## Run
-
-From this directory, run
-
-```shell
+```sh
+dotnet restore --locked-mode
 dotnet run -c Release
 ```
 
-An explicit note yields `Digital` after one read. The unclear note yields `Ask` after two. `Turns` counts script decisions. `Attempts` counts entries to the tool. `Reads` counts permitted record reads. The final field counts entries to the scripted chat client. The last pair reuses a spent tool scope and then starts with a fresh scope.
+The shared tool has spent its one read. A fresh target lets the second session read once. Each execution builds fresh in-memory fixtures. A failed check terminates with an error. An unknown mode exits with code 2.
 
-## Failure check and reset
+[Program.cs](Program.cs) selects the case. [Routes.cs](Routes.cs) contains the direct loop, the agent, the message and middleware probes, the [exercise](Solution.md) and an independent replay of the scored question.
 
-A third tool request receives `Limit`. The host still records two reads. The framework calls the client a fourth time, where a local guard returns the stop response without another scripted decision. The normal unclear-note case ends by asking a question instead. A failed assertion exits with a nonzero status.
+```sh
+dotnet run -c Release -- direct
+dotnet run -c Release -- messages
+dotnet run -c Release -- middleware
+dotnet run -c Release -- exercise
+dotnet run -c Release -- round
+```
 
-Run the same command again. Every run rebuilds the in-memory examples.
+[Attempts.cs](Attempts.cs) moves a quota across a real client wrapper. Its endpoint and clock are synthetic. The capacity case schedules two sends with a semaphore and explicit signals. [Proposals.cs](Proposals.cs) tests application decisions using local records and a scripted reviewer. These are host policies, independent of framework defaults.
 
-## Exercise
+```sh
+dotnet run -c Release -- order
+dotnet run -c Release -- repeat
+dotnet run -c Release -- capacity
+dotnet run -c Release -- deadline
+dotnet run -c Release -- keys
+dotnet run -c Release -- recheck
+dotnet run -c Release -- critique
+dotnet run -c Release -- repair
+dotnet run -c Release -- all
+```
 
-Lower the limit from two reads to one for the unclear case. Predict the tool attempts, actual reads, decisions and client calls. Check the prediction against the two lines labeled `one read`.
+To test the test, exchange the two middleware registrations in a disposable copy and rerun `middleware`. The exact trace assertion should fail. Restore the registrations, rebuild and run `all` twice. The output should repeat. No booking, grant or conversation survives the process.
 
-[Check your solution](Solution.md)
+## Run through both coding tools
 
-[All chapter projects](../../README.md)    [Next chapter. Connect a tool through the Model Context Protocol](../07-DirectoryBridge/)
+In the repository root the first command prepares this project and runs the starter. The second compares all 14 complete outputs. The last two commands preview the common task. See the [subscription guide](../../AgentRuns.md) before adding `-Live` to send a request.
+
+```powershell
+pwsh -NoProfile -File Verify.ps1 -Chapter 6
+pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 6 -Full
+pwsh -NoProfile -File tools/Invoke-BookAgent.ps1 -Agent Claude -Chapter 6 -Full
+pwsh -NoProfile -File tools/Invoke-BookAgent.ps1 -Agent Codex -Chapter 6 -Full
+```
+
+The recorded run used Windows x64, SDK 11.0.101, .NET 11.0.1, net11.0, C# 15, Release and PowerShell 7.7.0. [FrameworkRoute.csproj](FrameworkRoute.csproj) requests Microsoft.Agents.AI 1.29.0. [The lock file](packages.lock.json) resolves Microsoft.Extensions.AI 11.0.1. Recheck the observed callback order and client counts when upgrading.
+
+Microsoft references cover the [agent pipeline](https://learn.microsoft.com/en-us/agent-framework/agents/agent-pipeline), [function tools](https://learn.microsoft.com/en-us/agent-framework/agents/tools/function-tools), [middleware](https://learn.microsoft.com/en-us/agent-framework/agents/middleware/), [chat clients](https://learn.microsoft.com/en-us/dotnet/ai/ichatclient), [retries](https://learn.microsoft.com/en-us/azure/architecture/patterns/retry) and [cache reuse](https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside).
+
+[All chapters](../../README.md) · [Next project](../07-DirectoryBridge/)

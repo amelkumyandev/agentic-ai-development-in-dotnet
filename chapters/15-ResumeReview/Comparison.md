@@ -2,6 +2,8 @@
 
 A worker restarts just as approval expires. Is the meeting in Birch, and should the worker submit another move?
 
+[Chapter 15 project](README.md) · [Worked solution](Solution.md) · [Scoring rules](../../Contest.md)
+
 ## Claude Code vs. ChatGPT Codex · Round 15
 
 Keep a running maximum as the commands arrive. Check how each contender handles the tie.
@@ -38,6 +40,8 @@ The [project guide](README.md) describes the starter, reset and full suite. Ever
 The [tested project](https://github.com/amelkumyandev/agentic-ai-development-in-dotnet/tree/59d16d35da59099a10739324980c0e124e92bb98/chapters/15-ResumeReview) ran on Windows x64 with SDK 11.0.101, C# 15, net11.0, .NET 11.0.1 and PowerShell 7.7.0. We used the Release build throughout.
 
 ### Read the paired results
+
+[Model identifiers and limits](../../AgentRuns.md#what-the-model-labels-establish) · [All comparisons](../../Comparisons.md)
 
 Claude Code ‒ Opus 5.6 (client 2.1.335) and ChatGPT Codex ‒ GPT-6.3 Astra (client 0.180.0-alpha.5.1) each ran the same chapter command. Both requested high effort. Claude Code warned about the model name. Its initialization, assistant messages and usage record reported `claude-opus-5-6`. The Codex session and turn context reported `gpt-6.3-astra` with high effort. Codex flagged its older effort option and later warned that it could not flush the rollout. We verified the saved turn context and the complete command event against the direct run. These labels do not establish equal computing budgets. [How to verify a run](../../AgentRuns.md).
 
@@ -525,7 +529,7 @@ Exit 0
 
 A checkpoint has the right format but cites policy six. Can a worker running policy seven dispatch it?
 
-[Scenarios.cs](Scenarios.cs) · A format check alone accepts old authority. Comparing policy revisions holds a new effect for review. An absent revision also stops a new send. An exact receipt still proves a completed operation under the older grant. This ordering assumes the caller can read the receipt. Checking revision equality is conservative when policy changes are harmless. Deciding compatibility needs an explicit rule.
+[Scenarios.cs](Scenarios.cs) · Read the old-policy rows as two different questions. With no receipt, can this worker submit M7 now? A schema check alone lets it add one row. Requiring the current policy holds the request for review. With an exact receipt, can the worker confirm the earlier move? An authorized reader can answer yes while adding zero rows. A missing policy also blocks a new send. Strict equality can hold harmless revisions for review unless the service defines a compatibility rule. [Place the guard](Solution.md).
 
 `dotnet run -c Release --no-build -- exercise`
 
@@ -1141,7 +1145,9 @@ Exit 0
 
 The wait has timed out. Did a later signal repeat an earlier one, arrive for the first time or reuse an identifier for a different choice?
 
-[Decisions.cs](Decisions.cs) · Both conditional updates preserve timeout. With one timeout followed by approval both report a win and a late signal. Repeating each signal and then reusing the approval key for withdrawal exposes a diagnostic gap. The state check alone reports every later delivery as late. Remembering the identifier and kind in the decision transaction recognizes two repeats and a conflict, even though the first approval itself was late. The extra table costs a lookup and retained data. A terminal check alone meets the narrower requirement of one change. The key space here belongs to one wait. We assume the kind captures all variable payload fields.
+[Decisions.cs](Decisions.cs) · Timeout wins in both runs. Now follow just the losing approval, `a1`. It arrives late. The conditional update changes zero rows, but the transaction still saves the signal ID and kind. That record makes the next `a1` approval a repeat and the later `a1` withdrawal a conflict. Saving only the winner would lose both distinctions.
+
+A terminal check alone can enforce a single change. Classifying retries also costs a lookup and storage per remembered ID. This file belongs to one wait and the kind carries the entire variable payload. The conflict shows incompatible messages under one ID. It cannot establish who sent either one.
 
 `dotnet run -c Release --no-build -- duplicate`
 
@@ -1205,7 +1211,11 @@ Exit 0
 
 Keep all initial reads before the writes. How many of the six possible write orders leave exactly the first change and reject both later calls?
 
-[Decisions.cs](Decisions.cs) · Three choices for the first kind and two for the second give six orders. A fixed list checks that the generator omitted none. The expected winners are approval twice, withdrawal twice and timeout twice. Both plans pass all six when each callback finishes before the next read. With overlapping reads the prior check passes none and the conditional update passes all six. Repeating every signal immediately with identity tracking still records one change per order. Enumeration costs more file operations and grows rapidly with additional events. One fixed schedule can reproduce the bug cheaply. These six cover the specified write orders only. They leave lock timing, lost messages and process failures untested.
+[Decisions.cs](Decisions.cs) · Start with `WTA`. With all reads first, the prior check lets withdrawal, timeout and approval each claim a win. The reopened file shows approval. Testing `Pending` in the update instead leaves one withdrawal and two late replies. An ordinary-looking final approval can hide two earlier changes.
+
+Three possible first signals leave two orders each, giving `3 × 2 × 1 = 6`. The expected winners `AAWWTT` give every outcome two chances. When handlers finish in turn both policies pass all six. With the reads together, the prior check passes none and the conditional update passes all six. Repeating each signal immediately with identity tracking still allows only one change per order. Match the orders to the winners in [Claude Code](runs/orders-claude.txt) and [ChatGPT Codex](runs/orders-codex.txt).
+
+One order reproduces the bug cheaply. Enumerating more signals grows expensive. These six orders cover the specified read schedules and adjacent repeats. They leave other interleavings, process exits and lock delays open.
 
 `dotnet run -c Release --no-build -- orders`
 
@@ -1266,3 +1276,5 @@ Exit 0
 </details>
 
 [Worked exercise](Solution.md) · [Chapter index](../../Comparisons.md)
+
+[Play Round 16](../16-HandoffDesk/Comparison.md) · [Back to the project](README.md)

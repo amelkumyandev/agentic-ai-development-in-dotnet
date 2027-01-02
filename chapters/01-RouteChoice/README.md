@@ -2,6 +2,8 @@
 
 Six people have half an hour to meet. Can the program suggest a room from the request alone? Compare “a digital board,” “a board” and “the board we used.” Count how many times the program actually opens a meeting note.
 
+For a blind prediction, play [Round 01](Comparison.md) before running `study` or the full suite.
+
 ## Run the example
 
 From this directory with the [.NET 11 SDK](https://dotnet.microsoft.com/download/dotnet/11.0), run each stage separately or omit the last two arguments to run them all.
@@ -21,7 +23,7 @@ dotnet run -c Release
 1. [Starter.cs](Starter.cs) reads [four rooms](Sample.cs). With six people and a digital board, Ash has too few seats, Cedar has the wrong board and Elm starts later than Birch. Change six to nine and no room qualifies.
 2. [Schedule.cs](Schedule.cs) checks the common interval and the requested duration. A blank field produces a question. An explicit “no board required” admits Cedar at 12:30. Asking specifically for a room with no board would be a different rule.
 3. [Host.cs](Host.cs) accepts a proposal, checks permission and allows at most one note read in two turns. [Examples.cs](Examples.cs) verifies the returned decision, turn count and calls to the reader. The extractor recognizes two literal phrases. The per-turn chooser is a script. Neither calls a model.
-4. [Information.cs](Information.cs) charges one minute per lookup and five per question. Reading first saves time when at least two of six notes resolve the request. These are assigned costs. A separate exercise conditions on a saved image. One of the four images is a whiteboard photo, so the board is still unconfirmed.
+4. [Information.cs](Information.cs) charges one minute per lookup and five per question. For six requests, count every lookup and charge a question only when the note leaves the board unknown. These are assigned costs. In the second study, count meetings with an image, including those that look alike. Can a whiteboard photograph change the decision?
 
 ## Reproduce a failure and repair it
 
@@ -50,6 +52,8 @@ Repeat read | turns=2 reads=1 -> Refused
 
 ## Exercise
 
-Two more eight-seat digital rooms, Pine and Oak, open at 13:00. Each is a 20-metre walk. Keep the earliest start as the primary rule. Break ties by distance and then by room ID using ordinal comparison. Check that Oak wins in both input orders and that the closer but later Elm still loses. Try the [worked solution](Solution.md) after writing your checks.
+Two more eight-seat digital rooms, Pine and Oak, open at 13:00. Each is a 20-metre walk. Keep the earliest start as the primary rule. Break ties by distance and then by room ID using ordinal comparison. Keep Birch first and swap Pine and Oak. Predict the winner in both orders with time alone, with distance added and with all three keys. Check that the closer but later Elm still loses. Try the [worked solution](Solution.md) after writing your checks.
 
 Run `dotnet run -c Release -- compare` for the [paired checks, screenshots and analysis](Comparison.md).
+
+[All projects](../../README.md) · [Round 01 and evidence](Comparison.md) · [Worked solution](Solution.md) · [Chapter 2. What a language model sees](../02-PromptWindow/)

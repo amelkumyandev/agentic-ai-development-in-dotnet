@@ -1,6 +1,6 @@
 # Replace the second specialist with a room lookup
 
-Run `dotnet run -c Release -- exercise` in this chapter directory. Start with one turn available. In [Review.Run](Review.cs), preserve the initial charge and the handoff. Charge the second turn only when the room specialist actually runs.
+Run `dotnet run -c Release -- exercise` in this chapter directory. Start with one turn available. In [Review.Run](Review.cs), preserve the initial charge and the handoff. Only `Team` tries to reserve a second turn. Locate that check relative to `reads++` and predict which route will touch the directory.
 
 ```csharp
         if (route != Route.Rule && !purse.Take()) return End(Decision.Stop);
@@ -31,6 +31,10 @@ Run `dotnet run -c Release -- exercise` in this chapter directory. Start with on
 | Two turns, correct room only tomorrow or different room today | Unknown | Unknown |
 | Two turns, wrong board | Conflict | Conflict |
 
-[Desk.Exercise](Desk.cs) supplies both misleading keys in the same dictionary. Try replacing the room in the lookup with Oak. The test must fail. Restore Birch and rerun. The first ten [comparisons](Comparison.md) also include the direct rule. If the requirement is already structured, even the first scripted turn may be unnecessary.
+[Desk.Exercise](Desk.cs) stores today’s valid Birch record under both misleading keys. Testing the room alone accepts tomorrow’s key. Testing the day alone accepts Oak’s. A reviewer inspecting either value would see the correct room and day. Only the exact key exposes the missing entry. In a working copy, add the missing Birch key for today to `wrong`. The `Unknown` check should now fail. Remove that key and rerun.
+
+Check the turn and read counts in the [direct run](runs/exercise.txt), [Claude Code](runs/exercise-claude.txt) and [ChatGPT Codex](runs/exercise-codex.txt). The [direct rule](runs/routes.txt) saves even the first turn when the requirement is already structured. A room and day suffice here because the inventory holds for a whole day. If the board moves at noon, what observation would support a 13:00 recommendation?
 
 [Return to the project](README.md)
+
+[Chapter 16 project](README.md) · [Recorded comparisons](Comparison.md) · [All projects](../../README.md)

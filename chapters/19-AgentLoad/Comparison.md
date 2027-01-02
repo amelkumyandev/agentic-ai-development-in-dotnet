@@ -2,6 +2,8 @@
 
 Both routes spend 0.24 credits on two correct answers. Predict the unit cost before you open the bill for the third request.
 
+[Chapter 19 project](README.md) · [Worked solution](Solution.md) · [Scoring rules](../../Contest.md)
+
 ## Claude Code vs. ChatGPT Codex · Round 19
 
 Can the larger bill buy a lower cost per success? Try the separate six-task contest before opening the scores.
@@ -21,12 +23,15 @@ Claude Code has 20 of 20 points. ChatGPT Codex has 20 of 20 points. Keep a separ
 
 </details>
 
+## Reproduce the checks
 
 The [project guide](README.md) covers setup, reset and the complete suite. Each run reconstructs the same small workloads in memory. The prices, service times, usage records and outcomes are fictional. No model or paid service supplies them.
 
 The [tested project](https://github.com/amelkumyandev/agentic-ai-development-in-dotnet/tree/1b00fe91e8a853ae7565ca6a55c580aaece18724/chapters/19-AgentLoad) ran on Windows x64 with SDK 11.0.101, C# 15, net11.0, .NET 11.0.1 and PowerShell 7.7.0. We used the Release build throughout.
 
 ### Read the paired results
+
+[Model identifiers and limits](../../AgentRuns.md#what-the-model-labels-establish) · [All comparisons](../../Comparisons.md)
 
 Claude Code ‒ Opus 5.6 (client 2.1.335) and ChatGPT Codex ‒ GPT-6.3 Astra (client 0.180.0-alpha.5.1) each ran the same chapter command. Both requested high effort. The Claude Code initialization, replies and usage record identified `claude-opus-5-6`. The saved Codex turn and thread identified `gpt-6.3-astra` with high effort. Claude Code also emitted a model recognition warning. An automatic authentication retry succeeded before the command ran. Codex flagged the older effort option. These labels do not establish equal computing budgets. [How to verify a run](../../AgentRuns.md).
 
@@ -279,7 +284,7 @@ Exit 0
 
 What does an eight millisecond 95th percentile exclude?
 
-[Billing.cs](Billing.cs) · Sort the observed end times relative to each arrival. Among successes all 18 durations are eight. In the full list the nineteenth value is 60 and the twentieth is 90. A separate first-token calculation covers only the 18 people who received one. No single percentile reports all three facts.
+[Billing.cs](Billing.cs) · Subtract arrival from each end timestamp before sorting. The organizer who left waited 78 − 18 = 60 ms. The timeout lasted 109 − 19 = 90 ms. With 20 arrivals the 95th percentile is the nineteenth wait, 60 ms. Restricting the list to 18 successes selects their longest wait, 8 ms. Only those 18 saw a first token, each after 3 ms. Report that count beside the first-token delay.
 
 `dotnet run -c Release --no-build -- latency`
 
@@ -920,7 +925,9 @@ Exit 0
 
 What happens when both stages alone and the frozen cascade see the same eight new requests?
 
-[Cascade.cs](Cascade.cs) · The small stage costs 24 units and gets five right. The large stage and cascade each get seven right without writes, though on different requests. Three escalations give the cascade a cost of 48 against 64 for the large stage. Its assigned p95 rises from 60 to 85 ms. Both meet the 90 ms limit. These are scripted choices and times.
+[Cascade.cs](Cascade.cs) · On eight requests the first stage spends 24 units. For `D` deferrals the full cascade costs `24 + 8 × D`. Five deferrals tie the large stage at 64. The recorded three cost 48. Small gets five right. Large and Cascade each get seven right without writes, though on different requests.
+
+The second request arrives at 100 ms. Its first proposal finishes at 125 ms and its second at 185 ms. That is an 85 ms wait. With eight requests the 95th percentile selects the eighth sorted wait. Both 60 ms for Large and 85 ms for Cascade meet the 90 ms limit. All choices and times are scripted.
 
 `dotnet run -c Release --no-build -- holdout`
 
@@ -1100,7 +1107,9 @@ Exit 0
 
 How often can the estimate be zero if a review always costs eight units?
 
-[OffPolicy.cs](OffPolicy.cs) · The target always requests review. Enumerate sixteen equally likely two-draw logs. Raising the logged chance of review from one quarter to one half reduces the variance from 96 to 32 squared units and reduces zero estimates from nine to four. All means equal eight, including the control that always reviews. More review observations help here but also raise the expected cost of collecting the data. The variation is over possible logs, independent of model performance.
+[OffPolicy.cs](OffPolicy.cs) · The target always reviews at a cost of eight. With a one-in-four chance of review in the old log, a review contributes 8 ÷ 0.25 = 32 and a stop contributes zero. Average the two draws in each of 16 equally likely pairs. Nine estimates are zero, six are 16 and one is 32. All miss eight, yet their mean is `(9 × 0 + 6 × 16 + 32) / 16 = 8`.
+
+Raising the logged chance of review to one half reduces the variance from 96 to 32 squared units. Four estimates are zero, eight are eight and four are 16. Collecting this more informative log costs more in expectation. The spread describes possible logs, independent of model performance.
 
 `dotnet run -c Release --no-build -- variance`
 
@@ -1213,3 +1222,5 @@ Exit 0
 </details>
 
 [Worked exercise](Solution.md) · [Chapter index](../../Comparisons.md)
+
+[Play Round 20](../20-ReviewDesk/Comparison.md) · [Back to the project](README.md)

@@ -2,9 +2,11 @@
 
 Two runs ask the same question about the same note. Each run may read once. A new agent session has been created for the second question. Predict how many times its tool will open the note.
 
+[Chapter 6 project](README.md) · [Worked solution](Solution.md) · [Scoring rules](../../Contest.md)
+
 ## Claude Code vs. ChatGPT Codex · Round 06
 
-A fresh session gets one read on paper, but how many will the tool actually grant?
+Set aside the two-run starter. In this round, track the remaining allowance after each pair of attempts. A refusal still occupies a place in the attempt log.
 
 **Play before looking.** The client makes two tool attempts in each of three sessions. A tool allows at most three reads over its lifetime. Is session three served under a shared lifetime (A yes, B no)? How many more reads succeed if each session gets a fresh tool?
 
@@ -37,6 +39,8 @@ The [tested project](https://github.com/amelkumyandev/agentic-ai-development-in-
 See [setup, code and reset instructions](README.md). Each run creates new local state. Each case checks the decisions and effects it claims. Check the first mismatching decision, call or read, even when the final answers agree.
 
 ### What the two clients ran
+
+[Model identifiers and limits](../../AgentRuns.md#what-the-model-labels-establish) · [All comparisons](../../Comparisons.md)
 
 Claude Code ‒ Opus 5.6 (client 2.1.335) and ChatGPT Codex ‒ GPT-6.3 Astra (client 0.180.0-alpha.5.1) each ran the same chapter command. We explicitly selected `high` effort in both clients. The shared label cannot establish equal reasoning budgets. The application uses local test data. A successful run earns no prediction points.
 
@@ -667,7 +671,7 @@ Exit 0
 
 ## A ten-millisecond deadline on a two-attempt run
 
-All times are synthetic and count only endpoint work. A four-millisecond retry fits the four remaining milliseconds. A five-millisecond retry starts but misses the shared deadline. If the first send uses all ten, the quota layer rejects another send before it starts. The reset variant answers more requests while exceeding the stated total. Nothing in this fixture aborts an actual remote operation.
+All times are synthetic and count only endpoint work. In the [deadline trace](runs/deadline.txt), read each tuple as milliseconds, sends and successful reads. At `6 + 4` the retry fits exactly and yields one read. At `6 + 5` the same two sends yield zero reads under the shared deadline. At `10 + 1` the second send never starts. Both failures say `Late` at ten milliseconds. Only the send count distinguishes where the host stopped. The reset variant answers more requests while exceeding the stated total. Nothing in this fixture aborts an actual remote operation.
 
 `dotnet run -c Release --no-build -- deadline`
 
@@ -1002,3 +1006,5 @@ Exit 0
 ```
 
 </details>
+
+[Play Round 07](../07-DirectoryBridge/Comparison.md) · [Back to the project](README.md)

@@ -2,9 +2,11 @@
 
 A proposal contains two properties named `room`. The first says Birch and the second says Cedar. Only Cedar is in scope. Predict whether the store will see a read.
 
+[Chapter 5 project](README.md) · [Worked solution](Solution.md) · [Scoring rules](../../Contest.md)
+
 ## Claude Code vs. ChatGPT Codex · Round 05
 
-Hand Codex and Claude Code a request naming both Birch and Cedar, then predict which room reaches the store.
+Number the four requests. For each parser, write down which request numbers reach the directory. Could the lists differ even if every read names Cedar?
 
 **Play before looking.** The only allowed key is room, exactly once. Only Cedar is in scope. Try [room=Cedar], [room=Birch,room=Cedar], [room=Cedar,owner=Sam], [room=Birch]. Compare strict parsing with last-key-wins parsing that ignores unknown keys. Does relaxing the parser increase reads (A yes, B no)? By how many?
 
@@ -37,6 +39,8 @@ The [tested project](https://github.com/amelkumyandev/agentic-ai-development-in-
 The build also publishes and checks a trimmed child. See [setup, code and reset instructions](README.md). Each run creates a fresh directory or calendar. Any unexpected decision, interval or effect fails the process. Check the first mismatching field and the number of reads, even when the final answers agree.
 
 ### What the two clients ran
+
+[Model identifiers and limits](../../AgentRuns.md#what-the-model-labels-establish) · [All comparisons](../../Comparisons.md)
 
 Claude Code ‒ Opus 5.6 (client 2.1.335) and ChatGPT Codex ‒ GPT-6.3 Astra (client 0.180.0-alpha.5.1) each ran the same chapter command. We explicitly selected `high` effort in both clients. The shared label cannot establish equal reasoning budgets. The application uses local test data. A successful run earns no prediction points.
 
@@ -463,7 +467,7 @@ Exit 0
 
 ## The missing first digit
 
-The standalone visit example includes a UTF-8 character, a JSON escape and a number. Reuse reader state in both variants. Vary whether the next buffer starts with the unconsumed suffix. Three selected cuts and bytewise input expose failures. All 62 single cuts of the corrected reader match the whole buffer, including the decoded text, duration, seats and read count. For one small complete payload the whole-buffer path is simpler.
+The standalone visit example includes a UTF-8 character, a JSON escape and a number. Reuse reader state in both variants. Vary whether the next buffer starts with the unconsumed suffix. At [cut 57](runs/splits.txt), both variants report `Found` and one read. The first fragment ends with the `1` of `120`. Losing that byte silently changes two hours to twenty minutes. Check the duration even when Cedar and the seat count agree. All 62 cut positions from 0 through 61 match the whole buffer on the corrected path. Bytewise input tests one further delivery pattern. Other sequences of fragments remain possible. For one small complete payload the whole-buffer path is simpler.
 
 `dotnet run -c Release --no-build -- splits`
 
@@ -810,7 +814,7 @@ Exit 0
 
 ## A very long meeting becomes 44 seconds
 
-The unchecked comparison intentionally omits an early bound on duration. Multiplication wraps before the end check. Both versions are tested against wider arithmetic, including the exact interval sent to the calendar and the overlap answer. All six failures come from the same crafted minute value at different starts. The seconds sample has no discrepancy. The counts describe a finite test set, not traffic rates.
+The unchecked comparison intentionally omits an early bound on duration. Multiplication wraps before the end check. Both versions are tested against wider arithmetic, including the exact interval sent to the calendar and the overlap answer. Reconstruct the [first bad interval](runs/edges.txt). Multiplying 71,582,789 minutes by 60 gives 4,294,967,340 seconds. Unchecked 32-bit arithmetic wraps after 4,294,967,296, leaving 44. The calendar sees `[0,44)` and reports free. The checked route rejects before any read. All six failures use that duration at different starts. The seconds sample has no discrepancy. The counts describe a finite test set, not traffic rates.
 
 `dotnet run -c Release --no-build -- edges`
 
@@ -874,3 +878,5 @@ Exit 0
 ```
 
 </details>
+
+[Play Round 06](../06-FrameworkRoute/Comparison.md) · [Back to the project](README.md)

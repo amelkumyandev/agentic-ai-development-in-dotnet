@@ -1,46 +1,10 @@
-# Where does the first difference appear?
+# Chapter 2. Where does the first difference appear?
 
-From this project directory run `dotnet run -c Release`. To isolate a pair, append `--` followed by the mode in the table. Rerun to reset. Each mode creates its own synthetic data and fails on a changed result.
-
-| Mode | Simpler choice | Alternative | First difference |
-| --- | --- | --- | --- |
-| [tokens](Tokens.cs) | Count words | Encode the final text | Four words need eight tokens. Six positions are insufficient. |
-| [starter](Prompt.cs) and [compare](Comparison.cs) | Keep recent positions | Keep required blocks | One extra position drops “Ask” from the tail. |
-| [compare](Comparison.cs) | Reserve only the reply | Reserve the result too | An apparent 11 positions actually needs 13. |
-| [sample](Sampling.cs) | Exponentiate directly | Subtract the maximum | Infinity divided by infinity becomes NaN. The shifted result is finite. |
-| [sample](Sampling.cs) | Draw from all candidates | Restrict cumulative mass, then change temperature | The same draw selects Other, then Ask, then Find. |
-| [compare](Comparison.cs) | Count valid strings | Check task and independent permission | Three parseable replies can conceal two errors and one prohibited dispatch. |
-| [cache](Decoder.cs) | Read the full training row | Hide later positions | Including the future breaks the tie at room. |
-| [cache](Decoder.cs) | Recompute each prefix | Retain unchanged pairs | Every checked logit agrees within 1e-12. Retaining stale pairs flips the preferred room. |
-| [paths](Paths.cs) | Rank a spelling | Sum disjoint paths by action | The largest path has 0.40, but the two search paths carry 0.54. |
-
-## Match the unit to the decision
-
-Word counts work on the first short request and fail as soon as the vocabulary splits a name and a time. The model encoding and message envelope determine admission. A local tokenizer costs a vocabulary load and cannot discover hidden provider overhead. The tiny encoding intentionally makes each lost position visible. Keeping the latest words works for disposable history. Required instructions and tool exchanges need explicit boundaries.
-
-## Separate model behavior from host behavior
-
-The sampler demonstrates the mechanics of a fixed draw. A smaller nucleus discards options and a lower temperature concentrates weight on the leader. Neither checks evidence. In the separate scorecard, A and B are supplied proposals. Holding A fixed and adding an allowlist blocks the simulated write, with no improvement to proposal accuracy. Holding the guard fixed and replacing A with B changes correct proposals from one to three. Do not use these cases to rank real deployments.
-
-## Spend memory only when reuse is valid
-
-For four positions the fresh route projects ten pairs. The incremental route projects four, but still reads older keys and values. Each pair has four doubles. Two retained pairs account for 64 bytes out of 128 payload bytes. Array headers, labels and temporary arrays are additional storage. Rebuilding is simple for a one-off short request. Reuse makes sense when the prefix is stable and memory is available. The edited room changes position two. The final word is unchanged, yet its query must see the new room.
-
-## Define the event
-
-One canonical spelling per action can make spelling and action ranks coincide. Here, two complete paths name the same search. Their sum leaves the incomplete path visible. Discarding it silently would change the denominator. This is an exhaustive two-step tree with specified probabilities. A short list of actual model candidates may omit paths.
-
-## Three boundary checks
-
-In [Boundaries.cs](Boundaries.cs), counting words loses the direction of the move. Both requests contain the same words, yet their destinations differ. Keeping the order preserves that difference. A word count is sufficient only for a question that ignores order.
-
-Moving the changing identifier behind the same three rule words leaves a three-word prefix instead of zero. This tests local equality only. It does not establish provider cache eligibility. Preserve the correct message roles and meaning even if that shortens the shared prefix.
-
-In the exercise, the two admission tests first differ at thirteen positions. A strict comparison throws away a whole example even when both tokens fit. If you require spare capacity, make it an explicit reserve so the reader can see what it buys.
+[Chapter 2 project](README.md) · [Worked solution](Solution.md) · [Scoring rules](../../Contest.md)
 
 ## Claude Code vs. ChatGPT Codex · Round 02
 
-Give each rival thirteen slots and predict whether the last example earns a place beside the booking rule.
+Write down how many of 100 starts reach Find through each first symbol. The probabilities in this round differ from the `paths` experiment.
 
 **Play before looking.** A decoder emits exactly two symbols. First comes X with 60% or Y with 40%. Given X, 65% of endings mean Find. Given Y, 35% mean Find. Every other ending means Ask. Is Find (A) or Ask (B) more likely? Give the winning percentage as an integer.
 
@@ -57,6 +21,47 @@ Claude Code has 3 of 3 points. ChatGPT Codex has 3 of 3 points. Keep a separate 
 
 </details>
 
+## Trace the seven local cases
+
+From this project directory run `dotnet run -c Release`. To isolate a pair, append `--` followed by the mode in the table. Rerun to reset. Each mode creates its own synthetic data and fails on a changed result.
+
+| Mode | Simpler choice | Alternative | First difference |
+| --- | --- | --- | --- |
+| [tokens](Tokens.cs) | Count words | Encode the final text | Four words need eight tokens. Six positions are insufficient. |
+| [starter](Prompt.cs) and [compare](Comparison.cs) | Keep recent positions | Keep required blocks | With ten words for nine input slots, the tail loses “Ask.” |
+| [compare](Comparison.cs) | Reserve only the reply | Reserve the result too | The 11-position estimate grows to 13 when the tool result arrives. |
+| [sample](Sampling.cs) | Exponentiate directly | Subtract the maximum | Infinity divided by infinity becomes NaN. The shifted result is finite. |
+| [sample](Sampling.cs) | Draw from all candidates | Restrict cumulative mass, then change temperature | The same draw selects Other, then Ask, then Find. |
+| [compare](Comparison.cs) | Count valid strings | Check task and independent permission | Three parseable replies can conceal two errors and one prohibited dispatch. |
+| [cache](Decoder.cs) | Read the full training row | Hide later positions | Including the future breaks the tie at room. |
+| [cache](Decoder.cs) | Recompute each prefix | Retain unchanged pairs | Every checked logit agrees within 1e-12. Retaining stale pairs flips the preferred room. |
+| [paths](Paths.cs) | Rank a spelling | Sum disjoint paths by action | The largest path has 0.40, but the two search paths carry 0.54. |
+| [bounds](Boundaries.cs) | Require spare space | Allow an exact fit | The two admission tests differ at 13 positions. |
+
+## Match the unit to the decision
+
+Word counts work on the first short request and fail as soon as the vocabulary splits a name and a time. The model encoding and message envelope determine admission. A local tokenizer costs a vocabulary load and cannot discover hidden provider overhead. The tiny encoding intentionally makes each lost position visible. Keeping the latest words works for disposable history. Required instructions and tool exchanges need explicit boundaries.
+
+## Separate model behavior from host behavior
+
+The sampler demonstrates the mechanics of a fixed draw. A smaller nucleus discards options and a lower temperature concentrates weight on the leader. Neither checks evidence. In the separate scorecard, A and B are supplied proposals. Holding A fixed and adding an allowlist blocks the simulated write, with no improvement to proposal accuracy. Holding the guard fixed and replacing A with B changes correct proposals from one to three. Do not use these cases to rank real deployments.
+
+## Spend memory only when reuse is valid
+
+For four positions the fresh route projects ten pairs. The incremental route projects four, but still reads older keys and values. Each pair has four doubles. Two retained pairs account for 64 bytes out of 128 payload bytes. Array headers, labels and temporary arrays are additional storage. Rebuilding is simple for a one-off short request. Reuse makes sense when the prefix is stable and memory is available. The edited room changes position two. The final word is unchanged, yet its query must see the new room.
+
+## Define the event
+
+One canonical spelling per action can make spelling and action ranks coincide. Here, two complete paths name the same search. In the [recorded paths](runs/paths.txt), `Find Room` and `Find Space` carry 0.30 and 0.24. Out of 100 starts in those proportions, 54 reach Search and six stop at `Find A`. A log of completed replies would show 54 searches among 94 replies, about 57.4%. For this tree, the fraction of arrivals that reach Search is 54%. This is an exhaustive two-step tree with specified probabilities. A short list of actual model candidates may omit paths.
+
+## Three boundary checks
+
+In [Boundaries.cs](Boundaries.cs), counting words loses the direction of the move. Both requests contain the same words, yet their destinations differ. Keeping the order preserves that difference. A word count is sufficient only for a question that ignores order.
+
+Moving the changing identifier behind the same three rule words leaves a three-word prefix instead of zero. This tests local equality only. It does not establish provider cache eligibility. Preserve the correct message roles and meaning even if that shortens the shared prefix.
+
+In the exercise, the two admission tests first differ at thirteen positions. A strict comparison throws away a whole example even when both tokens fit. If you require spare capacity, make it an explicit reserve so the reader can see what it buys.
+
 ## Reproduce the C# comparison
 
 Use PowerShell 7.3 or later at the repository root. The first command prepares the Release build and runs the starter. The second runs the comparisons locally. The last two preview the separate subscription requests. Review [the setup and limits](../../AgentRuns.md) before adding `-Live` to either preview.
@@ -71,6 +76,8 @@ pwsh -NoProfile -File tools/Invoke-BookAgent.ps1 -Agent Codex -Chapter 2 -Full
 The [tested project](https://github.com/amelkumyandev/agentic-ai-development-in-dotnet/tree/d5d04c0f9747ceef63d06aef2acead2dfcf3d993/chapters/02-PromptWindow) ran on Windows x64 with SDK 11.0.101, net11.0, .NET 11.0.1 and C# 15. Run individual commands in this project folder. Start a new process to reset the fixture.
 
 ### What the two clients ran
+
+[Model identifiers and limits](../../AgentRuns.md#what-the-model-labels-establish) · [All comparisons](../../Comparisons.md)
 
 Claude Code ‒ Opus 5.6 (client 2.1.335) and ChatGPT Codex ‒ GPT-6.3 Astra (client 0.180.0-alpha.5.1) each ran the same chapter command. We explicitly selected `high` effort in both clients. The shared label cannot establish equal reasoning budgets. The application uses local test data. A successful run earns no prediction points.
 
@@ -572,3 +579,5 @@ Exit 0
 ```
 
 </details>
+
+[Play Round 03](../03-RequestReader/Comparison.md) · [Back to the project](README.md)

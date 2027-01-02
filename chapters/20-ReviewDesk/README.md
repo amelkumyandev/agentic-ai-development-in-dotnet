@@ -1,6 +1,8 @@
-# Chapter 20 · Release the scheduling assistant
+# Chapter 20. Release the scheduling assistant
 
 One meeting, two eligible rooms. The organizer wants the earliest one. Can you prove which operation the calendar accepted after its reply disappeared?
+
+**Playing alongside Claude Code and ChatGPT Codex?** Write down your [Round 20 answer](Comparison.md) before the starter shows what the replacement host can recover. Save the [eight-event question](Final.txt) for the end of Design lab V. The `finish` and `all` commands, the published package’s full run and the full comparison script print the tie-break counts. Keep those closed until you have written yours.
 
 ## Run the example
 
@@ -11,7 +13,7 @@ dotnet restore
 dotnet run -c Release
 ```
 
-Oak has the right equipment. Compare its time with Birch. Check which operation the replacement host can confirm. Before revealing the contest results, try the [eight-event question](Final.txt).
+Oak has the right equipment. Compare its time with Birch. Check which operation the replacement host can confirm. To continue without seeing the tie-break, [choose a single case](#follow-a-single-case) and skip `finish`. Once you have your three counts, run the entire suite.
 
 ```powershell
 dotnet run -c Release --no-build -- all
@@ -25,6 +27,17 @@ Run the last command twice to check the reset. The [console entry point](Program
 - [Finish.cs](Finish.cs) checks every ordering of the eight events. Run it after making your own prediction.
 
 No tests contact a model, directory or calendar. A write means changing the simulated calendar. The times, release identifiers, charges and policies belong to these examples. None constitute measured service performance or a deployed configuration.
+
+## Exercise. What can the help desk promise?
+
+Press twice at tick nine with the same approved Birch move and the same M7 identifier. In `exercise`, the calendar stores the first change and loses its reply. Compare the two host policies. Write down both responses, service calls, writes and the pending entry before checking the [worked solution](Solution.md).
+
+## Design lab V. A release test that catches unsafe success
+
+1. In `order`, find a harmless swap and the earliest event that would make you stop the release. Decide separately whether you can close M7.
+2. In `mix`, identify the one fixed request that would help you distinguish a provider change from a shift in traffic.
+3. In `router`, require four correct proposals and at most four units per correct proposal. Now raise only the ceiling to five. Would that change your decision on writes?
+4. Write your release note. Then tackle the [tie-break](Final.txt) using only the question. Record the three counts before opening the [derivation and both predictions](Comparison.md#the-last-release-gate).
 
 ## Build and test an isolated release package
 
@@ -77,3 +90,5 @@ pwsh -NoProfile -File tools/Invoke-BookAgent.ps1 -Agent Codex -Chapter 20 -Full
 ```
 
 The [comparison guide](Comparison.md) shows results with and without each check, the recorded tool events, accessible transcripts and the release decision. The [contest](../../Contest.md) awards points only for the separate blind answers.
+
+[All projects](../../README.md) · [Round 20 and evidence](Comparison.md) · [Worked solution](Solution.md) · [Final scorecard](../../Contest.md#read-the-verdict)

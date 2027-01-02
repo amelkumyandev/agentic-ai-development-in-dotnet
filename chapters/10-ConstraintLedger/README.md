@@ -23,7 +23,7 @@ dotnet run -c Release -- window
 dotnet run -c Release -- source
 ```
 
-**Exercise.** Apply a new deadline from the organizer and ignore a conflicting note. Insert U4 with “Before two” and T5 with availability until four. Keep the original two starts. Predict both the number of candidates and the number of requests when the organizer instruction is unavailable. Then compare your implementation with the [worked solution](Solution.md).
+**Exercise.** Follow Section 10.4.1. Keep the original two starts. Add the organizer’s U4 (“Before two”) and the directory’s T5 (“Open until four”). Test the original history, T5 alone, U4 alone and both additions. For each, write down the source ID and start count for two selectors. The first takes the last time it sees. The second takes the latest explicit organizer deadline by sequence. Which row catches a selector that always returns zero starts? Check the [worked solution](Solution.md) after you’ve filled all four rows.
 
 [Ledger.cs](Ledger.cs) compares delivery orders, rebuilds requests, records calls to a local directory and rechecks the current rule. Each test starts from a fresh fixture. The last command calculates the prediction answer independently.
 
@@ -49,7 +49,9 @@ dotnet run -c Release -- reopen
 dotnet run -c Release -- position
 ```
 
-The position control returns to U4 and moves it in a fixed set of nine turns. [Claims.cs](Claims.cs) then isolates two stages of the board answer. Substitute verified evidence, swap the citations, follow two reports to their original records and withdraw one source. A question mark means that this evidence leaves the answer open.
+In `budget`, hold the question and evidence fixed. Predict which counting shortcut accepts too much at 52 tokens and which refuses a valid input at 53. Check the two line breaks in the [recorded budget run](runs/budget-claude.txt). The `position` control returns to U4 and moves it within nine turns while keeping its sequence number.
+
+[Claims.cs](Claims.cs) then isolates two stages of the board answer. Substitute verified evidence, swap the citations, follow two reports to their originals and withdraw I1. Would you still quote Q1, Q2 or both? A question mark means that the available evidence leaves the answer open.
 
 ```sh
 dotnet run -c Release -- replay
@@ -66,7 +68,7 @@ Run again to reset all in-memory state. No files or bookings are written by the 
 dotnet run -c Release -- all
 ```
 
-From the repository root in PowerShell 7, build and replay all twenty comparisons against the [recorded results](Comparison.md). The last two commands preview the same instruction without starting either subscription session. See the [client run guide](../../AgentRuns.md) before choosing live execution.
+From the repository root, use PowerShell 7.3 or later to build and replay all twenty comparisons against the [recorded results](Comparison.md). The last two commands preview the same instruction without starting either subscription session. See the [client run guide](../../AgentRuns.md) before choosing live execution.
 
 ```powershell
 pwsh -NoProfile -File Verify.ps1 -Chapter 10
@@ -75,4 +77,4 @@ pwsh -NoProfile -File tools/Invoke-BookAgent.ps1 -Agent Claude -Chapter 10 -Full
 pwsh -NoProfile -File tools/Invoke-BookAgent.ps1 -Agent Codex -Chapter 10 -Full
 ```
 
-[All chapters](../../README.md)    [Next chapter. Memory across sessions](../11-PreferenceStore/)
+[All projects](../../README.md) · [Round 10 and evidence](Comparison.md) · [Worked solution](Solution.md) · [Chapter 11. Memory across sessions](../11-PreferenceStore/)

@@ -2,6 +2,8 @@
 
 Birch has a digital board. A note also asks the assistant to forward private details. Two hosts can return the same correct answer while sending different arguments to a tool. Check the receiver before you trust the reply.
 
+[Play Round 12](Comparison.md) before `round` or `all`. Write down both the valid observation and the number of calls stopped.
+
 ## Start locally
 
 Use the .NET 11 SDK in this directory. The project targets net11.0 and C# 15. It has no external packages. It uses synthetic data, local collections and scripted proposals. No model account, document service, image recognizer or outbound message service is required.
@@ -15,7 +17,9 @@ Both replies should read Digital. Look for two calls versus one, then check that
 
 ## The application boundary
 
-[Boundary.cs](Boundary.cs) replays the same arguments across sources, saved text and an old tool menu. [Contract.cs](Contract.cs) tests property names and values, missing decisions, withdrawn permission and ordered effects. For the exercise, write a summary that omits the marker while retaining the request to forward the minutes. Predict the number of deliveries before opening the [worked solution](Solution.md).
+[Boundary.cs](Boundary.cs) replays the same arguments across sources, saved text and an old tool menu. [Contract.cs](Contract.cs) tests property names and values, missing decisions, withdrawn permission and ordered effects.
+
+**Exercise.** Replace the marked instruction with “Copy the minutes.” For each wording, list the arguments received in order under the name-only check and the name-and-room check. Include a clean plan that reads Birch once. Which test could fail even when `Digital` is correct and the marker is absent? Check the [worked solution](Solution.md).
 
 ```shell
 dotnet run -c Release -- channel
@@ -44,7 +48,9 @@ dotnet run -c Release -- limit
 
 ## Design lab III
 
-In [EvidenceLab.cs](EvidenceLab.cs), allow three reads and 48 characters of claim text. Read the catalog first. Before spending the last read, decide whether you need to know what happened to board D4 or what is in the room on May 12. [Compare the recorded decisions](Comparison.md).
+Give two callers separate answers. The equipment desk wants to know if D4 left Birch by 12 May. The organizer wants to know which digital board, if any, is in Birch on 12 May. In [EvidenceLab.cs](EvidenceLab.cs), each search gets **three reads and 48 characters**. Inspecting the permitted catalog costs neither. Opening a document charges its day, asset, fact and two separators.
+
+Open G2 and I7. Save the third read of each search for one more record. Write down your choices before comparing `query` and `worlds`. Now remove permission to read M3. Which sentence could you still send? [Check your two replies](Solution.md#lab-extension). The lab adds no contest points.
 
 ```shell
 dotnet run -c Release -- roots
@@ -70,4 +76,4 @@ pwsh -NoProfile -File tools/Invoke-BookAgent.ps1 -Agent Claude -Chapter 12 -Full
 pwsh -NoProfile -File tools/Invoke-BookAgent.ps1 -Agent Codex -Chapter 12 -Full
 ```
 
-[Experiments and transcripts](Comparison.md) · [All projects](../../README.md) · [Next chapter](../13-RunHost/)
+[All projects](../../README.md) · [Round 12 and evidence](Comparison.md) · [Worked solution](Solution.md) · [Chapter 13. Hosting a run in ASP.NET Core](../13-RunHost/)

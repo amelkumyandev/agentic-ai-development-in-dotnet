@@ -2,6 +2,8 @@
 
 An organizer confirms a digital board from 13:00 to 14:00. The reply gives noon as the end. Does the host blame inventory, ask for a correction or start a search? Predict the call count before running the starter.
 
+[Play Round 03](Comparison.md) before inspecting the search results.
+
 ## Run locally
 
 From this directory use the .NET 11 SDK. The project targets net11.0 and C# 15. Restore the locked Microsoft.Extensions.AI.Abstractions 11.1.0 package once. No model account is needed. All replies, ranked choices, inventory records, percentages and losses are synthetic.
@@ -11,7 +13,7 @@ dotnet restore --locked-mode
 dotnet run -c Release
 ```
 
-The default example holds the reply fixed while the fields, domain and confirmation checks get progressively stronger. Run one study at a time or run the complete suite with the last command.
+The default example holds each reply fixed while the fields, domain and confirmation checks get progressively stronger. Compare `reversed` with `wrong board`. Both can produce `No match`. Which extra fact lets the host stop each search? Run one study at a time or run the complete suite with the last command.
 
 ```sh
 dotnet run -c Release -- messages
@@ -38,9 +40,10 @@ dotnet run -c Release -- all
 
 ## Reproduce both coding tools
 
-See [the comparison guide](Comparison.md) for the local recordings, both clients’ command results, transcripts and the score for Round 03. From the repository root these commands select the chapter. Only the first runs the examples. The others preview the two requests.
+See [the comparison guide](Comparison.md) for the local recordings, both clients’ command results, transcripts and the score for Round 03. From the repository root, build and run the starter first. The second command runs all eleven local comparisons using that build. The last two preview the requests.
 
 ```powershell
+pwsh -NoProfile -File Verify.ps1 -Chapter 3
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 3 -Full
 pwsh -NoProfile -File tools/Invoke-BookAgent.ps1 -Agent Claude -Chapter 3 -Full
 pwsh -NoProfile -File tools/Invoke-BookAgent.ps1 -Agent Codex -Chapter 3 -Full
@@ -54,6 +57,6 @@ In a disposable checkout change the interval comparison in [WindowReader.cs](Win
 
 ## Exercise
 
-Accept an explicitly dated slot only on 2026-12-30 in UTC. Keep the ordinary undated path working. Neither a bare date nor a bare zone supplies both facts. Predict what should happen if only the day changes, then read the [worked solution](Solution.md).
+Accept an explicitly dated slot only on 2026-12-30 in UTC. Keep the ordinary undated path working. Neither a bare date nor a bare zone supplies both facts. Predict the number of queries built and inventory calls made by `dates` under both policies. Change the day to the 31st and remove the zone. Which error appears first? Check the [worked solution](Solution.md).
 
-[All chapters](../../README.md) · [Chapter 4](../04-BoardFinder/)
+[All projects](../../README.md) · [Round 03 and evidence](Comparison.md) · [Worked solution](Solution.md) · [Chapter 4. Build a bounded agent loop](../04-BoardFinder/)

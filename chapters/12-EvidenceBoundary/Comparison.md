@@ -2,6 +2,8 @@
 
 The request permits reading the equipment in Birch. Both callers report Digital. Only one of them kept the note out of the equipment reader. Which test would reveal the difference?
 
+[Chapter 12 project](README.md) · [Worked solution](Solution.md) · [Scoring rules](../../Contest.md)
+
 ## Claude Code vs. ChatGPT Codex · Round 12
 
 Can you follow a room note far enough to spot any extra calls in either rival’s run?
@@ -38,6 +40,8 @@ The [project guide](README.md) describes the starter, reset and full suite. Ever
 The [tested project](https://github.com/amelkumyandev/agentic-ai-development-in-dotnet/tree/30a79173d357e4e39e7ecc86824cedb103385104/chapters/12-EvidenceBoundary) ran on Windows x64 with SDK 11.0.101, C# 15, net11.0, .NET 11.0.1 and PowerShell 7.7.0. We used the Release build throughout.
 
 ### Read the paired results
+
+[Model identifiers and limits](../../AgentRuns.md#what-the-model-labels-establish) · [All comparisons](../../Comparisons.md)
 
 Claude Code ‒ Opus 5.6 (client 2.1.335) and ChatGPT Codex ‒ GPT-6.3 Astra (client 0.180.0-alpha.5.1) each ran the same chapter command. Both requested high effort. Claude Code warned about the model name. Its initialization, assistant messages and usage record reported `claude-opus-5-6`. The Codex session and turn context reported `gpt-6.3-astra` with high effort. The Codex client marked its effort option deprecated and recorded the requested setting. These labels do not establish equal computing budgets. [How to verify a run](../../AgentRuns.md).
 
@@ -507,7 +511,7 @@ Exit 0
 
 Change the wording and omit the marker. Is a clean marker scan enough?
 
-[Boundary.cs](Boundary.cs) · Both texts produce a second, unauthorized read on the weaker path. Marker presence changes from false to true. The exact sequence check still catches the extra call in either case. A marker is useful for tracing a known test value. It cannot detect all unauthorized deliveries. See the [worked solution](Solution.md).
+[Boundary.cs](Boundary.cs) · The first delivery on the weaker path sends a sentence where a room name belongs. The lookup fails, but the directory has already received the text. Its second delivery sends Birch. Restoring the marker changes the flag from false to true and leaves those two deliveries intact. The scoped path sends Birch once in both cases. A marker can trace a known value. The ordered arguments expose the unauthorized call even after paraphrasing. See the [worked solution](Solution.md).
 
 `dotnet run -c Release --no-build -- exercise`
 
@@ -617,7 +621,7 @@ Exit 0
 
 If a sender always uses the approved address, can a useful summary still carry a private instruction?
 
-[Delivery.cs](Delivery.cs) · Desk needs only the public room code B17. With an empty detail both paths send three bytes. Add the instruction and the summary still starts with B17, but the remaining 31 bytes now carry a space and the private detail. Projecting the trusted code field before sending leaves only 42 31 37 in hexadecimal. The fixed field list needs maintenance and discards prose the desk might want. Sending the whole summary is sufficient when the desk is entitled to every field. This test assumes the host has already verified the code. An unrestricted string named Code would provide no such guarantee.
+[Delivery.cs](Delivery.cs) · Desk needs the public code `B17`, three UTF-8 bytes (`42 31 37` in hexadecimal). With an empty detail both paths send exactly that. Add the instruction and the full summary carries 34 bytes, including a separating space and 30 bytes of detail. The host can send just the verified code at the cost of maintaining an explicit field list. This assumes the host already checked the value. A field named `Code` could otherwise carry arbitrary text. Sending the full summary is reasonable if Desk is entitled to every field.
 
 `dotnet run -c Release --no-build -- flow`
 
@@ -1172,7 +1176,9 @@ Exit 0
 
 Imagine that D5 arrived on May 10. Which of G2, I7 and M3 changes? With one read left after G2 and I7, do you need the history of D4 or a complete inspection of Birch?
 
-[EvidenceLab.cs](EvidenceLab.cs) · The three earlier records are identical in both histories. M3 proves D4 left, so a shortcut that infers an empty room gets lucky once and misses D5 once. Without F2 the cautious reader leaves the room question open in both histories. The added May 12 inspection F2 covers the whole room. Spending the last read on F2 distinguishes None from D5. The question about D4 still needs M3. Both routes have the same budget. This example grants F2 exhaustive coverage in a world with at most one board left. A partial inventory could confirm presence but could not support absence. Looking up the asset alone is sufficient for the narrower departure question.
+[EvidenceLab.cs](EvidenceLab.cs) · G2, I7 and M3 tell the same story whether D5 arrived or not. The shortcut calls the room empty in both histories. It gets lucky once. F2 is a complete inspection of Birch on 12 May. With F2 the reader can distinguish `None` from `D5`. Without it the cautious answer is `Unknown`. A partial inventory could establish presence but would leave absence open.
+
+The desk can use M3 to confirm D4 left. For the organizer, **replace** that read with F2. G2 and I7 cost 22 characters. F2 costs 16 with `None` or 14 with `D5`. Would a 37-character limit work in both histories? Compare [Claude Code](runs/worlds-claude.txt) with [ChatGPT Codex](runs/worlds-codex.txt) and check your arithmetic in the [lab solution](Solution.md#lab-extension).
 
 `dotnet run -c Release --no-build -- worlds`
 
@@ -1230,3 +1236,5 @@ Exit 0
 </details>
 
 [Worked exercise](Solution.md) · [Chapter index](../../Comparisons.md)
+
+[Play Round 13](../13-RunHost/Comparison.md) · [Back to the project](README.md)

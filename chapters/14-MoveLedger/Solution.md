@@ -1,6 +1,6 @@
 # Which room did the receipt confirm?
 
-Predict both replies before running the [exercise](Comparison.cs). Start in this project directory.
+Predict all three replies under each policy before running the [exercise](Comparison.cs). Start in this project directory.
 
 ```shell
 dotnet restore --locked-mode
@@ -23,8 +23,15 @@ if (bind && saved.Command != move) return Status.Conflict;
 return saved.Result;
 ```
 
-With binding enabled the caller receives Conflict. The service leaves the original decision in place. An exact retry of M7 for Birch still receives Committed. Both trials finish with one write, one receipt and D1 at Birch, version 8.
+| What the service compares | First Birch | Oak under M7 | Exact Birch replay |
+| --- | --- | --- | --- |
+| Operation ID | Committed | Committed | Committed |
+| ID and complete command | Committed | Conflict | Committed |
 
-Try changing only Start to `new TimeOnly(14, 0)` in the copy. The bound comparison should reject that change too. Restore the room variant before comparing saved transcripts. If the organizer actually wants Oak, obtain permission for that new intent and check its current version. Changing the identifier alone cannot authorize it.
+Send the organizer to **Birch at 13:00**. Both trials finish with one receipt, one write and D1 at version 8. The Oak reply distinguishes the policies. Replaying Birch tests whether the service preserved the original receipt when it refused Oak. Compare the printed Oak rows in [Claude Code](runs/exercise-claude.txt) and [ChatGPT Codex](runs/exercise-codex.txt). Look in `Exercise` for the assertions on the first and third calls.
+
+As a paper variation, keep Birch and use `M7 with { Start = new TimeOnly(14, 0) }`. A check on ID and room would miss that change. The record comparison also checks the meeting, expected version and start. If the organizer actually wants Oak, obtain permission for the new intent and check the current version. A fresh identifier alone supplies no authority.
 
 [Results and screenshots](Comparison.md) · [Project guide](README.md)
+
+[Chapter 14 project](README.md) · [Recorded comparisons](Comparison.md) · [All projects](../../README.md)

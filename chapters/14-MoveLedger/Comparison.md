@@ -2,6 +2,8 @@
 
 The service moves meeting D1 from Cedar to Birch, then loses the reply. The host resends the identical approved move M7. Why might the service now say the request is stale?
 
+[Chapter 14 project](README.md) · [Worked solution](Solution.md) · [Scoring rules](../../Contest.md)
+
 ## Claude Code vs. ChatGPT Codex · Round 14
 
 A second attempt comes back stale, so what would you tell the organizer about the first?
@@ -38,6 +40,8 @@ The [project guide](README.md) describes the starter, reset and full suite. Ever
 The [tested project](https://github.com/amelkumyandev/agentic-ai-development-in-dotnet/tree/9cd98edda45f35a5e813cf3b1a940b764e10c11a/chapters/14-MoveLedger) ran on Windows x64 with SDK 11.0.101, C# 15, net11.0, .NET 11.0.1 and PowerShell 7.7.0. We used the Release build throughout.
 
 ### Read the paired results
+
+[Model identifiers and limits](../../AgentRuns.md#what-the-model-labels-establish) · [All comparisons](../../Comparisons.md)
 
 Claude Code ‒ Opus 5.6 (client 2.1.335) and ChatGPT Codex ‒ GPT-6.3 Astra (client 0.180.0-alpha.5.1) each ran the same chapter command. Both requested high effort. Claude Code warned about the model name. Its initialization, assistant messages and usage record reported `claude-opus-5-6`. The Codex session and turn context reported `gpt-6.3-astra` with high effort. The Codex client flagged its older effort option and recorded the requested value. These labels do not establish equal computing budgets. [How to verify a run](../../AgentRuns.md).
 
@@ -281,7 +285,7 @@ Exit 0
 
 An earlier M7 booked Birch. Which field changes when M7 returns for Oak?
 
-[Comparison.cs](Comparison.cs) · The ID-only lookup lends Oak the receipt for Birch and returns Committed with no Oak booking. Binding all fields rejects the changed command as Conflict. Both versions answer an exact replay and leave one write, one receipt and Birch. The saved decision belongs to the original command. Overwriting it with the conflict would break a later valid replay.
+[Comparison.cs](Comparison.cs) · The first and third calls both request Birch. Both paths return `Committed` for those calls and leave one receipt, one write and Birch at version 8. Compare the reply to the **second** call. The key alone gives Oak the saved success for Birch. Checking the complete command returns `Conflict`. Replay Birch to catch a repair that accidentally replaces the original receipt with that conflict. [Trace the three replies](Solution.md).
 
 `dotnet run -c Release --no-build -- exercise`
 
@@ -794,7 +798,9 @@ Exit 0
 
 Stop immediately after the inbox insert. What does the second process conclude from a row that survived without its reminder?
 
-[Outbox.cs](Outbox.cs) · Both normal runs make one reminder. Committing the inbox first leaves a surviving mark when the child stops. The replay then looks like a duplicate. The relay records success, yet the reminder table stays empty. A single consumer transaction loses the tentative mark on exit. Retry then adds both the mark and one Birch reminder. Each variant counts two attempts because the test records arrivals outside that transaction. A separate mark can be useful as a record of receipt if nobody interprets it as completed work. Local atomicity cannot include an unrelated email service.
+[Outbox.cs](Outbox.cs) · Look for a successful acknowledgment with **zero reminders**. Both uninterrupted runs leave one reminder. After a stop, an inbox entry committed on its own can survive without the reminder. The next process sees the entry and skips the only delivery that could still help. With a shared consumer transaction, the tentative entry disappears on exit. A retry can then save both the entry and the Birch reminder.
+
+Both paths show two attempts because the driver records arrivals outside that transaction. An inbox can track receipt separately if readers know what the mark means. These SQLite transactions cover local rows only. They cannot include an independent mail service.
 
 `dotnet run -c Release --no-build -- inbox`
 
@@ -1151,7 +1157,9 @@ Exit 0
 
 Each receipt arrives twice. How many distinct orders leave Oak on screen after both duplicates have been discarded?
 
-[Ordering.cs](Ordering.cs) · Choose two of four positions for Birch. Fill the others with Oak. These six orders cover exactly the fixed multiset. The last new ID wins under arrival order, so the three orders beginning with Birch succeed. The other three begin with Oak and end up showing Birch even when the last delivery repeats Oak. Keeping the greatest version succeeds in all six. Materializing the schedules keeps both passes identical and costs space for every sequence. The counts describe this tiny input space. They give no estimate of how frequently any order occurs in production.
+[Ordering.cs](Ordering.cs) · In `9889`, the first 9 puts Oak on the display and the first 8 arrives late. Both rules ignore the last two deliveries because their operation IDs have already appeared. The arrival rule finishes at Birch. Keeping the highest version preserves Oak. Try `98` on paper. The error survives even with no duplicates.
+
+Choose two positions for Birch. The first 8 leaves three, two or one choices for the next, giving `3 + 2 + 1 = 6` distinct orders. Arrival succeeds exactly when 8 appears first, in three orders. The version rule succeeds in all six. Both policies inspect the same saved arrays. The counts cover these schedules and give no production frequencies. Check the totals in [Claude Code](runs/history-claude.txt) and [ChatGPT Codex](runs/history-codex.txt).
 
 `dotnet run -c Release --no-build -- history`
 
@@ -1206,3 +1214,5 @@ Exit 0
 </details>
 
 [Worked exercise](Solution.md) · [Chapter index](../../Comparisons.md)
+
+[Play Round 15](../15-ResumeReview/Comparison.md) · [Back to the project](README.md)

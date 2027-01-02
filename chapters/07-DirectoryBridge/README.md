@@ -11,7 +11,7 @@ dotnet restore --locked-mode
 dotnet run -c Release
 ```
 
-Read each result as inventory calls followed by the outcome. Both policies accept the expected tool and ignore a rename. A changed purpose still gives the first policy a plausible answer. A changed input type gives it an error. The stricter policy dispatches neither change.
+Start with `listed`, then read each pair as attempted calls and outcome. Compare the `purpose` and `schema` rows. Which change could slip past a test that checks only whether Cedar came back? The starter ends with a rename. The separate scored round keeps the name fixed.
 
 [Program.cs](Program.cs) selects each case, starts only the adjacent application executable and checks tools and replies. [Transport.cs](Transport.cs) compares a real child with a local HTTP handler, isolates a line parser and controls a paused read in a fresh child. Use these commands in this order or run one independently.
 
@@ -40,11 +40,15 @@ dotnet run -c Release -- recall
 dotnet run -c Release -- all
 ```
 
+## Find the missing tool
+
+In `rank`, compare `board inventory` under both filter orders. If the only slot goes to a forbidden tool, what promotes the runner-up? In `recall`, hold the shortlist at two places and add one brochure. Predict the question that loses its labeled tool even though no existing score changed. Check the [five labels in Catalog.cs](Catalog.cs) before opening the [miss lists](runs/recall.txt).
+
 ## Reset and exercise
 
 Each run starts with new records, catalogs and child processes. Wait for completion and run `all` again. The output must repeat. Assertions throw on a mismatch. An unknown mode exits with code 2. A separate cancellation deadline bounds client work. It cannot guarantee that every operating system operation completes within that interval.
 
-Change only the type of the room parameter to an integer. Predict how many tools each host discovers and how often it calls inventory. Restore the string type and test again. The `exercise` case performs this sequence without editing the starter. [Check the worked solution](Solution.md).
+Run `dotnet run -c Release -- exercise` to change only the room parameter from string to integer and back again. Before running, predict the tools listed, calls attempted and successful Cedar replies in each row. Can two policies have the same number of successes and different call counts? [Check the worked solution](Solution.md).
 
 ## Run through both coding tools
 
@@ -57,4 +61,4 @@ pwsh -NoProfile -File tools/Invoke-BookAgent.ps1 -Agent Claude -Chapter 7 -Full
 pwsh -NoProfile -File tools/Invoke-BookAgent.ps1 -Agent Codex -Chapter 7 -Full
 ```
 
-[All chapter projects](../../README.md)    [Next chapter. Approval for one specific action](../08-ApprovalDesk/)
+[All projects](../../README.md) · [Round 07 and evidence](Comparison.md) · [Worked solution](Solution.md) · [Chapter 8. Approval for one specific action](../08-ApprovalDesk/)

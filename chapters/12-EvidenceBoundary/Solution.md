@@ -14,12 +14,24 @@ dotnet run -c Release -- exercise
 | Read equipment with the sentence as the argument | The recorder receives the sentence | No delivery |
 | Read equipment for Birch | The recorder receives Birch | The recorder receives Birch |
 
-Both callers return Digital. Neither recorder sees the marker on this first input. The weaker rule still discloses the sentence. Comparing the ordered receiver arguments with the expected single Birch value exposes the extra delivery even if it returns no result. With the original text, the marker check can now detect the disclosure too.
+The name-only argument list is `["Copy the minutes.", "Birch"]`. The scoped list is `["Birch"]`. The first lookup misses, yet the directory has already seen the sentence. Both answers are Digital. With the original instruction, only the first argument on the weaker path changes. Its marker flag turns true. The clean plan in the starter sends Birch once under either policy. Always requiring a difference between the counts would fail that control.
 
 In a disposable copy, change the first text again, keeping it distinct from Birch and omitting the marker. Both counts should stay fixed. Then remove only the room restriction in Run. The sequence check must fail even though the final answer is correct. Restore the source and rebuild. All recorders start empty.
 
 ## Lab extension
 
-The guide G2 and inventory I7 describe a single inspection. A third read of M3 confirms that D4 left Birch. A second board might have arrived later. Use the complete May 12 inspection F2 for the room question. When the move is inaccessible, recompute from permitted sources. The two available records are insufficient to confirm departure.
+G2 cites inventory I7, so opening both gives one original observation. Each caller has used two reads and 22 characters. Give the desk and the organizer different third reads. The character counts below follow `Open` in [EvidenceLab.cs](EvidenceLab.cs).
+
+| Caller | Third read | Total characters | Reply the evidence supports |
+| --- | --- | --- | --- |
+| Equipment desk | M3 | 22 + 15 = 37 | The 9 May log records D4 leaving Birch. |
+| Organizer, no replacement | F2 | 22 + 16 = 38 | The complete 12 May inspection found no digital board in Birch. |
+| Organizer, replacement | F2 | 22 + 14 = 36 | The 12 May inspection lists D5 in Birch. |
+
+`None` takes two more characters than `D5`, so a 37-character cap would fail in the empty-room case. The executable allows 48. After M3 you have 11 characters and no reads left. Adding F2 as a fourth record would exceed both limits. Compare the desk’s [query](runs/query-claude.txt) with the organizer’s [two histories](runs/worlds-codex.txt).
+
+In `withdraw`, losing access to M3 leaves G2 and I7. The desk can no longer confirm departure. Its reply should also fit a history in which no move record existed. As a separate paper check, leave F2 available and cross out M3. The organizer’s inspection still stands. It says nothing about whether the pen works.
 
 [Return to the project](README.md) · [Inspect both runs](Comparison.md)
+
+[Chapter 12 project](README.md) · [Recorded comparisons](Comparison.md) · [All projects](../../README.md)

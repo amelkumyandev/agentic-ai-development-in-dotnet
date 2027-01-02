@@ -17,6 +17,10 @@ dotnet run -c Release -- dates
 | Following day | Date unsupported | Date outside inventory |
 | Matching date with PST | Date unsupported | Ask for zone |
 
-Here `Search` is the proposed next step. [The date study](BoundaryCases.cs) checks the presence of a query and never dispatches it. The [pipeline study](Exchange.cs) counts inventory calls separately. A second date would require carrying the date through the query, inventory and independent confirmation. Discarding it after validation would make two meetings at the same hour indistinguishable.
+Count the `Search` cells. The original rule builds one query and the extension builds two. Both make zero inventory calls. In the [recorded six cases](runs/dates.txt), `Search` is the proposed next step. [The date study](BoundaryCases.cs) checks the presence of a query and never dispatches it. The [pipeline study](Exchange.cs) counts inventory calls separately. A second date would require carrying the date through the query, inventory and independent confirmation. Discarding it after validation would make two meetings at the same hour indistinguishable.
 
-To expose that bug, change the accepted date to 2026-12-31 in the implementation only. The matched and next-day cases should now disagree with the requirements. Restore 2026-12-30, rebuild and rerun all modes.
+To test the checks, change the accepted date to 2026-12-31 in the implementation only. The total number of eligible inputs would still be two. The `matched` check fails first because it tests which request qualified. Restore 2026-12-30, rebuild and rerun all modes.
+
+The `window_v1` schema in [Exchange.cs](Exchange.cs) still excludes date and zone. Using the extension in a live exchange would require a revised schema and a fresh replay.
+
+[Chapter 3 project](README.md) · [Recorded comparisons](Comparison.md) · [All projects](../../README.md)

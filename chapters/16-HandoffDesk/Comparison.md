@@ -2,9 +2,11 @@
 
 The specialist supplies the right directory identifier. The board type under it has changed. Which reviewer will detect that substitution?
 
+[Chapter 16 project](README.md) · [Worked solution](Solution.md) · [Scoring rules](../../Contest.md)
+
 ## Claude Code vs. ChatGPT Codex · Round 16
 
-The specialist cited the right source, but would you trust the board type in the reply?
+Fill the two available seats in order. Which reports can you count before the budget runs out?
 
 **Play before looking.** Three specialists cite D, a copy of D, and E respectively. A second vote requires an independent original. All agree. A shared budget of two calls admits the first two specialists in order. Is a second vote established (A yes, B no)? How many independent originals have the admitted calls supplied?
 
@@ -21,12 +23,15 @@ Claude Code has 17 of 17 points. ChatGPT Codex has 17 of 17 points. Keep a separ
 
 </details>
 
+## Reproduce the checks
 
 The [project guide](README.md) covers setup, reset and the complete suite. The specialists are scripted. The remote cases send real HTTP requests to an in-process test handler. The lab uses local processes and SQLite. No real calendar or hosted scheduling model is involved.
 
 The [tested project](https://github.com/amelkumyandev/agentic-ai-development-in-dotnet/tree/876de629f1287fcb7716c37d842273a730b746bb/chapters/16-HandoffDesk) ran on Windows x64 with SDK 11.0.101, C# 15, net11.0, .NET 11.0.1 and PowerShell 7.7.0. We used the Release build throughout.
 
 ### Read the paired results
+
+[Model identifiers and limits](../../AgentRuns.md#what-the-model-labels-establish) · [All comparisons](../../Comparisons.md)
 
 Claude Code ‒ Opus 5.6 (client 2.1.335) and ChatGPT Codex ‒ GPT-6.3 Astra (client 0.180.0-alpha.5.1) each ran the same chapter command. Both requested high effort. The Claude Code initialization, replies and usage record identified `claude-opus-5-6`. The saved Codex turn and thread identified `gpt-6.3-astra` with high effort. Claude Code also emitted a model recognition warning. Codex flagged the older effort option. These labels do not establish equal computing budgets. [How to verify a run](../../AgentRuns.md).
 
@@ -1040,7 +1045,7 @@ Exit 0
 
 Under the frozen two-call allowance, is a second independent source established?
 
-[Votes.cs](Votes.cs) · Admissions come before counting. The two allowed reports agree and both trace to D. Raising the cap or moving E into the admitted prefix changes the count. The fixture makes E agree for this round. The original blind answers stand.
+[Votes.cs](Votes.cs) · Admissions come before counting. The two allowed reports agree and both trace to D. Raising the cap or moving E into the admitted prefix changes the count. The fixture makes E agree for this round. Compare two changes in the transcript. Put E second with two calls available, then restore E to third and allow one more call. Both admit two originals. Which change costs an extra call? The original blind answers stand.
 
 `dotnet run -c Release --no-build -- round`
 
@@ -1412,7 +1417,16 @@ Exit 0
 
 The worker has a durable grant and no reply. Does a second worker get permission to send when the original exits on either side of dispatch?
 
-[LabStore.cs](LabStore.cs) · Every interrupted worker leaves one grant and zero replies. Before dispatch, the complete local call log proves there was no send. Both policies then grant the replacement and only one call goes out. After dispatch an automatic refund produces two calls. Reconciliation keeps the credit spent and the replacement cannot send. No exit gives one grant, one call and one reply under either policy. Reading the log costs another operation. A bare refund is sound only with independent assurance of no dispatch. Absence proves that here because this insert is dispatch and its only possible writer has exited. A missing local log entry cannot rule out an in-flight network request.
+[LabStore.cs](LabStore.cs) · At restart both interruptions look alike. Worker A exited with one grant and no reply. Reconstruct the totals after recovery, keeping A’s grant in the history.
+
+| Where A stopped | Recovery | Grants | Calls | Replies |
+| --- | --- | ---: | ---: | ---: |
+| Before dispatch | Either policy | 2 | 1 | 1 |
+| After dispatch | Refund immediately | 2 | 2 | 1 |
+| After dispatch | Check the call log | 1 | 1 | 0 |
+| No interruption | Either policy | 1 | 1 | 1 |
+
+The extra read is decisive here. The committed insert **is** dispatch, and the parent has waited for A to exit. An empty call log proves the replacement can seek a fresh grant. An absent local entry would leave a remote send uncertain. Compare the [earlier case with a missing reply](runs/settle.txt) before authorizing a refund.
 
 `dotnet run -c Release --no-build -- crash`
 
@@ -1473,3 +1487,5 @@ Exit 0
 </details>
 
 [Worked exercise](Solution.md) · [Chapter index](../../Comparisons.md)
+
+[Play Round 17](../17-OutcomeLab/Comparison.md) · [Back to the project](README.md)

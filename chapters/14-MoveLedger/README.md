@@ -2,9 +2,11 @@
 
 A caller asks to move D1 from Cedar to Birch at 13:00. The service commits the move. The caller hears nothing. Why would repeating a successful command get a rejection?
 
+[Play Round 14](Comparison.md) before `round` or `all`. Mark receipt expiry on a timeline before accepting a retry.
+
 [Commands and results](Comparison.md) · [Entry point](Program.cs) · [Ledger](Ledger.cs) · [Project](MoveLedger.csproj)
 
-From this directory with the .NET 11 SDK, restore the locked dependencies, then run the starter.
+The [project](MoveLedger.csproj) targets `net11.0` and C# 15. From this directory, use the .NET 11 SDK to restore the locked dependencies and run the starter. The first restore may need network access.
 
 ```shell
 dotnet restore --locked-mode
@@ -32,15 +34,17 @@ dotnet run -c Release --no-build -- all
 
 Only the five SQLite cases launch child processes. They use Microsoft.Data.Sqlite.Core 11.0.1 with SQLitePCLRaw.bundle_e_sqlite3 3.0.5. Keep `dotnet` on PATH and allow local child processes and temporary files. The parent verifies an intentional exit code of 37, reopens each pair of files, starts recovery, checks the state again and removes its temporary directory. It runs uninterrupted controls as well. The child entry point is for the driver. Run the named cases above. These stops test application boundaries on local storage. A power failure, remote broker and competing relay instances are outside the experiment.
 
-The other cases run in memory. The Cosmos DB examples model selected rules locally. There is no cloud account, calendar, email delivery or model call in this application. Package restore may need network access. The [two optional client runs](../../AgentRuns.md) are separate from the application.
+The other cases run in memory. The Azure Cosmos DB examples model selected partition and batch rules locally. The application uses no cloud account, live calendar, email delivery service or model. The [optional client runs](../../AgentRuns.md) are separate.
 
-**Exercise.** Send the same M7 for Oak. Can the caller get a success for a move that never happened? Check the original receipt, final room, replay and write count.
+**Exercise.** Keep M7, D1, version 7 and 13:00 fixed. Request Birch, then Oak, then Birch again under M7. Predict all three replies with and without a check on the full command. Can either caller announce a move that never happened? Check the original receipt, room, version and write count before opening the solution.
 
 [Worked exercise](Solution.md) · [All chapters](../../README.md) · [Resume a long-running workflow](../15-ResumeReview/)
 
 ## Commands used in the chapter
 
 Run these individually in the project directory. They build before running. The [recorded comparisons](Comparison.md) reuse the same Release binaries with `--no-build`.
+
+For the last three cases, keep two questions separate. Which room should the display show now? Can the host prove that M7 moved D1 to Birch? Before `history`, write down `9889` and strike out the repeated deliveries. Does the last 9 repair an out-of-order first delivery?
 
 ```shell
 dotnet run -c Release -- version
@@ -64,7 +68,7 @@ dotnet run -c Release -- gap
 dotnet run -c Release -- history
 ```
 
-From the repository root, the first command verifies this chapter. The second checks all twenty results. The last two preview the subscription prompts. See [client setup](../../AgentRuns.md) before enabling live requests.
+At the repository root, use PowerShell 7.3 or later. The first command builds the project and runs the starter. The second checks all twenty results. The last two preview the subscription prompts. See [client setup](../../AgentRuns.md) before enabling live requests.
 
 ```powershell
 pwsh -NoProfile -File Verify.ps1 -Chapter 14
@@ -72,3 +76,5 @@ pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 14 -Full
 pwsh -NoProfile -File tools/Invoke-BookAgent.ps1 -Agent Claude -Chapter 14 -Full
 pwsh -NoProfile -File tools/Invoke-BookAgent.ps1 -Agent Codex -Chapter 14 -Full
 ```
+
+[All projects](../../README.md) · [Round 14 and evidence](Comparison.md) · [Worked solution](Solution.md) · [Chapter 15. Resume a long-running workflow](../15-ResumeReview/)

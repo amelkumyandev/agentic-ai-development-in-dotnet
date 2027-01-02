@@ -1,6 +1,29 @@
 # Chapter 3. Which reply may start a search?
 
-The organizer selected 13:00–14:00 and a digital board on a form. The model returns a whiteboard request for the right hour. Both words are legal. Should the office report that it has no matching room?
+[Chapter 3 project](README.md) · [Worked solution](Solution.md) · [Scoring rules](../../Contest.md)
+
+## Claude Code vs. ChatGPT Codex · Round 03
+
+Draw two columns, one for requests that pass the interval and board checks and one for requests that also match the organizer’s choice. Which column does the round ask you to count?
+
+**Play before looking.** Requests arrive in order. Times are hours. (13,14,digital), (13,13,digital), (13,14,whiteboard), (14,13,digital), (13,14,null). Search only if end exceeds start and the board is known. The organizer confirmed digital. Does the time check catch the substitution (A yes, B no)? Count searches before checking confirmation.
+
+<details>
+<summary>Reveal the two answers and running score</summary>
+
+| Claude Code ‒ Opus 5.6 | ChatGPT Codex ‒ GPT-6.3 Astra | Required answer |
+| --- | --- | --- |
+| B 2 | B 2 | B 2 |
+
+The first and third intervals qualify. The third has the wrong board, and the clock cannot detect that substitution.
+
+Claude Code has 4 of 4 points. ChatGPT Codex has 4 of 4 points. Keep a separate score for yourself. Award yourself one point only if both the decision and the number match. The [contest rules and recorded sheets](../../Contest.md) explain how to check your answers.
+
+</details>
+
+## Replay the organizer’s request
+
+The organizer selected 13:00–14:00 and a digital board on a form. The scripted client returns a whiteboard request for the right hour. Both board types are legal. Should the office report that it has no matching room?
 
 Run `dotnet run -c Release` here. In [Program.cs](Program.cs), `Reply` asks the same scripted client for one complete reply. `Compare` gives that reply to three increasingly strict checks. Each surviving query searches the same one-slot inventory. Rerun to restore the cases.
 
@@ -27,25 +50,6 @@ First inspect the null case if a new guard appears to save many reads. It alread
 
 For a form with every value already confirmed, search directly from the form. Extraction earns its cost when it reduces typing or proposes missing values. If only free text exists, the independent confirmation used here costs an extra interaction. Ask about the disputed field before treating it as settled. The [chat client interface](https://learn.microsoft.com/en-us/dotnet/ai/ichatclient) lets the example replay replies reproducibly. These cases establish parser and host behavior. They supply no estimate of how often a deployed model reverses times.
 
-## Claude Code vs. ChatGPT Codex · Round 03
-
-The reply proposes a meeting that ends before it starts, so how many searches would you allow?
-
-**Play before looking.** Requests arrive in order. Times are hours. (13,14,digital), (13,13,digital), (13,14,whiteboard), (14,13,digital), (13,14,null). Search only if end exceeds start and the board is known. The organizer confirmed digital. Does the time check catch the substitution (A yes, B no)? Count searches before checking confirmation.
-
-<details>
-<summary>Reveal the two answers and running score</summary>
-
-| Claude Code ‒ Opus 5.6 | ChatGPT Codex ‒ GPT-6.3 Astra | Required answer |
-| --- | --- | --- |
-| B 2 | B 2 | B 2 |
-
-The first and third intervals qualify. The third has the wrong board, and the clock cannot detect that substitution.
-
-Claude Code has 4 of 4 points. ChatGPT Codex has 4 of 4 points. Keep a separate score for yourself. Award yourself one point only if both the decision and the number match. The [contest rules and recorded sheets](../../Contest.md) explain how to check your answers.
-
-</details>
-
 ## Reproduce the C# comparison
 
 Use PowerShell 7.3 or later at the repository root. The first command prepares the Release build and runs the starter. The second runs the comparisons locally. The last two preview the separate subscription requests. Review [the setup and limits](../../AgentRuns.md) before adding `-Live` to either preview.
@@ -62,6 +66,8 @@ The [tested project](https://github.com/amelkumyandev/agentic-ai-development-in-
 This project uses Microsoft.Extensions.AI.Abstractions 11.1.0. The [field and date checks](WindowReader.cs), [boundary cases](BoundaryCases.cs), [chat experiments](Exchange.cs), [grammar and evidence](Decoding.cs) and [threshold study](Calibration.cs) all reset on each run.
 
 ### What the two clients ran
+
+[Model identifiers and limits](../../AgentRuns.md#what-the-model-labels-establish) · [All comparisons](../../Comparisons.md)
 
 Claude Code ‒ Opus 5.6 (client 2.1.335) and ChatGPT Codex ‒ GPT-6.3 Astra (client 0.180.0-alpha.5.1) each ran the same chapter command. We explicitly selected `high` effort in both clients. The shared label cannot establish equal reasoning budgets. The application uses local test data. A successful run earns no prediction points.
 
@@ -676,7 +682,9 @@ Exit 0
 
 ## Choose the cutoff before opening the test set
 
-An error costs four and a question costs one. On development cases both 75 and 90 cost six. Select 75 for higher coverage and freeze it. The 75 percent group then misses two of four. The held-out result supports keeping the simple ask policy under these assigned costs. It supplies no population error estimate.
+An error costs four units and a question costs one. Two development cutoffs tie at six units. At 75% the bill is one error and two questions. At 90% it is six questions. Freeze the inclusive 75% cutoff because it answers six of eight requests against two of eight.
+
+On the [held-out cases](runs/calibrate.txt), two of the four replies scored at 75% are wrong. Two errors and two questions cost ten units. Asking everyone costs eight and answers nobody directly. Its error rate among answers is undefined. Choosing a new cutoff now would require fresh cases to evaluate it.
 
 `dotnet run -c Release --no-build -- calibrate`
 
@@ -892,3 +900,5 @@ Exit 0
 ```
 
 </details>
+
+[Play Round 04](../04-BoardFinder/Comparison.md) · [Back to the project](README.md)

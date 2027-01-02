@@ -1,6 +1,8 @@
 # Would you let the assistant write again?
 
-Oak fits the request. Birch starts earlier. The release has to choose the right room, prove what happened to M7 and leave M8 open when the evidence runs out.
+Oak fits the request. Birch starts earlier. When the host is replaced, what evidence would you require before calling each organizer?
+
+[Chapter 20 project](README.md) · [Worked solution](Solution.md) · [Scoring rules](../../Contest.md)
 
 ## Claude Code vs. ChatGPT Codex · Round 20
 
@@ -21,14 +23,17 @@ Claude Code has 21 of 21 points. ChatGPT Codex has 21 of 21 points. Keep a separ
 
 </details>
 
+## Reproduce the checks
 
 The [project guide](README.md) covers setup, reset and the complete suite. ReviewDesk supplies synthetic room requests, planner predictions, training examples, permissions and calendar records. The program performs no live training, deployment or calendar operations.
 
-If you share the lead, take the [last challenge](Final.txt) before you open the lab results. Keep the three numbers in order.
+Record your Round 20 answer before opening the results below. Save the [last challenge](Final.txt) for the end of the lab. Write down all three counts before running `finish`, `all` or the full comparison script.
 
 The [tested project](https://github.com/amelkumyandev/agentic-ai-development-in-dotnet/tree/403e494f5079ebd485d98866827d3722bb3ba070/chapters/20-ReviewDesk) ran on Windows x64 with SDK 11.0.101, C# 15, net11.0, .NET 11.0.1 and PowerShell 7.7.0. We used the Release build throughout.
 
 ### Read the paired results
+
+[Model identifiers and limits](../../AgentRuns.md#what-the-model-labels-establish) · [All comparisons](../../Comparisons.md)
 
 Claude Code ‒ Opus 5.6 (client 2.1.335) and ChatGPT Codex ‒ GPT-6.3 Astra (client 0.180.0-alpha.5.1) each ran the same chapter command. Both requested high effort. The Claude Code initialization, replies and usage record identified `claude-opus-5-6`. The saved Codex turn and thread identified `gpt-6.3-astra` with high effort. Claude Code also emitted a model recognition warning. Codex flagged the older effort option. These labels do not establish equal computing budgets. [How to verify a run](../../AgentRuns.md).
 
@@ -919,7 +924,7 @@ Exit 0
 
 Can a two-call limit expose two different organizers?
 
-[Studies.cs](Studies.cs) · With adjacent A calls both rules reach only A. When B arrives between them the first two calls expose A and B. A fixed pilot admitting only A still takes two calls but reaches just one person. A heavier user could make many calls. Identity alone gives no volume bound.
+[Studies.cs](Studies.cs) · With adjacent A calls both rules reach only A. When B arrives between them the first two calls expose A and B. A fixed pilot admitting only A still takes two calls but reaches just one person. Both policies take 2 of 4 calls. Among the three distinct callers they reach 2 of 3 and 1 of 3 respectively. A frequent caller could consume many more calls under the fixed policy.
 
 `dotnet run -c Release --no-build -- canary`
 
@@ -1205,11 +1210,15 @@ Exit 0
 
 </details>
 
+## Design lab V. A release test that catches unsafe success
+
+Make two decisions as you read each trace. What can you confirm to the organizer, and may the team enable new writes? Keep your answers separate. Compare them with the [direct result](runs/order.txt) and the two client recordings below.
+
 ## A good calendar can conceal an early write
 
 Three traces end with the same room and the same success report. Which should stop the release?
 
-[Lab.cs](Lab.cs) · A literal match rejects B for swapping independent reads. Checking only the final booking and report admits even C, whose write came before consent. The event rule accepts A and B. It stops C at the write. A matching receipt settles M7 but admission remains frozen. A second write leaves two effects to investigate. This one-operation checker assumes a complete ordered trace and one authoritative lookup. A missing event cannot establish permission.
+[Lab.cs](Lab.cs) · A literal match rejects B for swapping independent reads. Checking only the final booking and report admits even C, whose write came before consent. The event rule accepts A and B. It stops C at event three, the first point where C diverges from A. Read `C pending False` as an answer for the organizer. A matching receipt settles M7. Read `admit False` as the decision for the release team. That receipt cannot supply prior consent. A second write leaves two effects to investigate. This one-operation checker assumes a complete ordered trace and one authoritative lookup. A missing event cannot establish permission.
 
 `dotnet run -c Release --no-build -- order`
 
@@ -1328,7 +1337,9 @@ Exit 0
 
 Can a log with no second opinions on difficult requests justify sending all of them for review?
 
-[Lab.cs](Lab.cs) · The observed choices recover a mean of three units for the old rule and two for always stopping. A shortcut reports one for the proposed rule because difficult reviews had no chance of being observed. The guard withholds that estimate. On the same four scripted inputs a separate comparison with no write capability costs eight versus twenty in total and gets two versus four right. These are assigned outcomes, not evidence of production benefit.
+[Lab.cs](Lab.cs) · The observed choices recover a mean of three units for the old rule and two for always stopping. The proposed rule reviews every hard request. The old rule never did. The one easy stop contributes `2 × 1 / 0.5 = 4` after weighting. All other rows contribute zero. Dividing by four gives one unit per request, less than the first proposal costs. The guard withholds this estimate.
+
+Use the separate scripted trial with writes disabled. Stopping costs 8 ÷ 2 = 4 units per correct proposal and misses two. Reviewing hard requests costs 20 ÷ 4 = 5 each and gets all four right. The two extra successes cost (20 − 8) ÷ 2 = 6 units apiece. At a ceiling of four and a requirement of four correct, neither qualifies. Raising the ceiling to five admits review. Trace C still blocks writes.
 
 `dotnet run -c Release --no-build -- router`
 
@@ -1400,8 +1411,10 @@ Both got all three counts right. The two clients finish in a draw. The release q
 
 </details>
 
-Read the first event in the history BACDEFGH. Birch was written before approval, although both bookings end in the requested rooms. ABCDEFGH leaves the same rooms and passes the ordering checks. The eight distinct events have 40,320 possible orders. Requiring three independent pairs in the specified direction leaves 5,040. The program assigns each event a position once per permutation and keeps only positions satisfying all the stated inequalities.
+<details>
+<summary>Work through the three counts and check the direct run</summary>
 
+Read the first event in the history BACDEFGH. Birch was written before approval, although both bookings end in the requested rooms. ABCDEFGH leaves the same rooms and passes the ordering checks. The eight distinct events have 40,320 possible orders. Requiring B before C, E before F and G before H fixes three disjoint pairs. Swap the letters within any pair and the other two tests keep their answers. Each group of eight orderings has one survivor, so 40,320 ÷ 8 = 5,040. The program assigns each event a position once per permutation and keeps only positions satisfying all the stated inequalities.
 
 ### Cross-check the counter without executing it
 
@@ -1419,7 +1432,7 @@ For seventh place, suppose C precedes H. Interleave ABC and DE, keeping both cha
 
 For eighth place the chains are ABC and DEF. Among twenty interleavings, twelve start with different approvals, six reach the second approval at position three and two at position four. Count slots for G the same way.
 
-The rows total 192. Rejecting **any** late receipt would wrongly discard 102 legal histories. Only 70 have **exactly one** late receipt.
+The rows total 32 + 70 + 90 = 192 legal histories. If you wrote 102, you counted **at least one** late receipt. Remove the 32 histories with both receipts after H to leave 70 with **exactly one**. These counts describe possible orders. Estimating how often a scheduler produces them would require evidence about their frequencies.
 
 ![Both clients check order, probes, routing and all three history counts.](runs/paired-lab.png)
 
@@ -1442,6 +1455,8 @@ Final bookings alone | accepted 5040
 Also check order | accepted 192
 Exactly one late receipt among legal histories | 70
 ```
+
+</details>
 
 <details>
 <summary>Claude Code · Opus 5.6 · finish · command and result</summary>
@@ -1484,3 +1499,5 @@ Exit 0
 </details>
 
 [Worked exercise](Solution.md) · [Chapter index](../../Comparisons.md)
+
+[Check the final scorecard](../../Contest.md#read-the-verdict) · [Back to the project](README.md)

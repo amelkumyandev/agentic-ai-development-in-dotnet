@@ -2,6 +2,8 @@
 
 Alex approves moving D1, version 7, to Birch at 13:00. A subsequent proposal asks for Oak at the same time. If Alex still owns the meeting and can still edit, should the calendar change?
 
+[Chapter 8 project](README.md) · [Worked solution](Solution.md) · [Scoring rules](../../Contest.md)
+
 ## Claude Code vs. ChatGPT Codex · Round 08
 
 Set the clock exactly at expiry and predict the fate of Alex’s move before either rival reveals the calendar.
@@ -23,6 +25,8 @@ Claude Code has 9 of 9 points. ChatGPT Codex has 9 of 9 points. Keep a separate 
 
 ## Reproduce the C# comparison
 
+For Round 08, fold a sheet into two columns. Keep the approved version on the left and update the stored version on the right only when a write succeeds. Try [the time sequence](runs/round.txt) after recording your choice. The separate `window` fixture uses a different schedule.
+
 Use PowerShell 7.3 or later at the repository root. The first command prepares the Release build and runs the starter. The second runs the comparisons locally. The last two preview the separate subscription requests. Review [the setup and limits](../../AgentRuns.md) before adding `-Live` to either preview.
 
 ```powershell
@@ -37,6 +41,8 @@ The [tested project](https://github.com/amelkumyandev/agentic-ai-development-in-
 The full suite includes the sql case and requires SQL Server Express LocalDB on Windows. For the eighteen other cases, run `dotnet run -c Release -- portable` in this folder. See [setup, code and reset instructions](README.md). Each run creates new local state. Each case checks the decisions and effects it claims. Compare the saved state and the reply even when the final room agrees.
 
 ### What the two clients ran
+
+[Model identifiers and limits](../../AgentRuns.md#what-the-model-labels-establish) · [All comparisons](../../Comparisons.md)
 
 Claude Code ‒ Opus 5.6 (client 2.1.335) and ChatGPT Codex ‒ GPT-6.3 Astra (client 0.180.0-alpha.5.1) each ran the same chapter command. We explicitly selected `high` effort in both clients. The shared label cannot establish equal reasoning budgets. The application uses local test data. A successful run earns no prediction points.
 
@@ -1067,6 +1073,8 @@ Exit 0
 
 </details>
 
+With two meeting/version pairs, two rooms and two hours, separate membership checks admit 2 × 2 × 2 = 8 combinations. Alex approved only two complete moves. Six other combinations slip through that rule. The [four printed proposals](runs/pairs.txt) illustrate the defect and a control outside the approved rooms. They sample the possibilities.
+
 ## A refusal after one write
 
 Checking the same exact set at each write is sufficient for independent items. It is too late for this batch promise. Moving the invalid item to the front masks the defect. Both routes reject duplicate meeting identifiers. A full scan adds work before the first write. This in-memory demonstration handles validation failures only. It gives no guarantee for a crash or competing writer.
@@ -1139,6 +1147,8 @@ Exit 0
 
 ## Part II lab. Four ways to inspect a route
 
+Imagine you can restore just one capability. Would you widen the menu or change the rule for a second inspection? On each row, start from eight ready proposals, add `fixed` and subtract `worse`. Read the final pair as proposed inspections followed by calls that reached a tool.
+
 [RouteLab.cs](RouteLab.cs) uses 100 tools, 99 permitted, two-dimensional authored vectors and 20 fixed requests. Each trial may propose two inspections and revise once. Full and Five set the menu. Script and rules choose the revision. Each row counts omitted tools, repaired errors, regressions, requests for new approval, ready proposals and proposed versus dispatched inspections. Ready grants no write. The scripts and scores establish no model ranking.
 
 `dotnet run -c Release --no-build -- lab`
@@ -1201,6 +1211,15 @@ Five rules          4     6     0   2    14 32/28
 Exit 0
 08/lab PASS Ready full 14 vs 18 | five 10 vs 14
 ```
+
+</details>
+
+<details>
+<summary>Which requests account for the two totals of 14?</summary>
+
+Full script and Five rules both clear 1–7 and 9–11. Full script alone clears 17–20. Five rules alone clears 8 and 12–14. Ten requests are common to both sets and eight change status. Requests 15 and 16 need fresh consent for Oak under either policy.
+
+Now hold the rules fixed. Both menus receive 32 proposals, but Five dispatches only 28. Check request 17 in [Claude Code](runs/trace-claude.txt) and [ChatGPT Codex](runs/trace-codex.txt). The second request names Route correctly. It cannot run because Route missed the shortlist. Compare that with request 12, where the tool was available and the script never asked for it.
 
 </details>
 
@@ -1279,6 +1298,8 @@ Exit 0
 
 ## The revised route is clear. Is the move approved?
 
+Cover the reply in the Oak row and read the last field first. Both reviewers can agree that the route is clear. Which path wrote to the calendar?
+
 The last inspection changes only the proposed destination relative to the approved room. Both validators first require a route record with zero steps. The final room test then separates a supported route from a permitted write. The fixture accepts the original Birch control and rejects steps and lift-only evidence. It assumes the other approval fields are fixed.
 
 `dotnet run -c Release --no-build -- switchroom`
@@ -1343,3 +1364,5 @@ Exit 0
 ```
 
 </details>
+
+[Play Round 09](../09-PolicySearch/Comparison.md) · [Back to the project](README.md)

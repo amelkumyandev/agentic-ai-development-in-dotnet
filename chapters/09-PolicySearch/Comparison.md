@@ -2,6 +2,8 @@
 
 A North employee asks about a digital board. P4 says that B17 has an electronic display. Why might a system with the right answer on file report that it found nothing?
 
+[Chapter 9 project](README.md) · [Worked solution](Solution.md) · [Scoring rules](../../Contest.md)
+
 ## Claude Code vs. ChatGPT Codex · Round 09
 
 Five passages compete for two places. Predict how far the search has to read before opening the answers.
@@ -37,6 +39,8 @@ The [tested project](https://github.com/amelkumyandev/agentic-ai-development-in-
 The project is self-contained. Run `dotnet run -c Release -- all` here to repeat all twenty cases. See [setup, code and reset instructions](README.md). Each run creates new local state. Each case checks the decisions and effects it claims. Compare the evidence received with the answer returned. The timing loop prints stable checks here. [Measurements](Measurements.md) reports elapsed times separately.
 
 ### What the two clients ran
+
+[Model identifiers and limits](../../AgentRuns.md#what-the-model-labels-establish) · [All comparisons](../../Comparisons.md)
 
 Claude Code ‒ Opus 5.6 (client 2.1.335) and ChatGPT Codex ‒ GPT-6.3 Astra (client 0.180.0-alpha.5.1) each ran the same chapter command. We explicitly selected `high` effort in both clients. The shared label cannot establish equal reasoning budgets. The application uses local test data. A successful run earns no prediction points.
 
@@ -381,7 +385,7 @@ Exit 0
 
 ## Which equal score wins?
 
-[The solution](Solution.md) preserves the primary order. Only a tie invokes the effective date. Equal dates fall back to ordinal ID. A future row never becomes a candidate. Recency is a policy choice, not a universal way to resolve disagreement.
+[The solution](Solution.md) preserves the primary order. Only a tie invokes the effective date. Equal dates fall back to ordinal ID. A future row never becomes a candidate. Read the tied and weaker P9 rows together. A newer record can win the first and still lose the second. This organization uses recency only to settle an equal score.
 
 `dotnet run -c Release --no-build -- exercise`
 
@@ -798,7 +802,7 @@ Exit 0
 
 ## Which links can the search follow?
 
-Both traversals enter the bottom layer at 185. The printed pair gives the entry and the best ID at each level. Reachability explores every outgoing link and every possible descent from the top entry. Even that search misses two of the ten exact Pen neighbors. Widening a queue cannot add a missing path.
+Circle ID 185 in the scan and both graph results. It contributes one hit to each graph result even when its rank changes. Both traversals enter the bottom layer at 185. The printed pair gives the entry and the best ID at each level. Reachability explores every outgoing link and every possible descent from the top entry. Even that search misses two of the ten exact Pen neighbors. IDs 16 and 147 have no path from this entry, so eight out of ten is the best possible Pen overlap here. Does either width reach it?
 
 `dotnet run -c Release --no-build -- graph`
 
@@ -874,11 +878,11 @@ Exit 0
 
 ## Should the graph keep more candidates?
 
-Only the bottom-layer search width changes between graph runs. The effort command checks every timed answer and prints invariant counts. [Measurements](Measurements.md) reports latency, method order, five launches, the serialized representation and its exclusions. The three outputs differ, which limits any claim about relative speed.
+Only the bottom-layer search width changes between graph runs. Add the four query counts on each row. The denominator in `hits/40` is four sets of ten reference IDs. Each match counts within its own query, at any rank. Width 10 recovers 20/40 and width 40 recovers 32/40. Both use the same stored graph. The `effort` case checks every timed answer and prints stable counts. [Measurements](Measurements.md) reports the five launches separately.
 
 `dotnet run -c Release --no-build -- effort`
 
-![The scan recovers 40 of 40 positions. Widths ten and forty recover 20 and 32. The graph representation takes 16,700 bytes.](runs/effort.png)
+![Against the scan’s 40 reference IDs across four queries, widths 10 and 40 recover 20 and 32 regardless of rank. The graph representation takes 16,700 bytes.](runs/effort.png)
 
 *Direct run · effort · exit 0* · [Command and result](runs/effort.txt)
 
@@ -898,7 +902,7 @@ Per search method: 960 warmups, 9600 timed calls, all checked.
 <details>
 <summary>Claude Code ‒ Opus 5.6 · effort · command, result and text</summary>
 
-![Claude Code ‒ Opus 5.6. The scan recovers 40 of 40 positions. Widths ten and forty recover 20 and 32. The graph representation takes 16,700 bytes.](runs/effort-claude.png)
+![Claude Code ‒ Opus 5.6. Against the scan’s 40 reference IDs across four queries, widths 10 and 40 recover 20 and 32 regardless of rank. The graph representation takes 16,700 bytes.](runs/effort-claude.png)
 
 *Claude Code ‒ Opus 5.6 · effort · exit 0* · [Command and result](runs/effort-claude.txt)
 
@@ -920,7 +924,7 @@ Exit 0
 <details>
 <summary>ChatGPT Codex ‒ GPT-6.3 Astra · effort · command, result and text</summary>
 
-![ChatGPT Codex ‒ GPT-6.3 Astra. The scan recovers 40 of 40 positions. Widths ten and forty recover 20 and 32. The graph representation takes 16,700 bytes.](runs/effort-codex.png)
+![ChatGPT Codex ‒ GPT-6.3 Astra. Against the scan’s 40 reference IDs across four queries, widths 10 and 40 recover 20 and 32 regardless of rank. The graph representation takes 16,700 bytes.](runs/effort-codex.png)
 
 *ChatGPT Codex ‒ GPT-6.3 Astra · effort · exit 0* · [Command and result](runs/effort-codex.txt)
 
@@ -941,7 +945,7 @@ Exit 0
 
 ## Do better neighbors give a better answer?
 
-A topic comes from the policy metadata assigned before its coordinates. It is a separate label from the neighbor set, though the generator biases the coordinates toward the topic. Four constructed queries cannot replace independent human judgments on representative tasks.
+Hide the topic columns for Video. Both searches find five reference IDs out of ten. Will they tie again? The recorded summary `5/5` compares two hit counts, each out of ten. The `8/7` beside it gives the topic counts in the same order. A topic comes from the policy metadata assigned before its coordinates. It is a separate label from the neighbor set, though the generator biases the coordinates toward the topic. Four constructed queries cannot replace independent human judgments on representative tasks.
 
 `dotnet run -c Release --no-build -- relevance`
 
@@ -1416,3 +1420,5 @@ Exit 0
 ```
 
 </details>
+
+[Play Round 10](../10-ConstraintLedger/Comparison.md) · [Back to the project](README.md)

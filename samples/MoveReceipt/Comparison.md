@@ -1,10 +1,6 @@
 # What can we report after a lost reply?
 
-Run `dotnet run -c Release -- compare` in this folder. [Program.cs](Program.cs) compares an optimistic claim with a check of the status supplied for the same operation M7. These are fixture values. No real booking is made.
-
-For Committed, both paths can say the meeting moved. For SlotTaken, the optimistic reply sends the organizer to a room they do not hold. The checked path looks for availability again. For Unknown, the original and desired states are both possible. Reporting success would erase that uncertainty, and repeating the move could duplicate an effect. The checked path pauses.
-
-The lookup adds work and depends on a service that can identify this specific request. A confirmed synchronous receipt would already supply the missing evidence. A room that happens to be free cannot do that. Run again to reset.
+[Introduction project](README.md) · [Scoring rules](../../Contest.md)
 
 ## Claude Code vs. ChatGPT Codex · Round 00
 
@@ -25,6 +21,18 @@ Claude Code has 1 of 1 point. ChatGPT Codex has 1 of 1 point. Keep a separate sc
 
 </details>
 
+## A receipt for the right operation
+
+Before you run the program, write two possible histories for M7. In one, the calendar applied the move before the reply disappeared. In the other, M7 never committed. What observation could distinguish them?
+
+Run `dotnet run -c Release -- compare` in this folder. [Program.cs](Program.cs) compares an optimistic claim with a check of the status supplied for the same operation M7. These are fixture values. No real booking is made.
+
+For Committed, both paths can say the meeting moved. For SlotTaken, the optimistic reply sends the organizer to a room they do not hold. The checked path looks for availability again. For Unknown, the original and desired states are both possible. Reporting success would erase that uncertainty, and repeating the move could duplicate an effect. The checked path pauses.
+
+The lookup adds work and depends on a service that can identify this specific request. A confirmed synchronous receipt would already supply the missing evidence. A room that happens to be free cannot do that. Run again to reset.
+
+Cover the first column of the [direct run](runs/compare.txt). `assume` gives the same advice on every row. Uncover the status and find the one row where that advice is justified. Check the same operation in [Claude Code](runs/compare-claude.txt) and [ChatGPT Codex](runs/compare-codex.txt). The C# comparison supplies statuses for M7 only. Round 00 asks a separate question about two operation IDs.
+
 ## Reproduce the C# comparison
 
 Use PowerShell 7.3 or later at the repository root. The first command prepares the Release build and runs the starter. The second runs the comparisons locally. The last two preview the separate subscription requests. Review [the setup and limits](../../AgentRuns.md) before adding `-Live` to either preview.
@@ -39,6 +47,8 @@ pwsh -NoProfile -File tools/Invoke-BookAgent.ps1 -Agent Codex -Chapter 0 -Full
 The [tested project](https://github.com/amelkumyandev/agentic-ai-development-in-dotnet/tree/d5d04c0f9747ceef63d06aef2acead2dfcf3d993/samples/MoveReceipt) ran on Windows x64 with SDK 11.0.101, net11.0, .NET 11.0.1 and C# 15. Run individual commands in this project folder. Start a new process to reset the fixture.
 
 ### What the two clients ran
+
+[Model identifiers and limits](../../AgentRuns.md#what-the-model-labels-establish) · [All comparisons](../../Comparisons.md)
 
 Claude Code ‒ Opus 5.6 (client 2.1.335) and ChatGPT Codex ‒ GPT-6.3 Astra (client 0.180.0-alpha.5.1) each ran the same chapter command. We explicitly selected `high` effort in both clients. The shared label cannot establish equal reasoning budgets. The application uses local test data. A successful run earns no prediction points.
 
@@ -112,3 +122,5 @@ Exit 0
 ```
 
 </details>
+
+[Play Round 01](../../chapters/01-RouteChoice/Comparison.md) · [Back to the project](README.md)

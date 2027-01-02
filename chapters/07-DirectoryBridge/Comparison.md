@@ -2,9 +2,11 @@
 
 A directory still advertises `inventory`. Its server name and version match the last run. The schema now calls for an integer room number. Which implementation learns about this change before sending Cedar?
 
+[Chapter 7 project](README.md) · [Worked solution](Solution.md) · [Scoring rules](../../Contest.md)
+
 ## Claude Code vs. ChatGPT Codex · Round 07
 
-Would you let either contender send Cedar to a tool that still answers to its old name?
+Draw a row for each discovery and mark whether either host would release the room name. Count attempted calls, even when the tool would return an error.
 
 **Play before looking.** A host pins name, schema and purpose. Four independent discoveries have the same name. The first matches, the next changes purpose, the third changes schema, the last changes both. Does the second dispatch under pinning (A yes, B no)? How many calls does pinning avoid over name alone?
 
@@ -37,6 +39,8 @@ The [tested project](https://github.com/amelkumyandev/agentic-ai-development-in-
 See [setup, code and reset instructions](README.md). Each run creates new local state. Each case checks the decisions and effects it claims. Check the first mismatching decision, call or read, even when the final answers agree.
 
 ### What the two clients ran
+
+[Model identifiers and limits](../../AgentRuns.md#what-the-model-labels-establish) · [All comparisons](../../Comparisons.md)
 
 Claude Code ‒ Opus 5.6 (client 2.1.335) and ChatGPT Codex ‒ GPT-6.3 Astra (client 0.180.0-alpha.5.1) each ran the same chapter command. We explicitly selected `high` effort in both clients. The shared label cannot establish equal reasoning budgets. The application uses local test data. A successful run earns no prediction points.
 
@@ -1033,7 +1037,7 @@ Exit 0
 
 ## A forbidden winner can leave an empty list
 
-The first and third columns isolate overlap scoring among permitted entries. The second and third isolate when eligibility is tested, using the same scores. The final check always excludes denied tools. The tie between all and board goes to all by ordinal identifier. Taking one first discards the useful runner-up. For a single known operation the host can skip ranking.
+The first and third columns isolate overlap scoring among permitted entries. The second and third isolate when eligibility is tested, using the same scores. The final check always excludes denied tools. The initial catalog contains 128 entries. Remove `all` and 127 remain, including `map`. A known route needs no comparison with the other 126. For `board inventory`, `all` and `board` both score two. The ordinal tie goes to `all`. Taking one and then removing the forbidden winner leaves an empty list. No step promotes `board`. For a single known operation the host can skip ranking.
 
 `dotnet run -c Release --no-build -- rank`
 
@@ -1097,7 +1101,9 @@ Exit 0
 
 ## A catalog edit changes the missed requests
 
-A hit means that the single labeled tool is present. Changing only the shortlist length exposes the value of a second slot. Changing only the catalog reveals a regression. The query whiteboard has no exact word match and relies entirely on the tie-breaker. One more candidate increases review work. These are five authored examples. No model chose a tool.
+Each of five questions has one labeled tool. Recall at `k` is the number of questions with that tool anywhere in the first `k` eligible results, divided by five. It measures the chance to choose the expected tool on these cases. No model selected a tool.
+
+Keep two slots and compare the [miss lists](runs/recall.txt). For `whiteboard` every permitted entry scores zero. Ordinal order puts `aisle` and `board` first. Adding `ad` puts `ad` and `aisle` first, dropping recall from 5/5 to 4/5. Now keep the larger catalog and compare one slot with two. The second slot recovers `board inventory`, while `whiteboard` still misses.
 
 `dotnet run -c Release --no-build -- recall`
 
@@ -1161,3 +1167,5 @@ Exit 0
 ```
 
 </details>
+
+[Play Round 08](../08-ApprovalDesk/Comparison.md) · [Back to the project](README.md)

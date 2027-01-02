@@ -1,6 +1,6 @@
 # Chapter 6. The same task in Microsoft Agent Framework
 
-A second conversation starts with a new client, a new session and a read allowance of one. Why can its first request still fail? [Play Round 06 and compare the runs](Comparison.md).
+A second conversation starts with a new client, a new session and a read allowance of one. Why can its first request still fail? [Play Round 06](Comparison.md) before running `round`. The contest changes the setup to three sessions and a lifetime allowance of three reads.
 
 ## Start here
 
@@ -37,7 +37,13 @@ dotnet run -c Release -- repair
 dotnet run -c Release -- all
 ```
 
-To test the test, exchange the two middleware registrations in a disposable copy and rerun `middleware`. The exact trace assertion should fail. Restore the registrations, rebuild and run `all` twice. The output should repeat. No booking, grant or conversation survives the process.
+## Exercise. Does one fewer read save a chat call?
+
+For the vague note, predict the answer, decisions, tool entries, successful reads and chat calls with a two-read limit. Lower it to one. Then keep that limit and swap in the clear note. Run `dotnet run -c Release -- exercise` and check which change saved a chat call in the [worked solution](Solution.md).
+
+## Reset and verify
+
+Exchange the two middleware registrations in a disposable copy and rerun `middleware`. The exact trace assertion should fail. Restore the registrations, rebuild and run `all` twice. The output should repeat. No booking, grant or conversation survives the process.
 
 ## Run through both coding tools
 
@@ -54,4 +60,4 @@ The recorded run used Windows x64, SDK 11.0.101, .NET 11.0.1, net11.0, C# 15, Re
 
 Microsoft references cover the [agent pipeline](https://learn.microsoft.com/en-us/agent-framework/agents/agent-pipeline), [function tools](https://learn.microsoft.com/en-us/agent-framework/agents/tools/function-tools), [middleware](https://learn.microsoft.com/en-us/agent-framework/agents/middleware/), [chat clients](https://learn.microsoft.com/en-us/dotnet/ai/ichatclient), [retries](https://learn.microsoft.com/en-us/azure/architecture/patterns/retry) and [cache reuse](https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside).
 
-[All chapters](../../README.md) · [Next project](../07-DirectoryBridge/)
+[All projects](../../README.md) · [Round 06 and evidence](Comparison.md) · [Worked solution](Solution.md) · [Chapter 7. Connect a tool through the Model Context Protocol](../07-DirectoryBridge/)

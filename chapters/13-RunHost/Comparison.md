@@ -2,6 +2,8 @@
 
 A caller has received the first event of a slow room lookup. A second caller asks for an ordinary lookup. Suppose the downstream directory allows only one active read. Where does the second request stop?
 
+[Chapter 13 project](README.md) · [Worked solution](Solution.md) · [Scoring rules](../../Contest.md)
+
 ## Claude Code vs. ChatGPT Codex · Round 13
 
 Let the slow reader receive one event, then predict what the server will send the second caller.
@@ -38,6 +40,8 @@ The [project guide](README.md) describes the starter, reset and full suite. Ever
 The [tested project](https://github.com/amelkumyandev/agentic-ai-development-in-dotnet/tree/6a3a51eed3d8ab37490ea35922ba92a7d80ff381/chapters/13-RunHost) ran on Windows x64 with SDK 11.0.101, C# 15, net11.0, .NET 11.0.1 and PowerShell 7.7.0. We used the Release build throughout.
 
 ### Read the paired results
+
+[Model identifiers and limits](../../AgentRuns.md#what-the-model-labels-establish) · [All comparisons](../../Comparisons.md)
 
 Claude Code ‒ Opus 5.6 (client 2.1.335) and ChatGPT Codex ‒ GPT-6.3 Astra (client 0.180.0-alpha.5.1) each ran the same chapter command. Both requested high effort. Claude Code warned about the model name. Its initialization, assistant messages and usage record reported `claude-opus-5-6`. The Codex session and turn context reported `gpt-6.3-astra` with high effort. The Codex client flagged its older effort option and recorded the requested value. These labels do not establish equal computing budgets. [How to verify a run](../../AgentRuns.md).
 
@@ -824,7 +828,9 @@ Exit 0
 
 One A and one B are already active. Which of the next requests A, A, B wait when the host can queue two permits?
 
-[Fairness.cs](Fairness.cs) · Both active requests hold their permits from tick 0 to tick 3. Every extra request asks for one permit at tick 0. The shared queue admits two A waiters and rejects B. The split reserves one waiting place for each tenant, so the second A is refused and B waits. Read the letters as waited/refused. Each policy charges two waiters three ticks apiece. The total of six hides which tenant got service. With only A and B arriving both wait. The three ticks are assigned to this schedule. Wall time is unmeasured. Splitting can leave a place unused when all demand comes from A. The test checks that all leases return and no waiter remains.
+[Fairness.cs](Fairness.cs) · One A and one B hold both permits from tick 0 to tick 3. Three more requests arrive at tick 0. Read `AA/B` as two A requests waiting and B refused. Under the split, `AB/A` means one wait per tenant and the second A refused. Both waiters get permits at tick 3. They wait in parallel, so three ticks elapse. Adding their waits gives **six request-ticks** under either policy. The shared pool charges A all six. The split charges each tenant three.
+
+A refused request never waits. Remove the extra A and both policies serve A and B. A split can leave a place unused when only A needs it. These ticks describe a fixed schedule. The test checks all leases return and no waiter remains. It measures no wall time.
 
 `dotnet run -c Release --no-build -- queue`
 
@@ -1114,7 +1120,9 @@ Exit 0
 
 If the reader processed 1 and the oldest retained event is 3, can the host safely send just 3?
 
-[Replay.cs](Replay.cs) · The missing event was the one that named Birch. Filtering by the reader’s position returns 3 even though 2 has expired. The gap check expects a contiguous tail and accepts the boundary where the next expected ID is exactly the first retained ID. With a gap, the host returns a snapshot at version 3 containing both the room and the completion state. A snapshot costs storage and has to agree with the event version. A suffix is sufficient if retention covers every admitted reconnect. A state snapshot alone cannot reconstruct a required audit trail.
+[Replay.cs](Replay.cs) · Keep only event 3 and vary the last event the viewer processed. At 1, the missing event 2 named Birch, so sending 3 alone would announce completion without the room. The snapshot at version 3 restores both. At 2, sending just 3 works. At 3, there is nothing to send. With 2 and 3 retained, a reader at 1 can take the ordinary suffix.
+
+The gap check assumes a nonempty, consecutive tail. It cannot find an internal hole. Keeping a snapshot costs storage and requires the state and version to agree. A current answer alone cannot reconstruct the sequence for an audit.
 
 `dotnet run -c Release --no-build -- expiry`
 
@@ -1227,3 +1235,5 @@ Exit 0
 </details>
 
 [Worked exercise](Solution.md) · [Chapter index](../../Comparisons.md)
+
+[Play Round 14](../14-MoveLedger/Comparison.md) · [Back to the project](README.md)

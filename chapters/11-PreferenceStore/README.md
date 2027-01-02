@@ -1,6 +1,6 @@
 # Chapter 11. Memory across sessions
 
-Alex saved Digital as a standing preference. For meeting M7 Alex asks for Whiteboard. Which board should the host use for M8? Run the starter before you read the [comparisons and prediction round](Comparison.md).
+Alex saved Digital as a standing preference. For meeting M7 Alex asks for Whiteboard. Which board should the host use for M8? [Play Round 11](Comparison.md) before `portable`, `all` or `round`. Each prints the replay of the prediction question.
 
 ## Start with a single meeting
 
@@ -11,7 +11,9 @@ dotnet restore --locked-mode
 dotnet run -c Release
 ```
 
-The first row repeats Digital. The second uses Whiteboard today and separates the two policies tomorrow. [Comparison.cs](Comparison.cs) checks the permitted writes, account and meeting identifiers, source and order of competing edits. The caller is assumed to have authenticated the account and assigned an unambiguous sequence to the instructions.
+The first row repeats Digital. In the second, both policies select Whiteboard today. Compare their choices tomorrow. [Comparison.cs](Comparison.cs) checks permitted writes, account and meeting identifiers, the source of each instruction and the order of competing edits. The caller supplies an authenticated account and an unambiguous sequence.
+
+**Without SQL Server**, run `dotnet run -c Release -- portable` in this directory for all nineteen database-free cases. The `sql` and `all` commands and the full comparison runner require Windows with SQL Server Express LocalDB. The starter works without it.
 
 ```sh
 dotnet run -c Release -- consent
@@ -29,7 +31,7 @@ dotnet run -c Release -- isolate
 dotnet run -c Release -- expiry
 ```
 
-**Exercise.** Warm a cache for Alex and Sam. Let Alex correct Digital to Paper, then delete Alex’s preference. Predict the next read for each account. Inspect the file and the cache separately before opening the [worked solution](Solution.md).
+**Exercise.** Warm the cache for Alex and Sam. Alex changes Digital to Paper and then deletes the preference. The assistant still suggests Paper. Which invalidation did it miss? Trace three versions on paper. Keep every cached value, remove Alex after each change, then skip only the second removal. Mark when each path reads the file. Check the [worked solution](Solution.md).
 
 ```sh
 dotnet run -c Release -- exercise
@@ -50,7 +52,9 @@ dotnet run -c Release -- order
 dotnet run -c Release -- business
 ```
 
-The following case needs **Windows with SQL Server Express LocalDB** and permission to create and drop a private database in the default MSSQLLocalDB instance. [Temporal.cs](Temporal.cs) creates a unique PreferenceStudy_ database, reads two actual SQL Server versions with EF Core and verifies deletion on the normal path. It uses the database clock, independent of the synthetic June dates. The recorded LocalDB version was 17.0.4025.3. Terminating the process abruptly can leave its temporary files or study database behind. No connection to a remote server is needed.
+The `sql` case needs **Windows with SQL Server Express LocalDB** and permission to create and drop a database in the default `MSSQLLocalDB` instance. [Temporal.cs](Temporal.cs) creates a unique `PreferenceStudy_` database. It saves two versions, reads both through EF Core and checks deletion in `finally`. The recorded LocalDB version was 17.0.4025.3. Abrupt termination can leave temporary files or the study database behind.
+
+Keep the business date at 4 June. At which snapshot does Digital stop applying? Compare the `as of` and `as of + day` columns. SQL Server supplies the snapshot times from its own clock. The June dates describe Alex’s preference.
 
 ```sh
 dotnet run -c Release -- sql
@@ -77,7 +81,7 @@ dotnet run -c Release -- portable
 dotnet run -c Release -- all
 ```
 
-From the repository root, use PowerShell 7 to build the chapter and compare its twenty transcripts. The last two commands preview the requests for both clients. See [subscription runs](../../AgentRuns.md) before choosing live execution. The recorded configuration used Windows x64, SDK 11.0.101, .NET 11.0.1 and Release.
+From the repository root, use PowerShell 7.3 or later. The first command builds the chapter and runs the starter. The second compares all twenty transcripts and needs LocalDB. The last two commands preview the requests for both clients. See [subscription runs](../../AgentRuns.md) before choosing live execution. The recorded configuration used Windows x64, SDK 11.0.101, .NET 11.0.1 and Release.
 
 ```powershell
 pwsh -NoProfile -File Verify.ps1 -Chapter 11
@@ -86,4 +90,4 @@ pwsh -NoProfile -File tools/Invoke-BookAgent.ps1 -Agent Claude -Chapter 11 -Full
 pwsh -NoProfile -File tools/Invoke-BookAgent.ps1 -Agent Codex -Chapter 11 -Full
 ```
 
-[All chapters](../../README.md)    [Next chapter. When a document gives the agent an order](../12-EvidenceBoundary/)
+[All projects](../../README.md) · [Round 11 and evidence](Comparison.md) · [Worked solution](Solution.md) · [Chapter 12. When a document gives the agent an order](../12-EvidenceBoundary/)

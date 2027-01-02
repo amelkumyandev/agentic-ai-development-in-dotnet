@@ -2,6 +2,8 @@
 
 Alex saved Digital for future meetings, then asked for Whiteboard for one meeting. A file survives a restart. Which board should a new run use?
 
+[Chapter 11 project](README.md) · [Worked solution](Solution.md) · [Scoring rules](../../Contest.md)
+
 ## Claude Code vs. ChatGPT Codex · Round 11
 
 Keep Alex’s file exactly as it was yesterday and predict which preference still applies today.
@@ -23,7 +25,7 @@ Claude Code has 12 of 12 points. ChatGPT Codex has 12 of 12 points. Keep a separ
 
 ## Reproduce the C# comparison
 
-Use PowerShell 7.3 or later at the repository root. The first command prepares the Release build and runs the starter. The second runs the comparisons locally. The last two preview the separate subscription requests. Review [the setup and limits](../../AgentRuns.md) before adding `-Live` to either preview.
+For the full run use PowerShell 7.3 or later at the repository root on Windows with SQL Server Express LocalDB. Without LocalDB, use the [nineteen-case route](README.md#repeat-and-reset) and inspect the [recorded SQL case](runs/sql-claude.txt). The first command below builds the project and runs the starter. The second checks all twenty cases locally. The last two preview subscription requests. Review [the setup and limits](../../AgentRuns.md) before adding `-Live` to either preview.
 
 ```powershell
 pwsh -NoProfile -File Verify.ps1 -Chapter 11
@@ -34,9 +36,11 @@ pwsh -NoProfile -File tools/Invoke-BookAgent.ps1 -Agent Codex -Chapter 11 -Full
 
 The [tested project](https://github.com/amelkumyandev/agentic-ai-development-in-dotnet/tree/d5d04c0f9747ceef63d06aef2acead2dfcf3d993/chapters/11-PreferenceStore) ran on Windows x64 with SDK 11.0.101, net11.0, .NET 11.0.1 and C# 15. Run individual commands in this project folder. Start a new process to reset the fixture.
 
-The project is self-contained. Run `dotnet run -c Release -- all` here to repeat all twenty cases. See [setup, code and reset instructions](README.md). Each run creates new local state. Each case checks the decisions and effects it claims. The full run requires Windows and SQL Server Express LocalDB. Use `dotnet run -c Release -- portable` to run the nineteen cases that need no database. Both the portable and full runs include a child process.
+For individual cases, use this project directory. `dotnet run -c Release -- portable` skips only `sql`. With LocalDB available, `dotnet run -c Release -- all` includes it. Both modes start a child process for `restart` and recreate the data on each run. See [setup and reset instructions](README.md).
 
 ### What the two clients ran
+
+[Model identifiers and limits](../../AgentRuns.md#what-the-model-labels-establish) · [All comparisons](../../Comparisons.md)
 
 Claude Code ‒ Opus 5.6 (client 2.1.335) and ChatGPT Codex ‒ GPT-6.3 Astra (client 0.180.0-alpha.5.1) each ran the same chapter command. We explicitly selected `high` effort in both clients. The shared label cannot establish equal reasoning budgets. The application uses local test data. A successful run earns no prediction points.
 
@@ -890,7 +894,9 @@ Exit 0
 
 ## Which version does SQL Server return?
 
-[Temporal.cs](Temporal.cs) uses SQL Server Express LocalDB on Windows. The latest column checks the business day on the current row. The middle column reads the row at its SQL Server period start. The last applies the day test to that snapshot. The program inserts one row, updates it in another transaction and checks both end dates. SQL Server supplies real UTC period starts. R1 and R2 identify those snapshots, not simulated June clock readings. The history costs storage and remains readable after the correction. A fresh study database is removed in the finally block after use.
+On 4 June, the R1 and R2 snapshots both store Digital. Only R1 covers the requested day. The correction in R2 moves the first excluded date to 4 June. Reading the current row for both questions would hide R1’s answer. Reading the saved value alone would miss R2’s correction. Follow the two 4 June rows in [Claude Code](runs/sql-claude.txt) and [ChatGPT Codex](runs/sql-codex.txt).
+
+[Temporal.cs](Temporal.cs) checks that the two SQL Server period starts are distinct and ordered, then selects each snapshot at its own UTC start. Retaining both versions costs storage. The study drops its local database after the comparison.
 
 `dotnet run -c Release --no-build -- sql`
 
@@ -1304,7 +1310,9 @@ Exit 0
 
 ## What happens when the evidence expires?
 
-The file holds E1, E2 and S1. On day 7 the frozen and rechecked rules agree. Day 8 excludes E1, leaving one original and a still-readable summary. Day 10 excludes the other records too. Recomputing support costs a pass through the file on each check. A preference explicitly set independently by the user would have its own lifetime. This withdrawal concerns only the derived preference and does not erase physical copies.
+The [Claude Code](runs/retract-claude.txt) and [ChatGPT Codex](runs/retract-codex.txt) transcripts show days 7, 8 and 10. On day 8, E1 expires. Its summary S1 remains readable but adds no independent observation. E2 alone cannot meet the two-original rule. The expiry dates in [Derived.cs](Derived.cs) let us infer one live original on day 9, between the recorded checks. By day 10 none remain.
+
+Checking support costs a pass through the file. This withdrawal affects a derived suggestion. Alex’s own standing instruction would have its own lifetime. Neither operation establishes erasure of older copies.
 
 `dotnet run -c Release --no-build -- retract`
 
@@ -1365,3 +1373,5 @@ Exit 0
 ```
 
 </details>
+
+[Play Round 12](../12-EvidenceBoundary/Comparison.md) · [Back to the project](README.md)

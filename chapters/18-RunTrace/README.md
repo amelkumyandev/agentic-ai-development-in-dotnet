@@ -15,7 +15,7 @@ The starter holds both asynchronous lookups until both moves have ended. It reco
 
 ## Follow the investigation
 
-Each case has a fresh set of synthetic inputs and throws on a failed assertion. Use the starter for `default`. After building, run the full suite twice to reset the in-memory collectors and check that the results repeat.
+Each case has a fresh set of synthetic inputs and throws on a failed assertion. Use the starter for `default`. Before using `round` or `all`, make your [Round 18 prediction](Comparison.md). Draw a separate line for each parallel branch. Both commands print the answer. After building, run the full suite twice to check that fresh collectors give the same results.
 
 ```powershell
 dotnet run -c Release --no-build -- all
@@ -54,7 +54,13 @@ dotnet run -c Release -- round
 
 The booking calls, inputs, history and calendar are local fixtures. The listener, meter, activities and OpenTelemetry processor run for real. This experiment assumes a standalone console process with no extra instrumentation. It deliberately omits private titles from output. A diagnostic trace cannot authorize a new move.
 
-**Exercise.** Deliver M7's missing lookup one observation at a time. Include an observation from M8, an identical copy of M7's receipt and then a contradiction. Predict all five answers before reading [the solution](Solution.md).
+## Exercise. Deliver the missing lookup
+
+Keep M7’s run as your reference. Deliver its lost reply, M8’s confirmation, M7’s confirmation, a copy of that confirmation and a conflicting rejection. What can you tell M7’s organizer after each observation? Reverse the sequence on paper. Which answers change? [Check the worked solution](Solution.md).
+
+## Reconstruct the decision
+
+In `causes`, cover the two middle digits in each four-digit result. Can you decide whether the note or the rule needs repair? Uncover each digit separately. Then try `waits` and `overlap` with a timeline. Mark when each input arrives and when the host can actually combine the results. [Compare the advanced cases](runs/paired-advanced.txt) after playing Round 18.
 
 ## Verify from the repository root
 
@@ -67,4 +73,4 @@ pwsh -NoProfile -File tools/Invoke-BookAgent.ps1 -Agent Claude -Chapter 18 -Full
 pwsh -NoProfile -File tools/Invoke-BookAgent.ps1 -Agent Codex -Chapter 18 -Full
 ```
 
-[All chapters](../../README.md) · [Next chapter](../19-AgentLoad/)
+[All projects](../../README.md) · [Round 18 and evidence](Comparison.md) · [Worked solution](Solution.md) · [Chapter 19. What a correct outcome costs](../19-AgentLoad/)

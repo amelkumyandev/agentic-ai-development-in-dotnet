@@ -2,6 +2,8 @@
 
 Two moves have lost their replies. M8 gets a confirmation first. Whose meeting can the assistant report as moved? Try the starter before the timing puzzle below.
 
+[Chapter 18 project](README.md) · [Worked solution](Solution.md) · [Scoring rules](../../Contest.md)
+
 ## Claude Code vs. ChatGPT Codex · Round 18
 
 Keep the wait for each dependency visible. Which branch decides when the organizer hears back?
@@ -21,6 +23,7 @@ Claude Code has 19 of 19 points. ChatGPT Codex has 19 of 19 points. Keep a separ
 
 </details>
 
+## Reproduce the checks
 
 The [project guide](README.md) covers setup, reset and the complete suite. Two overlapping calls use real .NET activities. The requests and booking results are simulated. A local OpenTelemetry processor retains selected fields in memory. No exporter, booking service or live scheduler is involved. The times are assigned for the arithmetic.
 
@@ -28,7 +31,9 @@ The [tested project](https://github.com/amelkumyandev/agentic-ai-development-in-
 
 ### Read the paired results
 
-Claude Code ‒ Opus 5.6 (client 2.1.335) and ChatGPT Codex ‒ GPT-6.3 Astra (client 0.180.0-alpha.5.1) each ran the same chapter command. Both requested high effort. The Claude Code initialization, replies and usage record identified `claude-opus-5-6`. The saved Codex turn and thread identified `gpt-6.3-astra` with high effort. Claude Code also emitted a model recognition warning. Codex flagged the older effort option.  These labels do not establish equal computing budgets. [How to verify a run](../../AgentRuns.md).
+[Model identifiers and limits](../../AgentRuns.md#what-the-model-labels-establish) · [All comparisons](../../Comparisons.md)
+
+Claude Code ‒ Opus 5.6 (client 2.1.335) and ChatGPT Codex ‒ GPT-6.3 Astra (client 0.180.0-alpha.5.1) each ran the same chapter command. Both requested high effort. The Claude Code initialization, replies and usage record identified `claude-opus-5-6`. The saved Codex turn and thread identified `gpt-6.3-astra` with high effort. Claude Code also emitted a model recognition warning. Codex flagged the older effort option. These labels do not establish equal computing budgets. [How to verify a run](../../AgentRuns.md).
 
 The Windows viewer displays each client’s recorded command result. The panels show ten opening and ten advanced cases from one command per client. Open a case for both complete extracts and the independent direct result. A pass includes reproducing the deliberate failures. It earns no prediction points. Round 18 uses the original blind answers. Check the recorded outcome and the number of effects separately. If a summary disagrees, check the command and exit status, then locate the first different line in the full result.
 
@@ -890,7 +895,7 @@ Exit 0
 
 How could two identical wrong bookings need different repairs?
 
-[Replay.cs](Replay.cs) · Read each pattern in the order unchanged, note, rule, both. With rule 1 and a board on the form, either correction works. Starting from rule 0 without that field gives the same Birch history, yet both changes are needed. The two intermediate fixtures isolate the effect of changing the starting rule or the form. A single receipt suffices to report the room. More replays expose interactions inside this simulator. They cannot identify an unobserved production cause.
+[Replay.cs](Replay.cs) · Read each pattern in the order unchanged, note, rule, both. With rule 1 and a board on the form, either correction works. Starting from rule 0 without that field gives the same Birch history, yet both changes are needed. Cover the middle two digits. All four cases now read `01`. A successful combined repair leaves the need for either individual change unresolved. For `0001`, fixing the note alone earns nothing under rule 0. With the new rule already in place, fixing the note changes failure to success. This interaction belongs to the simulator. The receipt alone cannot identify the cause of an actual incident.
 
 `dotnet run -c Release --no-build -- causes`
 
@@ -1009,7 +1014,7 @@ Exit 0
 
 When does the check start to hold up the other branch?
 
-[Timing.cs](Timing.cs) · The room read ends at 6 ms and its check takes 3 ms. The other branch ends at 11 ms. Immediate admission is sufficient for the estimate if the check can start at 6 ms. Admission at 8 ms still yields a tie at 11 ms. At 10 ms the check finishes at 13 ms. A separate admission event accounts for the wait, at the cost of capturing a consistent timestamp and matching it to the correct attempt. These assigned times cannot identify the reason for the wait.
+[Timing.cs](Timing.cs) · Let `w` be the time in milliseconds when a worker is available. The check needs both the worker and the room result at 6 ms. It takes 3 ms. The other branch ends at 11 ms, so the join can start at `max(max(6, w) + 3, 11)`. Admission at 8 uses the two milliseconds of spare time. Admission at 10 delays the join by only two of the four milliseconds spent waiting. Recording admission requires a common clock and the correct attempt ID. These assigned times cannot identify the reason for the wait.
 
 `dotnet run -c Release --no-build -- waits`
 
@@ -1070,7 +1075,7 @@ Exit 0
 
 If the two reads and the join sum to 16 ms, when will the organizer see the decision?
 
-[Timing.cs](Timing.cs) · The six and eight millisecond reads run back to back, overlap by four milliseconds or overlap by six. Joining takes two more milliseconds. Adding durations gives elapsed time for the serial schedule without gaps. The other schedules count part of the interval twice. Recovering elapsed time here requires the start offset as well as the two durations and the rule that the host waits for both. These numbers describe a local schedule and say nothing about processor time.
+[Timing.cs](Timing.cs) · Match the rows by start offset. The first read finishes at 6 ms. If the second starts at `s`, the organizer waits `max(6, s + 8) + 2` ms, including the join. Offsets of 0, 2 and 6 give 10, 12 and 16 ms. Try 7 on paper. Even with no overlap, the one-millisecond idle gap pushes the answer to 17 ms. Adding durations works only for the uninterrupted serial schedule here. These numbers describe elapsed time and say nothing about processor time.
 
 `dotnet run -c Release --no-build -- overlap`
 
@@ -1183,3 +1188,5 @@ Exit 0
 </details>
 
 [Worked exercise](Solution.md) · [Chapter index](../../Comparisons.md)
+
+[Play Round 19](../19-AgentLoad/Comparison.md) · [Back to the project](README.md)

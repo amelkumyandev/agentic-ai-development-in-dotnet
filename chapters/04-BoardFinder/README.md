@@ -2,6 +2,8 @@
 
 The team wants the same board it used last week. Cedar had two boards. Which fact can the note prove that the equipment list cannot?
 
+[Play Round 04](Comparison.md) before comparing the read counts.
+
 ## Run the starter
 
 From this folder with the .NET 11 SDK, use the following commands. [BoardFinder](BoardFinder.csproj) targets net11.0 and C# 15, with no package dependencies. The application uses synthetic records in memory. No service credentials, booking tool or live model are involved.
@@ -40,16 +42,23 @@ dotnet run -c Release -- all
 
 ## Exercise
 
-Disable the first-turn correction. Which request fails first? Predict how many calls have reached the store when the user receives that failure. Run the correct mode to see both settings without editing the host. [Worked solution](Solution.md).
+With three turns available, let the script say `notes` instead of `N` on turn one. For clear and vague notes, predict the reply, turns, reads and distinct keys under strict rejection and one correction. Can the host honor both limits and still owe the organizer a reply? Run `dotnet run -c Release -- correct` to try both policies, a second typo and a request for the wrong series. [Worked solution](Solution.md).
+
+## Part I lab. Which caller gets the eighth read?
+
+Use the first four rows of `tree` to draw the four possible outcomes under a two-read limit. Compare `Fixed` with `Tree` in `lab`. Both spend seven reads. Which caller had to answer a needless question?
+
+On paper, give the whole batch just one more read. Choose the caller using only records that each desk already saw. The three-read rows in the program raise the limit for **every** request. Use those rows to check your chosen branch.
 
 ## Claude Code vs. ChatGPT Codex
 
-From the repository root after a Release build, run the first line directly. The next two lines preview identical requests. See the [subscription instructions](../../AgentRuns.md) before using the optional live mode.
+At the repository root, build the starter and run all twelve comparisons locally with the first two commands. The last two preview identical requests. See the [subscription instructions](../../AgentRuns.md) before using the optional live mode.
 
 ```powershell
+pwsh -NoProfile -File Verify.ps1 -Chapter 4
 pwsh -NoProfile -File tools/Run-Comparisons.ps1 -Chapter 4 -Full
 pwsh -NoProfile -File tools/Invoke-BookAgent.ps1 -Agent Claude -Chapter 4 -Full
 pwsh -NoProfile -File tools/Invoke-BookAgent.ps1 -Agent Codex -Chapter 4 -Full
 ```
 
-[Play Round 04](Comparison.md) · [All chapter projects](../../README.md) · [Next chapter](../05-RoomTools/)
+[All projects](../../README.md) · [Round 04 and evidence](Comparison.md) · [Worked solution](Solution.md) · [Chapter 5. Tools as C# contracts](../05-RoomTools/)

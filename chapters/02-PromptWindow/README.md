@@ -1,6 +1,8 @@
 # Chapter 2. What a language model sees
 
-Will the model receive the word “Ask” if only nine input positions remain? Follow one request through tokenization, packing and a simulated host. Then check a tiny attention head against a full recomputation.
+Nine input positions remain. If you lengthen the example from “Example Birch” to “Example Find a room,” will the booking rule still begin with “Ask”? Follow one request through tokenization, packing and a simulated host. Then check a tiny attention head against a full recomputation.
+
+Make your [Round 02 prediction](Comparison.md) before tracing the two paths. The contest uses its own probabilities.
 
 ## Run on .NET 11
 
@@ -14,6 +16,7 @@ dotnet run -c Release -- sample
 dotnet run -c Release -- compare
 dotnet run -c Release -- cache
 dotnet run -c Release -- paths
+dotnet run -c Release -- bounds
 dotnet run -c Release
 ```
 
@@ -35,6 +38,6 @@ In a working copy of Decoder.cs, replace the call to `cache.RetainPrefix(edit);`
 
 ## Exercise
 
-Find the smallest window that can preserve all required text and both reserves. Check one slot less. Find the first size that can also keep the two-word example. See the [worked solution](Solution.md) and [paired results](Comparison.md).
+For windows of 10, 11, 12 and 13 positions, write the exact IDs sent by `Pack` or mark “no send.” Reserve two positions for a tool result and three for the reply. Which single test catches a change from `<=` to `<` when packing “Example Birch”? Which loses the whole rule under the tail policy? See the [worked solution](Solution.md) and [paired results](Comparison.md).
 
-[All projects](../../README.md) · [Chapter 3](../03-RequestReader/)
+[All projects](../../README.md) · [Round 02 and evidence](Comparison.md) · [Worked solution](Solution.md) · [Chapter 3. From a chat response to a C# value](../03-RequestReader/)

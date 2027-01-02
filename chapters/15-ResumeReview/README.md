@@ -2,16 +2,18 @@
 
 The worker has stopped. Its checkpoint says Pending. Is there already a booking? Predict the number of receipts before you read the answer.
 
+[Play Round 15](Comparison.md) before `round` or `all`. Track the largest accepted fence after each arrival.
+
 [Start in Scenarios.cs](Scenarios.cs) · [Project](ResumeReview.csproj) · [Compare the runs](Comparison.md)
 
-Use the .NET 11 SDK and a writable temporary directory. From this folder restore the locked packages and run the starter. The first restore needs a package source or an existing cache.
+Use the .NET 11 SDK with `dotnet` on `PATH`, a writable temporary directory and permission to launch a child process. [ResumeReview](ResumeReview.csproj) targets `net11.0` and C# 15. From this directory restore the locked packages and run the starter. The first restore needs a package source or an existing cache.
 
 ```powershell
 dotnet restore --locked-mode
 dotnet run -c Release
 ```
 
-[Crash.cs](Crash.cs) starts a separate .NET process. Exit 37 is intentional in the interrupted trials. The parent checks the exit, the saved phase and the receipts before it attempts recovery. Look at both the answer and the count. Blind recovery can report Expired for a move that already happened. In this deliberately permissive service every submission adds a row.
+[Crash.cs](Crash.cs) starts a separate .NET process. Exit 37 is intentional for the interrupted **child**. The parent checks the exit, the saved phase and the receipts before recovery. In Chapter 14 a matching operation could return a saved decision. This service deliberately appends a row on every submission. Record how many receipts already existed and how many the restarting worker added. Can it report `Expired` even if the move succeeded?
 
 Run all twenty comparisons using the build above. Start a fresh invocation to reset. Temporary files belong to the individual trials and are removed on normal completion. No calendar account, cloud resource or model is required.
 
@@ -45,9 +47,11 @@ dotnet run -c Release -- duplicate
 dotnet run -c Release -- orders
 ```
 
-[Journal.cs](Journal.cs) uses two local SQLite files. Recovery assumes one writer and a definitive read unless the case says otherwise. A local process exit between statements cannot tell us what a remote request still in flight will do. [Replay.cs](Replay.cs) drives a real Durable Task executor with supplied events and times. [Fences.cs](Fences.cs) pauses a worker at a chosen point. [Saga.cs](Saga.cs) models separate services in memory. [Decisions.cs](Decisions.cs) reopens SQLite state under six scripted orders. The counts describe these schedules.
+[Journal.cs](Journal.cs) uses two local SQLite files. Recovery assumes one writer and a definitive read unless the case says otherwise. A local exit between statements cannot settle the fate of a remote request still in flight. [Replay.cs](Replay.cs) drives the Durable Task Core 3.11.3 executor with supplied events and times. [Fences.cs](Fences.cs) pauses a worker just before its writes. [Saga.cs](Saga.cs) models separate services in memory.
 
-**Exercise** Keep format 2. Permit a new submission only under policy 7. An absent or older policy must hold the request for review. Explain why an exact receipt can still settle a past operation. [Check your solution](Solution.md).
+In [Decisions.cs](Decisions.cs), `A` is approval, `W` withdrawal and `T` timeout. Before `orders`, try `WTA` with all three handlers reading Pending before any write. Predict the saved decision, the change log and each handler’s reply. Which observation would you lose by inspecting only the final row?
+
+**Exercise.** Keep schema 2 and a pending M7 under policy 6. A new submission now requires policy 7. Try two ledgers you may inspect. One proves there is no move. The other has one exact receipt. For each, predict the outcome, final number of receipts and number added by this worker. Repeat with no saved policy and with policy 7 on the empty ledger. [Check your solution](Solution.md).
 
 ## Verify from the repository root
 
@@ -60,4 +64,4 @@ pwsh -NoProfile -File tools/Invoke-BookAgent.ps1 -Agent Claude -Chapter 15 -Full
 pwsh -NoProfile -File tools/Invoke-BookAgent.ps1 -Agent Codex -Chapter 15 -Full
 ```
 
-[All chapter projects](../../README.md) · [Next chapter. When a second agent helps](../16-HandoffDesk/)
+[All projects](../../README.md) · [Round 15 and evidence](Comparison.md) · [Worked solution](Solution.md) · [Chapter 16. When a second agent helps](../16-HandoffDesk/)

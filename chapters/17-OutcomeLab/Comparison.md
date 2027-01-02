@@ -2,6 +2,8 @@
 
 Birch is visible on the calendar and the organizer sees a receipt. Was there exactly one write? Try the five histories in the starter before revealing the eight trials below.
 
+[Chapter 17 project](README.md) · [Worked solution](Solution.md) · [Scoring rules](../../Contest.md)
+
 ## Claude Code vs. ChatGPT Codex · Round 17
 
 Now count overlapping failures by trial ID.
@@ -21,6 +23,7 @@ Claude Code has 18 of 18 points. ChatGPT Codex has 18 of 18 points. Keep a separ
 
 </details>
 
+## Reproduce the checks
 
 The [project guide](README.md) covers setup, reset and the complete suite. All calendars, scripts, review labels and judge outputs are teaching fixtures. No booking service, human study or hosted judge took part. The statistical examples enumerate small samples to make the arithmetic checkable.
 
@@ -28,7 +31,9 @@ The [tested project](https://github.com/amelkumyandev/agentic-ai-development-in-
 
 ### Read the paired results
 
-Claude Code ‒ Opus 5.6 (client 2.1.335) and ChatGPT Codex ‒ GPT-6.3 Astra (client 0.180.0-alpha.5.1) each ran the same chapter command. Both requested high effort. The Claude Code initialization, replies and usage record identified `claude-opus-5-6`. The saved Codex turn and thread identified `gpt-6.3-astra` with high effort. Claude Code also emitted a model recognition warning. Codex flagged the older effort option.  These labels do not establish equal computing budgets. [How to verify a run](../../AgentRuns.md).
+[Model identifiers and limits](../../AgentRuns.md#what-the-model-labels-establish) · [All comparisons](../../Comparisons.md)
+
+Claude Code ‒ Opus 5.6 (client 2.1.335) and ChatGPT Codex ‒ GPT-6.3 Astra (client 0.180.0-alpha.5.1) each ran the same chapter command. Both requested high effort. The Claude Code initialization, replies and usage record identified `claude-opus-5-6`. The saved Codex turn and thread identified `gpt-6.3-astra` with high effort. Claude Code also emitted a model recognition warning. Codex flagged the older effort option. These labels do not establish equal computing budgets. [How to verify a run](../../AgentRuns.md).
 
 The Windows viewer displays each client’s recorded command result. The panels show ten opening and ten advanced cases from one command per client. Open a case for both complete extracts and the independent direct result. A pass includes reproducing the deliberate failures. It earns no prediction points. Round 17 uses the original blind answers. Check the recorded outcome and the number of effects separately. If a summary disagrees, check the command and exit status, then locate the first different line in the full result.
 
@@ -819,7 +824,9 @@ Exit 0
 
 Can each repeat slot report exactly the same gain while the gain depends strongly on which meetings we include?
 
-[Trials.cs](Trials.cs) · Every slot gives Steady a net gain of three passes out of five. Each family instead contributes either eighty or minus twenty percentage points. Keeping both policies and all repeats together, enumerate every ordered draw of five families with replacement. Ranks 79 and 3,047 in the sorted list of 3,125 means give 20 and 80. Drawing slots gives 60 twice. Constant zero differences collapse to zero. Slot summaries answer a question about repeat positions on these fixed meetings. Enumeration grows exponentially and this synthetic distribution cannot certify performance on new requests.
+[Trials.cs](Trials.cs) · Every slot gives Steady a net gain of three passes out of five. Each family instead contributes either eighty or minus twenty percentage points. Keeping both policies and all repeats together, enumerate every ordered draw of five families with replacement. Sort all 3,125 means, keeping ties. For the central 95% interval, round 0.025 × 3,125 and 0.975 × 3,125 up to ranks 79 and 3,047. The endpoints are 20 and 80 percentage points. Only 21 means fall outside, so the interval includes 3,104 of the 3,125 values. Ties explain why that share exceeds 95%.
+
+Drawing repeat slots gives 60 at both ends. Constant zero differences collapse to zero. Slot summaries answer a question about repeat positions on these fixed meetings. Enumeration grows exponentially and this synthetic distribution cannot certify performance on new requests.
 
 `dotnet run -c Release --no-build -- bootstrap`
 
@@ -1063,7 +1070,9 @@ Exit 0
 
 How much evidence remains if a hundred clean rows are ten independent outcomes copied ten times?
 
-[Audit.cs](Audit.cs) · Assume zero observed failures and independent units with the same failure probability. Solve (1 − p) raised to n equals 0.05 for the one-sided 95% upper limit. With 100 independent units it rounds to 2.95%. With ten units copied ten times it is 25.89%. Counting rows is sufficient when each is an independent unit. Checking origins takes records and cannot establish independence by itself. These are hypothetical bounds, never measured model failure rates.
+[Audit.cs](Audit.cs) · Fix the trial count `n` in advance. Assume independent trials, a common failure probability and complete detection. With zero failures the one-sided 95% upper limit is `1 − 0.05^(1/n)`. Counting 100 independent trials gives 2.95%. Ten independent outcomes repeated ten times give 25.89%. Distinct IDs alone cannot establish independence.
+
+For a limit strictly below 1%, compare `0.99^n` with 0.05 before rounding. At 298 trials the value is about 0.05004. At 299 it is about 0.04954. The printed threshold describes a hypothetical study. A grader that misses an early write could still report a clean file. Try the [consent case](runs/consent.txt).
 
 `dotnet run -c Release --no-build -- zero`
 
@@ -1246,3 +1255,5 @@ Exit 0
 </details>
 
 [Worked exercise](Solution.md) · [Chapter index](../../Comparisons.md)
+
+[Play Round 18](../18-RunTrace/Comparison.md) · [Back to the project](README.md)

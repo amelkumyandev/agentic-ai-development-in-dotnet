@@ -2,9 +2,11 @@
 
 A note says the team used a board in Cedar. The inventory lists a digital board and a whiteboard. Decide whether reading either record a second time can settle which board the team used.
 
+[Chapter 4 project](README.md) · [Worked solution](Solution.md) · [Scoring rules](../../Contest.md)
+
 ## Claude Code vs. ChatGPT Codex · Round 04
 
-Would you stake a room recommendation on the board mentioned in a single note from Cedar?
+Keep two tallies as you read the attempts. Mark a turn for every proposal and a read only when the host opens a record.
 
 **Play before looking.** Each attempt spends one turn. Reject a repeated read before opening the note and stop on rejection. We have four turns and two physical reads. Attempts are read N, read N, read D, answer. What stops the run, repetition (A) or budget (B)? How many turns remain?
 
@@ -37,6 +39,8 @@ The [tested project](https://github.com/amelkumyandev/agentic-ai-development-in-
 [Program.cs](Program.cs) selects an independent case. [Loop.cs](Loop.cs) checks decisions, observed sources and effects. [Plans.cs](Plans.cs) tests dependencies, forecast paths and changing records. [Policies.cs](Policies.cs) implements the Part I lab. The [chapter guide](README.md) also gives the common command for both coding tools. Each restart supplies fresh synthetic data. Check the first different call and the budget at that point.
 
 ### What the two clients ran
+
+[Model identifiers and limits](../../AgentRuns.md#what-the-model-labels-establish) · [All comparisons](../../Comparisons.md)
 
 Claude Code ‒ Opus 5.6 (client 2.1.335) and ChatGPT Codex ‒ GPT-6.3 Astra (client 0.180.0-alpha.5.1) each ran the same chapter command. We explicitly selected `high` effort in both clients. The shared label cannot establish equal reasoning budgets. The application uses local test data. A successful run earns no prediction points.
 
@@ -800,6 +804,10 @@ Exit 0
 
 Each row aggregates four fresh cases at the stated per-request ceiling. A proposal needs both a supported type and a current match. Asking is needless if the type could have been established, even if the room had to wait. A wasted read lies outside the hand-labeled shortest useful evidence set at that allowance. Overruns count cases beyond the limit. At three reads all routes find both supported rooms. Fixed order still consults today’s list unnecessarily on the two-board case. The policy tree matches the scripted planner with fewer moving parts.
 
+For the Part I lab, trace the [two Cedar requests](runs/tree.txt). With two reads, Fixed sees `NT` twice and asks both callers. Tree sees `NH` twice. One historical list settles the board type, while the other lists both kinds. Only the first caller can benefit from spending an extra read on today’s list. That branch becomes `NHT` and supports proposing Oak.
+
+The [batch totals](runs/lab.txt) test a different allowance. With three reads per request, Fixed spends nine reads because it also consults history after today’s list on the two-board case. Tree and Script spend eight. The single extra read shared across the batch is a paper exercise.
+
 `dotnet run -c Release --no-build -- lab`
 
 ![At two reads all routes spend seven calls. Fixed order asks one avoidable question and spends two calls outside the required evidence.](runs/lab.png)
@@ -865,3 +873,5 @@ Exit 0
 ```
 
 </details>
+
+[Play Round 05](../05-RoomTools/Comparison.md) · [Back to the project](README.md)

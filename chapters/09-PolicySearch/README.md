@@ -1,6 +1,6 @@
 # Chapter 9. Retrieve evidence the user may see
 
-A North employee asks whether the board in B17 accepts a pen. The best match is a South policy. Even the best eligible note promises only an electronic display. Follow the difference between a search hit, a delivered passage and a supported answer. [Try Round 09 and compare both coding clients](Comparison.md).
+“Can I write on the board in Birch with a pen?” Start with a search for a digital board in B17. The highest score belongs to a South policy. The highest-scoring note available to the North employee mentions an electronic display. What evidence would settle the question about the pen? Follow the difference between a search hit, a delivered passage and a supported answer. [Try Round 09 and compare both coding clients](Comparison.md).
 
 ## Start in this directory
 
@@ -47,6 +47,8 @@ dotnet run -c Release -- contradict
 dotnet run -c Release -- trace
 ```
 
+Read [`graph`](runs/graph.txt), [`effort`](runs/effort.txt) and [`relevance`](runs/relevance.txt) together. Compare the Pen scan with the width 10 list and count the shared IDs, allowing ranks to change. Use `effort` for the totals on all four queries. Then compare those counts with the topic labels in `relevance`. In Video, both searches recover five scan IDs. Which returns more Video records? Compare your count with [Claude Code](runs/relevance-claude.txt) and [ChatGPT Codex](runs/relevance-codex.txt) before reading [the arithmetic](Measurements.md#count-the-ids-by-hand).
+
 The round has its own list of P1 through P5. Numeric identifiers in the graph are local to that index. The follow-up file is a separate set of structured reports. No reader ever books a room.
 
 ## Repeat and measure
@@ -56,7 +58,7 @@ dotnet run -c Release -- all
 dotnet run -c Release -- measure
 ```
 
-Every run resets its in-memory fixtures. Run all twice for the same text. An unexpected observation fails the run. Unknown modes exit with code 2. The effort case measures and checks the three paths but prints stable counts. The measure case runs the same loop and reports host-dependent timing. [Sample export and five observed runs](Measurements.md).
+Every run resets its in-memory fixtures. Run `all` twice to check the same twenty outputs. The separate `measure` command is outside that set. An unexpected observation fails the run. Unknown modes exit with code 2. The effort case measures and checks the three paths but prints stable counts. The measure case runs the same loop and reports host-dependent timing. [Sample export and five observed runs](Measurements.md).
 
 ## Claude Code vs. ChatGPT Codex
 
@@ -69,4 +71,4 @@ pwsh -NoProfile -File tools/Invoke-BookAgent.ps1 -Agent Claude -Chapter 9 -Full
 pwsh -NoProfile -File tools/Invoke-BookAgent.ps1 -Agent Codex -Chapter 9 -Full
 ```
 
-[All chapter projects](../../README.md)    [Next chapter. How context drifts during a run](../10-ConstraintLedger/)
+[All projects](../../README.md) · [Round 09 and evidence](Comparison.md) · [Worked solution](Solution.md) · [Chapter 10. How context drifts during a run](../10-ConstraintLedger/)

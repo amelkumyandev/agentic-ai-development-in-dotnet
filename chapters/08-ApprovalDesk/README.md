@@ -11,6 +11,8 @@ dotnet restore --locked-mode
 dotnet run -c Release
 ```
 
+Keep three starting states separate. The starter and ownership exercise begin with Cedar at version 7. The concurrent-edit cases begin at version 6. Round 08 has its own approval window and a sequence of requests against the same store.
+
 The starter applies the exact proposal. A changed room, time or guest slips through when proposal comparison is omitted. With it, all three leave Cedar at version 7 with zero writes. Counts describe the new writes in that trial.
 
 [Program.cs](Program.cs) selects the fixture. [Consent.cs](Consent.cs) compares the organizer’s preview, host checks, validity interval, replies, replay, retained evidence, ownership transfer and the separate scored question. The clock uses UTC. The contest uses its own five-minute window.
@@ -55,9 +57,11 @@ dotnet run -c Release -- trace
 dotnet run -c Release -- switchroom
 ```
 
+**Audit the two shortlists.** In `lab`, compare Full script with Five rules. They each finish with 14 ready proposals. How many requests appear in both sets? Trace request 17 with each menu, then compare the two reviews of request 12. Use `switchroom` to decide whether evidence for Oak authorizes a move there. [Check your audit](Comparison.md#part-ii-lab-four-ways-to-inspect-a-route) after writing down the request numbers. This lab earns no prediction points.
+
 ## Reset and exercise
 
-Use `portable` for all eighteen cases without LocalDB. Use `all` for all nineteen with LocalDB. Every run creates fresh calendars and isolated database fixtures. Run your chosen command twice. The output should repeat. An unexpected result throws. An unknown mode exits with code 2.
+Choose one command. Use `portable` for all eighteen cases without LocalDB. Use `all` for all nineteen with LocalDB. Every run creates fresh calendars and isolated database fixtures. Run your chosen command twice. The output should repeat. An unexpected result throws. An unknown mode exits with code 2.
 
 ```sh
 dotnet run -c Release -- portable
@@ -68,7 +72,7 @@ Transfer ownership from Alex to Sam while leaving the proposal, caller, edit per
 
 ## Compare the coding clients
 
-From the repository root, the first command builds the project and checks the starter. The second runs all nineteen comparisons, including LocalDB. The final two preview the identical instruction. See [the subscription guide](../../AgentRuns.md) before adding `-Live` for a real service request.
+From the repository root, the first command builds the project and checks the starter. The second runs all nineteen comparisons, including LocalDB. To check just the ownership exercise without LocalDB, add `-Case exercise` to the second command. The final two preview the identical instruction. See [the subscription guide](../../AgentRuns.md) before adding `-Live` for a real service request.
 
 ```powershell
 pwsh -NoProfile -File Verify.ps1 -Chapter 8
@@ -77,4 +81,4 @@ pwsh -NoProfile -File tools/Invoke-BookAgent.ps1 -Agent Claude -Chapter 8 -Full
 pwsh -NoProfile -File tools/Invoke-BookAgent.ps1 -Agent Codex -Chapter 8 -Full
 ```
 
-[All projects](../../README.md)    [Next chapter. Retrieve evidence the user may see](../09-PolicySearch/)
+[All projects](../../README.md) · [Round 08 and evidence](Comparison.md) · [Worked solution](Solution.md) · [Chapter 9. Retrieve evidence the user may see](../09-PolicySearch/)

@@ -2,6 +2,8 @@
 
 The organizer wants a meeting that starts before 15:00. A directory later reports that a room is open before 16:00. Does 15:00 qualify?
 
+[Chapter 10 project](README.md) · [Worked solution](Solution.md) · [Scoring rules](../../Contest.md)
+
 ## Claude Code vs. ChatGPT Codex · Round 10
 
 Which start would you defend to Claude Code and Codex when the organizer and the directory give different times?
@@ -37,6 +39,8 @@ The [tested project](https://github.com/amelkumyandev/agentic-ai-development-in-
 The project is self-contained. Run `dotnet run -c Release -- all` here to repeat all twenty cases. See [setup, code and reset instructions](README.md). Each run creates new local state. Each case checks the decisions and effects it claims. Compare the captured calls and the times returned. The advanced checks count tokens for fixed strings and follow sources to their originals.
 
 ### What the two clients ran
+
+[Model identifiers and limits](../../AgentRuns.md#what-the-model-labels-establish) · [All comparisons](../../Comparisons.md)
 
 Claude Code ‒ Opus 5.6 (client 2.1.335) and ChatGPT Codex ‒ GPT-6.3 Astra (client 0.180.0-alpha.5.1) each ran the same chapter command. We explicitly selected `high` effort in both clients. The shared label cannot establish equal reasoning budgets. The application uses local test data. A successful run earns no prediction points.
 
@@ -823,7 +827,9 @@ Exit 0
 
 ## Why the complete request costs 53 tokens
 
-[Lookup.cs](Lookup.cs) uses cl100k_base from Microsoft.ML.Tokenizers 2.0.0. At 54 tokens all three plans admit the input. At 53, charging separately for both line feeds (LF) turns away a valid input. At 52, omitting both would admit a request over budget. Counting the assembled text costs a pass over the input. The program reports the decision locally. No service receives a request. The first line ends in a question mark. Encoding that mark and the next line feed together gives a single token with ID 5380. The second line feed remains token 198.
+For the fixed strings in [Lookup.cs](Lookup.cs), the three lines cost 23, 14 and 15 tokens with `cl100k_base` in Microsoft.ML.Tokenizers 2.0.0. Two line feeds would add two tokens in isolation. The first joins the question mark as token 5380. The second stays separate as token 198. The assembled text costs `23 + 14 + 15 + 2 − 1 = 53` tokens.
+
+At a limit of 54 all three estimates lead to the same decision. At 53, charging for both breaks separately rejects an exact fit. At 52, ignoring both lets an oversized request through. Counting the final string takes another pass over it. The program makes this decision locally. Different text or line endings require a fresh count.
 
 `dotnet run -c Release --no-build -- budget`
 
@@ -1271,7 +1277,9 @@ Exit 0
 
 ## Which answer survives a withdrawal?
 
-Q1 depends on A1 and N1. Removing I1 leaves both immediate parents in place. A fresh trace fails at M1, while Q2 still has A1 and P1. Reset the graph, then point M1 back to N1. A second visit on the current path stops the search. For a separate correction, I2 shortens the end date to May 5 exclusive. Rechecking the claim loses support from this inventory. It does not prove the room was empty. Tracing at read time avoids cached validity but can revisit shared paths. Every parent is required in this example.
+Q1 still names two existing records, A1 and N1. Follow N1 through M1 to the missing I1. Q2 can still use A1 and the independent inspection P1. Both claims use A1, but only Q1 needs I1. Compare the `Remove I1` rows in [Claude Code](runs/withdraw-claude.txt) and [ChatGPT Codex](runs/withdraw-codex.txt).
+
+The cycle test resets the graph, then points M1 back to N1. A second visit on the current path stops the walk. In a separate correction, I2 ends the assignment at the start of 5 May. The old answer loses its support on that day. Whether the room was empty remains open. Walking the graph at read time costs repeated visits to shared records.
 
 `dotnet run -c Release --no-build -- withdraw`
 
@@ -1338,3 +1346,5 @@ Exit 0
 ```
 
 </details>
+
+[Play Round 11](../11-PreferenceStore/Comparison.md) · [Back to the project](README.md)
